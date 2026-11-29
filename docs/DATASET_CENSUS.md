@@ -22,8 +22,16 @@ not collapsed. Each `targetId` is expected on one deal.
 
 ## Missing, zero, and unavailable
 
-- No `dealValue` means undisclosed. It is not stored or displayed as zero.
+- No `dealValue` means the number is omitted. It is not stored or displayed as
+  zero.
 - `dealValue: 0` is a recorded zero.
+- A stored number is a recorded amount. It is not labeled an official
+  disclosure. Notes that say "estimate" or "not officially disclosed" stay
+  estimates. A milestone mentioned only in the value note is not treated as a
+  missing earnout, and it is not folded into a separate earnout field.
+- `dataMode: "static"` is the committed file. `dataMode: "db"` is the database
+  copy and can differ from that file. A caller that omits the mode is labeled
+  unspecified, not as the file.
 - Staging and review-queue counts are outside this file. When that queue is not
   connected, the public UI says unavailable. It does not show zero.
 - `provenance.lastUpdated` is the substantive file date. The deploy time and

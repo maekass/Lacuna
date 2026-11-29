@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { buildDatasetSummary } from "@/lib/data/buildDatasetSummary";
-import { getVerifiedDataset } from "@/lib/data/datasetProvider";
+import { getDataMode, getVerifiedDataset } from "@/lib/data/datasetProvider";
 import { loadSummaryPipelines } from "@/lib/ingestion/loadSummaryPipelines";
 import { reportError } from "@/lib/observability/reportError";
 
@@ -9,7 +9,9 @@ export async function GET() {
   try {
     const dataset = await getVerifiedDataset();
     const pipelines = await loadSummaryPipelines();
-    const summary = buildDatasetSummary(dataset, pipelines);
+    const summary = buildDatasetSummary(dataset, pipelines, {
+      dataMode: getDataMode(),
+    });
 
     return NextResponse.json(summary, {
       headers: {

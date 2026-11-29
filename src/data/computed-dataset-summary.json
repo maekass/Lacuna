@@ -38,7 +38,7 @@
   },
   "census": {
     "source": "curated_verified_file",
-    "dataMode": "unspecified",
+    "dataMode": "static",
     "version": "v11",
     "versionState": "known",
     "lastSubstantiveUpdate": "2026-10-19",
@@ -46,9 +46,10 @@
     "transactions": {
       "total": 61,
       "verified": 61,
-      "disclosedDealValue": 52,
-      "undisclosedDealValue": 9,
-      "dealValueZero": 0
+      "recordedDealValue": 52,
+      "omittedDealValue": 9,
+      "dealValueZero": 0,
+      "estimateLabeledDealValue": 2
     },
     "companies": {
       "catalog": 152

@@ -115,9 +115,10 @@ describe("public dataset census", () => {
 
   it("keeps omitted values distinct from zero and reports duplicate ids", () => {
     const census = buildPublicDatasetCensus(dataset());
-    expect(census.transactions.undisclosedDealValue).toBe(1);
+    expect(census.transactions.omittedDealValue).toBe(1);
     expect(census.transactions.dealValueZero).toBe(1);
-    expect(census.transactions.disclosedDealValue).toBe(1);
+    expect(census.transactions.recordedDealValue).toBe(1);
+    expect(census.transactions.estimateLabeledDealValue).toBe(0);
     expect(formatPublicDatasetNote(census)).toContain("omitted, not zero");
     expect(formatPublicDatasetNote(census)).toContain("value of zero");
 
@@ -148,7 +149,41 @@ describe("public dataset census", () => {
     expect(note).toContain("update date unavailable");
     expect(note).toContain("version unavailable");
     expect(note).not.toMatch(/sample|fixture|PitchBook/i);
+    expect(census.source).toBe("unspecified");
+    expect(note).not.toContain("promoted into this file");
+  });
+
+  it("does not call an estimate-labeled amount an official disclosure", () => {
+    const base = dataset();
+    const priced = base.acquisitions[0];
+    if (!priced) throw new Error("missing synthetic deal");
+    const census = buildPublicDatasetCensus({
+      ...base,
+      acquisitions: [
+        {
+          ...priced,
+          dealValueNote:
+            "Estimated acquisition price ~$10M (not officially disclosed)",
+        },
+        ...base.acquisitions.slice(1),
+      ],
+    }, { dataMode: "static" });
     expect(census.source).toBe("curated_verified_file");
+    expect(census.transactions.estimateLabeledDealValue).toBe(1);
+    expect(census.transactions.recordedDealValue).toBe(1);
+    const note = formatPublicDatasetNote(census);
+    expect(note).toContain("Curated file");
+    expect(note).toContain("not officially disclosed");
+    expect(note).not.toContain("no disclosed value");
+
+    const database = buildPublicDatasetCensus(base, { dataMode: "db" });
+    const databaseNote = formatPublicDatasetNote(database);
+    expect(database.source).toBe("database");
+    expect(databaseNote).toContain("database copy");
+    expect(databaseNote).not.toContain("promoted into this file");
+    expect(formatPublicDatasetStatusLine(database)).toContain(
+      "not the committed file",
+    );
   });
 
   it("counts a sector inside an explicit file-dated window", () => {
@@ -173,7 +208,9 @@ describe("public dataset census", () => {
 
 describe("homepage count regression", () => {
   it("uses one census for the full file and the medicine subset", () => {
-    const census = buildPublicDatasetCensus(getStaticVerifiedDataset());
+    const census = buildPublicDatasetCensus(getStaticVerifiedDataset(), {
+      dataMode: "static",
+    });
     expect(
       census.scopes.medBiotech.deals + census.scopes.consumerHealth.deals +
         census.scopes.unassignedDeals,
@@ -196,6 +233,17 @@ describe("homepage count regression", () => {
     expect(census.version).toBe(
       getStaticVerifiedDataset().provenance.datasetVersion,
     );
+    expect(census.source).toBe("curated_verified_file");
+    expect(census.transactions.estimateLabeledDealValue).toBeGreaterThanOrEqual(
+      2,
+    );
+    expect(
+      census.transactions.recordedDealValue +
+        census.transactions.omittedDealValue +
+        census.transactions.dealValueZero,
+    ).toBe(census.transactions.total);
+    expect(note).toContain("not officially disclosed");
+    expect(note).not.toContain("no disclosed value");
 
     const hub = readFileSync(
       path.resolve("src/app/sections/HubPage.tsx"),
@@ -242,6 +290,19 @@ function syntheticDeal(dealValue?: number): DealDetail {
   };
 }
 
+function detailFor(id: string): DealDetail {
+  const data = getStaticVerifiedDataset();
+  const acquisition = data.acquisitions.find((row) => row.id === id);
+  const target = data.companies.find((row) => row.id === acquisition?.targetId);
+  const acquirer = data.acquirers.find((row) =>
+    row.id === acquisition?.acquirerId
+  );
+  if (!acquisition || !target || !acquirer) {
+    throw new Error(`missing ${id}`);
+  }
+  return { acquisition, target, acquirer };
+}
+
 describe("deal reading guide", () => {
   it("separates evidence, interpretation, and a missing price", () => {
     const guide = buildDealReadingGuide(syntheticDeal(), 0);
@@ -250,6 +311,23 @@ describe("deal reading guide", () => {
     expect(guide.unknowns.join(" ")).toMatch(/not a recorded value of zero/);
     expect(guide.unknowns.join(" ")).toMatch(/not evidence about the science/);
     expect(guide.diligence.length).toBeGreaterThan(0);
+  });
+
+  it("keeps estimate notes and milestone notes out of a disclosure claim", () => {
+    const fertility = buildDealReadingGuide(detailFor("deal2"), 0);
+    const fertilityText = fertility.evidence.join(" ");
+    expect(fertilityText).toContain("recorded amount");
+    expect(fertilityText).toContain("not officially disclosed");
+    expect(fertilityText).not.toContain("disclosed amount");
+
+    const nvision = buildDealReadingGuide(detailFor("deal28"), 0);
+    const alydia = buildDealReadingGuide(detailFor("deal14"), 0);
+    for (const guide of [nvision, alydia]) {
+      expect(guide.unknowns.join(" ")).toContain("value note");
+      expect(guide.unknowns.join(" ")).not.toMatch(
+        /Contingent consideration is not recorded/,
+      );
+    }
   });
 
   it("treats a recorded zero as zero", () => {

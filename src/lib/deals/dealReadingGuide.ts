@@ -27,8 +27,8 @@ export function buildDealReadingGuide(
     const note = acq.dealValueNote?.trim();
     evidence.push(
       note
-        ? `A disclosed amount of ${acq.dealValue} million is recorded. Note: ${note}`
-        : `A disclosed amount of ${acq.dealValue} million is recorded. The row does not say what that amount includes.`,
+        ? `A recorded amount of ${acq.dealValue} million is on the row. Note: ${note}`
+        : `A recorded amount of ${acq.dealValue} million is on the row. The row does not say what that amount includes.`,
     );
   }
   evidence.push(
@@ -61,7 +61,7 @@ export function buildDealReadingGuide(
     );
   } else {
     unknowns.push(
-      "Contingent consideration is not recorded on this row. The filing may still include it.",
+      "No separate earnout field is populated. Check the value note and the citation for milestones or other contingent consideration.",
     );
   }
   unknowns.push(

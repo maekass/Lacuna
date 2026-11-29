@@ -10,6 +10,17 @@ import { isMedBiotechRelevantCompany } from "./medBiotechFilters";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/**
+ * The row's own note labels the figure as an estimate or as not officially
+ * disclosed. Same test as the eval set. It is not a new disclosure class.
+ */
+const ESTIMATE_LABELED_NOTE = /estimat|not officially disclosed/i;
+
+export type PublicDatasetSource =
+  | "curated_verified_file"
+  | "database"
+  | "unspecified";
+
 /** Lookback inherited from the old "past four years" copy, pinned to the file date. */
 const SECTOR_COUNT_LOOKBACK_YEARS = 4;
 
@@ -40,7 +51,7 @@ export interface SectorRecordCount {
 }
 
 export interface PublicDatasetCensus {
-  readonly source: "curated_verified_file";
+  readonly source: PublicDatasetSource;
   readonly dataMode: DataMode | "unspecified";
   readonly version: string | null;
   readonly versionState: "known" | "unavailable";
@@ -49,9 +60,11 @@ export interface PublicDatasetCensus {
   readonly transactions: {
     readonly total: number;
     readonly verified: number;
-    readonly disclosedDealValue: number;
-    readonly undisclosedDealValue: number;
+    readonly recordedDealValue: number;
+    readonly omittedDealValue: number;
     readonly dealValueZero: number;
+    /** Subset of recorded amounts whose note labels the figure as an estimate. */
+    readonly estimateLabeledDealValue: number;
   };
   readonly companies: {
     readonly catalog: number;
@@ -111,6 +124,12 @@ function knownVersion(value: string | undefined): string | null {
   return trimmed.length > 0 ? trimmed : null;
 }
 
+function sourceFor(dataMode: DataMode | undefined): PublicDatasetSource {
+  if (dataMode === "static") return "curated_verified_file";
+  if (dataMode === "db") return "database";
+  return "unspecified";
+}
+
 /**
  * Census for one in-memory verified dataset.
  * `dataMode` records where the caller loaded it. It does not change counts.
@@ -127,14 +146,19 @@ export function buildPublicDatasetCensus(
   let medDeals = 0;
   let consumerDeals = 0;
   let unassignedDeals = 0;
-  let disclosedDealValue = 0;
-  let undisclosedDealValue = 0;
+  let recordedDealValue = 0;
+  let omittedDealValue = 0;
   let dealValueZero = 0;
+  let estimateLabeledDealValue = 0;
 
   for (const deal of dataset.acquisitions) {
     if (deal.dealValue === 0) dealValueZero += 1;
-    else if (typeof deal.dealValue === "number") disclosedDealValue += 1;
-    else undisclosedDealValue += 1;
+    else if (typeof deal.dealValue === "number") {
+      recordedDealValue += 1;
+      if (ESTIMATE_LABELED_NOTE.test(deal.dealValueNote ?? "")) {
+        estimateLabeledDealValue += 1;
+      }
+    } else omittedDealValue += 1;
 
     const target = companiesById.get(deal.targetId);
     if (!target) {
@@ -156,9 +180,10 @@ export function buildPublicDatasetCensus(
   const version = knownVersion(dataset.provenance.datasetVersion);
   const lastSubstantiveUpdate = knownDate(dataset.provenance.lastUpdated);
   const total = dataset.acquisitions.length;
+  const source = sourceFor(options.dataMode);
 
   const census: PublicDatasetCensus = {
-    source: "curated_verified_file",
+    source,
     dataMode: options.dataMode ?? "unspecified",
     version,
     versionState: version ? "known" : "unavailable",
@@ -167,9 +192,10 @@ export function buildPublicDatasetCensus(
     transactions: {
       total,
       verified: total,
-      disclosedDealValue,
-      undisclosedDealValue,
+      recordedDealValue,
+      omittedDealValue,
       dealValueZero,
+      estimateLabeledDealValue,
     },
     companies: { catalog: dataset.companies.length },
     acquirers: {
@@ -210,8 +236,7 @@ export function buildPublicDatasetCensus(
     definitions: {
       transaction:
         "One row in acquisitions[]. In this file a deal, an acquisition, and a transaction are the same row.",
-      verified:
-        "Every acquisitions[] row is verified: it was promoted into the curated file with a public source citation. The file has no unverified transaction rows.",
+      verified: verifiedDefinition(source),
       company:
         "One row in companies[]. These are catalog entities (targets and other tracked companies), not buyers.",
       acquirer:
@@ -225,6 +250,25 @@ export function buildPublicDatasetCensus(
     ...census,
     sectorRecordCount: sectorRecordCount(dataset, census),
   };
+}
+
+function verifiedDefinition(source: PublicDatasetSource): string {
+  if (source === "database") {
+    return (
+      "Every acquisitions[] row in the loaded database copy is counted. " +
+      "That copy can differ from the committed file. The file has no unverified transaction rows."
+    );
+  }
+  if (source === "curated_verified_file") {
+    return (
+      "Every acquisitions[] row is verified: it was promoted into the curated file with a public source citation. " +
+      "The file has no unverified transaction rows."
+    );
+  }
+  return (
+    "Every acquisitions[] row in the loaded dataset is counted. " +
+    "The caller did not record whether this is the committed file or the database."
+  );
 }
 
 function sectorRecordCount(
@@ -307,14 +351,48 @@ export function publicDatasetTiles(
   ];
 }
 
-/** One sentence block for the homepage and methods note. */
-export function formatPublicDatasetNote(census: PublicDatasetCensus): string {
-  const version = census.versionState === "known"
-    ? `Curated file ${census.version}`
-    : "Curated file (version unavailable)";
+function originLead(census: PublicDatasetCensus): {
+  version: string;
+  rows: string;
+  outside: string;
+} {
+  const versionKnown = census.versionState === "known";
   const updated = census.lastSubstantiveUpdateState === "known"
     ? `substantive update ${census.lastSubstantiveUpdate} (not the deploy date)`
     : "substantive update date unavailable (the deploy date is not used)";
+  if (census.source === "database") {
+    return {
+      version: versionKnown
+        ? `Database copy ${census.version}, ${updated}`
+        : `Database copy (version unavailable), ${updated}`,
+      rows:
+        `${census.transactions.verified} verified deals: rows in the loaded database copy, which can differ from the committed file.`,
+      outside: "Staging reviews are outside this copy.",
+    };
+  }
+  if (census.source === "curated_verified_file") {
+    return {
+      version: versionKnown
+        ? `Curated file ${census.version}, ${updated}`
+        : `Curated file (version unavailable), ${updated}`,
+      rows:
+        `${census.transactions.verified} verified deals: rows promoted into this file from public sources.`,
+      outside: "Staging reviews are outside this file.",
+    };
+  }
+  return {
+    version: versionKnown
+      ? `Loaded dataset ${census.version}, ${updated}`
+      : `Loaded dataset (version unavailable), ${updated}`,
+    rows:
+      `${census.transactions.verified} verified deals: rows in the loaded dataset. The caller did not record whether this is the committed file or the database.`,
+    outside: "Staging reviews are outside this dataset.",
+  };
+}
+
+/** One sentence block for the homepage and methods note. */
+export function formatPublicDatasetNote(census: PublicDatasetCensus): string {
+  const origin = originLead(census);
   const { medBiotech, consumerHealth, unassignedDeals } = census.scopes;
   const unassigned = unassignedDeals > 0
     ? ` ${unassignedDeals} deals have no target in the catalog and are in neither scope.`
@@ -322,21 +400,23 @@ export function formatPublicDatasetNote(census: PublicDatasetCensus): string {
   const overlap = census.acquirers.namesAlsoInCatalog.length > 0
     ? " A name that appears on both lists is not merged."
     : "";
-  const undisclosed = census.transactions.undisclosedDealValue === 0
+  const omitted = census.transactions.omittedDealValue === 0
     ? "Every deal row has a numeric value."
-    : `${census.transactions.undisclosedDealValue} deals have no disclosed value. That is omitted, not zero.`;
+    : `${census.transactions.omittedDealValue} deals have no numeric value. That is omitted, not zero.`;
+  const estimates = census.transactions.estimateLabeledDealValue > 0
+    ? ` ${census.transactions.estimateLabeledDealValue} recorded amounts are labeled in the value note as an estimate or as not officially disclosed. A stored number is not, by itself, an official disclosure.`
+    : "";
   const zero = census.transactions.dealValueZero > 0
     ? ` ${census.transactions.dealValueZero} deals record a value of zero.`
     : "";
 
   return (
-    `${version}, ${updated}. ${census.transactions.verified} verified deals: ` +
-    `rows promoted into this file from public sources. ` +
+    `${origin.version}. ${origin.rows} ` +
     `${medBiotech.deals} medicine-and-biotech targets and ` +
     `${consumerHealth.deals} consumer-health targets.${unassigned} ` +
     `${census.companies.catalog} catalog companies are tracked entities; ` +
     `${census.acquirers.count} acquirers are counted separately and are not added to the company total.${overlap} ` +
-    `${undisclosed}${zero} Staging reviews are outside this file. This is not a market census.`
+    `${omitted}${estimates}${zero} ${origin.outside} This is not a market census.`
   );
 }
 
@@ -346,8 +426,13 @@ export function formatPublicDatasetStatusLine(
 ): string {
   const version = census.version ?? "version unavailable";
   const updated = census.lastSubstantiveUpdate ?? "update date unavailable";
+  const origin = census.source === "database"
+    ? `Database copy ${version} · not the committed file`
+    : census.source === "curated_verified_file"
+    ? `Curated file ${version}`
+    : `Loaded dataset ${version} · source mode not recorded`;
   return (
-    `Curated file ${version} · updated ${updated} · ` +
+    `${origin} · updated ${updated} · ` +
     `${census.transactions.total} verified deals ` +
     `(${census.scopes.medBiotech.deals} medicine and biotech, ` +
     `${census.scopes.consumerHealth.deals} consumer health) · ` +

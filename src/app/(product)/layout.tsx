@@ -1,6 +1,6 @@
 import AppShell from "@/components/layout/AppShell";
 import LegacyHashRedirect from "@/components/layout/LegacyHashRedirect";
-import { getVerifiedDataset } from "@/lib/data/datasetProvider";
+import { getDataMode, getVerifiedDataset } from "@/lib/data/datasetProvider";
 import {
   buildPublicDatasetCensus,
   formatPublicDatasetStatusLine,
@@ -19,7 +19,7 @@ export default async function ProductLayout({
   const dataset = applyDatasetScope(full, "med_biotech");
   const deals = commandDealsFromDataset(full);
   const provenanceLine = formatPublicDatasetStatusLine(
-    buildPublicDatasetCensus(full),
+    buildPublicDatasetCensus(full, { dataMode: getDataMode() }),
   );
   return (
     <VerifiedDatasetProvider
