@@ -1,6 +1,10 @@
 import AppShell from "@/components/layout/AppShell";
 import LegacyHashRedirect from "@/components/layout/LegacyHashRedirect";
 import { getVerifiedDataset } from "@/lib/data/datasetProvider";
+import {
+  buildPublicDatasetCensus,
+  formatPublicDatasetStatusLine,
+} from "@/lib/data/publicDatasetCensus";
 import { applyDatasetScope } from "@/lib/data/medBiotechFilters";
 import { staticRatioDenominatorValues } from "@/lib/data/staticDataset";
 import { VerifiedDatasetProvider } from "@/lib/data/VerifiedDatasetContext";
@@ -14,7 +18,9 @@ export default async function ProductLayout({
   const full = await getVerifiedDataset();
   const dataset = applyDatasetScope(full, "med_biotech");
   const deals = commandDealsFromDataset(full);
-  const curatedDealCount = String(full.acquisitions.length);
+  const provenanceLine = formatPublicDatasetStatusLine(
+    buildPublicDatasetCensus(full),
+  );
   return (
     <VerifiedDatasetProvider
       dataset={dataset}
@@ -25,7 +31,7 @@ export default async function ProductLayout({
       <LegacyHashRedirect />
       <AppShell
         deals={deals}
-        curatedDealCount={curatedDealCount}
+        provenanceLine={provenanceLine}
       >
         {children}
       </AppShell>

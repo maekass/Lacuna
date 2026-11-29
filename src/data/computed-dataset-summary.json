@@ -36,6 +36,69 @@
     "companiesTotal": 152,
     "valuationRate": 0.3815789473684211
   },
+  "census": {
+    "source": "curated_verified_file",
+    "dataMode": "unspecified",
+    "version": "v11",
+    "versionState": "known",
+    "lastSubstantiveUpdate": "2026-10-19",
+    "lastSubstantiveUpdateState": "known",
+    "transactions": {
+      "total": 61,
+      "verified": 61,
+      "disclosedDealValue": 52,
+      "undisclosedDealValue": 9,
+      "dealValueZero": 0
+    },
+    "companies": {
+      "catalog": 152
+    },
+    "acquirers": {
+      "count": 38,
+      "namesAlsoInCatalog": [
+        "Ro"
+      ]
+    },
+    "duplicateIds": {
+      "companies": [],
+      "acquirers": [],
+      "acquisitions": [],
+      "targetIds": []
+    },
+    "scopes": {
+      "medBiotech": {
+        "id": "med_biotech",
+        "label": "Medicine & biotech",
+        "definition": "Deals whose target company passes isMedBiotechRelevantCompany. Consumer health is the complement, not a second verification tier.",
+        "companies": 101,
+        "deals": 53
+      },
+      "consumerHealth": {
+        "id": "consumer_health",
+        "label": "Consumer health",
+        "definition": "Catalog companies that are not in the medicine-and-biotech scope, and deals that name those companies as the target.",
+        "companies": 51,
+        "deals": 8
+      },
+      "unassignedDeals": 0
+    },
+    "sectorRecordCount": {
+      "sector": "Fertility",
+      "count": 8,
+      "windowStart": "2022-01-01",
+      "windowEnd": "2026-10-19",
+      "earliestAnnounced": "2022-02-07",
+      "latestAnnounced": "2026-03-03",
+      "definition": "Count of medicine-and-biotech acquisitions whose announcedDate falls in the window. The window starts on 1 January four years before the curated file's update year and ends on that update date. It is not an acquisition rate and it does not use today's date."
+    },
+    "definitions": {
+      "transaction": "One row in acquisitions[]. In this file a deal, an acquisition, and a transaction are the same row.",
+      "verified": "Every acquisitions[] row is verified: it was promoted into the curated file with a public source citation. The file has no unverified transaction rows.",
+      "company": "One row in companies[]. These are catalog entities (targets and other tracked companies), not buyers.",
+      "acquirer": "One row in acquirers[]. Acquirers are not added to the catalog company count. A shared display name is not a merge.",
+      "deduplication": "Counts are row counts. Ids are expected to be unique within each array, and each targetId is expected on one deal. Duplicate ids are reported and are not collapsed."
+    }
+  },
   "pipelines": {
     "secIngestLastRunAt": null,
     "secIngestStatus": null

@@ -61,8 +61,8 @@ export default function DataIngestPanel() {
     <div className="rounded-xl border border-lacuna-lavender/40 bg-white p-6 shadow-sm">
       <h3 className="text-lg font-semibold text-lacuna-plum">Data pipelines</h3>
       <p className="mt-1 text-sm text-lacuna-blue">
-        SEC EDGAR ingest (cron + Postgres) and free public API batch exports —
-        linked to this repo, not third-party MCP plugins.
+        Filing ingest and public-source exports. When they are not connected,
+        the curated file is unchanged.
       </p>
 
       {loading
@@ -127,10 +127,8 @@ export default function DataIngestPanel() {
                 )
                 : (
                   <p className="mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5">
-                    {sec && !sec.ok && "error" in sec
-                      ? sec.error ??
-                        "No ingest run recorded. Configure DATABASE_URL and run the cron or CLI."
-                      : "No ingest run recorded. Configure DATABASE_URL and run the cron or CLI."}
+                    No ingest run is recorded. The curated file is what this
+                    site shows. Newer filings are not added from this page.
                   </p>
                 )}
               <p className="mt-2 text-[11px] text-lacuna-blue/60">

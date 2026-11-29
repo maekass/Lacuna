@@ -2,6 +2,7 @@
 
 import type { PendingQueueMetrics } from "@/lib/ingestion/pendingQueueMetrics";
 import { formatQueueMedianAgeLabel } from "@/lib/ingestion/queueAge";
+import { PUBLIC_QUEUE_UNAVAILABLE } from "@/lib/ingestion/publicSecStatus";
 
 interface QueueMetricsBreakdownProps {
   metrics: PendingQueueMetrics | null;
@@ -18,8 +19,7 @@ export default function QueueMetricsBreakdown({
   if (unavailable) {
     return (
       <p className={`text-xs text-lacuna-blue/70 ${className}`}>
-        Queue metrics unavailable — configure Postgres to see approve/reject
-        counts.
+        {PUBLIC_QUEUE_UNAVAILABLE}
       </p>
     );
   }

@@ -1,23 +1,23 @@
 import HubPage from "@/app/sections/HubPage";
-import { getVerifiedDataset } from "@/lib/data/datasetProvider";
+import { getDataMode, getVerifiedDataset } from "@/lib/data/datasetProvider";
 import { getDatasetChangelog } from "@/lib/data/getDatasetChangelog";
-import {
-  buildPatientEmpowermentSnapshot,
-  toPatientEmpowermentInsightData,
-} from "@/lib/research/patientEmpowermentPipeline";
+import { buildPublicDatasetCensus } from "@/lib/data/publicDatasetCensus";
+import { assessPrimaryResearchPath } from "@/lib/deals/primaryResearchPath";
 
 export const revalidate = 86_400;
 
 export default async function Page() {
   const dataset = await getVerifiedDataset();
   const changelog = getDatasetChangelog(dataset);
-  const empowermentInsight = toPatientEmpowermentInsightData(
-    buildPatientEmpowermentSnapshot(dataset),
-  );
+  const census = buildPublicDatasetCensus(dataset, {
+    dataMode: getDataMode(),
+  });
+  const primaryPath = assessPrimaryResearchPath(dataset);
   return (
     <HubPage
       changelog={changelog}
-      empowermentInsight={empowermentInsight}
+      census={census}
+      primaryPath={primaryPath}
     />
   );
 }

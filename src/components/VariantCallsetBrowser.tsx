@@ -188,14 +188,15 @@ export default function VariantCallsetBrowser() {
       </h3>
       <p className="text-sm text-lacuna-blue mb-4">
         PCOS, hereditary breast cancer, sickle cell (HBB), lupus, and Lynch
-        syndrome — queryable variant summaries with HIPAA/GDPR de-identification
-        by default.
+        syndrome. This view requests de-identified variant summaries. It is not
+        a HIPAA or GDPR certification, and an operator deployment can be
+        configured to store identifiable records outside this public dataset.
       </p>
 
       {state.status === "disabled" && (
         <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-          {state.message} Enable locally per{" "}
-          <code className="text-xs">docs/GENOMICS_VARIANT_STORE.md</code>.
+          {state.message}{" "}
+          Variant summaries are not available in this deployment.
         </p>
       )}
 

@@ -8,8 +8,8 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: false,
-        error: "DATABASE_URL is not configured",
-        docs: "/docs/SEC_INGESTION.md",
+        error:
+          "SEC filing ingest is not running in this deployment. Coverage is the curated file only.",
       },
       { status: 503 },
     );

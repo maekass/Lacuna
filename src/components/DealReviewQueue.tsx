@@ -186,7 +186,7 @@ export default function DealReviewQueue({
           setNeedsAuth(unauthorized);
           setError(
             unauthorized ? null : body.error ??
-              "Pending queue unavailable (DATABASE_URL or ingest not configured).",
+              "The review queue is not available in this deployment. Curated deals are unchanged.",
           );
           return;
         }

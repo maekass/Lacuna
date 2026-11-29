@@ -18,12 +18,12 @@ import { sectionsForPath, workspaceForPath } from "@/lib/navigation/workspaces";
 interface AppShellProps {
   children: ReactNode;
   deals: readonly CommandDealRef[];
-  /** Decimal string so the shell does not add a numeric display site. */
-  curatedDealCount: string;
+  /** Full-file census line. The shell does not recompute counts. */
+  provenanceLine: string;
 }
 
 export default function AppShell(
-  { children, deals, curatedDealCount }: AppShellProps,
+  { children, deals, provenanceLine }: AppShellProps,
 ) {
   const pathname = usePathname();
   const workspace = workspaceForPath(pathname);
@@ -40,7 +40,7 @@ export default function AppShell(
           <AmbientDepth />
 
           <div className="relative z-10">
-            <GlobalProvenanceBar dealCount={curatedDealCount} />
+            <GlobalProvenanceBar line={provenanceLine} />
 
             <header className="sticky top-0 z-50 border-b border-lacuna-lavender/40 glass-layer shadow-[0_4px_24px_-12px_rgba(93,78,109,0.22)]">
               <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-4">

@@ -53,7 +53,7 @@ export default function FundingEventsPanel({
           }
           setError(
             body.error ??
-              "Funding queue unavailable (run sec:ingest-form-d with DATABASE_URL).",
+              "The funding queue is not available in this deployment. Curated deals are unchanged.",
           );
           return;
         }
