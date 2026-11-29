@@ -7,7 +7,11 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["__tests__/**/*.test.ts", "src/lib/scoring/**/*.test.ts"],
+    include: [
+      "__tests__/**/*.test.ts",
+      "__tests__/**/*.test.tsx",
+      "src/lib/scoring/**/*.test.ts",
+    ],
     setupFiles: ["./__tests__/setup.ts"],
   },
   resolve: {
