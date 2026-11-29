@@ -100,31 +100,52 @@ export function getValuationDisparity(
   };
 }
 
-/** Top sector by verified acquisition count in a rolling year window. */
+/** Top sector by verified acquisition count in an explicit year window. */
 export interface DealVelocityTopSector {
   sector: string;
   count: number;
+  /** Inclusive start year (`anchorYear - 4`). */
+  startYear: number;
+  /** Inclusive end year (the dataset anchor year). */
+  endYear: number;
 }
 
 /**
- * Sector with the most verified acquisitions since `currentYear - 4`.
+ * Year from a curated `lastUpdated` date (`YYYY-MM-DD`).
+ * Returns null when the date is missing or not that shape — callers must not
+ * substitute the build clock.
+ */
+export function anchorYearFromLastUpdated(
+  lastUpdated: string | null | undefined,
+): number | null {
+  const match = lastUpdated?.trim().match(/^(\d{4})-\d{2}-\d{2}$/);
+  if (!match) return null;
+  return Number(match[1]);
+}
+
+/**
+ * Sector with the most verified acquisitions announced from
+ * `anchorYear - 4` through `anchorYear`, inclusive.
  * Returns `null` when the leading sector has fewer than `minCount` deals.
  */
 export function getDealVelocityTopSector(
   acquisitions: readonly VerifiedAcquisitionView[],
   companies: readonly VerifiedCompanyView[],
-  currentYear: number,
+  anchorYear: number,
   minCount = 3,
 ): DealVelocityTopSector | null {
-  const cutoffYear = String(currentYear - 4);
+  const startYear = anchorYear - 4;
+  const endYear = anchorYear;
   const sectorById = new Map(
     companies.map((company) => [company.id, company.sector]),
   );
   const counts = new Map<string, number>();
 
   for (const acquisition of acquisitions) {
-    const year = acquisition.announcedDate.slice(0, 4);
-    if (year < cutoffYear) continue;
+    const year = Number(acquisition.announcedDate.slice(0, 4));
+    if (!Number.isInteger(year) || year < startYear || year > endYear) {
+      continue;
+    }
 
     const sector = sectorById.get(acquisition.targetId);
     if (sector === undefined) continue;
@@ -139,10 +160,20 @@ export function getDealVelocityTopSector(
       count > top.count ||
       (count === top.count && sector.localeCompare(top.sector) < 0)
     ) {
-      top = { sector, count };
+      top = { sector, count, startYear, endYear };
     }
   }
 
   if (top === null || top.count < minCount) return null;
   return top;
+}
+
+/**
+ * Public description of a sector count. Names the years and the curated
+ * sample. Does not call the count a market rate.
+ */
+export function formatCuratedSectorActivity(
+  top: DealVelocityTopSector,
+): string {
+  return `${top.sector} has ${top.count} verified acquisitions announced from ${top.startYear} through ${top.endYear} in this curated sample — the largest sector count in that window. This is a count in the sample, not a market-wide rate.`;
 }

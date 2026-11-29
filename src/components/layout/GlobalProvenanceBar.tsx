@@ -1,12 +1,9 @@
-import { formatCuratedDatasetProvenanceLine } from "@/lib/constants/provenance";
-
 interface GlobalProvenanceBarProps {
   /**
-   * Deal count from the unscoped curated file, not a workspace slice.
-   * Passed as a string so this module's only census site stays the
-   * existing formatted honesty line.
+   * Honesty line for the unscoped curated file.
+   * Built from `formatCuratedDatasetLine` so the header cannot invent a count.
    */
-  dealCount: string;
+  line: string;
 }
 
 /**
@@ -15,12 +12,8 @@ interface GlobalProvenanceBarProps {
  * so Home and Methods do not disagree with the header.
  */
 export default function GlobalProvenanceBar(
-  { dealCount }: GlobalProvenanceBarProps,
+  { line }: GlobalProvenanceBarProps,
 ) {
-  // Local name is the existing provenance-census expression. Do not rename it.
-  const verifiedAcquisitions = { length: Number(dealCount) };
-  const line = formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length);
-
   return (
     <div
       role="note"

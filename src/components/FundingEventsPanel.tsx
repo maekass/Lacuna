@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
+import { FUNDING_QUEUE_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 import type { FundingEventRecord } from "@/lib/ingestion/fundingEvents";
 
 interface FundingResponse {
@@ -51,10 +52,7 @@ export default function FundingEventsPanel({
             setError(null);
             return;
           }
-          setError(
-            body.error ??
-              "Funding queue unavailable (run sec:ingest-form-d with DATABASE_URL).",
-          );
+          setError(FUNDING_QUEUE_PUBLIC_UNAVAILABLE);
           return;
         }
         setItems(body.items ?? []);

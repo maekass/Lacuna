@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 
 vi.mock("@/lib/ingestion/ingestRunState", () => ({
   getLatestIngestRun: vi.fn(),
@@ -89,5 +90,17 @@ describe("GET /api/ingest/sec/status", () => {
 
     expect(response.status).toBe(200);
     expect(body.pendingReviewCount).toBe(2);
+  });
+
+  it("does not publish setup instructions when the database is absent", async () => {
+    vi.stubEnv("DATABASE_URL", "");
+    const { GET } = await import("@/app/api/ingest/sec/status/route");
+    const response = await GET();
+    const body = await response.json() as { error?: string; docs?: string };
+
+    expect(response.status).toBe(503);
+    expect(body.error).toBe(SEC_INGEST_PUBLIC_UNAVAILABLE);
+    expect(body.docs).toBeUndefined();
+    expect(JSON.stringify(body)).not.toMatch(/DATABASE_URL|Postgres/i);
   });
 });

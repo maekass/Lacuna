@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import MethodsPage from "@/app/sections/MethodsPage";
 import DataQualitySection from "@/components/DataQualitySection";
-import { getVerifiedDataset } from "@/lib/data/datasetProvider";
+import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
 import { getDatasetChangelog } from "@/lib/data/getDatasetChangelog";
 
 export const revalidate = 86_400;
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 };
 
 export default async function Page() {
-  const dataset = await getVerifiedDataset();
-  const changelog = getDatasetChangelog(dataset);
+  const { full } = await getRequestDatasetSnapshot();
+  const changelog = getDatasetChangelog(full);
   return (
     <MethodsPage changelog={changelog} dataQuality={<DataQualitySection />} />
   );

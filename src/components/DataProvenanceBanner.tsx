@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { formatProvenancePopulation } from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 
 const DATA_SOURCES = [
@@ -32,9 +33,9 @@ const DATA_SOURCES = [
 
 const COMPLIANCE_ITEMS = [
   {
-    title: "Your privacy is respected",
+    title: "What this dataset contains",
     detail:
-      "Everything here concerns corporate entities and public filings — no personal, patient, or individual data is ever accessed or stored.",
+      "The verified file describes companies and public transactions. It does not include patient records. Optional genomics tools are a separate deployment feature and are not a HIPAA or GDPR certification.",
   },
   {
     title: "Gathered with integrity",
@@ -55,7 +56,13 @@ const COMPLIANCE_ITEMS = [
 
 export default function DataProvenanceBanner() {
   const [expanded, setExpanded] = useState(false);
-  const { dataProvenance, verifiedAcquisitions } = useVerifiedDataset();
+  const { dataProvenance, verifiedAcquisitions, census, activeScope } =
+    useVerifiedDataset();
+  const populationLine = census
+    ? formatProvenancePopulation(census, activeScope)
+    : `${verifiedAcquisitions.length} verified acquisitions in this view · ${
+      dataProvenance.datasetVersion ?? "version not recorded"
+    } · updated ${dataProvenance.lastUpdated || "update date not recorded"}`;
 
   return (
     <div className="rounded-xl border border-lacuna-lavender/30 bg-white/60 backdrop-blur-sm overflow-hidden">
@@ -84,10 +91,7 @@ export default function DataProvenanceBanner() {
             Thoughtfully sourced from SEC EDGAR, ClinicalTrials.gov, and public
             filings
             {" · "}
-            {verifiedAcquisitions.length} verified acquisitions
-            {" · "}
-            {dataProvenance.datasetVersion} · updated{" "}
-            {dataProvenance.lastUpdated}
+            {populationLine}
             {" · "}Open-source · BUSL 1.1
           </span>
         </div>

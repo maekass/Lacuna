@@ -5,8 +5,8 @@ import {
   computeHeadlineStats,
   headlineStatsToTiles,
 } from "@/lib/data/computeHeadlineStats";
+import { DATASET_SCOPE_LABELS } from "@/lib/data/medBiotechFilters";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
-import { getValuationDisparity } from "@/lib/fairness/headlineStat";
 
 /**
  * Shared derived dataset fields for workspace dashboard pages.
@@ -29,10 +29,10 @@ export function useDashboardData() {
   const dealsByYear = getVerifiedDealsByYear();
   const totalDealValue = getVerifiedTotalDealValue();
 
-  const valuationDisparity = useMemo(
-    () => getValuationDisparity(verifiedCompanies),
-    [verifiedCompanies],
-  );
+  const populationLabel = ctx.activeScope === "med_biotech" ||
+      ctx.activeScope === "consumer_health"
+    ? DATASET_SCOPE_LABELS[ctx.activeScope]
+    : undefined;
 
   const headlineStats = useMemo(() => {
     const stats = computeHeadlineStats({
@@ -41,12 +41,13 @@ export function useDashboardData() {
       acquisitions: verifiedAcquisitions,
       provenance: dataProvenance,
     });
-    return headlineStatsToTiles(stats);
+    return headlineStatsToTiles(stats, { populationLabel });
   }, [
     verifiedCompanies,
     verifiedAcquirers,
     verifiedAcquisitions,
     dataProvenance,
+    populationLabel,
   ]);
 
   return {
@@ -55,7 +56,6 @@ export function useDashboardData() {
     networkLinks,
     dealsByYear,
     totalDealValue,
-    valuationDisparity,
     headlineStats,
   };
 }

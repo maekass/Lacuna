@@ -1,6 +1,7 @@
 import process from "node:process";
 import { NextResponse } from "next/server";
 import { buildSecIngestStatusPayload } from "@/lib/ingestion/buildSecIngestStatus";
+import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 
 /** Latest SEC EDGAR ingest run + pending review queue count (Postgres). */
 export async function GET() {
@@ -8,8 +9,7 @@ export async function GET() {
     return NextResponse.json(
       {
         ok: false,
-        error: "DATABASE_URL is not configured",
-        docs: "/docs/SEC_INGESTION.md",
+        error: SEC_INGEST_PUBLIC_UNAVAILABLE,
       },
       { status: 503 },
     );
