@@ -1,4 +1,5 @@
 import DealCloseTimeline from "@/components/DealCloseTimeline";
+import DealReadingGuide from "@/components/DealReadingGuide";
 import DealComparableTables from "@/components/DealComparableTables";
 import DealDetailActions from "@/components/DealDetailActions";
 import DealEconomicsCard from "@/components/DealEconomicsCard";
@@ -96,6 +97,8 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
       {acq.id === BIOTHERANOSTICS_DEAL_ID
         ? <BiotheranosticsDossierLink />
         : null}
+
+      <DealReadingGuide />
 
       <DealCloseTimeline view={view} />
 

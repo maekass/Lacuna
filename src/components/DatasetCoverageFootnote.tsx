@@ -16,6 +16,8 @@ interface DatasetCoverageFootnoteProps {
   /** Methods page: full Tier 1 / Tier 2 definitions. Hub: compact counts only. */
   variant?: "compact" | "methods";
   reviewHref?: string;
+  /** Extra sentence attached to the compact label, with no extra space. */
+  suffix?: string;
 }
 
 /** Honest Tier 1 vs Tier 2 counts for hub and methods footnotes. */
@@ -24,6 +26,7 @@ export default function DatasetCoverageFootnote({
   className = "",
   variant = "methods",
   reviewHref = "/deals#review",
+  suffix = "",
 }: DatasetCoverageFootnoteProps) {
   const { metrics, unavailable } = usePendingQueueMetrics();
   const candidateCount = metrics?.stagingCandidateCount ?? null;
@@ -36,7 +39,7 @@ export default function DatasetCoverageFootnote({
   if (variant === "compact") {
     return (
       <span className={className} role="note">
-        {changelog.coverageLabel}
+        {`${changelog.coverageLabel}${suffix}`}
       </span>
     );
   }

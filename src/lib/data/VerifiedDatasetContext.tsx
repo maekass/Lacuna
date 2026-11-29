@@ -3,11 +3,24 @@
 import { createContext, type ReactNode, useContext, useMemo } from "react";
 import type { VerifiedDataset } from "@/lib/data/datasetTypes";
 import {
+  type ActiveDatasetScope,
+  type PublicDatasetCensus,
+} from "@/lib/data/publicDatasetCensus";
+import {
   buildVerifiedDerivedData,
   type VerifiedDerivedData,
 } from "@/lib/data/verifiedDataHelpers";
 
-const VerifiedDatasetContext = createContext<VerifiedDerivedData | null>(null);
+export interface VerifiedDatasetContextValue extends VerifiedDerivedData {
+  /** Full-file census for the snapshot this view was scoped from. */
+  census: PublicDatasetCensus | null;
+  /** Which population `dataset` is. Null when the caller did not say. */
+  activeScope: ActiveDatasetScope | null;
+}
+
+const VerifiedDatasetContext = createContext<
+  VerifiedDatasetContextValue | null
+>(null);
 
 interface VerifiedDatasetProviderProps {
   dataset: VerifiedDataset;
@@ -17,15 +30,28 @@ interface VerifiedDatasetProviderProps {
    * none are admitted.
    */
   fundingDenominators?: Readonly<Record<string, number>>;
+  /** Census of the unscoped snapshot. Omit only in stories and unit fixtures. */
+  census?: PublicDatasetCensus | null;
+  activeScope?: ActiveDatasetScope | null;
   children: ReactNode;
 }
 
 export function VerifiedDatasetProvider(
-  { dataset, fundingDenominators, children }: VerifiedDatasetProviderProps,
+  {
+    dataset,
+    fundingDenominators,
+    census = null,
+    activeScope = null,
+    children,
+  }: VerifiedDatasetProviderProps,
 ) {
   const value = useMemo(
-    () => buildVerifiedDerivedData(dataset, fundingDenominators),
-    [dataset, fundingDenominators],
+    () => ({
+      ...buildVerifiedDerivedData(dataset, fundingDenominators),
+      census,
+      activeScope,
+    }),
+    [dataset, fundingDenominators, census, activeScope],
   );
   return (
     <VerifiedDatasetContext.Provider value={value}>
@@ -35,7 +61,7 @@ export function VerifiedDatasetProvider(
 }
 
 /** Access verified companies, deals, and derived helpers (from server-provided dataset only). */
-export function useVerifiedDataset(): VerifiedDerivedData {
+export function useVerifiedDataset(): VerifiedDatasetContextValue {
   const value = useContext(VerifiedDatasetContext);
   if (!value) {
     throw new Error(

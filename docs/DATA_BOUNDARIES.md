@@ -98,6 +98,26 @@ The catalog is not a company-year panel. Observed non-null years are not an
 eight-year window, and companies without a year are excluded from time-to-event
 displays rather than imputed.
 
+## Public counts
+
+Homepage, header, and workspace notes read `buildPublicDatasetCensus()` in
+`src/lib/data/publicDatasetCensus.ts`, built from the same snapshot that is then
+scoped for a workspace.
+
+- **Curated file:** every company and acquisition in `dataset.verified.json`.
+  Verified means a human-promoted Tier 1 row. Staging candidates are not added.
+- **Company count:** `companies.length` in that population. Identity is the row
+  `id`. The same display name on two ids counts twice. Acquirers are not folded
+  into the company count.
+- **Deal count:** `acquisitions.length`. Repeat transactions stay separate. A
+  workspace includes a deal only when its target company is in that workspace.
+- **Medicine & biotech and consumer health** partition companies. A workspace
+  figure is not added to the curated total, and the two workspace counts are not
+  a third total.
+- **Version and updated date** come from `provenance` on that same object. A
+  missing date is shown as unknown. The page clock is not used as the dataset
+  date.
+
 ## UI surfaces
 
 | Surface                              | Data tier                                                                                |

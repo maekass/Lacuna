@@ -8,6 +8,7 @@ import {
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import DatasetCoverageFootnote from "@/components/DatasetCoverageFootnote";
+import WorkspacePopulationNote from "@/components/WorkspacePopulationNote";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import type { ReactNode } from "react";
 
@@ -36,6 +37,7 @@ export default function MethodsPage(
           changelog={changelog}
           className="mt-3 rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/15 px-3 py-2 text-xs text-lacuna-blue"
         />
+        <WorkspacePopulationNote />
         <p className="mt-2 text-xs text-lacuna-blue/80">
           This page does not publish causal effects, Bayesian posteriors, or
           sensitivity bounds. Disclosed-value headlines use the{" "}

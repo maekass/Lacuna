@@ -1,5 +1,5 @@
 import HubPage from "@/app/sections/HubPage";
-import { getVerifiedDataset } from "@/lib/data/datasetProvider";
+import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
 import { getDatasetChangelog } from "@/lib/data/getDatasetChangelog";
 import {
   buildPatientEmpowermentSnapshot,
@@ -9,10 +9,10 @@ import {
 export const revalidate = 86_400;
 
 export default async function Page() {
-  const dataset = await getVerifiedDataset();
-  const changelog = getDatasetChangelog(dataset);
+  const { full } = await getRequestDatasetSnapshot();
+  const changelog = getDatasetChangelog(full);
   const empowermentInsight = toPatientEmpowermentInsightData(
-    buildPatientEmpowermentSnapshot(dataset),
+    buildPatientEmpowermentSnapshot(full),
   );
   return (
     <HubPage

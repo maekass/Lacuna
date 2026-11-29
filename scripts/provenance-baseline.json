@@ -1,15 +1,16 @@
 {
   "version": 1,
-  "total": 913,
+  "total": 909,
   "covered": 21,
   "exempt": 23,
-  "uncovered": 869,
+  "uncovered": 865,
   "perFileUncovered": {
+    "src/app/(product)/layout.tsx": 1,
     "src/app/lazyDashboard.tsx": 10,
     "src/app/sections/ConsumerHealthPage.tsx": 6,
     "src/app/sections/DealDetailPage.tsx": 5,
     "src/app/sections/DealsPage.tsx": 12,
-    "src/app/sections/HubPage.tsx": 15,
+    "src/app/sections/HubPage.tsx": 6,
     "src/app/sections/IntelligencePage.tsx": 4,
     "src/app/sections/MethodsPage.tsx": 1,
     "src/app/sections/PayerOpsPage.tsx": 49,
@@ -26,7 +27,7 @@
     "src/components/CommercializationReadiness.tsx": 2,
     "src/components/CompanySimilarity.tsx": 3,
     "src/components/CompetitiveAnalysisDashboard.tsx": 33,
-    "src/components/CuratedDatasetBanner.tsx": 1,
+    "src/components/CuratedDatasetBanner.tsx": 3,
     "src/components/DataCoverageCard.tsx": 14,
     "src/components/DataExport.tsx": 8,
     "src/components/DataIngestPanel.tsx": 5,
@@ -49,10 +50,10 @@
     "src/components/FundingEventsPanel.tsx": 5,
     "src/components/GenderInferenceQuality.tsx": 26,
     "src/components/HealthEquityDashboard.tsx": 9,
+    "src/components/hub/HubCredibility.tsx": 2,
     "src/components/ImpactOpportunityCard.tsx": 5,
     "src/components/InvestmentGradeReimbursementIntel.tsx": 1,
     "src/components/KeyboardShortcuts.tsx": 1,
-    "src/components/layout/GlobalProvenanceBar.tsx": 1,
     "src/components/layout/SiteFooter.tsx": 1,
     "src/components/MetricEvidence.tsx": 16,
     "src/components/NetworkAnalysisHonest.tsx": 83,
@@ -86,9 +87,18 @@
     "src/components/ValuationMatrixCell.tsx": 3,
     "src/components/VariantCallsetBrowser.tsx": 4,
     "src/components/WhiteSpaceAnalysis.tsx": 86,
-    "src/components/WomensHealthExitsContext.tsx": 10
+    "src/components/WomensHealthExitsContext.tsx": 10,
+    "src/components/WorkspacePopulationNote.tsx": 1
   },
   "sites": [
+    {
+      "file": "src/app/(product)/layout.tsx",
+      "functionName": "ProductLayout",
+      "expression": "formatCuratedDatasetLine(census)",
+      "kind": "formatting-call",
+      "key": "src/app/(product)/layout.tsx::ProductLayout::formatCuratedDatasetLine(census)",
+      "class": "uncovered"
+    },
     {
       "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
       "functionName": "CodingReviewDemo",
@@ -371,30 +381,6 @@
     },
     {
       "file": "src/app/sections/HubPage.tsx",
-      "functionName": "formatValuationGap",
-      "expression": "multiple.toFixed(0)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::formatValuationGap::multiple.toFixed(0)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "formatValuationGap",
-      "expression": "multiple.toFixed(1)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::formatValuationGap::multiple.toFixed(1)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "formatValuationGap",
-      "expression": "percentDiff.toFixed(0)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::formatValuationGap::percentDiff.toFixed(0)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
       "expression": "0.05",
       "kind": "numeric-jsx",
@@ -428,22 +414,6 @@
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "0.1",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.1",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "0.13",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.13",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
       "expression": "0.15",
       "kind": "numeric-jsx",
       "key": "src/app/sections/HubPage.tsx::HubPage::0.15",
@@ -452,41 +422,9 @@
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "dealVelocityTopSector.count",
+      "expression": "census ? census.medBiotech.acquisitionCount : verifiedAcquisitions.length",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::dealVelocityTopSector.count",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "formatValuationGap(valuationDisparity.percentDiff)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::HubPage::formatValuationGap(valuationDisparity.percentDiff)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "valuationDisparity .highN",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::valuationDisparity .highN",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "valuationDisparity.lowN",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::valuationDisparity.lowN",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "verifiedAcquisitions.length",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::verifiedAcquisitions.length",
+      "key": "src/app/sections/HubPage.tsx::HubPage::census ? census.medBiotech.acquisitionCount : verifiedAcquisitions.length",
       "class": "uncovered"
     },
     {
@@ -1988,9 +1926,25 @@
     {
       "file": "src/components/CuratedDatasetBanner.tsx",
       "functionName": "CuratedDatasetBanner",
-      "expression": "formatCuratedDatasetProvenanceLine(dealCount)",
+      "expression": "formatCuratedDatasetLine(census)",
       "kind": "formatting-call",
-      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatCuratedDatasetProvenanceLine(dealCount)",
+      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatCuratedDatasetLine(census)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CuratedDatasetBanner.tsx",
+      "functionName": "CuratedDatasetBanner",
+      "expression": "formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
+      "kind": "formatting-call",
+      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CuratedDatasetBanner.tsx",
+      "functionName": "CuratedDatasetBanner",
+      "expression": "formatWorkspacePopulationLine(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatWorkspacePopulationLine(census, activeScope)",
       "class": "uncovered"
     },
     {
@@ -2228,9 +2182,9 @@
     {
       "file": "src/components/DataProvenanceBanner.tsx",
       "functionName": "DataProvenanceBanner",
-      "expression": "verifiedAcquisitions.length",
-      "kind": "numeric-jsx",
-      "key": "src/components/DataProvenanceBanner.tsx::DataProvenanceBanner::verifiedAcquisitions.length",
+      "expression": "formatProvenancePopulation(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/DataProvenanceBanner.tsx::DataProvenanceBanner::formatProvenancePopulation(census, activeScope)",
       "class": "uncovered"
     },
     {
@@ -3882,6 +3836,22 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/hub/HubCredibility.tsx",
+      "functionName": "HubDatasetNote",
+      "expression": "formatWorkspacePopulationLine(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/hub/HubCredibility.tsx::HubDatasetNote::formatWorkspacePopulationLine(census, activeScope)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/hub/HubCredibility.tsx",
+      "functionName": "HubSectorActivity",
+      "expression": "formatCuratedSectorActivity(top, activityPopulation)",
+      "kind": "formatting-call",
+      "key": "src/components/hub/HubCredibility.tsx::HubSectorActivity::formatCuratedSectorActivity(top, activityPopulation)",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/ImpactOpportunityCard.tsx",
       "functionName": "ImpactOpportunityCard",
       "expression": "(estimatedPenetration * 100).toFixed(0)",
@@ -3943,14 +3913,6 @@
       "expression": "i",
       "kind": "numeric-jsx",
       "key": "src/components/KeyboardShortcuts.tsx::KeyboardShortcuts::i",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/layout/GlobalProvenanceBar.tsx",
-      "functionName": "GlobalProvenanceBar",
-      "expression": "formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
-      "kind": "formatting-call",
-      "key": "src/components/layout/GlobalProvenanceBar.tsx::GlobalProvenanceBar::formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
       "class": "uncovered"
     },
     {
@@ -7391,6 +7353,14 @@
       "expression": "lacuna.verifiedDeals",
       "kind": "numeric-jsx",
       "key": "src/components/WomensHealthExitsContext.tsx::WomensHealthExitsContext::lacuna.verifiedDeals",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WorkspacePopulationNote.tsx",
+      "functionName": "WorkspacePopulationNote",
+      "expression": "formatWorkspacePopulationLine(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/WorkspacePopulationNote.tsx::WorkspacePopulationNote::formatWorkspacePopulationLine(census, activeScope)",
       "class": "uncovered"
     }
   ]
