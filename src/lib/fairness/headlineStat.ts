@@ -176,13 +176,14 @@ export function getDealVelocityTopSector(
  * Public description of a sector count.
  *
  * `populationLabel` names the arrays that were counted, for example
- * "Medicine & biotech workspace" or "curated file". The count and the
- * ranking both use that label. Does not call the count a market rate.
+ * "Medicine & biotech workspace" or "curated file". The sentence opens
+ * with that population, so the count and the ranking are both inside it.
+ * Does not call the count a market rate.
  */
 export function formatCuratedSectorActivity(
   top: DealVelocityTopSector,
   populationLabel: string,
 ): string {
   const population = populationLabel.trim() || "records on this page";
-  return `${top.sector} has ${top.count} verified deals announced from ${top.startYear} through ${top.endYear} in the ${population} — the largest sector count in that window for the ${population}. This is a count of verified deals in that population, not a market-wide rate.`;
+  return `In the ${population}, ${top.sector} has ${top.count} verified deals announced from ${top.startYear} through ${top.endYear} — the largest sector count in that window. This is a count of verified deals in that population, not a market-wide rate.`;
 }
