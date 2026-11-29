@@ -48,48 +48,56 @@ export default function HubPage({
             dashboard.
           </p>
           <HubPrimaryCta />
-          <p className="mt-4 text-sm leading-relaxed text-lacuna-blue/80">
-            <HubDatasetNote changelog={changelog} />{" "}
-            Not PitchBook and not investment advice.
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
+            <HubDatasetNote changelog={changelog} />
           </p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4">
-              <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
-                If you are evaluating a company
-              </p>
-              <p className="mt-1 text-sm font-medium text-lacuna-plum">
-                Start with Deals
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">
-                Follow a transaction, sources, comparable context, and what was
-                knowable.
-              </p>
-            </div>
-            <div className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4">
-              <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
-                If you are investigating the science
-              </p>
-              <p className="mt-1 text-sm font-medium text-lacuna-plum">
-                Start with Research
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">
-                Move from clinical trials and evidence maturity to population
-                context.
-              </p>
-            </div>
-            <div className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4">
-              <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
-                If you want to audit the system
-              </p>
-              <p className="mt-1 text-sm font-medium text-lacuna-plum">
-                Start with Methods
-              </p>
-              <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">
-                See coverage, record quality, timing, and the limits of the
-                dataset.
-              </p>
-            </div>
-          </div>
+        </div>
+        <div className="mt-5 grid gap-3 lg:grid-cols-3">
+          <Link
+            href="/deals"
+            className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4 transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender"
+          >
+            <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
+              If you are evaluating a company
+            </p>
+            <p className="mt-1 text-sm font-medium text-lacuna-plum">
+              Start with Deals
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">
+              Follow a transaction, sources, comparable context, and what was
+              knowable.
+            </p>
+          </Link>
+          <Link
+            href="/research"
+            className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4 transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender"
+          >
+            <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
+              If you are investigating the science
+            </p>
+            <p className="mt-1 text-sm font-medium text-lacuna-plum">
+              Start with Research
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">
+              Move from clinical trials and evidence maturity to population
+              context.
+            </p>
+          </Link>
+          <Link
+            href="/methods"
+            className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4 transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender"
+          >
+            <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
+              If you want to audit the system
+            </p>
+            <p className="mt-1 text-sm font-medium text-lacuna-plum">
+              Start with Methods
+            </p>
+            <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">
+              See coverage, record quality, timing, and the limits of the
+              dataset.
+            </p>
+          </Link>
         </div>
       </MotionSection>
 

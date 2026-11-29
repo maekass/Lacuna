@@ -27,15 +27,18 @@ export function HubDatasetNote(
     : null;
 
   return (
-    <span>
+    <>
       <DatasetCoverageFootnote
         changelog={changelog}
         variant="compact"
         suffix={scopeLine ? `. ${scopeLine}` : ""}
-      />{" "}
-      Descriptive counts on a curated public-source sample. Not live market
-      coverage, not a filing feed, and not a HIPAA or GDPR certification.
-    </span>
+      />
+      <span className="mt-2 block">
+        Descriptive counts on a curated public-source sample. Not live market
+        coverage, not a filing feed, and not a HIPAA or GDPR certification. Not
+        PitchBook and not investment advice.
+      </span>
+    </>
   );
 }
 
@@ -109,12 +112,12 @@ export function HubSectorActivity() {
 
   return (
     <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/20 p-4">
-      <div className="flex items-start gap-3">
-        <span className="shrink-0 text-sm font-medium text-lacuna-plum">
-          {activityPopulation}
-        </span>
-        <span className="text-sm text-lacuna-blue">{sectorActivity}</span>
-      </div>
+      <p className="text-sm font-medium text-lacuna-plum">
+        {activityPopulation}
+      </p>
+      <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">
+        {sectorActivity}
+      </p>
     </div>
   );
 }
