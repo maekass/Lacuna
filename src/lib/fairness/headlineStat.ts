@@ -124,8 +124,12 @@ export function anchorYearFromLastUpdated(
 }
 
 /**
- * Sector with the most verified acquisitions announced from
- * `anchorYear - 4` through `anchorYear`, inclusive.
+ * Sector with the most verified deals announced from `anchorYear - 4`
+ * through `anchorYear`, inclusive.
+ *
+ * Counts every row in `acquisitions`, including strategic investments.
+ * The arrays are the population: a workspace caller must pass that
+ * workspace, and the formatter must be given the same population's name.
  * Returns `null` when the leading sector has fewer than `minCount` deals.
  */
 export function getDealVelocityTopSector(
@@ -169,11 +173,16 @@ export function getDealVelocityTopSector(
 }
 
 /**
- * Public description of a sector count. Names the years and the curated
- * sample. Does not call the count a market rate.
+ * Public description of a sector count.
+ *
+ * `populationLabel` names the arrays that were counted, for example
+ * "Medicine & biotech workspace" or "curated file". The count and the
+ * ranking both use that label. Does not call the count a market rate.
  */
 export function formatCuratedSectorActivity(
   top: DealVelocityTopSector,
+  populationLabel: string,
 ): string {
-  return `${top.sector} has ${top.count} verified acquisitions announced from ${top.startYear} through ${top.endYear} in this curated sample — the largest sector count in that window. This is a count in the sample, not a market-wide rate.`;
+  const population = populationLabel.trim() || "records on this page";
+  return `${top.sector} has ${top.count} verified deals announced from ${top.startYear} through ${top.endYear} in the ${population} — the largest sector count in that window for the ${population}. This is a count of verified deals in that population, not a market-wide rate.`;
 }

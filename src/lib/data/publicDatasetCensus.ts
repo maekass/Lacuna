@@ -186,6 +186,21 @@ export function formatWorkspacePopulationLine(
   } not included here.${unassigned}`;
 }
 
+/**
+ * Name for a count computed on `scope`.
+ * A null scope means the caller did not say which population the rows are,
+ * so the phrase stays "records on this page" rather than "curated file".
+ */
+export function activityPopulationLabel(
+  scope: ActiveDatasetScope | null,
+): string {
+  if (scope === "med_biotech" || scope === "consumer_health") {
+    return `${DATASET_SCOPE_LABELS[scope]} workspace`;
+  }
+  if (scope === "curated") return "curated file";
+  return "records on this page";
+}
+
 /** Short population phrase for the provenance bar. */
 export function formatProvenancePopulation(
   census: PublicDatasetCensus,

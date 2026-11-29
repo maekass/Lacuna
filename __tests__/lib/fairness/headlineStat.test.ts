@@ -1,4 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
+import { applyDatasetScope } from "@/lib/data/medBiotechFilters";
+import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import type {
   VerifiedAcquisitionView,
   VerifiedCompanyView,
@@ -62,11 +65,66 @@ describe("curated sector activity", () => {
       startYear: 2022,
       endYear: 2026,
     });
-    const sentence = formatCuratedSectorActivity(top!);
+    const sentence = formatCuratedSectorActivity(top!, "curated file");
+    expect(sentence).toContain("3 verified deals");
     expect(sentence).toContain("from 2022 through 2026");
-    expect(sentence).toContain("curated sample");
+    expect(sentence).toContain("in the curated file");
+    expect(sentence).toContain("for the curated file");
     expect(sentence).toContain("not a market-wide rate");
     expect(sentence).not.toMatch(/velocity/i);
+    expect(sentence).not.toMatch(/curated sample/i);
+  });
+
+  it("names the workspace that was counted when the other workspace has the same sector", () => {
+    const full = getStaticVerifiedDataset();
+    const med = applyDatasetScope(full, "med_biotech");
+    const consumer = applyDatasetScope(full, "consumer_health");
+    const inWindow = (
+      rows: typeof full.acquisitions,
+      companies: typeof full.companies,
+    ) => {
+      const fertility = new Set(
+        companies.filter((company) => company.sector === "Fertility").map((
+          company,
+        ) => company.id),
+      );
+      return rows.filter((deal) => {
+        const year = Number(deal.announcedDate.slice(0, 4));
+        return fertility.has(deal.targetId) && year >= 2022 && year <= 2026;
+      });
+    };
+    const fullFertility = inWindow(full.acquisitions, full.companies);
+    const medFertility = inWindow(med.acquisitions, med.companies);
+    const consumerFertility = inWindow(
+      consumer.acquisitions,
+      consumer.companies,
+    );
+    expect(consumerFertility.length).toBeGreaterThan(0);
+    expect(medFertility.length + consumerFertility.length).toBe(
+      fullFertility.length,
+    );
+    expect(medFertility.length).toBeLessThan(fullFertility.length);
+    expect(consumerFertility.map((deal) => deal.targetName).sort()).toEqual([
+      "Kindbody",
+      "Maven Clinic",
+    ]);
+
+    const top = getDealVelocityTopSector(
+      med.acquisitions,
+      med.companies,
+      2026,
+      1,
+    );
+    expect(top?.sector).toBe("Fertility");
+    expect(top?.count).toBe(medFertility.length);
+    const label = activityPopulationLabel("med_biotech");
+    const sentence = formatCuratedSectorActivity(top!, label);
+    expect(sentence).toContain(`${medFertility.length} verified deals`);
+    expect(sentence).toContain("in the Medicine & biotech workspace");
+    expect(sentence).toContain("for the Medicine & biotech workspace");
+    expect(sentence).not.toContain(`${fullFertility.length} verified deals`);
+    expect(sentence).not.toMatch(/curated sample/i);
+    expect(sentence).not.toMatch(/acquisition/i);
   });
 
   it("hides a sector below the minimum count", () => {

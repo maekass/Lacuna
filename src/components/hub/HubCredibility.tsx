@@ -1,11 +1,20 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import DatasetCoverageFootnote from "@/components/DatasetCoverageFootnote";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
-import { formatWorkspacePopulationLine } from "@/lib/data/publicDatasetCensus";
+import {
+  activityPopulationLabel,
+  formatWorkspacePopulationLine,
+} from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { FEATURED_DEAL_ID } from "@/lib/deals/dealTypes";
+import {
+  anchorYearFromLastUpdated,
+  formatCuratedSectorActivity,
+  getDealVelocityTopSector,
+} from "@/lib/fairness/headlineStat";
 
 /** Curated-file count plus the active workspace, from one census. */
 export function HubDatasetNote(
@@ -66,6 +75,45 @@ export function HubSecondaryPaths() {
             Record quality, coverage, and observed deal timing.
           </p>
         </Link>
+      </div>
+    </div>
+  );
+}
+
+/** Sector count for the rows on this page, labeled with that population. */
+export function HubSectorActivity() {
+  const {
+    verifiedAcquisitions,
+    verifiedCompanies,
+    dataProvenance,
+    activeScope,
+  } = useVerifiedDataset();
+  const activityPopulation = activityPopulationLabel(activeScope);
+  const sectorActivity = useMemo(() => {
+    const anchorYear = anchorYearFromLastUpdated(dataProvenance.lastUpdated);
+    if (anchorYear === null) return null;
+    const top = getDealVelocityTopSector(
+      verifiedAcquisitions,
+      verifiedCompanies,
+      anchorYear,
+    );
+    return top ? formatCuratedSectorActivity(top, activityPopulation) : null;
+  }, [
+    activityPopulation,
+    dataProvenance.lastUpdated,
+    verifiedAcquisitions,
+    verifiedCompanies,
+  ]);
+
+  if (sectorActivity === null) return null;
+
+  return (
+    <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/20 p-4">
+      <div className="flex items-start gap-3">
+        <span className="shrink-0 text-sm font-medium text-lacuna-plum">
+          {activityPopulation}
+        </span>
+        <span className="text-sm text-lacuna-blue">{sectorActivity}</span>
       </div>
     </div>
   );

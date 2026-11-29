@@ -1,6 +1,5 @@
 "use client";
 
-import { useMemo } from "react";
 import Link from "next/link";
 import { EvidenceField } from "@/components/brand/EvidenceField";
 import DataProvenanceBanner from "@/components/DataProvenanceBanner";
@@ -8,6 +7,7 @@ import {
   HubDatasetNote,
   HubPrimaryCta,
   HubSecondaryPaths,
+  HubSectorActivity,
 } from "@/components/hub/HubCredibility";
 import PatientEmpowermentInsight from "@/components/PatientEmpowermentInsight";
 import PipelineStatusStrip from "@/components/PipelineStatusStrip";
@@ -17,11 +17,6 @@ import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
 import { useDashboardData } from "@/lib/data/useDashboardData";
-import {
-  anchorYearFromLastUpdated,
-  formatCuratedSectorActivity,
-  getDealVelocityTopSector,
-} from "@/lib/fairness/headlineStat";
 import { WORKSPACES } from "@/lib/navigation/workspaces";
 
 interface HubPageProps {
@@ -33,19 +28,8 @@ export default function HubPage({
   changelog,
   empowermentInsight,
 }: HubPageProps) {
-  const { verifiedAcquisitions, verifiedCompanies, dataProvenance, census } =
-    useVerifiedDataset();
+  const { verifiedAcquisitions, census } = useVerifiedDataset();
   const { headlineStats } = useDashboardData();
-  const sectorActivity = useMemo(() => {
-    const anchorYear = anchorYearFromLastUpdated(dataProvenance.lastUpdated);
-    if (anchorYear === null) return null;
-    const top = getDealVelocityTopSector(
-      verifiedAcquisitions,
-      verifiedCompanies,
-      anchorYear,
-    );
-    return top ? formatCuratedSectorActivity(top) : null;
-  }, [dataProvenance.lastUpdated, verifiedAcquisitions, verifiedCompanies]);
 
   return (
     <div id="top">
@@ -173,7 +157,7 @@ export default function HubPage({
       </MotionSection>
 
       <MotionSection
-        delay={0.1}
+        immediate
         className="mb-10 grid grid-cols-2 gap-4 md:grid-cols-4"
       >
         {headlineStats.map((stat) => (
@@ -186,25 +170,12 @@ export default function HubPage({
         ))}
       </MotionSection>
 
-      <MotionSection delay={0.13} className="mb-10">
+      <MotionSection immediate className="mb-10">
         <PatientEmpowermentInsight
           data={empowermentInsight}
           className="mb-4"
         />
-        {sectorActivity !== null
-          ? (
-            <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/20 p-4">
-              <div className="flex items-start gap-3">
-                <span className="shrink-0 text-sm font-medium text-lacuna-plum">
-                  In this sample
-                </span>
-                <span className="text-sm text-lacuna-blue">
-                  {sectorActivity}
-                </span>
-              </div>
-            </div>
-          )
-          : null}
+        <HubSectorActivity />
         <Link
           href="/payer-ops"
           className="group flex flex-col gap-3 rounded-xl border-l-2 border-lacuna-plum bg-gradient-to-r from-lacuna-plum/5 to-lacuna-lavender/20 p-5 shadow-sm transition-shadow hover:shadow-md sm:flex-row sm:items-center sm:gap-5"
