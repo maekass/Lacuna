@@ -213,9 +213,11 @@ describe("buildPublicDatasetCensus", () => {
     expect(census.acquirerCount).toBe(full.acquirers.length);
     expect(census.datasetVersion).toBe(full.provenance.datasetVersion ?? null);
     expect(census.lastUpdated).toBe(full.provenance.lastUpdated);
-    expect(census.medBiotech.acquisitionCount +
-      census.consumerHealth.acquisitionCount +
-      census.unassignedAcquisitionCount).toBe(full.acquisitions.length);
+    expect(
+      census.medBiotech.acquisitionCount +
+        census.consumerHealth.acquisitionCount +
+        census.unassignedAcquisitionCount,
+    ).toBe(full.acquisitions.length);
   });
 });
 
