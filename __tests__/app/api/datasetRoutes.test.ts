@@ -4,6 +4,7 @@ import { minimalVerifiedDataset } from "../../helpers/fixtures";
 vi.mock("@/lib/data/datasetProvider", () => ({
   getVerifiedDataset: vi.fn(),
   getVerifiedDatasetPage: vi.fn(),
+  getDataMode: vi.fn(() => "static"),
 }));
 
 describe("dataset verified API", () => {
@@ -81,6 +82,7 @@ describe("dataset summary API", () => {
 
     expect(response.status).toBe(200);
     expect(body.headline.verifiedDeals).toBe(1);
+    expect(body.census.source).toBe("curated_verified_file");
     expect(body.pipelines.secIngestLastRunAt).toBeNull();
   });
 });
