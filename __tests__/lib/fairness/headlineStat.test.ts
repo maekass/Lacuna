@@ -68,8 +68,8 @@ describe("curated sector activity", () => {
     const sentence = formatCuratedSectorActivity(top!, "curated file");
     expect(sentence).toContain("3 verified deals");
     expect(sentence).toContain("from 2022 through 2026");
-    expect(sentence).toContain("in the curated file");
-    expect(sentence).toContain("for the curated file");
+    expect(sentence).toContain("In the curated file");
+    expect(sentence.match(/curated file/g)).toHaveLength(1);
     expect(sentence).toContain("not a market-wide rate");
     expect(sentence).not.toMatch(/velocity/i);
     expect(sentence).not.toMatch(/curated sample/i);
@@ -120,8 +120,8 @@ describe("curated sector activity", () => {
     const label = activityPopulationLabel("med_biotech");
     const sentence = formatCuratedSectorActivity(top!, label);
     expect(sentence).toContain(`${medFertility.length} verified deals`);
-    expect(sentence).toContain("in the Medicine & biotech workspace");
-    expect(sentence).toContain("for the Medicine & biotech workspace");
+    expect(sentence).toContain("In the Medicine & biotech workspace");
+    expect(sentence.match(/Medicine & biotech workspace/g)).toHaveLength(1);
     expect(sentence).not.toContain(`${fullFertility.length} verified deals`);
     expect(sentence).not.toMatch(/curated sample/i);
     expect(sentence).not.toMatch(/acquisition/i);
