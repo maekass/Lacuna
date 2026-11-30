@@ -112,10 +112,7 @@ export function HubSectorActivity() {
 
   return (
     <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/20 p-4">
-      <p className="text-sm font-medium text-lacuna-plum">
-        {activityPopulation}
-      </p>
-      <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">
+      <p className="text-sm leading-relaxed text-lacuna-blue">
         {sectorActivity}
       </p>
     </div>
