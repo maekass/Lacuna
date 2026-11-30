@@ -5,8 +5,8 @@ import { useEffect, useState } from "react";
 import QueueMetricsBreakdown from "@/components/QueueMetricsBreakdown";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import type { SecIngestStatusPayload } from "@/lib/ingestion/buildSecIngestStatus";
+import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 import { formatQueueSlaLabel } from "@/lib/ingestion/queueAge";
-import { formatPublicSecIngestStatus } from "@/lib/ingestion/publicSecStatus";
 
 interface HealthPayload {
   buildSha: string | null;
@@ -105,10 +105,7 @@ export default function PipelineStatusStrip({
               )
               : (
                 <span className="text-lacuna-blue/70">
-                  {formatPublicSecIngestStatus({
-                    lastRunAt: null,
-                    datasetUpdated: dataProvenance.lastUpdated || null,
-                  })}
+                  {SEC_INGEST_PUBLIC_UNAVAILABLE}
                 </span>
               )
           )

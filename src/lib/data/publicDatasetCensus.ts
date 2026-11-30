@@ -1,442 +1,237 @@
 /**
- * Public census for the curated verified file.
- * Counts are row counts from one dataset object. Subsets use the existing
- * medicine/biotech and consumer scope rules. Nothing here is imputed.
+ * One public census for a verified snapshot.
+ *
+ * Populations already documented in README and `medBiotechFilters`:
+ * - curated file: every company and acquisition row in the snapshot
+ * - medicine & biotech and consumer health: a partition of companies;
+ *   a deal follows its target company
+ *
+ * Identity is the row id. Display-name aliases are not merged, because this
+ * dataset has no alias table. Acquirers stay a separate list. Staging rows
+ * are not an input, so they cannot be counted as verified.
+ *
+ * Build this from the same object you then scope for a workspace. Version,
+ * freshness, and counts in one census cannot come from different snapshots.
  */
 
-import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
-import type { DataMode, VerifiedDataset } from "./datasetTypes";
-import { isMedBiotechRelevantCompany } from "./medBiotechFilters";
+import { pluralize } from "./datasetCoverage";
+import type { VerifiedDataset } from "./datasetTypes";
+import {
+  applyDatasetScope,
+  DATASET_SCOPE_LABELS,
+  type DatasetScope,
+} from "./medBiotechFilters";
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+export type ActiveDatasetScope = DatasetScope | "curated";
 
-/**
- * The row's own note labels the figure as an estimate or as not officially
- * disclosed. Same test as the eval set. It is not a new disclosure class.
- */
-const ESTIMATE_LABELED_NOTE = /estimat|not officially disclosed/i;
+export const VERIFICATION_DEFINITION =
+  "Verified means a human-promoted Tier 1 row in the curated file. Staging and rejected candidates are not in that file and are not counted.";
 
-export type PublicDatasetSource =
-  | "curated_verified_file"
-  | "database"
-  | "unspecified";
+export const COMPANY_DEFINITION =
+  "Company count is companies.length in the named population. Rows are distinct by id. The same display name on two ids counts twice. Acquirers are a separate list and are not added to the company count.";
 
-/** Lookback inherited from the old "past four years" copy, pinned to the file date. */
-const SECTOR_COUNT_LOOKBACK_YEARS = 4;
+export const TRANSACTION_DEFINITION =
+  "Deal count is acquisitions.length in the named population. Repeat transactions stay separate. A workspace includes a deal only when its target company is in that workspace. Medicine & biotech and consumer health partition companies; do not add a workspace count to the curated total.";
 
-export const PUBLIC_DATASET_CENSUS_MODEL: ModelProvenance = {
-  module: "src/lib/data/publicDatasetCensus.ts",
-  exportName: "buildPublicDatasetCensus",
-  definition:
-    "Row counts from one verified dataset: curated deals, scope subsets, catalog companies, and acquirers. " +
-    "Companies and acquirers are separate lists. Missing deal values are undisclosed, not zero.",
-};
+export const ACQUIRER_DEFINITION =
+  "Acquirer count is acquirers.length on the curated file. Workspace filters do not remove acquirers, and acquirer ids are not merged with company ids.";
 
-export interface ScopeCount {
-  readonly id: "med_biotech" | "consumer_health";
+export interface PublicPopulation {
+  readonly id: "curated" | DatasetScope;
   readonly label: string;
-  readonly definition: string;
-  readonly companies: number;
-  readonly deals: number;
-}
-
-export interface SectorRecordCount {
-  readonly sector: string;
-  readonly count: number;
-  readonly windowStart: string;
-  readonly windowEnd: string;
-  readonly earliestAnnounced: string;
-  readonly latestAnnounced: string;
-  readonly definition: string;
+  readonly companyCount: number;
+  readonly acquisitionCount: number;
 }
 
 export interface PublicDatasetCensus {
-  readonly source: PublicDatasetSource;
-  readonly dataMode: DataMode | "unspecified";
-  readonly version: string | null;
-  readonly versionState: "known" | "unavailable";
-  readonly lastSubstantiveUpdate: string | null;
-  readonly lastSubstantiveUpdateState: "known" | "unavailable";
-  readonly transactions: {
-    readonly total: number;
-    readonly verified: number;
-    readonly recordedDealValue: number;
-    readonly omittedDealValue: number;
-    readonly dealValueZero: number;
-    /** Subset of recorded amounts whose note labels the figure as an estimate. */
-    readonly estimateLabeledDealValue: number;
-  };
-  readonly companies: {
-    readonly catalog: number;
-  };
-  readonly acquirers: {
-    readonly count: number;
-    readonly namesAlsoInCatalog: readonly string[];
-  };
-  readonly duplicateIds: {
-    readonly companies: readonly string[];
-    readonly acquirers: readonly string[];
-    readonly acquisitions: readonly string[];
-    readonly targetIds: readonly string[];
-  };
-  readonly scopes: {
-    readonly medBiotech: ScopeCount;
-    readonly consumerHealth: ScopeCount;
-    readonly unassignedDeals: number;
-  };
-  readonly sectorRecordCount: SectorRecordCount | null;
-  readonly definitions: {
-    readonly transaction: string;
-    readonly verified: string;
-    readonly company: string;
-    readonly acquirer: string;
-    readonly deduplication: string;
-  };
-}
-
-export interface PublicDatasetTile {
-  readonly label: string;
-  readonly value: string;
-  readonly model: ModelProvenance;
+  readonly datasetVersion: string | null;
+  readonly lastUpdated: string | null;
+  readonly verificationDefinition: string;
+  readonly companyDefinition: string;
+  readonly transactionDefinition: string;
+  readonly curated: PublicPopulation;
+  readonly medBiotech: PublicPopulation;
+  readonly consumerHealth: PublicPopulation;
+  readonly acquirerCount: number;
+  readonly acquirerDefinition: string;
+  readonly unassignedAcquisitionCount: number;
+  readonly companiesPartition: boolean;
+  readonly acquisitionsPartition: boolean;
+  readonly dataAvailability: "available" | "empty";
+  readonly isSampleData: boolean;
 }
 
 export interface PublicDatasetCensusOptions {
-  readonly dataMode?: DataMode;
+  /** True when the caller passed a fixture rather than the curated file. */
+  readonly isSampleData?: boolean;
 }
 
-function duplicateIds(ids: readonly string[]): string[] {
-  const seen = new Set<string>();
-  const dupes = new Set<string>();
-  for (const id of ids) {
-    if (seen.has(id)) dupes.add(id);
-    seen.add(id);
-  }
-  return [...dupes].sort();
-}
-
-function knownDate(value: string | undefined): string | null {
-  const trimmed = value?.trim() ?? "";
-  return ISO_DATE.test(trimmed) ? trimmed : null;
-}
-
-function knownVersion(value: string | undefined): string | null {
+function recordedText(value: string | null | undefined): string | null {
   const trimmed = value?.trim() ?? "";
   return trimmed.length > 0 ? trimmed : null;
 }
 
-function sourceFor(dataMode: DataMode | undefined): PublicDatasetSource {
-  if (dataMode === "static") return "curated_verified_file";
-  if (dataMode === "db") return "database";
-  return "unspecified";
+function verifiedDealsPhrase(count: number): string {
+  return `${count} verified ${pluralize(count, "deal")}`;
+}
+
+function companiesPhrase(count: number): string {
+  return `${count} ${pluralize(count, "company", "companies")}`;
 }
 
 /**
- * Census for one in-memory verified dataset.
- * `dataMode` records where the caller loaded it. It does not change counts.
+ * Derive public populations from one verified snapshot.
+ * Does not invent a version, an update date, or a combined entity count.
  */
 export function buildPublicDatasetCensus(
   dataset: VerifiedDataset,
   options: PublicDatasetCensusOptions = {},
 ): PublicDatasetCensus {
-  const companiesById = new Map(
-    dataset.companies.map((company) => [company.id, company]),
-  );
-  const medCompanies = dataset.companies.filter(isMedBiotechRelevantCompany);
-  const medIds = new Set(medCompanies.map((company) => company.id));
-  let medDeals = 0;
-  let consumerDeals = 0;
-  let unassignedDeals = 0;
-  let recordedDealValue = 0;
-  let omittedDealValue = 0;
-  let dealValueZero = 0;
-  let estimateLabeledDealValue = 0;
-
-  for (const deal of dataset.acquisitions) {
-    if (deal.dealValue === 0) dealValueZero += 1;
-    else if (typeof deal.dealValue === "number") {
-      recordedDealValue += 1;
-      if (ESTIMATE_LABELED_NOTE.test(deal.dealValueNote ?? "")) {
-        estimateLabeledDealValue += 1;
-      }
-    } else omittedDealValue += 1;
-
-    const target = companiesById.get(deal.targetId);
-    if (!target) {
-      unassignedDeals += 1;
-      continue;
-    }
-    if (medIds.has(target.id)) medDeals += 1;
-    else consumerDeals += 1;
-  }
-
-  const catalogNames = new Set(
-    dataset.companies.map((company) => company.name.trim().toLowerCase()),
-  );
-  const namesAlsoInCatalog = dataset.acquirers
-    .map((acquirer) => acquirer.name)
-    .filter((name) => catalogNames.has(name.trim().toLowerCase()))
-    .sort();
-
-  const version = knownVersion(dataset.provenance.datasetVersion);
-  const lastSubstantiveUpdate = knownDate(dataset.provenance.lastUpdated);
-  const total = dataset.acquisitions.length;
-  const source = sourceFor(options.dataMode);
-
-  const census: PublicDatasetCensus = {
-    source,
-    dataMode: options.dataMode ?? "unspecified",
-    version,
-    versionState: version ? "known" : "unavailable",
-    lastSubstantiveUpdate,
-    lastSubstantiveUpdateState: lastSubstantiveUpdate ? "known" : "unavailable",
-    transactions: {
-      total,
-      verified: total,
-      recordedDealValue,
-      omittedDealValue,
-      dealValueZero,
-      estimateLabeledDealValue,
-    },
-    companies: { catalog: dataset.companies.length },
-    acquirers: {
-      count: dataset.acquirers.length,
-      namesAlsoInCatalog,
-    },
-    duplicateIds: {
-      companies: duplicateIds(dataset.companies.map((company) => company.id)),
-      acquirers: duplicateIds(dataset.acquirers.map((acquirer) => acquirer.id)),
-      acquisitions: duplicateIds(
-        dataset.acquisitions.map((deal) => deal.id),
-      ),
-      targetIds: duplicateIds(
-        dataset.acquisitions.map((deal) => deal.targetId),
-      ),
-    },
-    scopes: {
-      medBiotech: {
-        id: "med_biotech",
-        label: "Medicine & biotech",
-        definition:
-          "Deals whose target company passes isMedBiotechRelevantCompany. " +
-          "Consumer health is the complement, not a second verification tier.",
-        companies: medCompanies.length,
-        deals: medDeals,
-      },
-      consumerHealth: {
-        id: "consumer_health",
-        label: "Consumer health",
-        definition:
-          "Catalog companies that are not in the medicine-and-biotech scope, and deals that name those companies as the target.",
-        companies: dataset.companies.length - medCompanies.length,
-        deals: consumerDeals,
-      },
-      unassignedDeals,
-    },
-    sectorRecordCount: null,
-    definitions: {
-      transaction:
-        "One row in acquisitions[]. In this file a deal, an acquisition, and a transaction are the same row.",
-      verified: verifiedDefinition(source),
-      company:
-        "One row in companies[]. These are catalog entities (targets and other tracked companies), not buyers.",
-      acquirer:
-        "One row in acquirers[]. Acquirers are not added to the catalog company count. A shared display name is not a merge.",
-      deduplication:
-        "Counts are row counts. Ids are expected to be unique within each array, and each targetId is expected on one deal. Duplicate ids are reported and are not collapsed.",
-    },
-  };
+  const med = applyDatasetScope(dataset, "med_biotech");
+  const consumer = applyDatasetScope(dataset, "consumer_health");
+  const companyCount = dataset.companies.length;
+  const acquisitionCount = dataset.acquisitions.length;
+  const medDeals = med.acquisitions.length;
+  const consumerDeals = consumer.acquisitions.length;
+  const unassignedAcquisitionCount = acquisitionCount - medDeals -
+    consumerDeals;
 
   return {
-    ...census,
-    sectorRecordCount: sectorRecordCount(dataset, census),
+    datasetVersion: recordedText(dataset.provenance.datasetVersion),
+    lastUpdated: recordedText(dataset.provenance.lastUpdated),
+    verificationDefinition: VERIFICATION_DEFINITION,
+    companyDefinition: COMPANY_DEFINITION,
+    transactionDefinition: TRANSACTION_DEFINITION,
+    curated: {
+      id: "curated",
+      label: "Curated file",
+      companyCount,
+      acquisitionCount,
+    },
+    medBiotech: {
+      id: "med_biotech",
+      label: DATASET_SCOPE_LABELS.med_biotech,
+      companyCount: med.companies.length,
+      acquisitionCount: medDeals,
+    },
+    consumerHealth: {
+      id: "consumer_health",
+      label: DATASET_SCOPE_LABELS.consumer_health,
+      companyCount: consumer.companies.length,
+      acquisitionCount: consumerDeals,
+    },
+    acquirerCount: dataset.acquirers.length,
+    acquirerDefinition: ACQUIRER_DEFINITION,
+    unassignedAcquisitionCount,
+    companiesPartition: med.companies.length + consumer.companies.length ===
+      companyCount,
+    acquisitionsPartition: unassignedAcquisitionCount === 0,
+    dataAvailability: companyCount === 0 && acquisitionCount === 0
+      ? "empty"
+      : "available",
+    isSampleData: options.isSampleData === true,
   };
 }
 
-function verifiedDefinition(source: PublicDatasetSource): string {
-  if (source === "database") {
-    return (
-      "Every acquisitions[] row in the loaded database copy is counted. " +
-      "That copy can differ from the committed file. The file has no unverified transaction rows."
-    );
-  }
-  if (source === "curated_verified_file") {
-    return (
-      "Every acquisitions[] row is verified: it was promoted into the curated file with a public source citation. " +
-      "The file has no unverified transaction rows."
-    );
-  }
-  return (
-    "Every acquisitions[] row in the loaded dataset is counted. " +
-    "The caller did not record whether this is the committed file or the database."
-  );
+/** Header line for the full curated file. Counts come only from `census`. */
+export function formatCuratedDatasetLine(census: PublicDatasetCensus): string {
+  const sample = census.isSampleData ? "Sample data · " : "";
+  const version = census.datasetVersion ?? "version not recorded";
+  const updated = census.lastUpdated
+    ? `updated ${census.lastUpdated}`
+    : "update date not recorded";
+  return `${sample}Curated public dataset · n=${census.curated.acquisitionCount} verified ${
+    pluralize(census.curated.acquisitionCount, "deal")
+  } · ${
+    companiesPhrase(census.curated.companyCount)
+  } · ${census.acquirerCount} ${
+    pluralize(census.acquirerCount, "acquirer")
+  } · ${version} · ${updated} · Not live market data · Scores are descriptive, not forecasts.`;
 }
 
-function sectorRecordCount(
-  dataset: VerifiedDataset,
+/**
+ * Workspace line. Names the subset, the curated total, and the other
+ * workspace so the figures are not read as competing totals.
+ */
+export function formatWorkspacePopulationLine(
   census: PublicDatasetCensus,
-): SectorRecordCount | null {
-  const windowEnd = census.lastSubstantiveUpdate;
-  if (!windowEnd) return null;
-  const year = Number(windowEnd.slice(0, 4));
-  if (!Number.isInteger(year)) return null;
-  const windowStart = `${year - SECTOR_COUNT_LOOKBACK_YEARS}-01-01`;
-  const companiesById = new Map(
-    dataset.companies.map((company) => [company.id, company]),
-  );
-  const counts = new Map<string, string[]>();
-
-  for (const deal of dataset.acquisitions) {
-    if (deal.announcedDate < windowStart || deal.announcedDate > windowEnd) {
-      continue;
-    }
-    const target = companiesById.get(deal.targetId);
-    if (!target || !isMedBiotechRelevantCompany(target)) continue;
-    const dates = counts.get(target.sector) ?? [];
-    dates.push(deal.announcedDate);
-    counts.set(target.sector, dates);
-  }
-
-  let top: { sector: string; dates: string[] } | null = null;
-  for (const [sector, dates] of counts) {
-    if (
-      top === null ||
-      dates.length > top.dates.length ||
-      (dates.length === top.dates.length &&
-        sector.localeCompare(top.sector) < 0)
-    ) {
-      top = { sector, dates };
-    }
-  }
-  if (top === null || top.dates.length < 3) return null;
-  const sorted = [...top.dates].sort();
-  return {
-    sector: top.sector,
-    count: top.dates.length,
-    windowStart,
-    windowEnd,
-    earliestAnnounced: sorted[0] ?? windowStart,
-    latestAnnounced: sorted[sorted.length - 1] ?? windowEnd,
-    definition:
-      "Count of medicine-and-biotech acquisitions whose announcedDate falls in the window. " +
-      "The window starts on 1 January four years before the curated file's update year and ends on that update date. " +
-      "It is not an acquisition rate and it does not use today's date.",
-  };
-}
-
-/** Tiles for the public homepage. Values are census counts, not a second query. */
-export function publicDatasetTiles(
-  census: PublicDatasetCensus,
-): PublicDatasetTile[] {
-  return [
-    {
-      label: "Curated deals",
-      value: String(census.transactions.total),
-      model: PUBLIC_DATASET_CENSUS_MODEL,
-    },
-    {
-      label: "Medicine & biotech deals",
-      value: String(census.scopes.medBiotech.deals),
-      model: PUBLIC_DATASET_CENSUS_MODEL,
-    },
-    {
-      label: "Catalog companies",
-      value: String(census.companies.catalog),
-      model: PUBLIC_DATASET_CENSUS_MODEL,
-    },
-    {
-      label: "Acquirers",
-      value: String(census.acquirers.count),
-      model: PUBLIC_DATASET_CENSUS_MODEL,
-    },
-  ];
-}
-
-function originLead(census: PublicDatasetCensus): {
-  version: string;
-  rows: string;
-  outside: string;
-} {
-  const versionKnown = census.versionState === "known";
-  const updated = census.lastSubstantiveUpdateState === "known"
-    ? `substantive update ${census.lastSubstantiveUpdate} (not the deploy date)`
-    : "substantive update date unavailable (the deploy date is not used)";
-  if (census.source === "database") {
-    return {
-      version: versionKnown
-        ? `Database copy ${census.version}, ${updated}`
-        : `Database copy (version unavailable), ${updated}`,
-      rows:
-        `${census.transactions.verified} verified deals: rows in the loaded database copy, which can differ from the committed file.`,
-      outside: "Staging reviews are outside this copy.",
-    };
-  }
-  if (census.source === "curated_verified_file") {
-    return {
-      version: versionKnown
-        ? `Curated file ${census.version}, ${updated}`
-        : `Curated file (version unavailable), ${updated}`,
-      rows:
-        `${census.transactions.verified} verified deals: rows promoted into this file from public sources.`,
-      outside: "Staging reviews are outside this file.",
-    };
-  }
-  return {
-    version: versionKnown
-      ? `Loaded dataset ${census.version}, ${updated}`
-      : `Loaded dataset (version unavailable), ${updated}`,
-    rows:
-      `${census.transactions.verified} verified deals: rows in the loaded dataset. The caller did not record whether this is the committed file or the database.`,
-    outside: "Staging reviews are outside this dataset.",
-  };
-}
-
-/** One sentence block for the homepage and methods note. */
-export function formatPublicDatasetNote(census: PublicDatasetCensus): string {
-  const origin = originLead(census);
-  const { medBiotech, consumerHealth, unassignedDeals } = census.scopes;
-  const unassigned = unassignedDeals > 0
-    ? ` ${unassignedDeals} deals have no target in the catalog and are in neither scope.`
-    : "";
-  const overlap = census.acquirers.namesAlsoInCatalog.length > 0
-    ? " A name that appears on both lists is not merged."
-    : "";
-  const omitted = census.transactions.omittedDealValue === 0
-    ? "Every deal row has a numeric value."
-    : `${census.transactions.omittedDealValue} deals have no numeric value. That is omitted, not zero.`;
-  const estimates = census.transactions.estimateLabeledDealValue > 0
-    ? ` ${census.transactions.estimateLabeledDealValue} recorded amounts are labeled in the value note as an estimate or as not officially disclosed. A stored number is not, by itself, an official disclosure.`
-    : "";
-  const zero = census.transactions.dealValueZero > 0
-    ? ` ${census.transactions.dealValueZero} deals record a value of zero.`
-    : "";
-
-  return (
-    `${origin.version}. ${origin.rows} ` +
-    `${medBiotech.deals} medicine-and-biotech targets and ` +
-    `${consumerHealth.deals} consumer-health targets.${unassigned} ` +
-    `${census.companies.catalog} catalog companies are tracked entities; ` +
-    `${census.acquirers.count} acquirers are counted separately and are not added to the company total.${overlap} ` +
-    `${omitted}${estimates}${zero} ${origin.outside} This is not a market census.`
-  );
-}
-
-/** Short honesty line for the global bar. Same census as the homepage note. */
-export function formatPublicDatasetStatusLine(
-  census: PublicDatasetCensus,
+  scope: DatasetScope,
 ): string {
-  const version = census.version ?? "version unavailable";
-  const updated = census.lastSubstantiveUpdate ?? "update date unavailable";
-  const origin = census.source === "database"
-    ? `Database copy ${version} · not the committed file`
-    : census.source === "curated_verified_file"
-    ? `Curated file ${version}`
-    : `Loaded dataset ${version} · source mode not recorded`;
-  return (
-    `${origin} · updated ${updated} · ` +
-    `${census.transactions.total} verified deals ` +
-    `(${census.scopes.medBiotech.deals} medicine and biotech, ` +
-    `${census.scopes.consumerHealth.deals} consumer health) · ` +
-    `${census.companies.catalog} catalog companies · ` +
-    `${census.acquirers.count} acquirers · not live market data`
-  );
+  const pop = scope === "med_biotech"
+    ? census.medBiotech
+    : census.consumerHealth;
+  const other = scope === "med_biotech"
+    ? census.consumerHealth
+    : census.medBiotech;
+  const sample = census.isSampleData ? "Sample data. " : "";
+  const unassignedCount = census.unassignedAcquisitionCount;
+  const unassigned = unassignedCount > 0
+    ? ` ${verifiedDealsPhrase(unassignedCount)} ${
+      pluralize(unassignedCount, "has", "have")
+    } a target outside both workspaces and ${
+      pluralize(unassignedCount, "is", "are")
+    } counted only in the curated total.`
+    : "";
+  const otherCount = other.acquisitionCount;
+  return `${sample}${pop.label} workspace · ${
+    verifiedDealsPhrase(pop.acquisitionCount)
+  } · ${companiesPhrase(pop.companyCount)}. The curated file has ${
+    verifiedDealsPhrase(census.curated.acquisitionCount)
+  } and ${companiesPhrase(census.curated.companyCount)}; ${otherCount} ${
+    pluralize(otherCount, "deal")
+  } ${
+    pluralize(otherCount, "is", "are")
+  } in the separate ${other.label} workspace and ${
+    pluralize(otherCount, "is", "are")
+  } not included here.${unassigned}`;
+}
+
+/**
+ * Name for a count computed on `scope`.
+ * A null scope means the caller did not say which population the rows are,
+ * so the phrase stays "records on this page" rather than "curated file".
+ */
+export function activityPopulationLabel(
+  scope: ActiveDatasetScope | null,
+): string {
+  if (scope === "med_biotech" || scope === "consumer_health") {
+    return `${DATASET_SCOPE_LABELS[scope]} workspace`;
+  }
+  if (scope === "curated") return "curated file";
+  return "records on this page";
+}
+
+/** Short population phrase for the provenance bar. */
+export function formatProvenancePopulation(
+  census: PublicDatasetCensus,
+  scope: ActiveDatasetScope | null,
+): string {
+  const version = census.datasetVersion ?? "version not recorded";
+  const updated = census.lastUpdated
+    ? `updated ${census.lastUpdated}`
+    : "update date not recorded";
+  if (scope === "med_biotech" || scope === "consumer_health") {
+    const pop = scope === "med_biotech"
+      ? census.medBiotech
+      : census.consumerHealth;
+    return `${pop.label} workspace · ${pop.acquisitionCount} verified ${
+      pluralize(pop.acquisitionCount, "acquisition")
+    } · curated file n=${census.curated.acquisitionCount} · ${version} · ${updated}`;
+  }
+  return `Curated file · n=${census.curated.acquisitionCount} verified ${
+    pluralize(census.curated.acquisitionCount, "acquisition")
+  } · ${version} · ${updated}`;
+}
+
+/** Strings the homepage must keep aligned with one census object. */
+export function homepageMetricLines(census: PublicDatasetCensus): {
+  curated: string;
+  medBiotech: string;
+  consumerHealth: string;
+} {
+  return {
+    curated: formatCuratedDatasetLine(census),
+    medBiotech: formatWorkspacePopulationLine(census, "med_biotech"),
+    consumerHealth: formatWorkspacePopulationLine(census, "consumer_health"),
+  };
 }

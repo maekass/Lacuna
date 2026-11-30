@@ -1,8 +1,8 @@
 "use client";
 
 import type { PendingQueueMetrics } from "@/lib/ingestion/pendingQueueMetrics";
+import { QUEUE_METRICS_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 import { formatQueueMedianAgeLabel } from "@/lib/ingestion/queueAge";
-import { PUBLIC_QUEUE_UNAVAILABLE } from "@/lib/ingestion/publicSecStatus";
 
 interface QueueMetricsBreakdownProps {
   metrics: PendingQueueMetrics | null;
@@ -19,7 +19,7 @@ export default function QueueMetricsBreakdown({
   if (unavailable) {
     return (
       <p className={`text-xs text-lacuna-blue/70 ${className}`}>
-        {PUBLIC_QUEUE_UNAVAILABLE}
+        {QUEUE_METRICS_PUBLIC_UNAVAILABLE}
       </p>
     );
   }

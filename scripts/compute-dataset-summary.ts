@@ -33,9 +33,7 @@ function main() {
     process.exit(1);
   }
 
-  const summary = buildDatasetSummary(dataset, undefined, {
-    dataMode: "static",
-  });
+  const summary = buildDatasetSummary(dataset);
   writeFileSync(outputPath, `${JSON.stringify(summary, null, 2)}\n`);
 
   console.log(

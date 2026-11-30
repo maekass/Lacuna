@@ -1,7 +1,7 @@
 import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { buildDatasetSummary } from "@/lib/data/buildDatasetSummary";
-import { getDataMode, getVerifiedDataset } from "@/lib/data/datasetProvider";
+import { getVerifiedDataset } from "@/lib/data/datasetProvider";
 import { isCronAuthorized } from "@/lib/infra/cronAuth";
 import { loadSummaryPipelines } from "@/lib/ingestion/loadSummaryPipelines";
 import { reportError } from "@/lib/observability/reportError";
@@ -19,9 +19,7 @@ export async function GET(request: Request) {
 
     const dataset = await getVerifiedDataset();
     const pipelines = await loadSummaryPipelines();
-    const summary = buildDatasetSummary(dataset, pipelines, {
-      dataMode: getDataMode(),
-    });
+    const summary = buildDatasetSummary(dataset, pipelines);
 
     return NextResponse.json({
       ok: true,

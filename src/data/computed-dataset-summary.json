@@ -37,68 +37,36 @@
     "valuationRate": 0.3815789473684211
   },
   "census": {
-    "source": "curated_verified_file",
-    "dataMode": "static",
-    "version": "v11",
-    "versionState": "known",
-    "lastSubstantiveUpdate": "2026-10-19",
-    "lastSubstantiveUpdateState": "known",
-    "transactions": {
-      "total": 61,
-      "verified": 61,
-      "recordedDealValue": 52,
-      "omittedDealValue": 9,
-      "dealValueZero": 0,
-      "estimateLabeledDealValue": 2
+    "datasetVersion": "v11",
+    "lastUpdated": "2026-10-19",
+    "verificationDefinition": "Verified means a human-promoted Tier 1 row in the curated file. Staging and rejected candidates are not in that file and are not counted.",
+    "companyDefinition": "Company count is companies.length in the named population. Rows are distinct by id. The same display name on two ids counts twice. Acquirers are a separate list and are not added to the company count.",
+    "transactionDefinition": "Deal count is acquisitions.length in the named population. Repeat transactions stay separate. A workspace includes a deal only when its target company is in that workspace. Medicine & biotech and consumer health partition companies; do not add a workspace count to the curated total.",
+    "curated": {
+      "id": "curated",
+      "label": "Curated file",
+      "companyCount": 152,
+      "acquisitionCount": 61
     },
-    "companies": {
-      "catalog": 152
+    "medBiotech": {
+      "id": "med_biotech",
+      "label": "Medicine & biotech",
+      "companyCount": 101,
+      "acquisitionCount": 53
     },
-    "acquirers": {
-      "count": 38,
-      "namesAlsoInCatalog": [
-        "Ro"
-      ]
+    "consumerHealth": {
+      "id": "consumer_health",
+      "label": "Consumer health",
+      "companyCount": 51,
+      "acquisitionCount": 8
     },
-    "duplicateIds": {
-      "companies": [],
-      "acquirers": [],
-      "acquisitions": [],
-      "targetIds": []
-    },
-    "scopes": {
-      "medBiotech": {
-        "id": "med_biotech",
-        "label": "Medicine & biotech",
-        "definition": "Deals whose target company passes isMedBiotechRelevantCompany. Consumer health is the complement, not a second verification tier.",
-        "companies": 101,
-        "deals": 53
-      },
-      "consumerHealth": {
-        "id": "consumer_health",
-        "label": "Consumer health",
-        "definition": "Catalog companies that are not in the medicine-and-biotech scope, and deals that name those companies as the target.",
-        "companies": 51,
-        "deals": 8
-      },
-      "unassignedDeals": 0
-    },
-    "sectorRecordCount": {
-      "sector": "Fertility",
-      "count": 8,
-      "windowStart": "2022-01-01",
-      "windowEnd": "2026-10-19",
-      "earliestAnnounced": "2022-02-07",
-      "latestAnnounced": "2026-03-03",
-      "definition": "Count of medicine-and-biotech acquisitions whose announcedDate falls in the window. The window starts on 1 January four years before the curated file's update year and ends on that update date. It is not an acquisition rate and it does not use today's date."
-    },
-    "definitions": {
-      "transaction": "One row in acquisitions[]. In this file a deal, an acquisition, and a transaction are the same row.",
-      "verified": "Every acquisitions[] row is verified: it was promoted into the curated file with a public source citation. The file has no unverified transaction rows.",
-      "company": "One row in companies[]. These are catalog entities (targets and other tracked companies), not buyers.",
-      "acquirer": "One row in acquirers[]. Acquirers are not added to the catalog company count. A shared display name is not a merge.",
-      "deduplication": "Counts are row counts. Ids are expected to be unique within each array, and each targetId is expected on one deal. Duplicate ids are reported and are not collapsed."
-    }
+    "acquirerCount": 38,
+    "acquirerDefinition": "Acquirer count is acquirers.length on the curated file. Workspace filters do not remove acquirers, and acquirer ids are not merged with company ids.",
+    "unassignedAcquisitionCount": 0,
+    "companiesPartition": true,
+    "acquisitionsPartition": true,
+    "dataAvailability": "available",
+    "isSampleData": false
   },
   "pipelines": {
     "secIngestLastRunAt": null,

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { formatProvenancePopulation } from "@/lib/data/publicDatasetCensus";
+import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 
 const DATA_SOURCES = [
   {
@@ -31,9 +33,9 @@ const DATA_SOURCES = [
 
 const COMPLIANCE_ITEMS = [
   {
-    title: "Your privacy is respected",
+    title: "What this dataset contains",
     detail:
-      "The curated deal file is compiled from public company and transaction sources. It is not a patient registry. Optional genomics tools can store variant data in an operator deployment; this public demo is written to show de-identified summaries. That is not a HIPAA or GDPR certification, and public-source text can still name people.",
+      "The verified file describes companies and public transactions. It does not include patient records. Optional genomics tools are a separate deployment feature and are not a HIPAA or GDPR certification.",
   },
   {
     title: "Gathered with integrity",
@@ -52,21 +54,22 @@ const COMPLIANCE_ITEMS = [
   },
 ] as const;
 
-export default function DataProvenanceBanner({
-  statusLine,
-}: {
-  statusLine: string;
-}) {
+export default function DataProvenanceBanner() {
   const [expanded, setExpanded] = useState(false);
+  const { dataProvenance, verifiedAcquisitions, census, activeScope } =
+    useVerifiedDataset();
+  const populationLine = census
+    ? formatProvenancePopulation(census, activeScope)
+    : `${verifiedAcquisitions.length} verified acquisitions in this view · ${
+      dataProvenance.datasetVersion ?? "version not recorded"
+    } · updated ${dataProvenance.lastUpdated || "update date not recorded"}`;
 
   return (
     <div className="rounded-xl border border-lacuna-lavender/30 bg-white/60 backdrop-blur-sm overflow-hidden">
       {/* Collapsed bar */}
       <button
-        type="button"
-        aria-expanded={expanded}
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-lacuna-lavender/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+        className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-lacuna-lavender/10 transition-colors"
       >
         <div className="flex items-center gap-3 min-w-0">
           <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
@@ -85,8 +88,11 @@ export default function DataProvenanceBanner({
             Open data
           </span>
           <span className="text-xs text-lacuna-blue leading-snug">
-            {statusLine}
-            {" · "}BUSL 1.1
+            Thoughtfully sourced from SEC EDGAR, ClinicalTrials.gov, and public
+            filings
+            {" · "}
+            {populationLine}
+            {" · "}Open-source · BUSL 1.1
           </span>
         </div>
         <svg

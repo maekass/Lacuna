@@ -18,7 +18,7 @@ import { sectionsForPath, workspaceForPath } from "@/lib/navigation/workspaces";
 interface AppShellProps {
   children: ReactNode;
   deals: readonly CommandDealRef[];
-  /** Full-file census line. The shell does not recompute counts. */
+  /** Curated-file honesty line from one census. Already formatted. */
   provenanceLine: string;
 }
 

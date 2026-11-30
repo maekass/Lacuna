@@ -1,7 +1,7 @@
 import type { IngestRunStatus } from "@/lib/ingestion/ingestRunState";
 import { generatedAtFromProvenance } from "./computedArtifactMeta";
 import { hashDataset } from "@/lib/lineage/datasetHash";
-import type { DataMode, VerifiedDataset } from "./datasetTypes";
+import type { VerifiedDataset } from "./datasetTypes";
 import {
   computeDisclosureStats,
   type DisclosureStats,
@@ -46,7 +46,6 @@ export function buildDatasetSummary(
     secIngestLastRunAt: null,
     secIngestStatus: null,
   },
-  options: { readonly dataMode?: DataMode } = {},
 ): DatasetSummary {
   const datasetHash = dataset.provenance.datasetHash ??
     hashDataset(dataset).fullHash;
@@ -60,9 +59,7 @@ export function buildDatasetSummary(
     },
     headline: computeHeadlineStats(dataset),
     disclosure: computeDisclosureStats(dataset),
-    census: buildPublicDatasetCensus(dataset, {
-      dataMode: options.dataMode,
-    }),
+    census: buildPublicDatasetCensus(dataset),
     pipelines,
   };
 }

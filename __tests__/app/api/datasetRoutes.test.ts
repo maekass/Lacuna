@@ -82,7 +82,7 @@ describe("dataset summary API", () => {
 
     expect(response.status).toBe(200);
     expect(body.headline.verifiedDeals).toBe(1);
-    expect(body.census.source).toBe("curated_verified_file");
+    expect(body.census.curated.acquisitionCount).toBe(1);
     expect(body.pipelines.secIngestLastRunAt).toBeNull();
   });
 });

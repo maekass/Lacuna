@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { SecIngestStatusPayload } from "@/lib/ingestion/buildSecIngestStatus";
+import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 
 type SecIngestStatus = SecIngestStatusPayload | {
   ok: false;
@@ -61,8 +62,8 @@ export default function DataIngestPanel() {
     <div className="rounded-xl border border-lacuna-lavender/40 bg-white p-6 shadow-sm">
       <h3 className="text-lg font-semibold text-lacuna-plum">Data pipelines</h3>
       <p className="mt-1 text-sm text-lacuna-blue">
-        Filing ingest and public-source exports. When they are not connected,
-        the curated file is unchanged.
+        Status of SEC filing ingest and other public-source exports. Verified
+        deals on this site come from the curated dataset.
       </p>
 
       {loading
@@ -78,18 +79,7 @@ export default function DataIngestPanel() {
                 SEC EDGAR ingest
               </h4>
               <p className="mt-1 text-xs text-lacuna-blue">
-                Daily 8-K Item 2.01 scan →{" "}
-                <code className="text-[11px]">lacuna_deals</code> staging. See
-                {" "}
-                <a
-                  href="https://github.com/maekass/Lacuna/blob/main/docs/SEC_INGESTION.md"
-                  className="underline hover:text-lacuna-plum"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  SEC_INGESTION.md
-                </a>
-                .
+                Latest filing-ingest run recorded for this deployment.
               </p>
               {sec?.ok && sec.latest
                 ? (
@@ -127,17 +117,11 @@ export default function DataIngestPanel() {
                 )
                 : (
                   <p className="mt-3 text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md px-2 py-1.5">
-                    No ingest run is recorded. The curated file is what this
-                    site shows. Newer filings are not added from this page.
+                    {SEC_INGEST_PUBLIC_UNAVAILABLE}
                   </p>
                 )}
               <p className="mt-2 text-[11px] text-lacuna-blue/60">
-                Operator ingest runs from the repository scripts, not from this
-                page.
-              </p>
-              <p className="mt-2 text-[11px] text-lacuna-blue/60">
-                API: <code>/api/ingest/sec/status</code> · Queue:{" "}
-                <code>/api/deals/pending</code>
+                This page reports status. It does not start an ingest.
               </p>
             </section>
 

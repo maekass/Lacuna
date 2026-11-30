@@ -3,6 +3,10 @@
 import { useEffect, useReducer } from "react";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
 import type { DiseaseMarkerPanel } from "@/lib/genomics/diseaseMarkers";
+import {
+  GENOMICS_PUBLIC_DESCRIPTION,
+  GENOMICS_PUBLIC_UNAVAILABLE,
+} from "@/lib/ingestion/publicStatusCopy";
 
 interface Callset {
   callsetId: string;
@@ -58,7 +62,7 @@ function reducer(state: State, action: Action): State {
       return {
         ...state,
         status: "disabled",
-        message: "Variant store is off on this deployment.",
+        message: GENOMICS_PUBLIC_UNAVAILABLE,
       };
     case "LOADING":
       return { ...state, status: "loading", message: "" };
@@ -187,16 +191,12 @@ export default function VariantCallsetBrowser() {
         Disease-linked genetic markers
       </h3>
       <p className="text-sm text-lacuna-blue mb-4">
-        PCOS, hereditary breast cancer, sickle cell (HBB), lupus, and Lynch
-        syndrome. This view requests de-identified variant summaries. It is not
-        a HIPAA or GDPR certification, and an operator deployment can be
-        configured to store identifiable records outside this public dataset.
+        {GENOMICS_PUBLIC_DESCRIPTION}
       </p>
 
       {state.status === "disabled" && (
         <p className="text-sm text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-3">
-          {state.message}{" "}
-          Variant summaries are not available in this deployment.
+          {state.message}
         </p>
       )}
 

@@ -17,39 +17,31 @@ object just loaded. They are not typed into the interface.
 | Consumer health deal           | The target is in the catalog and is not in the medicine-and-biotech scope.                                                                                                |
 | Unassigned deal                | The `targetId` is not in `companies[]`.                                                                                                                                   |
 
-Dedup: counts are row counts. Duplicate ids are reported on the census and are
-not collapsed. Each `targetId` is expected on one deal.
+Dedup: counts are row counts. Identity is the row id. A shared display name is
+not a merge, and acquirer ids are not merged with company ids.
 
 ## Missing, zero, and unavailable
 
 - No `dealValue` means the number is omitted. It is not stored or displayed as
   zero.
 - `dealValue: 0` is a recorded zero.
-- A stored number is a recorded amount. It is not labeled an official
-  disclosure. Notes that say "estimate" or "not officially disclosed" stay
-  estimates. A milestone mentioned only in the value note is not treated as a
-  missing earnout, and it is not folded into a separate earnout field.
-- `dataMode: "static"` is the committed file. `dataMode: "db"` is the database
-  copy and can differ from that file. A caller that omits the mode is labeled
-  unspecified, not as the file.
+- On a deal page, a stored number is a recorded amount. The value note says
+  whether it was officially disclosed. A milestone mentioned only in the value
+  note is not treated as a missing earnout.
 - Staging and review-queue counts are outside this file. When that queue is not
   connected, the public UI says unavailable. It does not show zero.
-- `provenance.lastUpdated` is the substantive file date. The deploy time and
-  today's date are not used. A value that is not `YYYY-MM-DD` is unavailable.
-- `provenance.datasetVersion` is shown when present. An empty version is
-  unavailable.
+- `provenance.lastUpdated` and `provenance.datasetVersion` are shown when
+  present. A blank value is "not recorded." The deploy time and today's date are
+  not used.
+- A caller that passes a fixture sets `isSampleData`. The public line then
+  starts with "Sample data." The curated file does not.
 
 ## Scope on the homepage
 
-The homepage states the full file and the two target scopes in the same note.
-The Deals workspace uses the medicine-and-biotech subset. The consumer workspace
-uses the complement. Those pages keep their own scope banners. The global bar
-stays on the full file so the two numbers are not unlabeled copies of each
-other.
-
-`source` is `curated_verified_file`. There is no sample or fallback catalog
-behind this census. `dataMode` records whether the caller loaded the static file
-or the database. It does not change the counts.
+`getRequestDatasetSnapshot` builds one census for the header and the page.
+`formatCuratedDatasetLine` is the full file. `formatWorkspacePopulationLine`
+names a workspace, the curated total, and the other workspace. Those counts are
+not added together.
 
 ## Removed homepage comparison
 
@@ -67,12 +59,11 @@ sample sizes next to the mean or median. Until then it stays off the homepage.
 
 ## Sector record count
 
-The homepage may name the medicine-and-biotech sector with the most acquisitions
-whose `announcedDate` falls in a window. The window starts on 1 January four
-years before the file's update year and ends on `provenance.lastUpdated`. The
-sentence is a record count, not a rate, and it does not say "velocity." The
-four-year length is the previous window, now pinned to the file date so it does
-not move on 1 January. Changing that length is a product decision.
+The homepage may name the sector with the most verified deals whose announcement
+year falls in a window ending in the file's update year. The sentence names the
+population it counted. It is a record count, not a rate, and it does not say
+"velocity." The window length is the previous product choice, pinned to the file
+date. Changing that length is a product decision.
 
 ## Pilot limits
 

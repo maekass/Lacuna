@@ -1,11 +1,12 @@
 import process from "node:process";
 import { NextResponse } from "next/server";
 import { buildSecIngestStatusPayload } from "@/lib/ingestion/buildSecIngestStatus";
+import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 
 export async function GET() {
   if (!process.env.DATABASE_URL?.trim()) {
     return NextResponse.json(
-      { ok: false, error: "DATABASE_URL is not configured" },
+      { ok: false, error: SEC_INGEST_PUBLIC_UNAVAILABLE },
       { status: 503 },
     );
   }
