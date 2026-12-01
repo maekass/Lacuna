@@ -1,0 +1,269 @@
+{
+  "schema": "lacuna.lift-eval.report/v1",
+  "status": "measured",
+  "mode": "replay",
+  "evalSet": {
+    "version": "lift-eval-set.v1",
+    "itemsSha256": "67ec3e97e31ca82152a7a1968c89087f7eca0b19ba771646b1ea1cde6cfc107c",
+    "items": 160
+  },
+  "corpus": {
+    "passages": 335,
+    "snapshotHash": "330b21d2d46c445429c17d66a0ef566305932eaf38f336a7ed02a0d4c3bbe47f"
+  },
+  "bootstrap": {
+    "resamples": 2000,
+    "seed": 20261115,
+    "level": 0.95
+  },
+  "retrievalRecallAtK": {
+    "estimate": 1,
+    "low": 1,
+    "high": 1,
+    "n": 115,
+    "k": 5
+  },
+  "cells": [
+    {
+      "arm": "no_retrieval",
+      "promptVersion": "v1",
+      "modelIds": [
+        "openai/gpt-4o-mini"
+      ],
+      "responses": 160,
+      "errors": 0,
+      "accuracy": {
+        "estimate": 0.2,
+        "low": 0.12815315315315323,
+        "high": 0.2767857142857143,
+        "n": 115
+      },
+      "citationCorrectness": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "n": 36
+      },
+      "unsupportedClaimRate": {
+        "estimate": 0.5526315789473685,
+        "low": 0.3902439024390244,
+        "high": 0.7058823529411765,
+        "n": 38
+      },
+      "abstentionRate": {
+        "estimate": 0.9555555555555556,
+        "low": 0.8837209302325582,
+        "high": 1,
+        "n": 45
+      },
+      "falseAbstentionRate": {
+        "estimate": 0.6869565217391305,
+        "low": 0.5984251968503937,
+        "high": 0.7716803865425911,
+        "n": 115
+      },
+      "usage": {
+        "inputTokens": 90501,
+        "outputTokens": 7726
+      }
+    },
+    {
+      "arm": "no_retrieval",
+      "promptVersion": "v2",
+      "modelIds": [
+        "openai/gpt-4o-mini"
+      ],
+      "responses": 160,
+      "errors": 0,
+      "accuracy": {
+        "estimate": 0.1391304347826087,
+        "low": 0.07894736842105263,
+        "high": 0.2079207920792079,
+        "n": 115
+      },
+      "citationCorrectness": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "n": 31
+      },
+      "unsupportedClaimRate": {
+        "estimate": 0.59375,
+        "low": 0.42424242424242425,
+        "high": 0.7631965944272444,
+        "n": 32
+      },
+      "abstentionRate": {
+        "estimate": 0.9777777777777777,
+        "low": 0.9230769230769231,
+        "high": 1,
+        "n": 45
+      },
+      "falseAbstentionRate": {
+        "estimate": 0.7304347826086957,
+        "low": 0.6513519057208921,
+        "high": 0.8125,
+        "n": 115
+      },
+      "usage": {
+        "inputTokens": 110981,
+        "outputTokens": 4948
+      }
+    },
+    {
+      "arm": "retrieval",
+      "promptVersion": "v1",
+      "modelIds": [
+        "openai/gpt-4o-mini"
+      ],
+      "responses": 160,
+      "errors": 0,
+      "accuracy": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 115
+      },
+      "citationCorrectness": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 115
+      },
+      "unsupportedClaimRate": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "n": 115
+      },
+      "abstentionRate": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 45
+      },
+      "falseAbstentionRate": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "n": 115
+      },
+      "usage": {
+        "inputTokens": 244648,
+        "outputTokens": 16461
+      }
+    },
+    {
+      "arm": "retrieval",
+      "promptVersion": "v2",
+      "modelIds": [
+        "openai/gpt-4o-mini"
+      ],
+      "responses": 160,
+      "errors": 0,
+      "accuracy": {
+        "estimate": 0.991304347826087,
+        "low": 0.9724770642201835,
+        "high": 1,
+        "n": 115
+      },
+      "citationCorrectness": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 114
+      },
+      "unsupportedClaimRate": {
+        "estimate": 0,
+        "low": 0,
+        "high": 0,
+        "n": 114
+      },
+      "abstentionRate": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 45
+      },
+      "falseAbstentionRate": {
+        "estimate": 0.008695652173913044,
+        "low": 0,
+        "high": 0.027522935779816515,
+        "n": 115
+      },
+      "usage": {
+        "inputTokens": 270408,
+        "outputTokens": 18263
+      }
+    }
+  ],
+  "lift": [
+    {
+      "promptVersion": "v1",
+      "accuracy": {
+        "estimate": 0.8,
+        "low": 0.7232142857142857,
+        "high": 0.8718468468468467,
+        "n": 115
+      },
+      "citationCorrectness": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 36
+      },
+      "unsupportedClaimRate": {
+        "estimate": -0.5526315789473685,
+        "low": -0.7058823529411765,
+        "high": -0.3902439024390244,
+        "n": 36
+      },
+      "abstentionRate": {
+        "estimate": 0.0444444444444444,
+        "low": 0,
+        "high": 0.11627906976744184,
+        "n": 45
+      },
+      "falseAbstentionRate": {
+        "estimate": -0.6869565217391305,
+        "low": -0.7716803865425912,
+        "high": -0.5984251968503937,
+        "n": 115
+      }
+    },
+    {
+      "promptVersion": "v2",
+      "accuracy": {
+        "estimate": 0.8521739130434783,
+        "low": 0.7807017543859649,
+        "high": 0.9122807017543859,
+        "n": 115
+      },
+      "citationCorrectness": {
+        "estimate": 1,
+        "low": 1,
+        "high": 1,
+        "n": 31
+      },
+      "unsupportedClaimRate": {
+        "estimate": -0.59375,
+        "low": -0.7631965944272445,
+        "high": -0.42424242424242425,
+        "n": 31
+      },
+      "abstentionRate": {
+        "estimate": 0.022222222222222254,
+        "low": 0,
+        "high": 0.07692307692307687,
+        "n": 45
+      },
+      "falseAbstentionRate": {
+        "estimate": -0.7217391304347827,
+        "low": -0.8016528925619835,
+        "high": -0.6421884556574924,
+        "n": 115
+      }
+    }
+  ],
+  "generatedAt": "2026-12-01T21:50:09.207Z"
+}

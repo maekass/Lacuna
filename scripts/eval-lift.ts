@@ -33,7 +33,16 @@ import {
   renderLiftReportMarkdown,
 } from "../src/lib/ai/evals/lift/report";
 import { runLiftCell } from "../src/lib/ai/evals/lift/runner";
+import {
+  assertDistinctOutputPaths,
+  assertPaceFitsTimeout,
+} from "../src/lib/ai/evals/lift/liveOptions";
 import { installCurlGatewayTransport } from "../src/lib/ai/evals/lift/curlTransport";
+import {
+  installCurlOpenRouterTransport,
+  OPENROUTER_UPSTREAM,
+  type OpenRouterTransportHandle,
+} from "../src/lib/ai/evals/lift/openrouterTransport";
 import {
   type LiftArm,
   liftArmSchema,
@@ -105,9 +114,48 @@ const PROXY_ENV = ["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"];
  * Node's fetch and enables its env proxy support. The model call path
  * (`runEvidenceAsk` -> `generateEvidenceDraftWithInference`) is the same.
  */
+let openRouterRoute: OpenRouterTransportHandle | null = null;
+
+/**
+ * `openrouter-curl` keeps the app's model id and call path but reaches the
+ * model through OpenRouter, pinned to the OpenAI upstream. It exists for when
+ * the AI Gateway account cannot serve requests. The gateway variable is set to
+ * a marker only so `resolveInferenceModel` takes the string-id path; no
+ * request goes to the gateway, because the default provider is replaced.
+ */
+function prepareOpenRouterRoute(): void {
+  if (arg("--transport") !== "openrouter-curl") return;
+  const apiKey = process.env.OPENROUTER_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error(
+      "--transport openrouter-curl needs OPENROUTER_API_KEY (a placeholder is fine behind a credential proxy).",
+    );
+  }
+  // A blank gateway value would leave the marker unset, and a direct OpenAI
+  // key would then take the call while the manifest still said OpenRouter.
+  if (!process.env.AI_GATEWAY_API_KEY?.trim()) {
+    process.env.AI_GATEWAY_API_KEY = "unused-openrouter-route";
+  }
+  const paceMs = Number(arg("--pace-ms") ?? "0");
+  assertPaceFitsTimeout({
+    paceMs,
+    concurrency: Number(arg("--concurrency") ?? "4"),
+  });
+  openRouterRoute = installCurlOpenRouterTransport({
+    apiKey,
+    minIntervalMs: paceMs,
+  });
+}
+
 function configureTransport(): void {
   const proxied = PROXY_ENV.some((name) => process.env[name]?.trim());
   const transport = arg("--transport") ?? (proxied ? "curl" : "fetch");
+  if (transport === "openrouter-curl") {
+    console.log(
+      `Transport: curl subprocess to OpenRouter, upstream pinned to ${OPENROUTER_UPSTREAM}, no fallback.`,
+    );
+    return;
+  }
   if (transport === "curl") {
     if (
       !process.env.AI_GATEWAY_API_KEY?.trim() &&
@@ -179,6 +227,7 @@ async function main(): Promise<void> {
 
   let records: LiftResponseRecord[];
   if (live) {
+    prepareOpenRouterRoute();
     console.log(`Inference credentials: ${credentialStatus()}`);
     if (!isServerInferenceConfigured()) {
       const message =
@@ -199,6 +248,13 @@ async function main(): Promise<void> {
       (value) => liftPromptVersionSchema.parse(value),
     ) as LiftPromptVersion[];
     const recordPath = arg("--record") ?? "eval-artifacts/lift-responses.jsonl";
+    // Checked before the recording is truncated or any request is sent.
+    assertDistinctOutputPaths({
+      "--record": recordPath,
+      "--manifest": arg("--manifest"),
+      "--write": arg("--write"),
+      "--markdown": arg("--markdown"),
+    });
     mkdirSync(dirname(recordPath), { recursive: true });
     writeFileSync(recordPath, "");
     const concurrency = Number(arg("--concurrency") ?? "4");
@@ -253,6 +309,58 @@ async function main(): Promise<void> {
       }
     }
     console.log(`Recorded ${records.length} responses to ${recordPath}`);
+    const route = openRouterRoute as OpenRouterTransportHandle | null;
+    if (route) {
+      const served = route.servedModels();
+      console.log(
+        `OpenRouter served models: ${
+          JSON.stringify(served)
+        }; reported cost USD ${
+          route.reportedCostUsd().toFixed(4)
+        }; replies normalized ${route.replyCounts().normalized} of ${route.replyCounts().replies}`,
+      );
+      const manifestPath = arg("--manifest");
+      if (manifestPath && !limit) {
+        writeOut(
+          manifestPath,
+          `${
+            JSON.stringify(
+              {
+                schema: "lacuna.lift-eval.run-manifest/v1",
+                recordedAt: new Date().toISOString(),
+                route: "openrouter",
+                upstream: OPENROUTER_UPSTREAM,
+                upstreamFallback: false,
+                routeNote:
+                  "Same model id and call path as production evidence ask. Routed through OpenRouter because the Vercel AI Gateway account returned a billing block.",
+                arms,
+                prompts,
+                items: items.length,
+                responses: records.length,
+                errors: records.filter((record) => record.error).length,
+                requestedModelIds: [
+                  ...new Set(records.map((record) => record.modelId)),
+                ].sort(),
+                servedModels: served,
+                reportedCostUsd: Number(route.reportedCostUsd().toFixed(6)),
+                schemaAdaptation:
+                  "The app's reply schema was sent in OpenAI strict form: optional fields became required-and-nullable. As shipped, strict mode rejects the schema with HTTP 400.",
+                replyNormalization:
+                  "Null or empty optional fields removed from claim.record and abstentionReason before the app validated the reply. Answer text, disposition, claim text and cited ids untouched.",
+                httpReplies: route.replyCounts().replies,
+                repliesNormalized: route.replyCounts().normalized,
+                proxyReissues: route.proxyReissues(),
+                paceMs: Number(arg("--pace-ms") ?? "0"),
+                temperature: 0,
+                concurrency,
+              },
+              null,
+              2,
+            )
+          }\n`,
+        );
+      }
+    }
     if (limit) {
       for (const record of records) {
         console.log(
