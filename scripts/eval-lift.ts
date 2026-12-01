@@ -33,6 +33,10 @@ import {
   renderLiftReportMarkdown,
 } from "../src/lib/ai/evals/lift/report";
 import { runLiftCell } from "../src/lib/ai/evals/lift/runner";
+import {
+  assertDistinctOutputPaths,
+  assertPaceFitsTimeout,
+} from "../src/lib/ai/evals/lift/liveOptions";
 import { installCurlGatewayTransport } from "../src/lib/ai/evals/lift/curlTransport";
 import {
   installCurlOpenRouterTransport,
@@ -127,11 +131,19 @@ function prepareOpenRouterRoute(): void {
       "--transport openrouter-curl needs OPENROUTER_API_KEY (a placeholder is fine behind a credential proxy).",
     );
   }
-  process.env.AI_GATEWAY_API_KEY ||= "unused-openrouter-route";
+  // A blank gateway value would leave the marker unset, and a direct OpenAI
+  // key would then take the call while the manifest still said OpenRouter.
+  if (!process.env.AI_GATEWAY_API_KEY?.trim()) {
+    process.env.AI_GATEWAY_API_KEY = "unused-openrouter-route";
+  }
   const paceMs = Number(arg("--pace-ms") ?? "0");
+  assertPaceFitsTimeout({
+    paceMs,
+    concurrency: Number(arg("--concurrency") ?? "4"),
+  });
   openRouterRoute = installCurlOpenRouterTransport({
     apiKey,
-    minIntervalMs: Number.isFinite(paceMs) ? paceMs : 0,
+    minIntervalMs: paceMs,
   });
 }
 
@@ -236,6 +248,13 @@ async function main(): Promise<void> {
       (value) => liftPromptVersionSchema.parse(value),
     ) as LiftPromptVersion[];
     const recordPath = arg("--record") ?? "eval-artifacts/lift-responses.jsonl";
+    // Checked before the recording is truncated or any request is sent.
+    assertDistinctOutputPaths({
+      "--record": recordPath,
+      "--manifest": arg("--manifest"),
+      "--write": arg("--write"),
+      "--markdown": arg("--markdown"),
+    });
     mkdirSync(dirname(recordPath), { recursive: true });
     writeFileSync(recordPath, "");
     const concurrency = Number(arg("--concurrency") ?? "4");
