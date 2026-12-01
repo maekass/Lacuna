@@ -4,10 +4,15 @@ This eval measures how much Lacuna's cited-answer path (the evidence ask)
 improves answers compared with asking the same model the same question without
 retrieval. Primary metrics are deterministic, so there is no LLM judge.
 
-Status: the harness, frozen set, scorers, and CI gate are built. No live run has
-happened yet, because no inference credential was available where the harness
-was built. Every model-quality number below is a placeholder until a live run
-produces measured numbers.
+Status: first live run measured on 2026-12-01 (`openai/gpt-4o-mini`, one pass,
+temperature 0, 0 provider errors, gate PASS). With retrieval the path answered
+115 of 115 answerable questions correctly with the right citation and abstained
+on 45 of 45 should-abstain questions. Without retrieval the same model answered
+23 of 115 correctly. The retrieval arm is at the ceiling of this set, so read
+the result as "the path does not break or invent values on single-fact lookups",
+not as accuracy on harder questions. The run used an adapted route (OpenRouter,
+strict-form schema). Records, report and caveats:
+[data/lift-eval/runs/2026-12-01-openrouter-gpt-4o-mini](../data/lift-eval/runs/2026-12-01-openrouter-gpt-4o-mini/README.md).
 
 ## Eval set
 
@@ -125,7 +130,7 @@ npm run eval:lift -- --replay eval-artifacts/lift-responses.jsonl --gate
 
 Live mode prints only whether each credential name is set, never its value.
 
-Live mode has two HTTP transports for the same call path (`runEvidenceAsk` ->
+Live mode has three HTTP transports for the same call path (`runEvidenceAsk` ->
 `generateEvidenceDraftWithInference`):
 
 - `--transport curl`, the default when `HTTPS_PROXY` is set. It installs a
@@ -139,6 +144,16 @@ Live mode has two HTTP transports for the same call path (`runEvidenceAsk` ->
   a proxy is set it enables Node 24's env proxy support
   (`http.setGlobalProxyFromEnv()`).
 
+- `--transport openrouter-curl`. Same call path and model id, sent to OpenRouter
+  with the upstream pinned to OpenAI and no fallback. Use it when the gateway is
+  unavailable. It sends the reply schema in OpenAI strict form (optional fields
+  become required and nullable, because strict mode rejects the schema as
+  shipped) and removes null or empty optional fields from the reply before the
+  app validates it. Needs `OPENROUTER_API_KEY` (a placeholder is enough behind a
+  credential proxy). The code is in
+  `src/lib/ai/evals/lift/openrouterTransport.ts`, and production inference never
+  imports it.
+
 With a credential proxy that injects the gateway bearer token, a placeholder key
 in the environment is enough:
 
@@ -147,6 +162,12 @@ AI_GATEWAY_API_KEY=proxy-injected pplx credentials run <handle> -- \
   npm run eval:lift -- --live --record eval-artifacts/lift-responses.jsonl \
   --write eval-artifacts/lift-report.json --markdown eval-artifacts/lift-report.md --gate
 ```
+
+`--arms` and `--prompts` select cells, `--pace-ms N` sets a minimum gap between
+request starts, and `--manifest <path>` writes the route, served models,
+reported cost, adaptations and reissue count for the run. The first live run
+used one cell per invocation at `--concurrency 1 --pace-ms 2000`, then joined
+the cell files and built the report by replay.
 
 `--limit N` runs only the first N items as a smoke test. It prints each response
 and builds no report.
@@ -192,12 +213,16 @@ Recalibrate the floors once that baseline exists.
 
 ## Résumé-ready result
 
-Template. Fill it in only from a measured report, and keep the placeholders
-until then:
+From the measured report of 2026-12-01 (v1 prompt). Keep the limits in the
+sentence; the retrieval arm is at the ceiling of an easy set.
 
 > Built a deterministic lift eval for a cited-answer LLM feature (160 frozen
-> questions from verified M&A data, 28% should-abstain). Retrieval raised answer
-> accuracy from `{A_ACC}` to `{B_ACC}` (paired lift `{LIFT}`, 95% CI
-> `{LIFT_CI}`), with citation correctness of `{CIT}`, an unsupported-claim rate
-> of `{UNSUP}`, and abstention on should-abstain items of `{ABST}` (`{MODEL}`,
-> prompt `{PROMPT}`, temperature 0), all gated in CI.
+> single-fact questions from verified M&A data, 28% should-abstain). In one pass
+> with `openai/gpt-4o-mini` at temperature 0, retrieval raised answer accuracy
+> from 0.200 to 1.000 (paired lift 0.800, 95% CI [0.723, 0.872]), with the gold
+> passage cited on 115 of 115 answers, no unsupported values, and abstention on
+> 45 of 45 should-abstain items.
+
+Do not shorten this to "100% accurate". The set is single-fact lookups with
+recall@5 of 1.000, and 0 failures in 115 still allows a true failure rate of
+about 2.6%.

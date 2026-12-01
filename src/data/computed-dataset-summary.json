@@ -36,6 +36,38 @@
     "companiesTotal": 152,
     "valuationRate": 0.3815789473684211
   },
+  "census": {
+    "datasetVersion": "v11",
+    "lastUpdated": "2026-10-19",
+    "verificationDefinition": "Verified means a human-promoted Tier 1 row in the curated file. Staging and rejected candidates are not in that file and are not counted.",
+    "companyDefinition": "Company count is companies.length in the named population. Rows are distinct by id. The same display name on two ids counts twice. Acquirers are a separate list and are not added to the company count.",
+    "transactionDefinition": "Deal count is acquisitions.length in the named population. Repeat transactions stay separate. A workspace includes a deal only when its target company is in that workspace. Medicine & biotech and consumer health partition companies; do not add a workspace count to the curated total.",
+    "curated": {
+      "id": "curated",
+      "label": "Curated file",
+      "companyCount": 152,
+      "acquisitionCount": 61
+    },
+    "medBiotech": {
+      "id": "med_biotech",
+      "label": "Medicine & biotech",
+      "companyCount": 101,
+      "acquisitionCount": 53
+    },
+    "consumerHealth": {
+      "id": "consumer_health",
+      "label": "Consumer health",
+      "companyCount": 51,
+      "acquisitionCount": 8
+    },
+    "acquirerCount": 38,
+    "acquirerDefinition": "Acquirer count is acquirers.length on the curated file. Workspace filters do not remove acquirers, and acquirer ids are not merged with company ids.",
+    "unassignedAcquisitionCount": 0,
+    "companiesPartition": true,
+    "acquisitionsPartition": true,
+    "dataAvailability": "available",
+    "isSampleData": false
+  },
   "pipelines": {
     "secIngestLastRunAt": null,
     "secIngestStatus": null

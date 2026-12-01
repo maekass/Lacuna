@@ -22,6 +22,10 @@ import {
   type SourcedLastKnownValuation,
 } from "./sourcedLastKnownValuation";
 import {
+  buildDealReadingGuide,
+  type DealReadingGuide,
+} from "./dealReadingGuide";
+import {
   type KeyedRegulatoryCitation,
   keyedRegulatoryCitationsForTarget,
 } from "./keyedRegulatoryCitations";
@@ -47,6 +51,7 @@ export interface DealDetailView {
   regulatoryCitations: KeyedRegulatoryCitation[];
   briefMarkdown: string;
   provenanceLine: string;
+  readingGuide: DealReadingGuide;
 }
 
 /**
@@ -73,6 +78,7 @@ export function getDealDetailView(
   );
   const multiple = premiumMultiple(deal.acquisition);
   const empowerment = empowermentContextForDeal(deal, dataset);
+  const regulatoryCitations = keyedRegulatoryCitationsForTarget(deal.target.id);
   const targetLastKnownValuation = sourcedDistinctLastKnownValuation({
     lastKnownValuation: deal.target.lastKnownValuation,
     valuationSource: deal.target.valuationSource,
@@ -95,7 +101,8 @@ export function getDealDetailView(
     premiumMultiple: multiple,
     premiumPercent: multiple === null ? null : premiumPercent(multiple),
     targetLastKnownValuation,
-    regulatoryCitations: keyedRegulatoryCitationsForTarget(deal.target.id),
+    regulatoryCitations,
+    readingGuide: buildDealReadingGuide(deal, regulatoryCitations.length),
     briefMarkdown: formatDealBrief(deal, peers, {
       adjacencyNotPeers,
       closeDays,

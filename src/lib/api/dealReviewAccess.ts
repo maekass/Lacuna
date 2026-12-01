@@ -20,8 +20,8 @@ export function guardDealReviewRequest(
     return NextResponse.json(
       {
         ok: false,
-        error: "DATABASE_URL is not configured",
-        docs: "/docs/SEC_INGESTION.md",
+        error:
+          "The review queue is not available in this deployment. Curated deals are unchanged.",
       },
       { status: 503 },
     );
@@ -34,8 +34,7 @@ export function guardDealReviewRequest(
     return NextResponse.json(
       {
         ok: false,
-        error:
-          "Configure GitHub OAuth or LACUNA_REVIEW_API_KEY for review APIs",
+        error: "Review actions are not available in this deployment.",
       },
       { status: 503 },
     );

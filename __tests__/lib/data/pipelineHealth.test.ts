@@ -23,7 +23,8 @@ describe("buildPipelineHealthView", () => {
   it("renders static-mode SEC ingest as not configured", () => {
     const view = buildPipelineHealthView(new Date("2026-09-05T00:00:00Z"));
     expect(view.secIngestConfigured).toBe(false);
-    expect(view.secIngestLabel).toMatch(/not configured/i);
+    expect(view.secIngestLabel).toMatch(/not running/i);
+    expect(view.secIngestLabel).not.toMatch(/Postgres|DATABASE_URL/);
     expect(view.secIngestLabel).not.toMatch(/\d+ms/);
     expect(view.secIngestLabel).not.toMatch(/%/);
   });
