@@ -237,5 +237,41 @@ describe("installCurlOpenRouterTransport", () => {
     expect(handle.servedModels()).toEqual({ "openai/gpt-4o-mini": 1 });
     expect(handle.reportedCostUsd()).toBeCloseTo(0.0002);
     expect(handle.replyCounts()).toEqual({ replies: 1, normalized: 0 });
+    expect(handle.proxyReissues()).toBe(0);
+  });
+
+  it("reissues a proxy tunnel 429 and gives up after the budget", async () => {
+    let calls = 0;
+    const waits: number[] = [];
+    const fetchImpl: typeof fetch = () => {
+      calls += 1;
+      return Promise.reject(
+        new TypeError(
+          "curl transport failed (exit 7): curl: (7) CONNECT tunnel failed, response 429",
+        ),
+      );
+    };
+    handle = installCurlOpenRouterTransport({
+      apiKey: "placeholder",
+      baseURL: "http://127.0.0.1:9/api/v1",
+      fetchImpl,
+      maxProxyReissues: 2,
+      proxyReissueDelayMs: 7,
+      sleep: (ms) => {
+        waits.push(ms);
+        return Promise.resolve();
+      },
+    });
+
+    await expect(
+      generateText({
+        model: "openai/gpt-4o-mini",
+        prompt: "Say ok",
+        maxRetries: 0,
+      }),
+    ).rejects.toThrow();
+    expect(calls).toBe(3);
+    expect(waits).toEqual([7, 7]);
+    expect(handle.proxyReissues()).toBe(2);
   });
 });

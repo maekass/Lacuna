@@ -39,7 +39,19 @@ export interface OpenRouterTransportOptions extends CurlFetchOptions {
   apiKey: string;
   /** Inner fetch override (tests). Defaults to the curl-backed fetch. */
   fetchImpl?: typeof fetch;
+  /**
+   * Minimum gap between request starts, in milliseconds. A credential proxy
+   * can rate-limit the tunnel (HTTP 429 on CONNECT) well below the provider's
+   * own limit, so a paced run stays under it.
+   */
+  minIntervalMs?: number;
+  /** Reissues for a proxy tunnel 429, which never reached the provider. */
+  maxProxyReissues?: number;
+  proxyReissueDelayMs?: number;
+  sleep?: (ms: number) => Promise<void>;
 }
+
+const PROXY_RATE_LIMIT = /CONNECT tunnel failed, response 429/;
 
 export interface OpenRouterTransportHandle {
   restore: () => void;
@@ -49,6 +61,8 @@ export interface OpenRouterTransportHandle {
   reportedCostUsd: () => number;
   /** HTTP 200 replies, and how many had empty optional placeholders removed. */
   replyCounts: () => { replies: number; normalized: number };
+  /** Requests reissued after a proxy tunnel 429. */
+  proxyReissues: () => number;
 }
 
 type GlobalWithProvider = typeof globalThis & {
@@ -184,11 +198,43 @@ export function installCurlOpenRouterTransport(
   let cost = 0;
   let replies = 0;
   let normalized = 0;
+  let reissues = 0;
+  const sleep = options.sleep ??
+    ((ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const minInterval = Math.max(0, options.minIntervalMs ?? 0);
+  const maxReissues = options.maxProxyReissues ?? 2;
+  const reissueDelay = options.proxyReissueDelayMs ?? 5_000;
+  let nextStart = 0;
+  const pace = async () => {
+    if (minInterval === 0) return;
+    const now = Date.now();
+    const start = Math.max(now, nextStart);
+    nextStart = start + minInterval;
+    if (start > now) await sleep(start - now);
+  };
+  const send = async (
+    url: string,
+    init: RequestInit,
+  ): Promise<Response> => {
+    for (let attempt = 0;; attempt++) {
+      await pace();
+      try {
+        return await inner(url, init);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "";
+        if (!PROXY_RATE_LIMIT.test(message) || attempt >= maxReissues) {
+          throw error;
+        }
+        reissues += 1;
+        await sleep(reissueDelay);
+      }
+    }
+  };
 
   const pinnedFetch: typeof fetch = async (input, init) => {
     const request = new Request(input, init);
     const body = request.method === "POST" ? await request.text() : undefined;
-    const response = await inner(request.url, {
+    const response = await send(request.url, {
       method: request.method,
       headers: request.headers,
       ...(body ? { body: pinUpstream(body) } : {}),
@@ -256,5 +302,6 @@ export function installCurlOpenRouterTransport(
     servedModels: () => Object.fromEntries([...served.entries()].sort()),
     reportedCostUsd: () => cost,
     replyCounts: () => ({ replies, normalized }),
+    proxyReissues: () => reissues,
   };
 }

@@ -128,7 +128,11 @@ function prepareOpenRouterRoute(): void {
     );
   }
   process.env.AI_GATEWAY_API_KEY ||= "unused-openrouter-route";
-  openRouterRoute = installCurlOpenRouterTransport({ apiKey });
+  const paceMs = Number(arg("--pace-ms") ?? "0");
+  openRouterRoute = installCurlOpenRouterTransport({
+    apiKey,
+    minIntervalMs: Number.isFinite(paceMs) ? paceMs : 0,
+  });
 }
 
 function configureTransport(): void {
@@ -326,6 +330,8 @@ async function main(): Promise<void> {
                   "Null or empty optional fields removed from claim.record and abstentionReason before the app validated the reply. Answer text, disposition, claim text and cited ids untouched.",
                 httpReplies: route.replyCounts().replies,
                 repliesNormalized: route.replyCounts().normalized,
+                proxyReissues: route.proxyReissues(),
+                paceMs: Number(arg("--pace-ms") ?? "0"),
                 temperature: 0,
                 concurrency,
               },
