@@ -39,10 +39,7 @@ describe("hub sector activity population", () => {
     );
 
     expect(markup).toContain(
-      `Fertility has ${count} verified deals announced from 2022 through 2026 in the ${population}`,
-    );
-    expect(markup).toContain(
-      `the largest sector count in that window for the ${population}`,
+      `In the ${population}, Fertility has ${count} verified deals announced from 2022 through 2026 — the largest sector count in that window.`,
     );
     expect(markup).not.toContain(`${otherPopulationCount} verified deals`);
     expect(markup).not.toContain("curated sample");
