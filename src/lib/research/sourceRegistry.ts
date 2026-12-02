@@ -13,6 +13,7 @@
 
 import { BIOTHERANOSTICS_SOURCES } from "./biotheranosticsSources";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
+import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
 
 export type SourceType =
   | "regulatory"
@@ -303,7 +304,7 @@ export const RESEARCH_SOURCES: readonly ResearchSource[] = [
     publisher: "Lacuna",
     title: "Curated Public-Source Women’s Health M&A Dataset",
     publishedAt: lacunaDatasetPublishedAt(),
-    sourceUrl: "https://lacuna-maekass.vercel.app",
+    sourceUrl: SITE_ORIGIN,
     sourceType: "lacuna_dataset",
     geographicScope:
       "United States, Europe, and select global fertility platforms",

@@ -32,7 +32,7 @@ import {
   PAYER_OPS_SOCIAL_CARD,
   RESEARCH_SOCIAL_CARD,
 } from "@/lib/seo/socialCards";
-import { absoluteUrl, SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl, SITE_ORIGIN, siteMetadataBase } from "@/lib/seo/siteUrl";
 import sitemap from "@/app/sitemap";
 import {
   buildBiotheranosticsJsonLd,
@@ -135,7 +135,7 @@ describe("public page metadata", () => {
       const meta = publicPageMetadata(page);
       expect(meta.title).toBe(page.title);
       expect(meta.description).toBe(page.description);
-      expect(meta.alternates).toEqual({ canonical: page.path });
+      expect(meta.alternates).toEqual({ canonical: absoluteUrl(page.path) });
       expect(meta.openGraph).toMatchObject({
         title: page.socialTitle,
         description: page.description,
@@ -150,6 +150,27 @@ describe("public page metadata", () => {
       });
       expect(positioningProblems(page.description)).toEqual([]);
     }
+  });
+
+  it("uses one production origin for the homepage, sitemap, and structured data", () => {
+    expect(absoluteUrl("/")).toBe(SITE_ORIGIN);
+    expect(absoluteUrl("/deals")).toBe(`${SITE_ORIGIN}/deals`);
+    expect(absoluteUrl("/sitemap.xml")).toBe(`${SITE_ORIGIN}/sitemap.xml`);
+    expect(siteMetadataBase().origin).toBe(SITE_ORIGIN);
+    const home = publicPageMetadata(
+      INDEXABLE_WORKSPACE_PAGES.find((page) => page.path === "/")!,
+    );
+    expect(home.alternates).toEqual({ canonical: SITE_ORIGIN });
+    expect(home.openGraph).toMatchObject({ url: SITE_ORIGIN });
+    expect(sitemap()[0]?.url).toBe(SITE_ORIGIN);
+    expect(JSON.stringify(buildSiteJsonLd())).toContain(
+      `"url":"${SITE_ORIGIN}"`,
+    );
+    const crumb = JSON.stringify(
+      buildDealJsonLd(sampleDeal(), "2026-01-01"),
+    );
+    expect(crumb).toContain(`"item":"${SITE_ORIGIN}"`);
+    expect(crumb).not.toContain(`${SITE_ORIGIN}/"`);
   });
 
   it("describes the site as a curated research workspace", () => {

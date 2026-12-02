@@ -1,4 +1,8 @@
-/** Production origin used for canonical URLs, sitemap, and robots.txt. */
+/**
+ * Production origin for the Lacuna application.
+ * Canonicals, sitemap entries, robots references, structured data, and
+ * absolute social URLs use this host. The brand site stays separate.
+ */
 export const SITE_ORIGIN = "https://lacuna-maekass.vercel.app";
 
 /** Public source repository. This is the project, not a corporate entity. */
@@ -8,10 +12,21 @@ export const GITHUB_REPOSITORY_URL = "https://github.com/maekass/Lacuna";
 export const SOURCE_LICENSE_URL = `${GITHUB_REPOSITORY_URL}/blob/main/LICENSE`;
 
 /**
- * Absolute URL for a site path.
+ * `metadataBase` for the root layout.
+ * Relative metadata paths, including file-based social images, resolve here.
+ */
+export function siteMetadataBase(): URL {
+  return new URL(SITE_ORIGIN);
+}
+
+/**
+ * Absolute URL for an application path on `SITE_ORIGIN`.
  * `path` is an app route such as `/deals` or `/`.
+ * The homepage is the origin with no trailing slash. Next emits that form
+ * when `trailingSlash` is off and the metadata path is `/`.
  */
 export function absoluteUrl(path: string): string {
   const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (normalized === "/") return SITE_ORIGIN;
   return new URL(normalized, SITE_ORIGIN).href;
 }

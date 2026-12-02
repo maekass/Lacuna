@@ -10,7 +10,7 @@ import {
 import Providers from "@/components/Providers";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import { SITE_DESCRIPTION } from "@/lib/seo/pageCopy";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl, siteMetadataBase } from "@/lib/seo/siteUrl";
 import { buildSiteJsonLd } from "@/lib/seo/structuredData";
 import "./globals.css";
 
@@ -71,7 +71,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Lacuna",
   description: SITE_DESCRIPTION,
-  metadataBase: new URL(SITE_ORIGIN),
+  metadataBase: siteMetadataBase(),
   icons: {
     icon: "/favicon-v2.ico",
     shortcut: "/favicon-v2.ico",
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Lacuna",
     description: SITE_DESCRIPTION,
-    url: SITE_ORIGIN,
+    url: absoluteUrl("/"),
     siteName: "Lacuna",
     type: "website",
     locale: "en_US",
