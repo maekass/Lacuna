@@ -1,5 +1,5 @@
 /**
- * Sector deal context for the Intelligence reimbursement panel.
+ * Sector deal context for the Deals workspace.
  *
  * Joins acquisitions → companies on `targetId` and compares `sectorKey`.
  * Name-substring matching is forbidden: "Sividon Diagnostics" is Breast
@@ -9,8 +9,12 @@
 
 import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
 
-export const SECTOR_DEAL_TABLE_LIMIT = 8;
-export const SECTOR_ACQUIRER_LIMIT = 8;
+/** Deals workspace anchor for one sector chip. Omits the query when unknown. */
+export function sectorDealsHref(sector: string | null | undefined): string {
+  const key = sector?.trim();
+  if (!key) return "/deals#sector-deals";
+  return `/deals?sector=${encodeURIComponent(key)}#sector-deals`;
+}
 
 export interface SectorDealCompany {
   readonly id: string;
@@ -29,9 +33,9 @@ export interface SectorDealAcquisition {
 export interface SectorDealIntel<T extends SectorDealAcquisition> {
   sector: string;
   companyCount: number;
-  /** All verified deals whose target company sector matches, not a table cap. */
+  /** All verified deals whose target company sector matches. */
   dealCount: number;
-  /** Newest-first slice for the table. Length may be < dealCount. */
+  /** Same deals as `dealCount`, newest announcement first. */
   deals: T[];
   disclosedCount: number;
   medianDealValueM: number | null;
@@ -76,7 +80,7 @@ export function medianDisclosedDealValueM(
 
 /**
  * Build descriptive sector intel from verified companies + acquisitions.
- * `dealCount` is the full join; `deals` is a display slice.
+ * `deals` is the full join, newest announcement first.
  */
 export function buildSectorDealIntel<T extends SectorDealAcquisition>(
   sector: string,
@@ -98,13 +102,10 @@ export function buildSectorDealIntel<T extends SectorDealAcquisition>(
     sector,
     companyCount: companyIds.size,
     dealCount: deals.length,
-    deals: deals.slice(0, SECTOR_DEAL_TABLE_LIMIT),
+    deals,
     disclosedCount: disclosed.length,
     medianDealValueM: medianDisclosedDealValueM(disclosed),
-    acquirers: [...new Set(deals.map((d) => d.acquirerName))].slice(
-      0,
-      SECTOR_ACQUIRER_LIMIT,
-    ),
+    acquirers: [...new Set(deals.map((d) => d.acquirerName))],
   };
 }
 
@@ -122,7 +123,7 @@ export const SECTOR_DEAL_INTEL_MODELS = {
     module: SECTOR_INTEL_MODULE,
     exportName: "buildSectorDealIntel",
     definition:
-      "Count of verified acquisitions whose targetId is in the selected sector — not the table display cap.",
+      "Count of verified acquisitions whose targetId is in the selected sector.",
   },
   disclosedCount: {
     module: SECTOR_INTEL_MODULE,
@@ -135,11 +136,5 @@ export const SECTOR_DEAL_INTEL_MODELS = {
     exportName: "medianDisclosedDealValueM",
     definition:
       "Median of disclosed dealValue (USD millions) in the selected sector; even-n uses the mean of the two central observations.",
-  },
-  tableShown: {
-    module: SECTOR_INTEL_MODULE,
-    exportName: "buildSectorDealIntel",
-    definition:
-      "Number of newest-first deals rendered in the table (capped at SECTOR_DEAL_TABLE_LIMIT).",
   },
 } as const satisfies Record<string, ModelProvenance>;

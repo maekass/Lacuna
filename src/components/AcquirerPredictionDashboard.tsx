@@ -24,6 +24,7 @@ import {
   mapVerifiedSectorToEngineSector,
 } from "@/lib/data/companyProfileMapper";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
+import { sectorDealsHref, sectorKey } from "@/lib/data/sectorDealIntel";
 import { deriveEmpiricalPriors } from "@/lib/quant/empiricalPriors";
 
 export default function AcquirerPredictionDashboard() {
@@ -295,7 +296,13 @@ export default function AcquirerPredictionDashboard() {
               acquisition prediction and not a valuation of the company above.
               {" "}
               <Link
-                href="/deals#sector-deals"
+                href={sectorDealsHref(
+                  sectorKey(
+                    verifiedCompanies.find((company) =>
+                      company.id === selectedCompany
+                    )?.sector ?? "",
+                  ),
+                )}
                 className="font-medium text-lacuna-plum underline"
               >
                 Open deals by sector

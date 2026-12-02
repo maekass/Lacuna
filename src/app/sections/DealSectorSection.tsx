@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { InvestmentGradeReimbursementIntel } from "@/app/lazyDashboard";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
@@ -14,7 +15,9 @@ export default function DealSectorSection() {
         title="Deals by sector"
         description="Verified acquisitions joined to the target company's sector. Counts and the newest rows come from the curated file. This is not a reimbursement estimate."
       />
-      <InvestmentGradeReimbursementIntel />
+      <Suspense fallback={null}>
+        <InvestmentGradeReimbursementIntel />
+      </Suspense>
     </MotionSection>
   );
 }
