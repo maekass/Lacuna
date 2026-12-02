@@ -18,6 +18,7 @@ import {
   ALL_FREE_API_SOURCES,
   downloadFreeApiBundles,
   type FreeApiSourceId,
+  SELECTABLE_FREE_API_SOURCES,
 } from "../src/lib/ingestion/freeApi";
 import {
   archiveFreeApiBundleToS3,
@@ -49,11 +50,11 @@ function parseArgs(argv: string[]): {
       const ids = argv[++i].split(",").map((s) =>
         s.trim()
       ) as FreeApiSourceId[];
-      const valid = new Set(ALL_FREE_API_SOURCES);
+      const valid = new Set(SELECTABLE_FREE_API_SOURCES);
       const bad = ids.filter((id) => !valid.has(id));
       if (bad.length > 0) {
         console.error(`Unknown source(s): ${bad.join(", ")}`);
-        console.error(`Valid: ${ALL_FREE_API_SOURCES.join(", ")}`);
+        console.error(`Valid: ${SELECTABLE_FREE_API_SOURCES.join(", ")}`);
         process.exit(1);
       }
       out.sources = ids;
@@ -84,7 +85,8 @@ Environment:
 
 Options:
   --limit N              First N unique companies+acquirers only
-  --sources a,b,c        Subset of: ${ALL_FREE_API_SOURCES.join(", ")}
+  --sources a,b,c        Subset of: ${SELECTABLE_FREE_API_SOURCES.join(", ")}
+                         Default omits cdc_art, open_payments, medicaid_sdud, orange_book, device_events
   --out DIR              Output directory (default: timestamped subfolder)
   --archive-s3           Also archive the bundle to AWS S3 (opt-in)
   --help

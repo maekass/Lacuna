@@ -1,4 +1,4 @@
-export { ALL_FREE_API_SOURCES } from "./clients";
+export { ALL_FREE_API_SOURCES, SELECTABLE_FREE_API_SOURCES } from "./clients";
 export { downloadFreeApiBundles } from "./downloadBundle";
 export {
   type FreeApiExportSummary,

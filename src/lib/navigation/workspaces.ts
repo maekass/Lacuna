@@ -72,6 +72,7 @@ export const WORKSPACES: Workspace[] = [
       { id: "patient-empowerment", label: "Empowerment" },
       { id: "clinical-trials", label: "Trials" },
       { id: "evidence-maturity", label: "Evidence" },
+      { id: "market-context", label: "After market" },
       { id: "variant-callsets", label: "Genetics" },
       { id: "health-equity", label: "Markers" },
       { id: "impact-assessment", label: "Impact" },

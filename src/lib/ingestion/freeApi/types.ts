@@ -1,5 +1,19 @@
 /** Aggregated free-API snapshot for one Lacuna entity (company or acquirer). */
 
+/**
+ * Public files that describe a product after it reaches the market.
+ * They are optional enrichment. They are not part of the default batch.
+ */
+export const MARKET_CONTEXT_SOURCE_IDS = [
+  "cdc_art",
+  "open_payments",
+  "medicaid_sdud",
+  "orange_book",
+  "device_events",
+] as const;
+
+export type MarketContextSourceId = typeof MARKET_CONTEXT_SOURCE_IDS[number];
+
 export type FreeApiSourceId =
   | "sec_submissions"
   | "sec_company_facts"
@@ -9,7 +23,8 @@ export type FreeApiSourceId =
   | "pubmed"
   | "patentsview"
   | "wikidata"
-  | "eu_clinical_trials";
+  | "eu_clinical_trials"
+  | MarketContextSourceId;
 
 export interface FreeApiSourceResult {
   source: FreeApiSourceId;

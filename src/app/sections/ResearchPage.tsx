@@ -20,6 +20,7 @@ import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
 import RnpvSandboxLink from "@/components/RnpvSandboxLink";
+import MarketContextLookup from "@/components/research/MarketContextLookup";
 
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
 import type { PatientEmpowermentSnapshot } from "@/lib/research/patientEmpowermentPipeline";
@@ -139,6 +140,14 @@ export default function ResearchPage({
           description="ClinicalTrials.gov and openFDA fields on verified targets when a lookup returns them. Missing records stay blank. They are not a clinical-validation score."
         />
         <EvidenceMaturityDashboard />
+      </MotionSection>
+
+      <MotionSection id="market-context" delay={0.08} className={SECTION}>
+        <SectionHeader
+          title="After the product reaches the market"
+          description="Clinic outcomes, manufacturer payments, Medicaid drug rows, listed patent dates, and device-event reports. A name lookup only. Missing matches stay blank. None of these fields enter a verified deal."
+        />
+        <MarketContextLookup />
       </MotionSection>
 
       <MotionSection id="variant-callsets" delay={0.1} className={SECTION}>
