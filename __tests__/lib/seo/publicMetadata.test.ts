@@ -35,6 +35,7 @@ import {
   METHODS_SOCIAL_CARD,
   PAYER_OPS_SOCIAL_CARD,
   RESEARCH_SOCIAL_CARD,
+  SHARED_SOCIAL_IMAGE,
 } from "@/lib/seo/socialCards";
 import { absoluteUrl, SITE_ORIGIN, siteMetadataBase } from "@/lib/seo/siteUrl";
 import sitemap from "@/app/sitemap";
@@ -152,6 +153,8 @@ describe("public page metadata", () => {
         title: page.socialTitle,
         description: page.description,
       });
+      expect(meta.openGraph).not.toHaveProperty("images");
+      expect(meta.twitter).not.toHaveProperty("images");
       expect(positioningProblems(page.description)).toEqual([]);
       expect(page.title).not.toMatch(/lacuna/i);
       expect(page.socialTitle).not.toMatch(/lacuna/i);
@@ -225,6 +228,8 @@ describe("public page metadata", () => {
     expect(layout).toContain(`default: DEFAULT_TITLE`);
     expect(layout).not.toMatch(/canonical/);
     expect(layout).toContain("buildSiteJsonLd");
+    expect(layout).toContain("images: [SHARED_SOCIAL_IMAGE]");
+    expect(SHARED_SOCIAL_IMAGE.url).toBe("/lacuna-og.png");
     expect(TITLE_TEMPLATE).toBe("%s | Lacuna");
     expect(DEFAULT_TITLE).toBe("Healthcare Investment Research & Evidence");
     const home = readFileSync(
@@ -264,6 +269,10 @@ describe("public page metadata", () => {
     expect(hidden.twitter).toMatchObject({
       card: "summary_large_image",
       title: "Evidence ask",
+      images: [SHARED_SOCIAL_IMAGE],
+    });
+    expect(hidden.openGraph).toMatchObject({
+      images: [SHARED_SOCIAL_IMAGE],
     });
     expect(NOINDEX_ROBOTS).toMatchObject({
       index: false,
@@ -398,6 +407,31 @@ describe("public structured data", () => {
     expect(text).toContain(BIOTHERANOSTICS_DOSSIER.reviewStatus);
     expect(text).toContain(BIOTHERANOSTICS_DOSSIER.checkedAt);
     expect(text).toContain(absoluteUrl(BIOTHERANOSTICS_DOSSIER_PATH));
+  });
+
+  it("keeps a generated preview beside every indexable page", () => {
+    const pages = [
+      "src/app/(product)/page.tsx",
+      "src/app/(product)/deals/page.tsx",
+      "src/app/(product)/deals/[id]/page.tsx",
+      "src/app/(product)/research/page.tsx",
+      "src/app/(product)/research/biotheranostics/page.tsx",
+      "src/app/(product)/methods/page.tsx",
+      "src/app/(product)/methods/evals/page.tsx",
+      "src/app/(product)/intelligence/page.tsx",
+      "src/app/(product)/consumer/page.tsx",
+      "src/app/(product)/payer-ops/page.tsx",
+    ];
+    for (const file of pages) {
+      const source = readFileSync(path.join(ROOT, file), "utf8");
+      expect(source).toMatch(/publicPageMetadata|dealPageMetadata/);
+      const image = readFileSync(
+        path.join(ROOT, path.dirname(file), "opengraph-image.tsx"),
+        "utf8",
+      );
+      expect(image).toMatch(/renderWorkspaceOgImage/);
+      expect(image).not.toMatch(/images:\s*\[/);
+    }
   });
 
   it("lists every indexable workspace in the sitemap and no social overclaim", () => {

@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "total": 909,
+  "total": 910,
   "covered": 21,
-  "exempt": 23,
+  "exempt": 24,
   "uncovered": 865,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
@@ -91,6 +91,14 @@
     "src/components/WorkspacePopulationNote.tsx": 1
   },
   "sites": [
+    {
+      "file": "src/app/(product)/deals/[id]/opengraph-image.tsx",
+      "functionName": "Image",
+      "expression": "formatDealDate(acq.announcedDate)",
+      "kind": "formatting-call",
+      "key": "src/app/(product)/deals/[id]/opengraph-image.tsx::Image::formatDealDate(acq.announcedDate)",
+      "class": "exempt"
+    },
     {
       "file": "src/app/(product)/layout.tsx",
       "functionName": "ProductLayout",

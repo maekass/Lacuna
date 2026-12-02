@@ -14,6 +14,7 @@ import {
   SITE_DESCRIPTION,
   TITLE_TEMPLATE,
 } from "@/lib/seo/pageCopy";
+import { SHARED_SOCIAL_IMAGE } from "@/lib/seo/socialCards";
 import { absoluteUrl, siteMetadataBase } from "@/lib/seo/siteUrl";
 import { buildSiteJsonLd } from "@/lib/seo/structuredData";
 import "./globals.css";
@@ -94,6 +95,7 @@ export const metadata: Metadata = {
     siteName: "Lacuna",
     type: "website",
     locale: "en_US",
+    images: [SHARED_SOCIAL_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
@@ -102,6 +104,7 @@ export const metadata: Metadata = {
       template: TITLE_TEMPLATE,
     },
     description: SITE_DESCRIPTION,
+    images: [SHARED_SOCIAL_IMAGE],
   },
   robots: {
     index: true,

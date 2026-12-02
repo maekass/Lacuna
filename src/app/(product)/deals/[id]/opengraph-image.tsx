@@ -1,17 +1,20 @@
-import { ImageResponse } from "next/og";
 import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
 import { getDealById } from "@/lib/deals";
 import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
+import { formatDealDate } from "@/lib/deals/formatDealDate";
+import {
+  OG_CONTENT_TYPE,
+  OG_SIZE,
+  renderWorkspaceOgImage,
+} from "@/lib/og/workspaceImage";
 
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
+export const alt =
+  "Curated public-source transaction recorded by Lacuna. Not a forecast or an investment recommendation.";
+export const size = OG_SIZE;
+export const contentType = OG_CONTENT_TYPE;
 
 interface OgProps {
   params: Promise<{ id: string }>;
-}
-
-function truncate(text: string, max: number): string {
-  return text.length > max ? `${text.slice(0, max - 1)}…` : text;
 }
 
 export default async function Image({ params }: OgProps) {
@@ -19,84 +22,19 @@ export default async function Image({ params }: OgProps) {
   const { full } = await getRequestDatasetSnapshot();
   const deal = getDealById(full, id);
   const acq = deal?.acquisition;
+  const title = deal ? dealDocumentTitle(deal) : "No verified deal";
+  const subtitle = acq
+    ? `${acq.dealType} · Announced ${formatDealDate(acq.announcedDate)}`
+    : "No verified acquisition is recorded at this address.";
+  const sector = deal?.target.sector.trim() ?? "";
+  const tags = sector.length > 0
+    ? [sector, "public sources"]
+    : ["not recorded"];
 
-  const headline = deal
-    ? truncate(dealDocumentTitle(deal), 72)
-    : "Verified deal";
-  const subline = acq
-    ? `${acq.dealType} · ${acq.announcedDate}`
-    : "Curated public-source deal";
-  const sector = deal?.target.sector ?? "Lacuna";
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "56px",
-          background: "linear-gradient(135deg, #faf7f8 0%, #ede8f5 100%)",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-          <div
-            style={{
-              width: 48,
-              height: 48,
-              borderRadius: 12,
-              background: "linear-gradient(135deg, #7c5cbf, #a78bda)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "white",
-              fontSize: 22,
-              fontWeight: 700,
-            }}
-          >
-            L
-          </div>
-          <span style={{ fontSize: 20, fontWeight: 600, color: "#5b3b8c" }}>
-            Lacuna · Deal brief
-          </span>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 15,
-              fontWeight: 600,
-              color: "#7c5cbf",
-              marginBottom: 12,
-              textTransform: "uppercase",
-              letterSpacing: "0.06em",
-            }}
-          >
-            {truncate(sector, 40)}
-          </div>
-          <div
-            style={{
-              fontSize: headline.length > 48 ? 40 : 56,
-              fontWeight: 800,
-              color: "#3b1f6e",
-              lineHeight: 1.05,
-              maxWidth: 1000,
-            }}
-          >
-            {headline}
-          </div>
-          <div style={{ fontSize: 22, color: "#5b6a8a", marginTop: 18 }}>
-            {subline}
-          </div>
-        </div>
-
-        <div style={{ fontSize: 16, color: "#7c5cbf" }}>
-          Verified public sources · Educational demo only
-        </div>
-      </div>
-    ),
-    { width: 1200, height: 630 },
-  );
+  return renderWorkspaceOgImage({
+    title,
+    subtitle,
+    tags,
+    eyebrow: deal ? "Verified record" : "Not recorded",
+  });
 }
