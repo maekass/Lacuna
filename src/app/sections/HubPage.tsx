@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { EvidenceField } from "@/components/brand/EvidenceField";
 import DataProvenanceBanner from "@/components/DataProvenanceBanner";
 import {
@@ -22,11 +23,14 @@ import { WORKSPACES } from "@/lib/navigation/workspaces";
 interface HubPageProps {
   changelog: DatasetChangelog;
   empowermentInsight: PatientEmpowermentInsightData;
+  /** Server-rendered dossier links. Charts stay in their own sections. */
+  dealDirectory?: ReactNode;
 }
 
 export default function HubPage({
   changelog,
   empowermentInsight,
+  dealDirectory,
 }: HubPageProps) {
   const { verifiedAcquisitions, census } = useVerifiedDataset();
   const { headlineStats } = useDashboardData();
@@ -100,6 +104,8 @@ export default function HubPage({
           </Link>
         </div>
       </MotionSection>
+
+      {dealDirectory}
 
       <MotionSection className="mb-10">
         <div className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-5 sm:p-6">

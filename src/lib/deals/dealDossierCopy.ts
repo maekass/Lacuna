@@ -9,13 +9,17 @@ const NOT_A_DISCLOSED_TOTAL =
   /not officially disclosed|not publicly disclosed|not fully disclosed|terms not disclosed|value not disclosed|\bestimated\b/i;
 
 /**
- * Document title for one verified dossier, without the Lacuna suffix.
- * The root title template appends " | Lacuna".
+ * Document title for one verified transaction, without the Lacuna suffix.
+ * The root title template appends " | Lacuna" on the dossier page.
  */
-export function dealDocumentTitle(deal: DealDetail): string {
-  const target = deal.acquisition.targetName.trim();
-  const acquirer = deal.acquisition.acquirerName.trim();
-  const type = deal.acquisition.dealType.trim();
+export function transactionDocumentTitle(
+  targetName: string,
+  acquirerName: string,
+  dealType: string,
+): string {
+  const target = targetName.trim();
+  const acquirer = acquirerName.trim();
+  const type = dealType.trim();
   switch (type) {
     case "Acquisition":
       return `${target} Acquisition by ${acquirer}`;
@@ -28,6 +32,16 @@ export function dealDocumentTitle(deal: DealDetail): string {
     default:
       return `${target} ${type} by ${acquirer}`;
   }
+}
+
+/** Document title for one verified dossier, without the Lacuna suffix. */
+export function dealDocumentTitle(deal: DealDetail): string {
+  const acq = deal.acquisition;
+  return transactionDocumentTitle(
+    acq.targetName,
+    acq.acquirerName,
+    acq.dealType,
+  );
 }
 
 /**

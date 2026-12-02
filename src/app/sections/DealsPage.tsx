@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { type ReactNode, Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   CompanySimilarity,
@@ -50,7 +50,9 @@ function DealsNetworkWithHighlight({
   );
 }
 
-export default function DealsPage() {
+export default function DealsPage(
+  { dealDirectory }: { dealDirectory?: ReactNode },
+) {
   const { networkNodes, networkLinks, dealsByYear } = useDashboardData();
   const {
     verifiedCompanies,
@@ -90,6 +92,8 @@ export default function DealsPage() {
       </header>
 
       <BiotheranosticsDossierLink />
+
+      {dealDirectory}
 
       <MotionSection className="mb-8">
         <DatasetScopeBanner

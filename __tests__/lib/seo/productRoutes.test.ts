@@ -71,6 +71,7 @@ describe("product sitemap and robots", () => {
       "utf8",
     );
     expect(page).not.toMatch(/Loading deals workspace/);
-    expect(page).toMatch(/<DealsPage \/>/);
+    expect(page).toMatch(/<DealsPage[\s>]/);
+    expect(page).toMatch(/VerifiedDealDirectory/);
   });
 });
