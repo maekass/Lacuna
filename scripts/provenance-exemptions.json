@@ -123,5 +123,10 @@
     "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::DisagreeForm::3",
     "category": "ui-control",
     "reason": "Reviewer note field row count. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/app/(product)/deals/[id]/opengraph-image.tsx::Image::formatDealDate(acq.announcedDate)",
+    "category": "date",
+    "reason": "Formats the recorded announcement date on the deal social card. The result is a calendar label, not a numeric metric."
   }
 ]
