@@ -16,9 +16,13 @@ export const NOINDEX_ROBOTS: Metadata["robots"] = {
 };
 
 export interface PublicPageMetadataInput {
-  /** Document title, including the Lacuna suffix when the page should show it. */
+  /**
+   * Document title without a brand suffix.
+   * The root layout template appends " | Lacuna" to this string, and Next
+   * applies that same template to Open Graph and Twitter titles.
+   */
   title: string;
-  /** Shorter title for Open Graph and Twitter. Defaults to `title`. */
+  /** Social title without a brand suffix. Defaults to `title`. */
   socialTitle?: string;
   description: string;
   /** App path used as the canonical URL, such as `/deals`. */
@@ -90,18 +94,51 @@ export function describeVerifiedDeal(deal: DealDetail): string {
   return `Curated public-source ${acq.dealType}: ${acq.targetName} → ${acq.acquirerName}, announced ${acq.announcedDate}.${value}${sectorBit} Not a forecast or an investment recommendation.`;
 }
 
+/**
+ * Metadata for a route that should not be indexed.
+ * Supplies a full social card so setting `robots` does not leave the
+ * homepage Open Graph title in place.
+ */
+export function noindexPageMetadata(input: {
+  title: string;
+  description: string;
+  /** App path for a self-referencing canonical, when the page has one. */
+  path?: string;
+}): Metadata {
+  const url = input.path ? absoluteUrl(input.path) : undefined;
+  return {
+    title: input.title,
+    description: input.description,
+    ...(url ? { alternates: { canonical: url } } : {}),
+    robots: NOINDEX_ROBOTS,
+    openGraph: {
+      title: input.title,
+      description: input.description,
+      ...(url ? { url } : {}),
+      siteName: "Lacuna",
+      type: "website",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: input.title,
+      description: input.description,
+    },
+  };
+}
+
 /** Metadata for a verified deal dossier. Unknown ids stay out of the index. */
 export function dealPageMetadata(deal: DealDetail | null): Metadata {
   if (!deal) {
-    return {
-      title: "Deal not found · Lacuna",
-      robots: NOINDEX_ROBOTS,
-    };
+    return noindexPageMetadata({
+      title: "Deal not found",
+      description: "No verified acquisition is recorded at this address.",
+    });
   }
   const headline =
     `${deal.acquisition.targetName} → ${deal.acquisition.acquirerName}`;
   return publicPageMetadata({
-    title: `${headline} · Lacuna`,
+    title: headline,
     socialTitle: headline,
     description: describeVerifiedDeal(deal),
     path: `/deals/${deal.acquisition.id}`,
