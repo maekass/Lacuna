@@ -29,8 +29,9 @@ describe("fetchMarketContext", () => {
     mockFetch.mockReset();
     vi.stubGlobal("fetch", mockFetch);
     mockFetch.mockImplementation((url: string) => {
-      const target = String(url);
-      if (target.includes("data.cdc.gov")) {
+      const target = new URL(String(url));
+      const host = target.hostname;
+      if (host === "data.cdc.gov") {
         return Promise.resolve(jsonResponse(200, [{
           facilityname: "Example Fertility",
           city: "Boston",
@@ -41,10 +42,10 @@ describe("fetchMarketContext", () => {
             "No cycles meeting this criterion were reported.",
         }]));
       }
-      if (target.includes("openpaymentsdata.cms.gov")) {
+      if (host === "openpaymentsdata.cms.gov") {
         return Promise.reject(new Error("TimeoutError"));
       }
-      if (target.includes("data.medicaid.gov")) {
+      if (host === "data.medicaid.gov") {
         return Promise.resolve(jsonResponse(200, {
           count: 2,
           results: [{
@@ -59,10 +60,12 @@ describe("fetchMarketContext", () => {
           }],
         }));
       }
-      if (target.includes("orangebook")) {
+      if (
+        host === "api.fda.gov" && target.pathname === "/drug/orangebook.json"
+      ) {
         return Promise.resolve(jsonResponse(404, null));
       }
-      if (target.includes("device/event")) {
+      if (host === "api.fda.gov" && target.pathname === "/device/event.json") {
         return Promise.resolve(jsonResponse(200, {
           results: [{ term: "Injury", count: 3 }],
         }));
