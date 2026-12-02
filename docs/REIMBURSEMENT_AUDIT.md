@@ -22,9 +22,9 @@ from decision-grade evidence.
 | `src/components/ReimbursementEvidencePanel.tsx`       | Intelligence investigation card                           |
 | `scripts/reimbursement/ingestion_contract.py`         | Python sidecar example (catalog-only, no rates)           |
 
-`InvestmentGradeReimbursementIntel` reads verified deals only and is mounted
-on Deals (`/deals#sector-deals`). Intelligence keeps the SA051 investigation
-card and does not list transactions.
+`InvestmentGradeReimbursementIntel` reads verified deals only and is mounted on
+Deals (`/deals#sector-deals`). Intelligence keeps the SA051 investigation card
+and does not list transactions.
 
 ## Illustrative / heuristic — not decision-grade
 
