@@ -14,7 +14,8 @@ const ART_PAGE =
   "https://data.cdc.gov/Assisted-Reproductive-Technology-ART-/2023-Final-Assisted-Reproductive-Technology-ART-Su/cchw-gdwa";
 const OPEN_PAYMENTS_QUERY =
   "https://openpaymentsdata.cms.gov/api/1/datastore/query/e6b17c6a-2534-4207-a4a1-6746a14911ff/0";
-const OPEN_PAYMENTS_PAGE = "https://openpaymentsdata.cms.gov/datasets/";
+const OPEN_PAYMENTS_PAGE =
+  "https://openpaymentsdata.cms.gov/dataset/e6b17c6a-2534-4207-a4a1-6746a14911ff";
 const MEDICAID_QUERY =
   "https://data.medicaid.gov/api/1/datastore/query/158a1baa-5506-400a-8ec3-97756f0b0536/0";
 const MEDICAID_PAGE =
@@ -184,7 +185,7 @@ async function fetchArt(query: string): Promise<MarketContextSource> {
   const url = new URL(ART_ROWS);
   url.searchParams.set(
     "$select",
-    "clinicid,facilityname,city,locationabbr,question,data_value,data_value_footnote",
+    "clinicid,facilityname,city,locationabbr,type,topic,`filter`,breakout_category,breakout,question,data_value,data_value_footnote",
   );
   url.searchParams.set("$where", `upper(facilityname) like '%${like}%'`);
   url.searchParams.set("$limit", "8");
@@ -210,6 +211,11 @@ async function fetchArt(query: string): Promise<MarketContextSource> {
       return row([
         cell("Clinic", recordedScalar(record.facilityname)),
         cell("Place", place || "not recorded"),
+        cell("Type", recordedScalar(record.type)),
+        cell("Topic", recordedScalar(record.topic)),
+        cell("Patient group", recordedScalar(record.filter)),
+        cell("Breakout", recordedScalar(record.breakout_category)),
+        cell("Breakout value", recordedScalar(record.breakout)),
         cell("Question", recordedScalar(record.question)),
         cell("Recorded value", recordedScalar(record.data_value)),
         cell("Footnote", recordedScalar(record.data_value_footnote)),
@@ -223,10 +229,7 @@ async function fetchArt(query: string): Promise<MarketContextSource> {
 }
 
 async function fetchOpenPayments(query: string): Promise<MarketContextSource> {
-  const lookupUrl = `https://openpaymentsdata.cms.gov/search?search=${
-    encodeURIComponent(query)
-  }`;
-  const result = sourceShell(catalog("open_payments"), lookupUrl);
+  const result = sourceShell(catalog("open_payments"), OPEN_PAYMENTS_PAGE);
   try {
     const { status, body } = await readJson(OPEN_PAYMENTS_QUERY, {
       method: "POST",
@@ -302,6 +305,7 @@ async function fetchMedicaid(query: string): Promise<MarketContextSource> {
       body: JSON.stringify({
         limit: 8,
         properties: [
+          "utilization_type",
           "state",
           "year",
           "quarter",
@@ -342,6 +346,7 @@ async function fetchMedicaid(query: string): Promise<MarketContextSource> {
       return row([
         cell("Product", recordedScalar(drug.product_name)),
         cell("NDC", recordedScalar(drug.ndc)),
+        cell("Payment system", medicaidPaymentSystem(drug.utilization_type)),
         cell("State", recordedScalar(drug.state)),
         cell("Year", recordedScalar(drug.year)),
         cell("Quarter", recordedScalar(drug.quarter)),
@@ -366,6 +371,30 @@ async function fetchMedicaid(query: string): Promise<MarketContextSource> {
       : "Medicaid utilization failed";
     return result;
   }
+}
+
+/** CMS record ids: FFSU is fee-for-service, MCOU is managed care. */
+function medicaidPaymentSystem(value: unknown): string {
+  const code = recordedScalar(value);
+  if (code === "FFSU") return "Fee-for-service (FFSU)";
+  if (code === "MCOU") return "Managed care (MCOU)";
+  return code;
+}
+
+function recordedStrength(product: Record<string, unknown>): string {
+  const direct = recordedScalar(product.strength);
+  if (direct !== "not recorded") return direct;
+  const parts = asArray(product.active_ingredients).flatMap((item) => {
+    const ingredient = asRecord(item);
+    if (!ingredient) return [];
+    const name = recordedScalar(ingredient.name);
+    const strength = recordedScalar(ingredient.strength);
+    if (name === "not recorded" && strength === "not recorded") return [];
+    if (name === "not recorded") return [strength];
+    if (strength === "not recorded") return [name];
+    return [`${name} ${strength}`];
+  });
+  return parts.length > 0 ? parts.join("; ") : "not recorded";
 }
 
 function joinedDates(items: unknown[], field: string): string {
@@ -426,6 +455,8 @@ async function readOrangeBook(
           cell("Brand", recordedScalar(item.brand_name)),
           cell("Applicant", recordedScalar(item.application_full_name)),
           cell("Application", recordedScalar(item.application_number)),
+          cell("Product number", recordedScalar(entry.product_number)),
+          cell("Strength", recordedStrength(item)),
           cell("Marketing status", recordedScalar(item.marketing_status)),
           cell(
             "Patent expirations recorded",
