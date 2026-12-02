@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "total": 910,
+  "total": 913,
   "covered": 21,
-  "exempt": 24,
+  "exempt": 27,
   "uncovered": 865,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
@@ -906,6 +906,14 @@
       "kind": "numeric-jsx",
       "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.05#2",
       "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/ResearchPage.tsx",
+      "functionName": "ResearchPage",
+      "expression": "0.08",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.08",
+      "class": "exempt"
     },
     {
       "file": "src/app/sections/ResearchPage.tsx",
@@ -5482,6 +5490,22 @@
       "kind": "numeric-jsx",
       "key": "src/components/research/GapIndexBar.tsx::GapIndexBar::gapIndexPct#2",
       "class": "uncovered"
+    },
+    {
+      "file": "src/components/research/MarketContextLookup.tsx",
+      "functionName": "MarketContextLookup",
+      "expression": "3",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::3",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/MarketContextLookup.tsx",
+      "functionName": "MarketContextLookup",
+      "expression": "80",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::80",
+      "class": "exempt"
     },
     {
       "file": "src/components/ReviewConsole.tsx",

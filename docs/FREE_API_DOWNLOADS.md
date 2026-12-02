@@ -82,6 +82,11 @@ AWS references:
 | PatentsView                 | `patentsview`         | `PATENTSVIEW_API_KEY` (optional) |
 | Wikidata                    | `wikidata`            | —                                |
 | EU Clinical Trials Register | `eu_clinical_trials`  | —                                |
+| CDC ART clinic file         | `cdc_art`             | Opt-in. Clinic name, not a deal  |
+| CMS Open Payments           | `open_payments`       | Opt-in. 2024 general payments    |
+| Medicaid drug utilization   | `medicaid_sdud`       | Opt-in. 2025 product-name rows   |
+| FDA Orange Book             | `orange_book`         | Opt-in. Listed dates only        |
+| openFDA device events       | `device_events`       | Opt-in. MAUDE report counts      |
 
 CMS bulk files are **not** automated — download from
 [data.cms.gov](https://data.cms.gov).
@@ -94,6 +99,9 @@ CMS bulk files are **not** automated — download from
 - `GET /api/ingest/free-apis/status` — latest on-disk export manifest.
 - `GET /api/enrichment/company?name=…` — on-demand CT.gov + openFDA + NIH
   RePORTER.
+- `GET /api/enrichment/market-context?name=…` — CDC ART, Open Payments, Medicaid
+  drug utilization, Orange Book, and MAUDE. Research page only. Not a verified
+  deal.
 
 See [PUBLIC_RECORDS_INGEST.md](./PUBLIC_RECORDS_INGEST.md) for Form D, EFTS,
 AACT, and CMS bulk scripts.

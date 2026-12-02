@@ -84,6 +84,8 @@ describe("no synthetic M&A demo data in src/", () => {
       /\/api\/evidence\/clinical-trials/,
       /\/api\/evidence\/fda/,
       /\/api\/enrichment\/company/,
+      /\/api\/enrichment\/market-context/,
+      /\bfetchMarketContext\b/,
       /\bClinicalTrialTracker\b/,
       /\bEvidenceMaturityDashboard\b/,
       /\bclinicaltrials-mcp-connector\b/,
