@@ -35,14 +35,15 @@ export function publicPageMetadata(
   input: PublicPageMetadataInput,
 ): Metadata {
   const socialTitle = input.socialTitle ?? input.title;
+  const url = absoluteUrl(input.path);
   return {
     title: input.title,
     description: input.description,
-    alternates: { canonical: input.path },
+    alternates: { canonical: url },
     openGraph: {
       title: socialTitle,
       description: input.description,
-      url: absoluteUrl(input.path),
+      url,
       siteName: "Lacuna",
       type: input.openGraphType ?? "website",
       locale: "en_US",

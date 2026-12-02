@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl, SITE_ORIGIN } from "@/lib/seo/siteUrl";
 
 const ROOT = path.resolve(__dirname, "../../..");
 
@@ -14,7 +14,8 @@ describe("product sitemap and robots", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    expect(urls).toContain(`${SITE_ORIGIN}/`);
+    expect(urls).toContain(absoluteUrl("/"));
+    expect(urls).not.toContain(`${SITE_ORIGIN}/`);
     expect(urls).toContain(`${SITE_ORIGIN}/deals`);
     expect(urls).toContain(`${SITE_ORIGIN}/research`);
     expect(urls).toContain(`${SITE_ORIGIN}/payer-ops`);

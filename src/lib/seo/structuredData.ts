@@ -11,7 +11,6 @@ import { describeVerifiedDeal, explicitCitationUrl } from "./publicMetadata";
 import {
   absoluteUrl,
   GITHUB_REPOSITORY_URL,
-  SITE_ORIGIN,
   SOURCE_LICENSE_URL,
 } from "./siteUrl";
 
@@ -27,7 +26,7 @@ function organization(): Record<string, unknown> {
   return {
     "@type": "Organization",
     name: "Lacuna",
-    url: SITE_ORIGIN,
+    url: absoluteUrl("/"),
     sameAs: GITHUB_REPOSITORY_URL,
   };
 }
@@ -36,7 +35,7 @@ function website(): Record<string, unknown> {
   return {
     "@type": "WebSite",
     name: "Lacuna",
-    url: SITE_ORIGIN,
+    url: absoluteUrl("/"),
     description: SITE_DESCRIPTION,
     publisher: organization(),
   };
@@ -51,7 +50,7 @@ export function buildSiteJsonLd(): Record<string, unknown> {
       {
         "@type": "WebApplication",
         name: "Lacuna",
-        url: SITE_ORIGIN,
+        url: absoluteUrl("/"),
         description: SITE_DESCRIPTION,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
