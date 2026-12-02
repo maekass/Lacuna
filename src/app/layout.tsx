@@ -9,7 +9,11 @@ import {
 } from "next/font/google";
 import Providers from "@/components/Providers";
 import JsonLdScript from "@/components/seo/JsonLdScript";
-import { SITE_DESCRIPTION } from "@/lib/seo/pageCopy";
+import {
+  DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+  TITLE_TEMPLATE,
+} from "@/lib/seo/pageCopy";
 import { absoluteUrl, siteMetadataBase } from "@/lib/seo/siteUrl";
 import { buildSiteJsonLd } from "@/lib/seo/structuredData";
 import "./globals.css";
@@ -69,7 +73,10 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Lacuna",
+  title: {
+    default: DEFAULT_TITLE,
+    template: TITLE_TEMPLATE,
+  },
   description: SITE_DESCRIPTION,
   metadataBase: siteMetadataBase(),
   icons: {
@@ -78,7 +85,10 @@ export const metadata: Metadata = {
     apple: "/l-icon.png",
   },
   openGraph: {
-    title: "Lacuna",
+    title: {
+      default: DEFAULT_TITLE,
+      template: TITLE_TEMPLATE,
+    },
     description: SITE_DESCRIPTION,
     url: absoluteUrl("/"),
     siteName: "Lacuna",
@@ -87,7 +97,10 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lacuna",
+    title: {
+      default: DEFAULT_TITLE,
+      template: TITLE_TEMPLATE,
+    },
     description: SITE_DESCRIPTION,
   },
   robots: {

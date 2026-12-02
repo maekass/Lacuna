@@ -11,14 +11,18 @@ import {
 } from "@/lib/research/biotheranosticsDossier";
 import {
   biotheranosticsPageInput,
+  DEALS_PAGE,
+  DEFAULT_TITLE,
   INDEXABLE_WORKSPACE_PAGES,
   SITE_DESCRIPTION,
+  TITLE_TEMPLATE,
 } from "@/lib/seo/pageCopy";
 import {
   dealPageMetadata,
   describeVerifiedDeal,
   explicitCitationUrl,
   NOINDEX_ROBOTS,
+  noindexPageMetadata,
   publicPageMetadata,
 } from "@/lib/seo/publicMetadata";
 import {
@@ -149,7 +153,35 @@ describe("public page metadata", () => {
         description: page.description,
       });
       expect(positioningProblems(page.description)).toEqual([]);
+      expect(page.title).not.toMatch(/lacuna/i);
+      expect(page.socialTitle).not.toMatch(/lacuna/i);
+      expect(meta.alternates).toEqual({ canonical: absoluteUrl(page.path) });
     }
+  });
+
+  it("gives the deals workspace the acquisition title and a self canonical", () => {
+    expect(DEALS_PAGE.title).toBe(
+      "Women's Health M&A & Acquisition Research",
+    );
+    expect(DEALS_PAGE.description).toBe(
+      "Explore verified women's health acquisitions, disclosed deal values, acquirers, and source-linked transaction dossiers. A curated research sample, not a complete market census.",
+    );
+    expect(DEALS_PAGE.path).toBe("/deals");
+    const meta = publicPageMetadata(DEALS_PAGE);
+    expect(meta.alternates).toEqual({ canonical: absoluteUrl("/deals") });
+    expect(meta.openGraph).toMatchObject({
+      title: DEALS_PAGE.title,
+      description: DEALS_PAGE.description,
+      url: absoluteUrl("/deals"),
+      siteName: "Lacuna",
+      locale: "en_US",
+      type: "website",
+    });
+    expect(meta.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: DEALS_PAGE.title,
+      description: DEALS_PAGE.description,
+    });
   });
 
   it("uses one production origin for the homepage, sitemap, and structured data", () => {
@@ -187,10 +219,19 @@ describe("public page metadata", () => {
     expect(positioningProblems(input.description)).toEqual([]);
   });
 
-  it("does not let the root layout canonicalize every route to /", () => {
+  it("puts the title template and homepage canonical in the right segments", () => {
     const layout = readFileSync(path.join(ROOT, "src/app/layout.tsx"), "utf8");
-    expect(layout).not.toMatch(/canonical:\s*"\/"/);
+    expect(layout).toContain(`template: TITLE_TEMPLATE`);
+    expect(layout).toContain(`default: DEFAULT_TITLE`);
+    expect(layout).not.toMatch(/canonical/);
     expect(layout).toContain("buildSiteJsonLd");
+    expect(TITLE_TEMPLATE).toBe("%s | Lacuna");
+    expect(DEFAULT_TITLE).toBe("Healthcare Investment Research & Evidence");
+    const home = readFileSync(
+      path.join(ROOT, "src/app/(product)/page.tsx"),
+      "utf8",
+    );
+    expect(home).toContain("publicPageMetadata(HOME_PAGE)");
   });
 
   it("noindexes prototype routes that previously inherited the public robots policy", () => {
@@ -205,8 +246,25 @@ describe("public page metadata", () => {
       ]
     ) {
       const source = readFileSync(path.join(ROOT, file), "utf8");
-      expect(source).toContain("NOINDEX_ROBOTS");
+      expect(source).toContain("noindexPageMetadata");
+      expect(source).not.toMatch(/· Lacuna|Lacuna ·/);
     }
+    const hidden = noindexPageMetadata({
+      title: "Evidence ask",
+      description: "Scoped questions.",
+      path: "/research/evidence",
+    });
+    expect(hidden.robots).toEqual(NOINDEX_ROBOTS);
+    expect(hidden.openGraph).toMatchObject({
+      title: "Evidence ask",
+      url: absoluteUrl("/research/evidence"),
+      siteName: "Lacuna",
+      locale: "en_US",
+    });
+    expect(hidden.twitter).toMatchObject({
+      card: "summary_large_image",
+      title: "Evidence ask",
+    });
     expect(NOINDEX_ROBOTS).toMatchObject({
       index: false,
       follow: false,
@@ -255,7 +313,10 @@ describe("verified deal snippets", () => {
   });
 
   it("keeps an unknown dossier out of the index", () => {
-    expect(dealPageMetadata(null).robots).toEqual(NOINDEX_ROBOTS);
+    const missing = dealPageMetadata(null);
+    expect(missing.robots).toEqual(NOINDEX_ROBOTS);
+    expect(missing.title).toBe("Deal not found");
+    expect(missing.openGraph).toMatchObject({ title: "Deal not found" });
   });
 
   it("uses only an http(s) URL already written in the source", () => {

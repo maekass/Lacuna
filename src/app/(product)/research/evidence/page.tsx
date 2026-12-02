@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import EvidenceAskPanel from "@/components/research/EvidenceAskPanel";
-import { NOINDEX_ROBOTS } from "@/lib/seo/publicMetadata";
-import { absoluteUrl } from "@/lib/seo/siteUrl";
+import { noindexPageMetadata } from "@/lib/seo/publicMetadata";
 
-export const metadata: Metadata = {
-  title: "Evidence ask · Lacuna",
+export const metadata = noindexPageMetadata({
+  title: "Evidence ask",
   description:
     "Ask a scoped question against dated public CMS excerpts and labeled Lacuna evidence. Answers abstain when support is missing.",
-  alternates: { canonical: absoluteUrl("/research/evidence") },
-  robots: NOINDEX_ROBOTS,
-};
+  path: "/research/evidence",
+});
 
 export default function EvidenceAskPage() {
   return <EvidenceAskPanel />;

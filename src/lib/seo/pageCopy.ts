@@ -11,67 +11,76 @@ import type { PublicPageMetadataInput } from "./publicMetadata";
  * or an investment recommendation.
  */
 
+/**
+ * Fallback title for routes that do not set one.
+ * The root template appends " | Lacuna"; this string does not.
+ */
+export const DEFAULT_TITLE = "Healthcare Investment Research & Evidence";
+
+/** Applied to child document titles and to Open Graph and Twitter titles. */
+export const TITLE_TEMPLATE = "%s | Lacuna";
+
 export const SITE_DESCRIPTION =
-  "Public-source research workspace for healthcare evidence, financing, and strategic outcomes. The women's-health acquisition file is curated, not a market census, forecast, or investment recommendation.";
+  "Connect public clinical, regulatory, financing, and transaction evidence for healthcare investment research, starting with women's health. The women's-health acquisition file is curated, not a market census, forecast, or investment recommendation.";
 
 export const HOME_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Women's health acquisition research",
-  socialTitle: "Women's health acquisition research",
+  title: DEFAULT_TITLE,
+  socialTitle: DEFAULT_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
 };
 
 export const DEALS_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Deals",
-  socialTitle: "Deals",
+  title: "Women's Health M&A & Acquisition Research",
+  socialTitle: "Women's Health M&A & Acquisition Research",
   description:
-    "Medicine and biotech acquisitions from the curated public dataset: therapeutics, diagnostics, medtech, and clinical women's health. Descriptive analytics only. Not a complete market census or a forecast.",
+    "Explore verified women's health acquisitions, disclosed deal values, acquirers, and source-linked transaction dossiers. A curated research sample, not a complete market census.",
   path: "/deals",
 };
 
 export const RESEARCH_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Research",
-  socialTitle: "Research",
+  title: "Clinical Trials, Genomics, and Health Equity",
+  socialTitle: "Clinical Trials, Genomics, and Health Equity",
   description:
     "Clinical trials, registry fields, genomics, health equity, and cited HLTH Foundation patient-empowerment baselines. Heuristics stay on this page and do not feed deal economics. Not a forecast or an investment recommendation.",
   path: "/research",
 };
 
 export const METHODS_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Methods",
-  socialTitle: "Methods",
+  title: "Record Quality and Announcement Timing",
+  socialTitle: "Record Quality and Announcement Timing",
   description:
     "Record-quality grades, observed sector composition, and announcement timing from the curated public-source acquisition dataset. Not a market census.",
   path: "/methods",
 };
 
 export const METHODS_EVALS_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Model output checks",
-  socialTitle: "Model output checks",
+  title: "Model Output Checks",
+  socialTitle: "Model Output Checks",
   description:
     "Offline similarity and judge bands for Lacuna answers, plus in-process traces for human spot-checks.",
   path: "/methods/evals",
 };
 
 export const INTELLIGENCE_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Intelligence",
-  socialTitle: "Intelligence",
+  title: "Reimbursement Context and Acquirer Overlap",
+  socialTitle: "Reimbursement Context and Acquirer Overlap",
   description:
     "Reimbursement context, historical acquirer-profile overlap, and dataset export. Overlap indexes are descriptive heuristics, not an acquisition forecast or an investment recommendation.",
   path: "/intelligence",
 };
 
 export const CONSUMER_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Consumer health",
-  socialTitle: "Consumer health",
+  title: "Consumer Health Acquisitions",
+  socialTitle: "Consumer Health Acquisitions",
   description:
     "Wearables, wellness apps, and consumer digital-health acquisitions. A separate curated track from medicine and biotech, not a complete market census.",
   path: "/consumer",
 };
 
 export const PAYER_OPS_PAGE: PublicPageMetadataInput = {
-  title: "Lacuna · Payer operations",
-  socialTitle: "Payer operations",
+  title: "Payer Operations Case Study",
+  socialTitle: "Payer Operations Case Study",
   description:
     "Portfolio case study for payer operations, using cited CAQH, KFF, and CMS benchmarks. Not a live health-plan deployment or an investment recommendation.",
   path: "/payer-ops",
@@ -91,7 +100,7 @@ export const INDEXABLE_WORKSPACE_PAGES = [
 /** Dossier copy, plus the recorded review status so the snippet does not read as finished. */
 export function biotheranosticsPageInput(): PublicPageMetadataInput {
   return {
-    title: `${BIOTHERANOSTICS_DOSSIER.title} · Lacuna`,
+    title: BIOTHERANOSTICS_DOSSIER.title,
     socialTitle: BIOTHERANOSTICS_DOSSIER.title,
     description:
       `${BIOTHERANOSTICS_DOSSIER.description} ${BIOTHERANOSTICS_DOSSIER.reviewStatus}.`,
