@@ -14,7 +14,7 @@ funding, and company enrichment. Nothing auto-merges into
 | SEC EFTS 8-K search   | `npm run sec:search-ma`                                | `staging/sec_ma_efts_hits.json`                                                                                  |
 | SEC Form D (Reg D)    | `npm run sec:ingest-form-d`                            | `lacuna_funding_events` (Postgres)                                                                               |
 | Company enrichment    | `GET /api/enrichment/company?name=Hologic`             | CT.gov + openFDA + NIH RePORTER — **not** `/deals/[id]` until keyed to `targetId` with a public NCT/CPT citation |
-| After-market context  | `GET /api/enrichment/market-context?name=Organon`      | CDC ART clinics, Open Payments, Medicaid SDUD, Orange Book, MAUDE — **not** a deal value or a rate                 |
+| After-market context  | `GET /api/enrichment/market-context?name=Organon`      | CDC ART clinics, Open Payments, Medicaid SDUD, Orange Book, MAUDE — **not** a deal value or a rate               |
 | Free API batch        | `npm run download:free-apis`                           | `data/exports/free-apis/<timestamp>/`                                                                            |
 
 ### Environment

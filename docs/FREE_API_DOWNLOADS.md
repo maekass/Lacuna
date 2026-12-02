@@ -99,9 +99,9 @@ CMS bulk files are **not** automated — download from
 - `GET /api/ingest/free-apis/status` — latest on-disk export manifest.
 - `GET /api/enrichment/company?name=…` — on-demand CT.gov + openFDA + NIH
   RePORTER.
-- `GET /api/enrichment/market-context?name=…` — CDC ART, Open Payments,
-  Medicaid drug utilization, Orange Book, and MAUDE. Research page only.
-  Not a verified deal.
+- `GET /api/enrichment/market-context?name=…` — CDC ART, Open Payments, Medicaid
+  drug utilization, Orange Book, and MAUDE. Research page only. Not a verified
+  deal.
 
 See [PUBLIC_RECORDS_INGEST.md](./PUBLIC_RECORDS_INGEST.md) for Form D, EFTS,
 AACT, and CMS bulk scripts.
