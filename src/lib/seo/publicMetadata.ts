@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
 import type { DealDetail } from "@/lib/deals/dealTypes";
 import { absoluteUrl } from "./siteUrl";
 
@@ -135,8 +136,7 @@ export function dealPageMetadata(deal: DealDetail | null): Metadata {
       description: "No verified acquisition is recorded at this address.",
     });
   }
-  const headline =
-    `${deal.acquisition.targetName} → ${deal.acquisition.acquirerName}`;
+  const headline = dealDocumentTitle(deal);
   return publicPageMetadata({
     title: headline,
     socialTitle: headline,

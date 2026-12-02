@@ -51,6 +51,8 @@ export interface DealDetailView {
   regulatoryCitations: KeyedRegulatoryCitation[];
   briefMarkdown: string;
   provenanceLine: string;
+  /** `provenance.lastUpdated` on the dataset this view was built from. */
+  datasetUpdated: string;
   readingGuide: DealReadingGuide;
 }
 
@@ -122,5 +124,6 @@ export function getDealDetailView(
       `${ladder.runs.length} citations on this deal`,
       dataset.provenance.disclaimer,
     ].join(" · "),
+    datasetUpdated: dataset.provenance.lastUpdated,
   };
 }

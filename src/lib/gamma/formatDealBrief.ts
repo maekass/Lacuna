@@ -2,6 +2,11 @@ import type { AdjacentNonPeer } from "@/lib/deals/listComparableDeals";
 import type { ComparableDealSummary } from "@/lib/deals/dealTypes";
 import type { DealDetail } from "@/lib/deals/dealTypes";
 import type { DealEmpowermentContext } from "@/lib/deals/empowermentContextForDeal";
+import {
+  dealDocumentTitle,
+  missingConsiderationText,
+  recordedConsiderationIsDisclosed,
+} from "@/lib/deals/dealDossierCopy";
 import { buildEvidenceLadder } from "@/lib/deals/evidenceLadder";
 import { premiumPercent } from "@/lib/deals/dealTiming";
 import type { SourcedLastKnownValuation } from "@/lib/deals/sourcedLastKnownValuation";
@@ -39,10 +44,11 @@ export function formatDealBrief(
   const ladder = buildEvidenceLadder(deal);
   const lines: string[] = [];
 
-  lines.push(`# Deal brief: ${acq.targetName} → ${acq.acquirerName}`);
+  lines.push(`# ${dealDocumentTitle(deal)}`);
   lines.push("");
   lines.push(`Announced: ${acq.announcedDate}`);
   if (acq.closedDate) lines.push(`Closed: ${acq.closedDate}`);
+  else lines.push("Close date: not recorded.");
   if (typeof extras.closeDays === "number") {
     lines.push(`Close speed: ${extras.closeDays} days`);
   }
@@ -66,7 +72,7 @@ export function formatDealBrief(
     );
     if (acq.dealValueNote) lines.push(`Note: ${acq.dealValueNote}`);
   } else {
-    lines.push("Deal value: Undisclosed");
+    lines.push(`Deal value: ${missingConsiderationText(acq.dealValueNote)}`);
   }
   if (acq.dealStructure) lines.push(`Structure: ${acq.dealStructure}`);
   if (typeof extras.premiumMultiple === "number") {
@@ -75,7 +81,11 @@ export function formatDealBrief(
     lines.push(
       `Premium: ${sign}${pct.toFixed(0)}% (${
         extras.premiumMultiple.toFixed(2)
-      }× disclosed / pre-deal)`,
+      }× ${
+        recordedConsiderationIsDisclosed(acq.dealValue, acq.dealValueNote)
+          ? "disclosed"
+          : "recorded"
+      } / pre-deal)`,
     );
   }
   if (extras.targetLastKnownValuation) {

@@ -1,6 +1,7 @@
 import { ImageResponse } from "next/og";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { getDealById } from "@/lib/deals";
+import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -18,8 +19,8 @@ export default async function Image({ params }: OgProps) {
   const deal = getDealById(getStaticVerifiedDataset(), id);
   const acq = deal?.acquisition;
 
-  const headline = acq
-    ? truncate(`${acq.targetName} → ${acq.acquirerName}`, 52)
+  const headline = deal
+    ? truncate(dealDocumentTitle(deal), 72)
     : "Verified deal";
   const subline = acq
     ? `${acq.dealType} · ${acq.announcedDate}`
@@ -76,7 +77,7 @@ export default async function Image({ params }: OgProps) {
           </div>
           <div
             style={{
-              fontSize: 56,
+              fontSize: headline.length > 48 ? 40 : 56,
               fontWeight: 800,
               color: "#3b1f6e",
               lineHeight: 1.05,

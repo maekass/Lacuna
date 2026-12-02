@@ -370,7 +370,7 @@ describe("public structured data", () => {
       source: "Issuer presentation, 2020",
     });
     const text = JSON.stringify(buildDealJsonLd(deal, "2026-01-01"));
-    expect(text).toContain("Target Co → Acquirer Co");
+    expect(text).toContain("Target Co Acquisition by Acquirer Co");
     expect(text).toContain("2020-01-15");
     expect(text).toContain("2026-01-01");
     expect(text).toContain(absoluteUrl("/deals/deal-test"));

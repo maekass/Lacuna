@@ -1,5 +1,6 @@
 "use client";
 
+import { considerationCaption } from "@/lib/deals/dealDossierCopy";
 import type {
   EvidenceLadderResult,
   EvidenceTier,
@@ -45,7 +46,7 @@ export default function EvidenceLadder(
               : "border-gray-300 bg-gray-50 text-gray-700"
           }`}
         >
-          {ladder.priceDisclosed ? "Value disclosed" : "Value undisclosed"}
+          {considerationCaption(ladder.priceDisclosed, ladder.priceNote)}
         </span>
       </div>
 
