@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl, SITE_ORIGIN } from "@/lib/seo/siteUrl";
 
 const ROOT = path.resolve(__dirname, "../../..");
 
@@ -14,7 +14,8 @@ describe("product sitemap and robots", () => {
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
-    expect(urls).toContain(`${SITE_ORIGIN}/`);
+    expect(urls).toContain(absoluteUrl("/"));
+    expect(urls).not.toContain(`${SITE_ORIGIN}/`);
     expect(urls).toContain(`${SITE_ORIGIN}/deals`);
     expect(urls).toContain(`${SITE_ORIGIN}/research`);
     expect(urls).toContain(`${SITE_ORIGIN}/payer-ops`);
@@ -43,7 +44,25 @@ describe("product sitemap and robots", () => {
       path.join(ROOT, "src/app/(product)/payer-ops/page.tsx"),
       "utf8",
     );
-    expect(page).toMatch(/canonical:\s*"\/payer-ops"/);
+    expect(page).toContain("publicPageMetadata(PAYER_OPS_PAGE)");
+    expect(page).not.toMatch(/canonical:\s*"\/"/);
+  });
+
+  it("keeps prototype routes out of the sitemap", () => {
+    const urls = sitemap().map((entry) => entry.url);
+    for (
+      const blocked of [
+        "/deals/staging",
+        "/therapeutics",
+        "/research/evidence",
+        "/research/rnpv",
+        "/research/oncology",
+        "/payer-ops/coding-review",
+        "/methods/evals",
+      ]
+    ) {
+      expect(urls.some((url) => url.includes(blocked))).toBe(false);
+    }
   });
 
   it("does not ship /deals as a full-page loading shell", () => {

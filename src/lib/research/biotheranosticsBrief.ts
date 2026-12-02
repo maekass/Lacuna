@@ -5,7 +5,7 @@ import {
   BIOTHERANOSTICS_SOURCES,
   biotheranosticsSource,
 } from "./biotheranosticsDossier";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl } from "@/lib/seo/siteUrl";
 
 /** Export the same claims, source records, and limits that the reader sees. */
 export function biotheranosticsBrief(): string {
@@ -15,7 +15,7 @@ export function biotheranosticsBrief(): string {
     "",
     `Sources checked: ${dossier.checkedAt}. ${dossier.reviewStatus}.`,
     "",
-    `[Read in Lacuna](${SITE_ORIGIN}${BIOTHERANOSTICS_DOSSIER_PATH})`,
+    `[Read in Lacuna](${absoluteUrl(BIOTHERANOSTICS_DOSSIER_PATH)})`,
     "",
     `## ${dossier.question}`,
     "",

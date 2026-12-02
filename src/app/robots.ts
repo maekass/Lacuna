@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl, SITE_ORIGIN } from "@/lib/seo/siteUrl";
 
 export const revalidate = 86_400;
 
@@ -18,7 +18,7 @@ export default function robots(): MetadataRoute.Robots {
         "/therapeutics",
       ],
     },
-    sitemap: new URL("/sitemap.xml", SITE_ORIGIN).href,
+    sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_ORIGIN,
   };
 }

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import RnpvSimulator from "@/components/RnpvSimulator";
+import { NOINDEX_ROBOTS } from "@/lib/seo/publicMetadata";
+import { absoluteUrl } from "@/lib/seo/siteUrl";
 
 export const metadata: Metadata = {
   title: "rNPV scenario sandbox · Lacuna",
   description:
     "Analyst sandbox for hypothetical rNPV and seeded Monte Carlo scenarios. Not a valuation, ranking, clinical prediction, or investment recommendation.",
-  alternates: { canonical: "/research/rnpv" },
-  robots: { index: false, follow: false },
+  alternates: { canonical: absoluteUrl("/research/rnpv") },
+  robots: NOINDEX_ROBOTS,
 };
 
 export default function RnpvResearchPage() {

@@ -1,16 +1,12 @@
-import type { Metadata } from "next";
 import EvalOnlinePanel from "@/components/evals/EvalOnlinePanel";
 import OfflineScorecard from "@/components/evals/OfflineScorecard";
 import { handcraftedCases } from "@/lib/ai/evals/responseCases";
 import { runResponseEval } from "@/lib/ai/evals/responseHarness";
 import { ACCEPTABLE_RESPONSE_RANGES } from "@/lib/ai/evals/responseTypes";
+import { METHODS_EVALS_PAGE } from "@/lib/seo/pageCopy";
+import { publicPageMetadata } from "@/lib/seo/publicMetadata";
 
-export const metadata: Metadata = {
-  title: "Lacuna · Model output checks",
-  description:
-    "Offline similarity and judge bands for Lacuna answers, plus in-process traces for human spot-checks.",
-  alternates: { canonical: "/methods/evals" },
-};
+export const metadata = publicPageMetadata(METHODS_EVALS_PAGE);
 
 /** Offline scorecard plus the online spot-check panel. */
 export default async function EvalsPage() {
