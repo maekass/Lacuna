@@ -8,6 +8,11 @@ import {
   PREMIUM_PERCENT_MODEL,
 } from "@/lib/deals/dealMetricModels";
 import type { DealDetailView } from "@/lib/deals";
+import {
+  considerationCaption,
+  considerationLabel,
+  missingConsiderationText,
+} from "@/lib/deals/dealDossierCopy";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 
 const metricClass = "align-baseline font-semibold text-lacuna-plum";
@@ -33,13 +38,19 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
   return (
     <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
-        Economics
+        Consideration
       </h2>
+      <p className="mt-1 text-xs font-medium text-lacuna-blue/70">
+        {considerationCaption(
+          typeof acq.dealValue === "number",
+          acq.dealValueNote,
+        )}
+      </p>
       <p className="mt-2 text-xl font-bold text-lacuna-plum sm:text-2xl">
         {typeof acq.dealValue === "number"
           ? (
             <Metric
-              label="Disclosed deal value"
+              label={considerationLabel(acq.dealValue, acq.dealValueNote)}
               className="text-xl font-bold text-lacuna-plum sm:text-2xl"
               provenance={{
                 kind: "proxy",
@@ -54,7 +65,7 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                 )}
             />
           )
-          : "Undisclosed"}
+          : missingConsiderationText(acq.dealValueNote)}
       </p>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm text-lacuna-blue">
         {acq.dealStructure ? <span>{acq.dealStructure}</span> : null}
@@ -132,7 +143,7 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
           </p>
         )
         : null}
-      {acq.dealValueNote
+      {typeof acq.dealValue === "number" && acq.dealValueNote
         ? (
           <p className="mt-2 text-xs text-lacuna-blue/70">
             {acq.dealValueNote}

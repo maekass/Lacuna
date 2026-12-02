@@ -1,7 +1,7 @@
 import DealCloseTimeline from "@/components/DealCloseTimeline";
 import DealReadingGuide from "@/components/DealReadingGuide";
 import DealComparableTables from "@/components/DealComparableTables";
-import DealDetailActions from "@/components/DealDetailActions";
+import DealDossierLead from "@/components/DealDossierLead";
 import DealEconomicsCard from "@/components/DealEconomicsCard";
 import DealEmpowermentContext from "@/components/DealEmpowermentContext";
 import DealKeyedRegulatoryCitations from "@/components/DealKeyedRegulatoryCitations";
@@ -13,7 +13,6 @@ import MotionSection from "@/components/ui/MotionSection";
 import type { DealDetailView } from "@/lib/deals";
 import Link from "next/link";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
-import { FEATURED_DEAL_ID } from "@/lib/deals/dealTypes";
 import { BIOTHERANOSTICS_DEAL_ID } from "@/lib/research/biotheranosticsDossier";
 
 const EVIDENCE_CLASS_LABELS: Record<string, string> = {
@@ -33,18 +32,6 @@ function sourceLabel(source: string): string {
   } catch {
     return source;
   }
-}
-
-function briefFileName(
-  target: string,
-  acquirer: string,
-  announced: string,
-): string {
-  const slug = `${target}-${acquirer}-${announced.slice(0, 4)}`
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-  return `${slug}.md`;
 }
 
 export default function DealDetailPage({ view }: { view: DealDetailView }) {
@@ -70,35 +57,7 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
         </span>
       </nav>
 
-      <header className="mb-8">
-        <h1 className="lacuna-gradient-text text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">
-          {acq.targetName}
-          <br className="sm:hidden" />
-          <span className="text-lacuna-blue/60 sm:mx-2">→</span>
-          <br className="sm:hidden" />
-          {acq.acquirerName}
-        </h1>
-        <p className="mt-2 text-sm leading-relaxed text-lacuna-blue sm:text-base">
-          {acq.dealType}
-          {acq.dealStructure ? ` · ${acq.dealStructure}` : ""}
-          {deal.acquirer.ticker ? ` · ${deal.acquirer.ticker}` : ""}
-          {` · announced ${view.announcedLabel}`}
-        </p>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
-          {acq.id === FEATURED_DEAL_ID
-            ? "Opened from the homepage as one sourced example. It is not a representative transaction."
-            : "One record in the curated file. It does not stand in for the rest of the file."}
-        </p>
-        <DealDetailActions
-          targetId={deal.target.id}
-          briefMarkdown={view.briefMarkdown}
-          downloadName={briefFileName(
-            acq.targetName,
-            acq.acquirerName,
-            acq.announcedDate,
-          )}
-        />
-      </header>
+      <DealDossierLead view={view} />
 
       {acq.id === BIOTHERANOSTICS_DEAL_ID
         ? <BiotheranosticsDossierLink />

@@ -1,6 +1,7 @@
 import type { DatasetScope } from "@/lib/data/medBiotechFilters";
 import { pluralize } from "@/lib/data/datasetCoverage";
 import type { PublicDatasetCensus } from "@/lib/data/publicDatasetCensus";
+import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
 import type { DealDetail } from "@/lib/deals/dealTypes";
 import {
   BIOTHERANOSTICS_DOSSIER,
@@ -138,7 +139,7 @@ export function buildDealJsonLd(
 ): Record<string, unknown> {
   const acq = deal.acquisition;
   const url = absoluteUrl(`/deals/${acq.id}`);
-  const headline = `${acq.targetName} → ${acq.acquirerName}`;
+  const headline = dealDocumentTitle(deal);
   const citation = explicitCitationUrl(acq.source);
   return {
     "@context": "https://schema.org",
