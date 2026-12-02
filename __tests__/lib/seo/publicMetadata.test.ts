@@ -37,7 +37,12 @@ import {
   RESEARCH_SOCIAL_CARD,
   SHARED_SOCIAL_IMAGE,
 } from "@/lib/seo/socialCards";
-import { absoluteUrl, SITE_ORIGIN, siteMetadataBase } from "@/lib/seo/siteUrl";
+import {
+  absoluteUrl,
+  SITE_ORIGIN,
+  siteMetadataBase,
+  SOURCE_LICENSE_URL,
+} from "@/lib/seo/siteUrl";
 import sitemap from "@/app/sitemap";
 import {
   buildBiotheranosticsJsonLd,
@@ -342,16 +347,42 @@ describe("verified deal snippets", () => {
 
 describe("public structured data", () => {
   it("escapes markup in JSON-LD", () => {
-    expect(serializeJsonLd({ name: "</script><script>" })).not.toContain("<");
+    const serialized = serializeJsonLd({
+      name: "</script><script>",
+      note: "line\u2028sep\u2029",
+    });
+    expect(serialized).not.toContain("<");
+    expect(serialized).not.toContain("\u2028");
+    expect(serialized).not.toContain("\u2029");
+    expect(serialized).toContain("\\u003c");
   });
 
   it("describes the app without a commercial-terminal category", () => {
-    const text = JSON.stringify(buildSiteJsonLd());
+    const graph = buildSiteJsonLd();
+    const text = JSON.stringify(graph);
+    const nodes = graph["@graph"] as Array<Record<string, unknown>>;
+    const app = nodes.find((node) => node["@type"] === "WebApplication");
+    expect(app).toMatchObject({
+      name: "Lacuna",
+      alternateName: DEFAULT_TITLE,
+      url: SITE_ORIGIN,
+      description: SITE_DESCRIPTION,
+      applicationCategory: "EducationalApplication",
+      isAccessibleForFree: true,
+      license: SOURCE_LICENSE_URL,
+      creator: { "@id": `${SITE_ORIGIN}/#organization` },
+    });
     expect(text).toContain(SITE_DESCRIPTION);
-    expect(text).toContain("EducationalApplication");
     expect(text).not.toContain("Precision Medicine");
     expect(text).not.toContain("BusinessApplication");
     expect(text).not.toContain("FemTech");
+    expect(text).not.toContain("Your Legal Name");
+    expect(text).not.toMatch(
+      /aggregateRating|reviewCount|"offers"|datePublished/i,
+    );
+    expect(nodes.filter((node) => node["@type"] === "WebApplication"))
+      .toHaveLength(1);
+    expect(nodes.filter((node) => node["@type"] === "WebSite")).toHaveLength(1);
   });
 
   it("counts a workspace from the census and does not add a price", () => {
@@ -367,8 +398,12 @@ describe("public structured data", () => {
     );
     expect(text).toContain(census.consumerHealth.label);
     expect(text).toContain("Not a complete market census or a forecast.");
+    expect(text).toContain(DEALS_PAGE.title);
+    expect(text).toContain(`"@id":"${SITE_ORIGIN}/#website"`);
+    expect(text).not.toContain(SITE_DESCRIPTION);
     expect(text).not.toMatch(/\$\d/);
     expect(text).not.toContain("license");
+    expect(text).not.toMatch(/aggregateRating|"offers"|datePublished/);
     expect(text).toContain(absoluteUrl("/deals"));
   });
 

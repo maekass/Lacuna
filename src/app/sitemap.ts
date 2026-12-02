@@ -10,8 +10,11 @@ import {
 export const revalidate = 86_400;
 
 /**
- * Public indexable routes: product workspaces plus every verified deal dossier.
- * Staging review, research prototypes, and API routes stay out (they are noindex).
+ * Indexable URLs only: workspace roots, every bundled verified dossier, and
+ * the Biotheranostics evidence page.
+ * Noindex prototypes, staging, API routes, and `/methods/evals` stay out.
+ * `/methods/evals` remains a public page linked from Methods. It is not a
+ * workspace root, so it is not listed here.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const dataset = getStaticVerifiedDataset();

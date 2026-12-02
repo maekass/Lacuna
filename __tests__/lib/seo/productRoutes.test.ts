@@ -27,6 +27,11 @@ describe("product sitemap and robots", () => {
     expect(urls).toHaveLength(8 + dataset.acquisitions.length);
     expect(urls.some((url) => url.includes("/staging"))).toBe(false);
     expect(urls.some((url) => url.includes("/therapeutics"))).toBe(false);
+    expect(
+      urls.every((url) =>
+        url.startsWith(`${SITE_ORIGIN}/`) || url === SITE_ORIGIN
+      ),
+    ).toBe(true);
   });
 
   it("points crawlers at the sitemap and keeps staging out of the crawl", () => {
@@ -46,6 +51,16 @@ describe("product sitemap and robots", () => {
     );
     expect(page).toContain("publicPageMetadata(PAYER_OPS_PAGE)");
     expect(page).not.toMatch(/canonical:\s*"\/"/);
+  });
+
+  it("noindexes unknown addresses", () => {
+    for (
+      const file of ["src/app/not-found.tsx", "src/app/(product)/not-found.tsx"]
+    ) {
+      const source = readFileSync(path.join(ROOT, file), "utf8");
+      expect(source).toContain("noindexPageMetadata");
+      expect(source).toContain("NotFoundPage");
+    }
   });
 
   it("keeps prototype routes out of the sitemap", () => {
