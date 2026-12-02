@@ -128,5 +128,20 @@
     "key": "src/app/(product)/deals/[id]/opengraph-image.tsx::Image::formatDealDate(acq.announcedDate)",
     "category": "date",
     "reason": "Formats the recorded announcement date on the deal social card. The result is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.08",
+    "category": "ui-control",
+    "reason": "Framer Motion entrance delay for the after-market section. It is animation timing, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::3",
+    "category": "ui-control",
+    "reason": "Name-field minimum length. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::80",
+    "category": "ui-control",
+    "reason": "Name-field maximum length. It is a form control, not a displayed metric."
   }
 ]
