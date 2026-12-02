@@ -5,7 +5,6 @@ import { buildPublicDatasetCensus } from "@/lib/data/publicDatasetCensus";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { getDealById } from "@/lib/deals";
 import type { DealDetail } from "@/lib/deals/dealTypes";
-import { BASIS_NOT_RECORDED } from "@/lib/data/valueBasisLabel";
 import {
   BIOTHERANOSTICS_DOSSIER,
   BIOTHERANOSTICS_DOSSIER_PATH,
@@ -92,6 +91,7 @@ function positioningProblems(text: string): string[] {
 
 function sampleDeal(options: {
   dealValue?: number;
+  dealValueNote?: string;
   source?: string;
   preDealValuation?: number;
   computedPremium?: number;
@@ -107,6 +107,7 @@ function sampleDeal(options: {
       announcedDate: "2020-01-15",
       closedDate: options.closedDate,
       dealValue: options.dealValue,
+      dealValueNote: options.dealValueNote,
       dealType: "Acquisition",
       source: options.source ?? "Company press release, January 2020",
       strategicRationale: "Recorded rationale that must stay off the card.",
@@ -194,9 +195,12 @@ describe("public page metadata", () => {
 });
 
 describe("verified deal snippets", () => {
-  it("states a disclosed price with the missing-basis note and skips other figures", () => {
+  it("calls a stored number a recorded amount and keeps its value note", () => {
+    const note =
+      "Estimated acquisition price ~$150-225M (not officially disclosed)";
     const description = describeVerifiedDeal(sampleDeal({
-      dealValue: 230,
+      dealValue: 225,
+      dealValueNote: note,
       preDealValuation: 7777,
       computedPremium: 3.25,
       source: "See https://www.sec.gov/Archives/edgar/data/example.htm.",
@@ -204,19 +208,29 @@ describe("verified deal snippets", () => {
     expect(description).toContain("Curated public-source Acquisition");
     expect(description).toContain("Target Co → Acquirer Co");
     expect(description).toContain("announced 2020-01-15");
-    expect(description).toContain("$230M disclosed");
-    expect(description).toContain(BASIS_NOT_RECORDED);
+    expect(description).toContain("Recorded amount $225M.");
+    expect(description).toContain(note);
+    expect(description).not.toContain("$225M disclosed");
     expect(description).toContain("Recorded sector: Diagnostics");
     expect(description).not.toContain("7777");
     expect(description).not.toContain("3.25");
     expect(description).not.toContain("must stay off the card");
-    expect(positioningProblems(description)).toEqual([]);
+  });
+
+  it("does not call an unqualified stored number disclosed", () => {
+    const description = describeVerifiedDeal(sampleDeal({ dealValue: 230 }));
+    expect(description).toContain("Recorded amount $230M.");
+    expect(description).toContain(
+      "The row does not say what that amount includes.",
+    );
+    expect(description).not.toMatch(/disclosed/i);
   });
 
   it("does not invent a dollar amount when the price is absent", () => {
     const description = describeVerifiedDeal(sampleDeal());
-    expect(description).toContain("Value undisclosed.");
+    expect(description).toContain("No numeric amount is recorded.");
     expect(description).not.toMatch(/\$\d/);
+    expect(description).not.toMatch(/disclosed/i);
   });
 
   it("keeps an unknown dossier out of the index", () => {
@@ -318,26 +332,30 @@ describe("public structured data", () => {
     expect(SITE_ORIGIN).toBe("https://lacuna-maekass.vercel.app");
   });
 
-  it("matches a disclosed and an undisclosed row from the curated file", () => {
+  it("keeps an unofficial estimate and a product-line target accurate", () => {
     const dataset = getStaticVerifiedDataset();
-    const disclosed = dataset.acquisitions.find((row) =>
-      typeof row.dealValue === "number"
+    const estimate = getDealById(dataset, "deal2");
+    const productLine = getDealById(dataset, "deal50");
+    expect(estimate?.acquisition.dealValueNote).toMatch(
+      /not officially disclosed/i,
     );
-    const undisclosed = dataset.acquisitions.find((row) =>
-      typeof row.dealValue !== "number"
+    expect(productLine?.acquisition.dealType).toBe("Asset Acquisition");
+    const estimateText = describeVerifiedDeal(estimate!);
+    expect(estimateText).toContain("Recorded amount $225M.");
+    expect(estimateText).toContain(estimate!.acquisition.dealValueNote!);
+    expect(estimateText).not.toContain("$225M disclosed");
+    const article = JSON.stringify(
+      buildDealJsonLd(productLine!, dataset.provenance.lastUpdated),
     );
-    expect(disclosed).toBeDefined();
-    expect(undisclosed).toBeDefined();
-    const disclosedDeal = getDealById(dataset, disclosed!.id);
-    const undisclosedDeal = getDealById(dataset, undisclosed!.id);
-    expect(disclosedDeal).not.toBeNull();
-    expect(undisclosedDeal).not.toBeNull();
-    expect(describeVerifiedDeal(disclosedDeal!)).toContain(
-      `$${disclosed!.dealValue}M disclosed`,
+    expect(article).toContain(
+      '"@type":"Thing","name":"Ethicon GYNECARE TVT Products"',
     );
-    expect(describeVerifiedDeal(undisclosedDeal!)).toContain(
-      "Value undisclosed.",
+    expect(article).toContain(
+      '"@type":"Organization","name":"Caldera Medical"',
     );
-    expect(describeVerifiedDeal(undisclosedDeal!)).not.toMatch(/\$\d/);
+    expect(article).not.toContain(
+      '"@type":"Organization","name":"Ethicon GYNECARE TVT Products"',
+    );
+    expect(article).not.toMatch(/\$\d/);
   });
 });

@@ -129,8 +129,9 @@ export function buildWorkspaceCollectionJsonLd(
 
 /**
  * Article for one verified dossier, plus a breadcrumb.
- * The disclosed price stays in the prose description with its basis note.
- * No monetary node is emitted, because a missing basis must not look like a valuation.
+ * The description repeats the recorded amount and its value note.
+ * No monetary node is emitted. The target is a Thing because the catalog
+ * does not record whether that row is a company or an asset bundle.
  */
 export function buildDealJsonLd(
   deal: DealDetail,
@@ -154,7 +155,7 @@ export function buildDealJsonLd(
         publisher: organization(),
         isPartOf: website(),
         about: [
-          { "@type": "Organization", name: acq.targetName },
+          { "@type": "Thing", name: acq.targetName },
           { "@type": "Organization", name: acq.acquirerName },
         ],
         ...(citation ? { citation } : {}),

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { DealDetail } from "@/lib/deals/dealTypes";
-import { BASIS_NOT_RECORDED } from "@/lib/data/valueBasisLabel";
 import { absoluteUrl } from "./siteUrl";
 
 /**
@@ -57,15 +56,34 @@ export function publicPageMetadata(
 }
 
 /**
+ * Sentence for the stored consideration.
+ * A number is a recorded amount. The value note, when present, is the
+ * qualification — including estimates and contingent terms. Absence of a
+ * number is not described as an official "undisclosed" statement.
+ */
+function recordedAmountPhrase(
+  dealValue: number | undefined,
+  dealValueNote: string | undefined,
+): string {
+  const note = dealValueNote?.trim();
+  const qualification = note
+    ? (/[.!?]$/.test(note) ? note : `${note}.`)
+    : "The row does not say what that amount includes.";
+  if (typeof dealValue === "number") {
+    return ` Recorded amount $${dealValue}M. ${qualification}`;
+  }
+  if (note) return ` ${qualification}`;
+  return " No numeric amount is recorded.";
+}
+
+/**
  * Search and social description for one verified acquisition.
- * Uses the recorded parties, type, date, sector, and disclosed price only.
+ * Uses the recorded parties, type, date, sector, amount, and value note.
  * Omits strategic rationale, premiums, and prior valuations.
  */
 export function describeVerifiedDeal(deal: DealDetail): string {
   const acq = deal.acquisition;
-  const value = typeof acq.dealValue === "number"
-    ? ` $${acq.dealValue}M disclosed. ${BASIS_NOT_RECORDED}.`
-    : " Value undisclosed.";
+  const value = recordedAmountPhrase(acq.dealValue, acq.dealValueNote);
   const sector = deal.target.sector.trim();
   const sectorBit = sector.length > 0 ? ` Recorded sector: ${sector}.` : "";
   return `Curated public-source ${acq.dealType}: ${acq.targetName} → ${acq.acquirerName}, announced ${acq.announcedDate}.${value}${sectorBit} Not a forecast or an investment recommendation.`;
