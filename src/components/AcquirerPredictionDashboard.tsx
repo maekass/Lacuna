@@ -6,6 +6,7 @@
  */
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
 import Metric from "@/components/Metric";
@@ -289,32 +290,18 @@ export default function AcquirerPredictionDashboard() {
             <h4 className="font-semibold text-lacuna-plum mb-3">
               Same-sector verified deals
             </h4>
-            <p className="mb-3 text-xs text-lacuna-blue/80">
-              Historical deals in the same sector. They are not an acquisition
-              prediction and not a valuation of the company above.
+            <p className="text-sm text-lacuna-blue">
+              Those transactions are listed by sector in Deals. They are not an
+              acquisition prediction and not a valuation of the company above.
+              {" "}
+              <Link
+                href="/deals#sector-deals"
+                className="font-medium text-lacuna-plum underline"
+              >
+                Open deals by sector
+              </Link>
+              .
             </p>
-            <div className="space-y-2">
-              {selectedAnalysis.sectorComparables.slice(0, 3).map((deal, i) => (
-                <div
-                  key={i}
-                  className="flex items-center justify-between p-2 bg-lacuna-surface-muted rounded"
-                >
-                  <div>
-                    <span className="font-medium text-sm">
-                      {deal.targetName}
-                    </span>
-                    <span className="text-lacuna-text-muted text-xs ml-2">
-                      → {deal.acquirerName}
-                    </span>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-sm font-medium">
-                      {formatCurrency(deal.dealValue)}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </motion.div>
       )}

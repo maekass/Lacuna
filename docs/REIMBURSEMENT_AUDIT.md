@@ -22,8 +22,9 @@ from decision-grade evidence.
 | `src/components/ReimbursementEvidencePanel.tsx`       | Intelligence investigation card                           |
 | `scripts/reimbursement/ingestion_contract.py`         | Python sidecar example (catalog-only, no rates)           |
 
-The Intelligence workspace already uses `InvestmentGradeReimbursementIntel`,
-which reads verified deals only.
+`InvestmentGradeReimbursementIntel` reads verified deals only and is mounted
+on Deals (`/deals#sector-deals`). Intelligence keeps the SA051 investigation
+card and does not list transactions.
 
 ## Illustrative / heuristic — not decision-grade
 
@@ -42,8 +43,8 @@ not feed published evidence, deal economics, or dual-source badges.
 
 `ReimbursementIntelligenceDashboard` and `BusinessModelClassifier` are exported
 from `src/app/lazyDashboard.tsx` but are **not mounted** on `/intelligence`. The
-live reimbursement section is the SA051 investigation card plus verified-deal
-context. Neither path publishes heuristic premiums.
+live reimbursement section is the SA051 investigation card. Verified-deal
+context is the Deals sector list. Neither path publishes heuristic premiums.
 
 ## Guardrails encoded in code
 

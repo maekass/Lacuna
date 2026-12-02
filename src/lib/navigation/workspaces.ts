@@ -32,13 +32,14 @@ export const WORKSPACES: Workspace[] = [
     href: "/deals",
     label: "Deals",
     description:
-      "Network graph, deal flow, valuation matrix, and acquirer landscape.",
+      "Network graph, deal flow, deals by sector, valuation matrix, and acquirer landscape.",
     tags: ["network", "valuation", "acquirers"],
     sections: [
       { id: "data-coverage", label: "Coverage" },
       { id: "data-pipelines", label: "Pipelines" },
       { id: "network", label: "Network" },
       { id: "analytics", label: "Activity" },
+      { id: "sector-deals", label: "By sector" },
       { id: "matrix", label: "Matrix" },
     ],
   },
@@ -96,11 +97,11 @@ export const WORKSPACES: Workspace[] = [
     href: "/intelligence",
     label: "Intelligence",
     description:
-      "Reimbursement context, historical acquirer-profile overlap, and dataset export.",
+      "Reimbursement questions, historical acquirer-profile overlap, and dataset export. Transactions are listed in Deals.",
     tags: ["reimbursement", "overlap", "export"],
     sections: [
       { id: "reimbursement-intelligence", label: "Reimbursement" },
-      { id: "acquirer-prediction", label: "Precedent map" },
+      { id: "acquirer-prediction", label: "Overlap" },
       { id: "export", label: "Export" },
     ],
   },

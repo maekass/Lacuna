@@ -31,7 +31,7 @@ test.describe("Lacuna workspace navigation", () => {
 
   test("in-page section anchors exist on deals route", async ({ page }) => {
     await page.goto("/deals");
-    for (const id of ["data-coverage", "network", "matrix"]) {
+    for (const id of ["data-coverage", "network", "sector-deals", "matrix"]) {
       await expect(page.locator(`#${id}`)).toBeAttached();
     }
   });

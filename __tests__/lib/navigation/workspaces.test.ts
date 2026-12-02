@@ -4,6 +4,11 @@ import { sectionsForPath, workspaceForPath } from "@/lib/navigation/workspaces";
 describe("sectionsForPath", () => {
   it("returns the deals outline on the workspace root", () => {
     expect(sectionsForPath("/deals").map((section) => section.id)).toContain(
+      "sector-deals",
+    );
+    expect(sectionsForPath("/intelligence").map((section) => section.id))
+      .not.toContain("sector-deals");
+    expect(sectionsForPath("/deals").map((section) => section.id)).toContain(
       "network",
     );
     expect(sectionsForPath("/deals/").map((section) => section.id)).toContain(
