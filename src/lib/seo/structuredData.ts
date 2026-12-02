@@ -7,27 +7,47 @@ import {
   BIOTHERANOSTICS_DOSSIER,
   BIOTHERANOSTICS_DOSSIER_PATH,
 } from "@/lib/research/biotheranosticsDossier";
-import { SITE_DESCRIPTION } from "./pageCopy";
+import {
+  CONSUMER_PAGE,
+  DEALS_PAGE,
+  DEFAULT_TITLE,
+  SITE_DESCRIPTION,
+} from "./pageCopy";
 import { describeVerifiedDeal, explicitCitationUrl } from "./publicMetadata";
 import {
   absoluteUrl,
   GITHUB_REPOSITORY_URL,
+  SITE_ORIGIN,
   SOURCE_LICENSE_URL,
 } from "./siteUrl";
 
+/** Stable ids so a page can point at the root graph instead of repeating it. */
+export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
+export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+export const WEB_APP_ID = `${SITE_ORIGIN}/#webapp`;
+
 /**
  * JSON-LD text for a script tag.
- * Replaces `<` so a source string cannot close the script element.
+ * Replaces `<` so a source string cannot close the script element, and
+ * replaces line separators that are legal in JSON but not in a script.
  */
 export function serializeJsonLd(data: unknown): string {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
+  return JSON.stringify(data)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 }
 
+/**
+ * The public project, not a legal person.
+ * The license file's "Your Legal Name" placeholder is not copied here.
+ */
 function organization(): Record<string, unknown> {
   return {
     "@type": "Organization",
+    "@id": ORGANIZATION_ID,
     name: "Lacuna",
-    url: absoluteUrl("/"),
+    url: SITE_ORIGIN,
     sameAs: GITHUB_REPOSITORY_URL,
   };
 }
@@ -35,28 +55,36 @@ function organization(): Record<string, unknown> {
 function website(): Record<string, unknown> {
   return {
     "@type": "WebSite",
+    "@id": WEBSITE_ID,
     name: "Lacuna",
-    url: absoluteUrl("/"),
+    url: SITE_ORIGIN,
     description: SITE_DESCRIPTION,
-    publisher: organization(),
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }
 
-/** Site graph for the root layout. Describes the public app, not a data terminal. */
+/**
+ * Site graph for the root layout.
+ * The application is free to open. `license` is the software license, not a
+ * license for the cited filings or the curated records.
+ */
 export function buildSiteJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      organization(),
       website(),
       {
         "@type": "WebApplication",
+        "@id": WEB_APP_ID,
         name: "Lacuna",
-        url: absoluteUrl("/"),
+        alternateName: DEFAULT_TITLE,
+        url: SITE_ORIGIN,
         description: SITE_DESCRIPTION,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
         isAccessibleForFree: true,
-        creator: organization(),
+        creator: { "@id": ORGANIZATION_ID },
         license: SOURCE_LICENSE_URL,
         about: [
           { "@type": "Thing", name: "Women's health acquisitions" },
@@ -108,19 +136,22 @@ export function buildWorkspaceCollectionJsonLd(
       pluralize(census.curated.acquisitionCount, "deal")
     }, including ${other.acquisitionCount} in the separate ${other.label} workspace.${outside} Not a complete market census or a forecast.`;
 
+  const pageName = scope === "med_biotech"
+    ? DEALS_PAGE.title
+    : CONSUMER_PAGE.title;
   return {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `${current.label} acquisitions`,
+    name: pageName,
     description,
     url: absoluteUrl(path),
-    isPartOf: website(),
+    isPartOf: { "@id": WEBSITE_ID },
     mainEntity: {
       "@type": "Dataset",
       name: `Lacuna ${current.label} acquisition records`,
       description,
       url: absoluteUrl(path),
-      creator: organization(),
+      creator: { "@id": ORGANIZATION_ID },
       isAccessibleForFree: true,
       ...(census.lastUpdated ? { dateModified: census.lastUpdated } : {}),
     },
@@ -151,9 +182,9 @@ export function buildDealJsonLd(
         url,
         dateModified,
         isAccessibleForFree: true,
-        author: organization(),
-        publisher: organization(),
-        isPartOf: website(),
+        author: { "@id": ORGANIZATION_ID },
+        publisher: { "@id": ORGANIZATION_ID },
+        isPartOf: { "@id": WEBSITE_ID },
         about: [
           { "@type": "Thing", name: acq.targetName },
           { "@type": "Organization", name: acq.acquirerName },
@@ -207,8 +238,8 @@ export function buildBiotheranosticsJsonLd(): Record<string, unknown> {
     dateModified: BIOTHERANOSTICS_DOSSIER.checkedAt,
     creativeWorkStatus: BIOTHERANOSTICS_DOSSIER.reviewStatus,
     isAccessibleForFree: true,
-    author: organization(),
-    publisher: organization(),
-    isPartOf: website(),
+    author: { "@id": ORGANIZATION_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 }
