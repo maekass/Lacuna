@@ -1,6 +1,9 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { applyDatasetScope } from "@/lib/data/medBiotechFilters";
+import { getDealById, getDealDetailView } from "@/lib/deals";
 import { workspaceDealLinks } from "@/lib/deals/verifiedDealLinks";
 
 describe("workspace deal links", () => {
@@ -36,6 +39,53 @@ describe("workspace deal links", () => {
     const recent = workspaceDealLinks(dataset, "med_biotech", 8);
     expect(recent).toHaveLength(8);
     expect(recent[0].id).toBe(links[0].id);
+  });
+
+  it("resolves a transaction that exists only on the directory's dataset", () => {
+    const base = getStaticVerifiedDataset();
+    const listed = workspaceDealLinks(base, "med_biotech")[0];
+    const source = base.acquisitions.find((row) => row.id === listed.id);
+    expect(source).toBeDefined();
+    const extra = {
+      ...source!,
+      id: "deal-db-only",
+      announcedDate: "2026-12-01",
+    };
+    const dataset = {
+      ...base,
+      acquisitions: [...base.acquisitions, extra],
+    };
+    const links = workspaceDealLinks(dataset, "med_biotech");
+    expect(
+      links.some((link) =>
+        link.id === "deal-db-only" && link.href === "/deals/deal-db-only"
+      ),
+    ).toBe(true);
+    expect(getDealDetailView(dataset, "deal-db-only")?.deal.acquisition.id)
+      .toBe("deal-db-only");
+    expect(getDealById(base, "deal-db-only")).toBeNull();
+  });
+
+  it("loads a dossier from the same snapshot as the directory", () => {
+    const page = readFileSync(
+      path.join(process.cwd(), "src/app/(product)/deals/[id]/page.tsx"),
+      "utf8",
+    );
+    const image = readFileSync(
+      path.join(
+        process.cwd(),
+        "src/app/(product)/deals/[id]/opengraph-image.tsx",
+      ),
+      "utf8",
+    );
+    const requestLookup = page.split(
+      "export async function generateMetadata",
+    )[1];
+    expect(requestLookup).toMatch(/getRequestDatasetSnapshot/);
+    expect(requestLookup).not.toMatch(/getStaticVerifiedDataset/);
+    expect(page).toMatch(/dynamicParams = true/);
+    expect(image).toMatch(/getRequestDatasetSnapshot/);
+    expect(image).not.toMatch(/getStaticVerifiedDataset/);
   });
 
   it("keeps consumer transactions on the consumer scope", () => {

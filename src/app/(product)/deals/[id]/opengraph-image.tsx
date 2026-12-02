@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
+import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
 import { getDealById } from "@/lib/deals";
 import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
 
@@ -16,7 +16,8 @@ function truncate(text: string, max: number): string {
 
 export default async function Image({ params }: OgProps) {
   const { id } = await params;
-  const deal = getDealById(getStaticVerifiedDataset(), id);
+  const { full } = await getRequestDatasetSnapshot();
+  const deal = getDealById(full, id);
   const acq = deal?.acquisition;
 
   const headline = deal
