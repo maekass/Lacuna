@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import StagingDealDetailPage from "@/app/sections/StagingDealDetailPage";
+import { NOINDEX_ROBOTS } from "@/lib/seo/publicMetadata";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   title: "Staging deal dossier · Lacuna",
   description:
     "Candidate M&A row awaiting human review — not verified until promoted with attested sources.",
-  robots: { index: false, follow: false },
+  robots: NOINDEX_ROBOTS,
 };
 
 export default async function Page({ params }: PageProps) {
