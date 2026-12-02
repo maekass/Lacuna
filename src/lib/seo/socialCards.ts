@@ -9,13 +9,24 @@ export interface WorkspaceSocialCard {
 }
 
 export const HOME_SOCIAL_CARD: WorkspaceSocialCard = {
-  title: "Evidence",
-  subtitle: "Curated acquisitions and cited healthcare research",
+  title: "Healthcare research",
+  subtitle: "Curated acquisitions and cited public evidence",
   tags: ["curated", "sourced", "descriptive"],
   eyebrow: "Public research",
-  alt:
-    "Lacuna public research card for curated acquisitions and cited healthcare evidence",
+  alt: "Lacuna card for curated acquisitions and cited healthcare evidence",
 };
+
+/**
+ * Stable preview for routes that have no `opengraph-image` file.
+ * Raster of the homepage card. Facebook and X do not accept the SVG.
+ */
+export const SHARED_SOCIAL_IMAGE = {
+  url: "/lacuna-og.png",
+  width: 1200,
+  height: 630,
+  alt: HOME_SOCIAL_CARD.alt,
+  type: "image/png",
+} as const;
 
 export const DEALS_SOCIAL_CARD: WorkspaceSocialCard = {
   title: "Deals",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
 import type { DealDetail } from "@/lib/deals/dealTypes";
+import { SHARED_SOCIAL_IMAGE } from "./socialCards";
 import { absoluteUrl } from "./siteUrl";
 
 /**
@@ -35,6 +36,8 @@ export interface PublicPageMetadataInput {
  * Metadata for one indexable public page.
  * Sets the canonical path and replaces the root social card, which otherwise
  * stays on the homepage title for every route that omits `openGraph`.
+ * Leaves `images` unset so the segment's `opengraph-image` file stays the
+ * preview. Setting `images` here would replace that file.
  */
 export function publicPageMetadata(
   input: PublicPageMetadataInput,
@@ -98,7 +101,9 @@ export function describeVerifiedDeal(deal: DealDetail): string {
 /**
  * Metadata for a route that should not be indexed.
  * Supplies a full social card so setting `robots` does not leave the
- * homepage Open Graph title in place.
+ * homepage Open Graph title in place. These routes have no image file, so
+ * the card points at the shared PNG. Omitting `images` would drop the
+ * parent preview when this object replaces it.
  */
 export function noindexPageMetadata(input: {
   title: string;
@@ -119,11 +124,13 @@ export function noindexPageMetadata(input: {
       siteName: "Lacuna",
       type: "website",
       locale: "en_US",
+      images: [SHARED_SOCIAL_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title: input.title,
       description: input.description,
+      images: [SHARED_SOCIAL_IMAGE],
     },
   };
 }
