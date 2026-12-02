@@ -28,7 +28,7 @@ export default async function Image({ params }: OgProps) {
         ? ` · $${acq.dealValue}M · ${BASIS_NOT_RECORDED}`
         : ""
     }`
-    : "Women's health M&A diligence";
+    : "Curated public-source deal";
   const sector = deal?.target.sector ?? "Lacuna";
 
   return new ImageResponse(
@@ -66,7 +66,7 @@ export default async function Image({ params }: OgProps) {
           </span>
         </div>
 
-        <div>
+        <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
               fontSize: 15,

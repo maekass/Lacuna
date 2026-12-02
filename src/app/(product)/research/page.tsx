@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import ResearchPage from "@/app/sections/ResearchPage";
 import { getVerifiedDataset } from "@/lib/data/datasetProvider";
 import {
@@ -6,15 +5,12 @@ import {
   toPatientEmpowermentInsightData,
 } from "@/lib/research/patientEmpowermentPipeline";
 import { buildTrialToTransactionSnapshot } from "@/lib/research/trialToTransactionPipeline";
+import { RESEARCH_PAGE } from "@/lib/seo/pageCopy";
+import { publicPageMetadata } from "@/lib/seo/publicMetadata";
 
 export const revalidate = 86_400;
 
-export const metadata: Metadata = {
-  title: "Lacuna · Research",
-  description:
-    "Clinical trials, evidence maturity, genomics, health equity, and HLTH Foundation patient empowerment baselines for women's health M&A diligence.",
-  alternates: { canonical: "/research" },
-};
+export const metadata = publicPageMetadata(RESEARCH_PAGE);
 
 export default async function Page() {
   const dataset = await getVerifiedDataset();
