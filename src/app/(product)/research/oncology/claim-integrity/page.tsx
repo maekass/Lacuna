@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
 import ClaimIntegrityRegistry from "@/components/oncology/ClaimIntegrityRegistry";
-import { NOINDEX_ROBOTS } from "@/lib/seo/publicMetadata";
-import { absoluteUrl } from "@/lib/seo/siteUrl";
+import { noindexPageMetadata } from "@/lib/seo/publicMetadata";
 
-export const metadata: Metadata = {
-  title: "Oncology Claim-Integrity Monitor · Lacuna",
+export const metadata = noindexPageMetadata({
+  title: "Oncology Claim-Integrity Monitor",
   description:
     "Analyst workspace for comparing dated oncology claims with public evidence. Evidence consistency only.",
-  alternates: { canonical: absoluteUrl("/research/oncology/claim-integrity") },
-  robots: NOINDEX_ROBOTS,
-};
+  path: "/research/oncology/claim-integrity",
+});
 
 export default function Page() {
   return <ClaimIntegrityRegistry />;
