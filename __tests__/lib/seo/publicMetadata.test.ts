@@ -247,10 +247,12 @@ describe("public page metadata", () => {
   it("noindexes prototype routes that previously inherited the public robots policy", () => {
     for (
       const file of [
+        "src/app/(product)/research/oncology/claim-integrity/page.tsx",
         "src/app/(product)/research/oncology/claim-integrity/[id]/page.tsx",
         "src/app/(product)/research/oncology/claim-integrity/new/page.tsx",
         "src/app/(product)/research/evidence/page.tsx",
         "src/app/(product)/research/rnpv/page.tsx",
+        "src/app/(product)/payer-ops/coding-review/page.tsx",
         "src/app/(product)/therapeutics/endometriosis/page.tsx",
         "src/app/(product)/deals/staging/[dealId]/page.tsx",
       ]
