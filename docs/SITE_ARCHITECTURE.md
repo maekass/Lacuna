@@ -50,10 +50,10 @@ Framer marketing site.
 | Route           | Workspace    | Purpose                                           |
 | --------------- | ------------ | ------------------------------------------------- |
 | `/`             | Hub          | Hero, provenance, headline stats, workspace cards |
-| `/deals`        | Deals        | Network, deal flow, matrix, acquirer landscape    |
-| `/research`     | Research     | Trials, evidence, genomics, health equity         |
+| `/deals`        | Deals        | Network, deal flow, sector lists, matrix          |
+| `/research`     | Research     | Trials, evidence, after-market records, equity    |
 | `/methods`      | Methods      | Record quality, verified sector counts, timing    |
-| `/intelligence` | Intelligence | Reimbursement, acquirer fit, Gamma export         |
+| `/intelligence` | Intelligence | Reimbursement questions, profile overlap, export  |
 
 Legacy monolith hash bookmarks (`/#network`, etc.) redirect to the matching
 workspace route via `LegacyHashRedirect`.

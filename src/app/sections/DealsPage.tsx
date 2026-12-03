@@ -15,6 +15,7 @@ import {
   ValuationMatrix,
   WhiteSpaceAnalysis,
 } from "@/app/lazyDashboard";
+import DealSectorSection from "@/app/sections/DealSectorSection";
 import DataCoverageCard from "@/components/DataCoverageCard";
 import DataQualityVisibility from "@/components/DataQualityVisibility";
 import DatasetScopeBanner from "@/components/DatasetScopeBanner";
@@ -161,6 +162,8 @@ export default function DealsPage(
         />
         <DealFlowChart data={dealsByYear} />
       </MotionSection>
+
+      <DealSectorSection />
 
       <MotionSection id="matrix" delay={0.15} className={SECTION}>
         <ValuationMatrix />

@@ -61,10 +61,10 @@ export const METHODS_EVALS_SOCIAL_CARD: WorkspaceSocialCard = {
 
 export const INTELLIGENCE_SOCIAL_CARD: WorkspaceSocialCard = {
   title: "Intelligence",
-  subtitle: "Reimbursement context and historical acquirer overlap",
+  subtitle: "Reimbursement questions and profile overlap",
   tags: ["reimbursement", "overlap", "export"],
   alt:
-    "Lacuna intelligence workspace for reimbursement context and historical acquirer overlap",
+    "Lacuna intelligence workspace for reimbursement questions and acquirer-profile overlap",
 };
 
 export const CONSUMER_SOCIAL_CARD: WorkspaceSocialCard = {

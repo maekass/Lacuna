@@ -368,7 +368,7 @@ fill gaps with TAM/SAM, sector-multiple fallbacks, or editorial stage medians.
 | Deal dossier    | `/deals/[id]`   | One verified transaction and its citations. Name-search trials, FDA, and CMS results are not attached unless a reviewer has keyed a public NCT or CPT citation    |
 | Payer Ops       | `/payer-ops`    | Prior-authorization and claims-ops context plus venture signals computed from the verified catalog                                                                |
 | Research        | `/research`     | Trial search, evidence-maturity and burden context, health-equity markers, optional genetics browser. Heuristics here are labeled and do not feed deal economics  |
-| Intelligence    | `/intelligence` | Reimbursement questions, precedent maps, and dataset export. Fit scores are affinity, not premiums or comps                                                       |
+| Intelligence    | `/intelligence` | Reimbursement questions, acquirer-profile overlap, and dataset export. The transaction list is on Deals. Overlap indexes are affinity, not premiums or comps      |
 | Methods         | `/methods`      | Record-quality grades, observed sector composition, and announcement timing on the verified set. This page does not publish causal effects or Bayesian posteriors |
 
 | Pinned catalog fact                    | Role in the public app                  |
