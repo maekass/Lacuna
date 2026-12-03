@@ -1,4 +1,5 @@
 import {
+  attributedIssuerRole,
   citationOrigin,
   type CitationParties,
   isIndependentOrigin,
@@ -31,6 +32,11 @@ export interface EvidenceLadderResult {
    * or wire. That is not an independent second author.
    */
   sameIssuerDisclosures: boolean;
+  /**
+   * True when the buyer and the target are both named, and no recognized
+   * outside author is present. Two parties are not one issuer.
+   */
+  transactionPartyDisclosures: boolean;
   /** True when two or more citations exist but none is a primary filing. */
   pressOnly: boolean;
   priceDisclosed: boolean;
@@ -76,6 +82,7 @@ function citationKey(text: string): string {
 export interface CitationIndependence {
   readonly hasDualSource: boolean;
   readonly sameIssuerDisclosures: boolean;
+  readonly transactionPartyDisclosures: boolean;
 }
 
 /**
@@ -84,7 +91,8 @@ export interface CitationIndependence {
  * and SEC hosting do not establish that author. Two wires of the same
  * announcement do not qualify. Research/affinity citations never count.
  * Pre-deal market-cap and funding citations (`preDealValuationSource`) are
- * not acquisition corroboration.
+ * not acquisition corroboration. Same-issuer requires every named party to
+ * be one side of the deal. Buyer and target filings stay party disclosures.
  */
 export function assessCitationIndependence(
   runs: readonly EvidenceRun[],
@@ -105,10 +113,16 @@ export function assessCitationIndependence(
     origins.every((origin) =>
       origin === "party" || origin === "wire" || origin === "filing_host"
     );
+  const namedRoles = new Set<"acquirer" | "target">();
+  for (const run of qualifying) {
+    const role = attributedIssuerRole(run.citation, parties);
+    if (role) namedRoles.add(role);
+  }
+  const partyCluster = hasPrimary && nonIndependentCluster && !hasIndependent;
   return {
     hasDualSource: hasPrimary && hasIndependent,
-    sameIssuerDisclosures: hasPrimary && nonIndependentCluster &&
-      !hasIndependent,
+    sameIssuerDisclosures: partyCluster && namedRoles.size === 1,
+    transactionPartyDisclosures: partyCluster && namedRoles.size > 1,
   };
 }
 
@@ -171,6 +185,7 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
   });
   const hasDualSource = independence.hasDualSource;
   const sameIssuerDisclosures = independence.sameIssuerDisclosures;
+  const transactionPartyDisclosures = independence.transactionPartyDisclosures;
   const pressOnly = !hasDualSource && primaryCount === 0 && runs.length >= 2;
 
   const priceDisclosed = typeof acq.dealValue === "number";
@@ -189,6 +204,10 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
   } else if (sameIssuerDisclosures) {
     limitations.push(
       "These citations do not establish an independent author. SEC hosting and the issuer's own publicity are the same issuer's disclosures.",
+    );
+  } else if (transactionPartyDisclosures) {
+    limitations.push(
+      "These citations are disclosures by the buyer and the target. Separate filings from the two parties are not one issuer, and they are not an independent second author.",
     );
   } else if (!hasDualSource) {
     limitations.push(
@@ -214,6 +233,7 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
     secondaryCount,
     hasDualSource,
     sameIssuerDisclosures,
+    transactionPartyDisclosures,
     pressOnly,
     priceDisclosed,
     priceNote: acq.dealValueNote,

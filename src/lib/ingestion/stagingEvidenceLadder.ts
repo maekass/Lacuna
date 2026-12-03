@@ -59,6 +59,7 @@ export function buildStagingEvidenceLadder(
   const independence = assessCitationIndependence(runs);
   const hasDualSource = independence.hasDualSource;
   const sameIssuerDisclosures = independence.sameIssuerDisclosures;
+  const transactionPartyDisclosures = independence.transactionPartyDisclosures;
   const pressOnly = !hasDualSource && primaryCount === 0 && runs.length >= 2;
 
   const priceDisclosed = deal.dealValueMillions !== null;
@@ -90,6 +91,7 @@ export function buildStagingEvidenceLadder(
     secondaryCount,
     hasDualSource,
     sameIssuerDisclosures,
+    transactionPartyDisclosures,
     pressOnly,
     priceDisclosed,
     priceNote: deal.dealValueNote ?? undefined,

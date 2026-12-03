@@ -36,8 +36,12 @@ const GENERIC_NAME_TOKENS = new Set([
   "therapeutics",
 ]);
 
+/**
+ * Named trade and news outlets. MassDevice and CLP Magazine are coverage
+ * already recorded on verified deals, not issuer publicity.
+ */
 const INDEPENDENT_PRESS =
-  /\b(fierce(?:healthcare|biotech|pharma)?|techcrunch|reuters|bloomberg|axios|forbes|endpoints|financial times|wall street journal|biopharma dive|medtech dive|stat news)\b/i;
+  /\b(fierce(?:healthcare|biotech|pharma)?|techcrunch|reuters|bloomberg|axios|forbes|endpoints|financial times|wall street journal|biopharma dive|medtech dive|stat news|massdevice|clp magazine)\b/i;
 
 const WIRE =
   /\b(business\s*wire|globe\s*newswire|pr\s*newswire|accesswire|nasdaq press release)\b/i;
@@ -60,6 +64,8 @@ const INDEPENDENT_HOSTS = [
   "biopharmadive.com",
   "medtechdive.com",
   "statnews.com",
+  "massdevice.com",
+  "clpmag.com",
 ];
 
 const WIRE_HOSTS = [
@@ -87,6 +93,57 @@ function citesParty(citation: string, name: string | undefined): boolean {
   const token = distinctiveToken(name);
   if (!token) return false;
   return ` ${words(citation)} `.includes(` ${token} `);
+}
+
+const PUBLICITY_AUTHOR =
+  /^([\s\S]{0,120}?)\b(?:press release|newsroom|investor relations|media release|mediaroom)\b/i;
+
+const FILING_AUTHOR = /^([^;(]{0,80}?)\b(?:8-k|10-k|10-q|defm14a|sec edgar)\b/i;
+
+function oneRole(
+  text: string,
+  parties: CitationParties,
+): "acquirer" | "target" | null {
+  const acquirer = citesParty(text, parties.acquirerName);
+  const target = citesParty(text, parties.targetName);
+  if (acquirer === target) return null;
+  return acquirer ? "acquirer" : "target";
+}
+
+/**
+ * Issuer a citation attributes, when the wording identifies one.
+ * A deal title that names both parties, or a wire headline, does not.
+ */
+export function attributedIssuerRole(
+  citation: string,
+  parties: CitationParties = {},
+): "acquirer" | "target" | null {
+  const publicity = citation.match(PUBLICITY_AUTHOR);
+  if (publicity?.[1]) {
+    return oneRole(publicity[1], parties);
+  }
+
+  const filingLead = citation.match(FILING_AUTHOR);
+  if (filingLead?.[1] && filingLead[1].trim()) {
+    const lead = oneRole(filingLead[1], parties);
+    if (lead) return lead;
+  }
+
+  const edgarNamed = citation.match(
+    /\bsec edgar\s*[—–-]?\s*([^;(]{0,60}?)\s+\b(?:8-k|10-k|10-q|defm14a)\b/i,
+  );
+  if (edgarNamed?.[1]?.trim()) {
+    const named = oneRole(edgarNamed[1], parties);
+    if (named) return named;
+  }
+
+  for (const paren of citation.matchAll(/\(([^)]+)\)/g)) {
+    const inner = paren[1] ?? "";
+    const head = inner.split(/,|\s[—–-]\s/)[0] ?? "";
+    const role = oneRole(head, parties);
+    if (role) return role;
+  }
+  return null;
 }
 
 function hostname(citation: string): string | null {
