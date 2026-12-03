@@ -44,4 +44,6 @@ export interface ComparableDealSummary {
   evidenceClass?: string;
   sameEvidenceClass?: boolean;
   sameAcquirer?: boolean;
+  /** Reviewer note when a cross-class row is kept as a valuation peer. */
+  comparisonNote?: string;
 }

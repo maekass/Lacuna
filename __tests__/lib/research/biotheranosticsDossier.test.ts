@@ -59,6 +59,14 @@ describe("portable research brief", () => {
     expect(brief).toContain("underpowered primary analysis");
     expect(brief).toContain("within-group benefit does not by itself prove");
     expect(brief).toContain("Source group: hologic");
+    expect(brief).toContain("Sources public by completion");
+    expect(brief).toContain("Not contemporaneous with the announcement");
+    expect(brief).toContain("Later evidence, current context");
+    expect(brief).toContain(
+      "Publication date unknown. Current descriptive context, not historical evidence.",
+    );
+    expect(brief).toContain("after snapshot 2021-01-05");
+    expect(brief).toContain("after snapshot 2021-02-22");
     expect(brief).toContain("Human specialist review pending");
     expect(brief).toContain("What would weaken the thesis");
     expect(brief).not.toContain("Dual-source corroboration");

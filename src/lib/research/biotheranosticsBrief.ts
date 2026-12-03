@@ -5,6 +5,11 @@ import {
   BIOTHERANOSTICS_SOURCES,
   biotheranosticsSource,
 } from "./biotheranosticsDossier";
+import {
+  biotheranosticsClaimTimings,
+  DOSSIER_SECTION_TITLES,
+  dossierClaimContextLabel,
+} from "./biotheranosticsTemporal";
 import { absoluteUrl } from "@/lib/seo/siteUrl";
 
 /** Export the same claims, source records, and limits that the reader sees. */
@@ -29,8 +34,10 @@ export function biotheranosticsBrief(): string {
     "",
     "## Claim ledger",
   ];
+  const timings = biotheranosticsClaimTimings();
   for (const claim of BIOTHERANOSTICS_CLAIMS) {
     const source = biotheranosticsSource(claim.sourceId);
+    const timing = timings.find((item) => item.claimId === claim.id);
     lines.push(
       "",
       `### ${claim.title} (${claim.id})`,
@@ -38,6 +45,12 @@ export function biotheranosticsBrief(): string {
       `${claim.kind}: ${claim.statement}`,
       "",
       `Date / period: ${claim.asOf}`,
+      "",
+      timing
+        ? `Source availability: ${DOSSIER_SECTION_TITLES[timing.context]}. ${
+          dossierClaimContextLabel(timing)
+        }`
+        : "Source availability: not assessed.",
       "",
       `Basis: ${claim.basis}`,
       "",

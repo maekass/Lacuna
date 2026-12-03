@@ -1,3 +1,8 @@
+import {
+  citationOrigin,
+  type CitationParties,
+  isIndependentOrigin,
+} from "./citationOrigin";
 import type { DealDetail } from "./dealTypes";
 import {
   inferSourceUrl,
@@ -21,6 +26,11 @@ export interface EvidenceLadderResult {
   primaryCount: number;
   secondaryCount: number;
   hasDualSource: boolean;
+  /**
+   * True when the citations are a filing plus the same issuer's publicity
+   * or wire. That is not an independent second author.
+   */
+  sameIssuerDisclosures: boolean;
   /** True when two or more citations exist but none is a primary filing. */
   pressOnly: boolean;
   priceDisclosed: boolean;
@@ -63,23 +73,51 @@ function citationKey(text: string): string {
   return text.trim().toLowerCase();
 }
 
+export interface CitationIndependence {
+  readonly hasDualSource: boolean;
+  readonly sameIssuerDisclosures: boolean;
+}
+
 /**
- * Dual-source means a primary filing plus an independent press/IR or trade citation.
- * Two wires of the same announcement do not qualify. Research/affinity
- * citations never count. Pre-deal market-cap and funding citations
- * (`preDealValuationSource`) are not acquisition corroboration.
+ * Dual-source means a primary filing plus a recognized author who is not
+ * the acquirer, the target, or a wire of their announcement. Tier labels
+ * and SEC hosting do not establish that author. Two wires of the same
+ * announcement do not qualify. Research/affinity citations never count.
+ * Pre-deal market-cap and funding citations (`preDealValuationSource`) are
+ * not acquisition corroboration.
  */
+export function assessCitationIndependence(
+  runs: readonly EvidenceRun[],
+  parties: CitationParties = {},
+): CitationIndependence {
+  const qualifying = runs.filter((run) =>
+    !isResearchHeuristicCitation(run.citation)
+  );
+  const origins = qualifying.map((run) =>
+    citationOrigin(run.citation, parties)
+  );
+  const hasPrimary = qualifying.some((run) => run.tier === "primary");
+  const hasIndependent = qualifying.some((run, index) =>
+    (run.tier === "secondary" || run.tier === "tertiary") &&
+    isIndependentOrigin(origins[index] ?? "unknown")
+  );
+  const nonIndependentCluster = origins.length >= 2 &&
+    origins.every((origin) =>
+      origin === "party" || origin === "wire" || origin === "filing_host"
+    );
+  return {
+    hasDualSource: hasPrimary && hasIndependent,
+    sameIssuerDisclosures: hasPrimary && nonIndependentCluster &&
+      !hasIndependent,
+  };
+}
+
+/** True when `assessCitationIndependence` finds a primary and an outside author. */
 export function hasPrimaryAndIndependent(
   runs: readonly EvidenceRun[],
+  parties: CitationParties = {},
 ): boolean {
-  const qualifying = runs.filter((r) =>
-    !isResearchHeuristicCitation(r.citation)
-  );
-  const hasPrimary = qualifying.some((r) => r.tier === "primary");
-  const hasIndependent = qualifying.some((r) =>
-    r.tier === "secondary" || r.tier === "tertiary"
-  );
-  return hasPrimary && hasIndependent;
+  return assessCitationIndependence(runs, parties).hasDualSource;
 }
 
 /**
@@ -127,7 +165,12 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
 
   const primaryCount = runs.filter((r) => r.tier === "primary").length;
   const secondaryCount = runs.filter((r) => r.tier === "secondary").length;
-  const hasDualSource = hasPrimaryAndIndependent(runs);
+  const independence = assessCitationIndependence(runs, {
+    acquirerName: deal.acquirer.name,
+    targetName: deal.target.name,
+  });
+  const hasDualSource = independence.hasDualSource;
+  const sameIssuerDisclosures = independence.sameIssuerDisclosures;
   const pressOnly = !hasDualSource && primaryCount === 0 && runs.length >= 2;
 
   const priceDisclosed = typeof acq.dealValue === "number";
@@ -142,6 +185,10 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
   if (pressOnly) {
     limitations.push(
       "Citations are press/IR only — two wires of the same announcement are not dual-source. Add a primary filing.",
+    );
+  } else if (sameIssuerDisclosures) {
+    limitations.push(
+      "These citations do not establish an independent author. SEC hosting and the issuer's own publicity are the same issuer's disclosures.",
     );
   } else if (!hasDualSource) {
     limitations.push(
@@ -166,6 +213,7 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
     primaryCount,
     secondaryCount,
     hasDualSource,
+    sameIssuerDisclosures,
     pressOnly,
     priceDisclosed,
     priceNote: acq.dealValueNote,

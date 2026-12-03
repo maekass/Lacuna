@@ -40,14 +40,48 @@ describe("deal spine", () => {
     expect(peers.every((c) => c.sector === "Breast Health")).toBe(true);
     expect(peers.every((c) => c.id !== FEATURED_DEAL_ID)).toBe(true);
     expect(peers.some((c) => c.targetName === "Immunomedics")).toBe(false);
-    expect(peers.some((c) => c.targetName === "Endomagnetics")).toBe(true);
+    expect(peers.some((c) => c.targetName === "Endomagnetics")).toBe(false);
+    expect(
+      peers.every((c) => c.sameEvidenceClass !== false || !c.evidenceClass),
+    )
+      .toBe(true);
+    expect(
+      peers.filter((c) => c.evidenceClass).every((c) => c.sameEvidenceClass),
+    ).toBe(true);
     expect(
       adjacencyNotPeers.some((c) => c.targetName === "Immunomedics"),
     ).toBe(true);
     const immuno = adjacencyNotPeers.find((c) =>
       c.targetName === "Immunomedics"
     );
+    expect(immuno?.exclusionReason).toBe("value_outside_band");
     expect(immuno?.valueRatio).toBeGreaterThan(4);
+    const endomagnetics = adjacencyNotPeers.find((c) =>
+      c.targetName === "Endomagnetics"
+    );
+    expect(endomagnetics?.exclusionReason).toBe("different_evidence_class");
+    expect(endomagnetics?.sameEvidenceClass).toBe(false);
+  });
+
+  it("keeps a cross-class pair as a peer only when a reviewer recorded why", () => {
+    const withoutReview = listComparableDealSets(dataset, FEATURED_DEAL_ID);
+    expect(withoutReview.peers.some((c) => c.id === "deal8")).toBe(false);
+    const withReview = listComparableDealSets(
+      dataset,
+      FEATURED_DEAL_ID,
+      5,
+      3,
+      [{
+        referenceDealId: FEATURED_DEAL_ID,
+        candidateDealId: "deal8",
+        reason: "Reviewer: shared breast-surgery workflow for this question.",
+      }],
+    );
+    const kept = withReview.peers.find((c) => c.id === "deal8");
+    expect(kept?.comparisonNote).toMatch(/breast-surgery workflow/);
+    expect(
+      withReview.adjacencyNotPeers.some((c) => c.id === "deal8"),
+    ).toBe(false);
   });
 
   it("returns empty comparables for missing deal", () => {

@@ -37,6 +37,8 @@ export default function EvidenceLadder(
             ? "Dual-source corroboration"
             : ladder.pressOnly
             ? "Press only — no primary filing"
+            : ladder.sameIssuerDisclosures
+            ? "Same-issuer disclosures"
             : "Single-source"}
         </span>
         <span

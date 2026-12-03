@@ -2,7 +2,7 @@ import type {
   EvidenceLadderResult,
   EvidenceRun,
 } from "@/lib/deals/evidenceLadder";
-import { hasPrimaryAndIndependent } from "@/lib/deals/evidenceLadder";
+import { assessCitationIndependence } from "@/lib/deals/evidenceLadder";
 import type { PendingDealRecord } from "@/lib/ingestion/pendingDeals";
 
 function extractUrls(text: string | null): string[] {
@@ -56,7 +56,9 @@ export function buildStagingEvidenceLadder(
 
   const primaryCount = runs.filter((r) => r.tier === "primary").length;
   const secondaryCount = runs.filter((r) => r.tier === "secondary").length;
-  const hasDualSource = hasPrimaryAndIndependent(runs);
+  const independence = assessCitationIndependence(runs);
+  const hasDualSource = independence.hasDualSource;
+  const sameIssuerDisclosures = independence.sameIssuerDisclosures;
   const pressOnly = !hasDualSource && primaryCount === 0 && runs.length >= 2;
 
   const priceDisclosed = deal.dealValueMillions !== null;
@@ -71,7 +73,7 @@ export function buildStagingEvidenceLadder(
   }
   if (!hasDualSource) {
     limitations.push(
-      "Add a secondary source URL in review notes or the promotion form.",
+      "Dual-source needs a primary filing and a different author. The issuer's wire, its press release, or another SEC link does not establish independence.",
     );
   }
   if (!priceDisclosed) {
@@ -87,6 +89,7 @@ export function buildStagingEvidenceLadder(
     primaryCount,
     secondaryCount,
     hasDualSource,
+    sameIssuerDisclosures,
     pressOnly,
     priceDisclosed,
     priceNote: deal.dealValueNote ?? undefined,
