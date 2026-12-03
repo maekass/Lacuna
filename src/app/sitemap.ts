@@ -15,15 +15,18 @@ export const revalidate = 86_400;
  * Noindex prototypes, staging, API routes, and `/methods/evals` stay out.
  * `/methods/evals` remains a public page linked from Methods. It is not a
  * workspace root, so it is not listed here.
+ *
+ * `lastModified` is the recorded dataset publication date, or the dossier
+ * check date. It is not the clock time when this file is generated.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const dataset = getStaticVerifiedDataset();
-  const lastModified = dataset.provenance.lastUpdated;
+  const datasetUpdated = dataset.provenance.lastUpdated;
   const entries: MetadataRoute.Sitemap = INDEXABLE_WORKSPACE_PAGES.map((
     page,
   ) => ({
     url: absoluteUrl(page.path),
-    lastModified,
+    lastModified: datasetUpdated,
     changeFrequency: "weekly",
     priority: page.path === "/" ? 1 : 0.8,
   }));
@@ -31,7 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const deal of dataset.acquisitions) {
     entries.push({
       url: absoluteUrl(`/deals/${deal.id}`),
-      lastModified,
+      lastModified: datasetUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     });
