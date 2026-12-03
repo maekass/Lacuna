@@ -801,6 +801,7 @@ documented in [INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md).
 | [EVIDENCE_GRAPH.md](docs/EVIDENCE_GRAPH.md)                                     | US evidence contract and translation boundary                              |
 | [THERAPEUTICS_ONTOLOGY.md](docs/THERAPEUTICS_ONTOLOGY.md)                       | Endometriosis reference graph and evidence rules                           |
 | [MARKET_ACCESS.md](docs/MARKET_ACCESS.md)                                       | Demand, budget impact, and publication gate                                |
+| [plans/health-economic-platform.md](docs/plans/health-economic-platform.md)     | Audit and plan for multi-condition economic cases                          |
 | [LIMITATIONS.md](docs/LIMITATIONS.md)                                           | Disclosed-value definition and live totals                                 |
 | [DATA_BOUNDARIES.md](docs/DATA_BOUNDARIES.md)                                   | Verified vs staging vs enrichment                                          |
 | [COMPETITIVE_ANALYSIS_METHODOLOGY.md](docs/COMPETITIVE_ANALYSIS_METHODOLOGY.md) | Observable acquirer facts vs inferred intent                               |
