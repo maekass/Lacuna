@@ -20,6 +20,8 @@ export interface DealBriefExtras {
   adjacencyNotPeers?: AdjacentNonPeer[];
   closeDays?: number | null;
   premiumMultiple?: number | null;
+  /** Set when the ratio is withheld. The recorded amounts stay in the brief. */
+  premiumWithheld?: string;
   targetLastKnownValuation?: SourcedLastKnownValuation | null;
   targetSources?: readonly string[];
   empowerment?: DealEmpowermentContext;
@@ -87,6 +89,8 @@ export function formatDealBrief(
           : "recorded"
       } / pre-deal)`,
     );
+  } else if (extras.premiumWithheld) {
+    lines.push(`Premium: withheld. ${extras.premiumWithheld}`);
   }
   if (extras.targetLastKnownValuation) {
     lines.push(
@@ -141,6 +145,9 @@ export function formatDealBrief(
     lines.push(
       "## Valuation peers (same sector, same type, 0.25×–4× disclosed value)",
     );
+    lines.push(
+      "A shared evidence class is not proof of comparability. A different class is adjacent context unless a reviewer recorded why.",
+    );
     for (const c of comparables.slice(0, 5)) {
       lines.push(
         `- ${c.targetName} → ${c.acquirerName} (${c.announcedDate}, ${
@@ -155,10 +162,13 @@ export function formatDealBrief(
   if (adjacency.length > 0) {
     lines.push("## Same-sector adjacency (not valuation peers)");
     for (const c of adjacency) {
+      const why = c.exclusionReason === "different_evidence_class"
+        ? "different evidence class — adjacent context"
+        : `${c.valueRatio.toFixed(0)}× this deal — clinical adjacency only`;
       lines.push(
         `- ${c.targetName} → ${c.acquirerName} (${
           formatMillions(c.dealValue)
-        }, ${c.valueRatio.toFixed(0)}× this deal) — clinical adjacency only`,
+        }, ${why})`,
       );
     }
     lines.push("");

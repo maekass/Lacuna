@@ -28,14 +28,21 @@ export default function DealComparableTables({
       <SortableDealTable
         key={rowKey("peers", peers)}
         title={`Valuation peers · ${sector}`}
-        caption="Same sector, same deal type, announced within ±3 years, disclosed value within 0.25×–4× of this transaction. Ranked by evidence class, then same acquirer, until you sort."
+        caption="Same sector, same deal type, announced within ±3 years, disclosed value within 0.25×–4× of this transaction. A different evidence class is adjacent context unless a reviewer recorded why. A shared class is not proof the businesses are comparable."
         rows={peers}
         emptyTitle="Insufficient disclosed data"
-        emptyDescription={`No verified ${sector} deals meet the peer rule: same deal type, announced within ±3 years, and a disclosed value inside 0.25×–4× of this transaction.`}
+        emptyDescription={adjacencyNotPeers.some((row) =>
+            row.exclusionReason === "different_evidence_class"
+          )
+          ? `No verified ${sector} deals meet the peer rule. Different evidence classes are listed below as adjacent context.`
+          : `No verified ${sector} deals meet the peer rule: same deal type, announced within ±3 years, and a disclosed value inside 0.25×–4× of this transaction.`}
         extraHeader="Why included"
         extraCell={(row) => {
+          if (row.comparisonNote) return row.comparisonNote;
           const bits: string[] = [];
-          if (row.sameEvidenceClass) bits.push("same evidence class");
+          if (row.sameEvidenceClass) {
+            bits.push("same evidence class — not proof of comparability");
+          }
           if (row.sameAcquirer) bits.push("same acquirer");
           return bits.length > 0 ? bits.join(" · ") : "value band";
         }}
@@ -45,24 +52,28 @@ export default function DealComparableTables({
           <SortableDealTable
             key={rowKey("adjacency", adjacencyNotPeers)}
             title="Same-sector adjacency — not valuation peers"
-            caption="These deals share the sector tag and window but sit outside the 0.25×–4× value band. The dataset keeps them for clinical adjacency, not as price comps."
+            caption="These deals share the sector tag and window but are not valuation peers. Either the disclosed value is outside 0.25×–4×, or the evidence class differs and no reviewer has recorded why the comparison is appropriate."
             rows={adjacencyNotPeers}
             emptyTitle="Insufficient disclosed data"
-            emptyDescription="No same-sector deals sit outside the valuation-peer value band."
-            extraHeader="Vs this deal"
-            extraCell={(row) => (
-              <Metric
-                label={`${row.targetName} value vs this deal`}
-                provenance={{
-                  kind: "proxy",
-                  value: row.valueRatio,
-                  model: VALUE_RATIO_MODEL,
-                  caveat:
-                    "Not a valuation peer — disclosed value is outside 0.25×–4× of the reference deal.",
-                }}
-                formatValue={(ratio) => `${ratio.toFixed(0)}× disclosed value`}
-              />
-            )}
+            emptyDescription="No same-sector deals sit outside the valuation-peer rules."
+            extraHeader="Why not a peer"
+            extraCell={(row) =>
+              row.exclusionReason === "different_evidence_class"
+                ? "Different evidence class — adjacent context"
+                : (
+                  <Metric
+                    label={`${row.targetName} value vs this deal`}
+                    provenance={{
+                      kind: "proxy",
+                      value: row.valueRatio,
+                      model: VALUE_RATIO_MODEL,
+                      caveat:
+                        "Not a valuation peer — disclosed value is outside 0.25×–4× of the reference deal.",
+                    }}
+                    formatValue={(ratio) =>
+                      `${ratio.toFixed(0)}× disclosed value`}
+                  />
+                )}
           />
         )
         : null}

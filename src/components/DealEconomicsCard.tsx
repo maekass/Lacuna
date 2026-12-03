@@ -81,8 +81,9 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                   kind: "proxy",
                   value: view.premiumPercent,
                   model: PREMIUM_PERCENT_MODEL,
-                  caveat:
-                    "Percent premium vs cited pre-deal valuation. Not a forecast.",
+                  caveat: view.premiumAdmission.dayLevelReplay === "withheld"
+                    ? "Catalog ratio of the recorded amounts. The pre-deal date is coarser than a day, so this is not a day-level replay."
+                    : "Percent premium vs the cited pre-deal amount. Not a forecast.",
                 }}
                 formatValue={(pct) =>
                   `${pct >= 0 ? "+" : ""}${pct.toFixed(0)}% premium`}
@@ -97,7 +98,7 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                     value: view.premiumMultiple,
                     model: PREMIUM_MULTIPLE_MODEL,
                     caveat:
-                      "Disclosed dealValue ÷ preDealValuation (or curated computedPremium).",
+                      "Disclosed dealValue ÷ preDealValuation after the numerator and denominator pass admission.",
                   }}
                   formatValue={(multiple) => `${multiple.toFixed(2)}×`}
                 />
@@ -107,6 +108,13 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
           )
           : null}
       </p>
+      {view.premiumAdmission.detail
+        ? (
+          <p className="mt-2 text-xs leading-relaxed text-lacuna-blue/80">
+            {view.premiumAdmission.detail}
+          </p>
+        )
+        : null}
       {typeof acq.preDealValuation === "number"
         ? (
           <p className="mt-2 text-xs text-lacuna-blue/80">
