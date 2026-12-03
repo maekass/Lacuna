@@ -328,6 +328,7 @@ export const transportabilitySchema = z.object({
   parameterVersion: z.number().int().positive(),
   dimension: z.enum([
     "population",
+    "condition",
     "severity",
     "subtype",
     "geography",
@@ -337,6 +338,7 @@ export const transportabilitySchema = z.object({
     "comparator",
     "outcome",
     "price_year",
+    "currency",
   ]),
   fromLabel: z.string().trim().min(1),
   toLabel: z.string().trim().min(1),
@@ -479,6 +481,14 @@ export function validateRegistry(registry: HealthEconomicsRegistry): string[] {
       if (observation.value.comparator !== "eq") {
         issues.push(
           `Parameter ${key} cannot adopt observation ${pin.id}, whose comparator is ${observation.value.comparator}`,
+        );
+      }
+      if (
+        parameter.status === "sourced_empirical" &&
+        observation.status === "synthetic_fixture"
+      ) {
+        issues.push(
+          `Parameter ${key} is sourced_empirical but cites synthetic fixture observation ${pin.id}`,
         );
       }
     }

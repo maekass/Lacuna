@@ -28,11 +28,15 @@ function decisionFor(
   records: readonly Transportability[],
   parameter: Parameter,
   dimension: Transportability["dimension"],
+  fromLabel: string,
+  toLabel: string,
 ): Transportability["decision"] | "none" {
   const matches = records.filter((record) =>
     record.parameterId === parameter.id &&
     record.parameterVersion === parameter.version &&
-    record.dimension === dimension
+    record.dimension === dimension &&
+    record.fromLabel === fromLabel &&
+    record.toLabel === toLabel
   );
   if (matches.some((record) => record.decision === "not_applicable")) {
     return "not_applicable";
@@ -75,7 +79,13 @@ export function applicabilityConcerns(
     const rightNamed = isSpecified(right);
     if (!leftNamed && !rightNamed) return;
     if (leftNamed && rightNamed && left === right) return;
-    const decision = decisionFor(transportability, parameter, dimension);
+    const decision = decisionFor(
+      transportability,
+      parameter,
+      dimension,
+      left ?? "",
+      right ?? "",
+    );
     if (decision === "applicable" && leftNamed && rightNamed) return;
     const transportNote = decision === "not_applicable"
       ? " A transportability record marks this dimension not applicable."
@@ -90,6 +100,12 @@ export function applicabilityConcerns(
     });
   };
 
+  check(
+    "condition",
+    parameter.condition.label,
+    researchCase.condition.label,
+    "Condition differs between the parameter and the case.",
+  );
   check(
     "population",
     parameter.population.id,
@@ -131,7 +147,13 @@ export function applicabilityConcerns(
   } else if (
     parameter.period && parameter.period.end > researchCase.evidenceCutoff
   ) {
-    const decision = decisionFor(transportability, parameter, "period");
+    const decision = decisionFor(
+      transportability,
+      parameter,
+      "period",
+      parameter.period.end,
+      researchCase.evidenceCutoff,
+    );
     if (decision !== "applicable") {
       concerns.push({
         parameterId: parameter.id,
@@ -185,6 +207,18 @@ export function applicabilityConcerns(
       String(parameter.priceYear),
       String(researchCase.priceYear),
       "Price year differs between the parameter and the case.",
+    );
+  }
+  if (
+    parameter.currency !== undefined &&
+    researchCase.currency !== undefined &&
+    parameter.currency !== researchCase.currency
+  ) {
+    check(
+      "currency",
+      parameter.currency,
+      researchCase.currency,
+      "Currency differs between the parameter and the case.",
     );
   }
   return concerns;

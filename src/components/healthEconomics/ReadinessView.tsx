@@ -127,11 +127,12 @@ export default function ReadinessView({
             {record.researchCase.question}
           </h2>
           <p className="text-sm text-lacuna-blue">
-            Case {record.researchCase.id} version {record.researchCase.version}
-            . Review status: {record.researchCase.reviewStatus}. Template{" "}
-            {record.researchCase.modelTemplateId} version{" "}
-            {record.researchCase.modelTemplateVersion}. Evidence cutoff{" "}
-            {record.researchCase.evidenceCutoff}.
+            {[
+              `Case ${record.researchCase.id} version ${record.researchCase.version}`,
+              `Review status: ${record.researchCase.reviewStatus}`,
+              `Template ${record.researchCase.modelTemplateId} version ${record.researchCase.modelTemplateVersion}`,
+              `Evidence cutoff ${record.researchCase.evidenceCutoff}`,
+            ].join(". ")}.
           </p>
           <p className="text-sm text-lacuna-blue">
             Run manifest {record.manifest.decision}. Executed: no. Input hash

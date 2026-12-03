@@ -216,6 +216,153 @@ describe("health economics readiness", () => {
     expect(burden.gate).toBe("ready");
   });
 
+  it("does not apply a transportability approval to a different endpoint", () => {
+    const parsed = registry({
+      cases: [
+        researchCase({
+          geography: { level: "country", code: "JP", label: "Japan" },
+        }),
+      ],
+      transportability: [
+        {
+          id: "transport-geo",
+          parameterId: "prev",
+          parameterVersion: 1,
+          dimension: "geography",
+          fromLabel: "US",
+          toLabel: "KE",
+          assumption: "Reviewer states the US prevalence applies to Kenya.",
+          decision: "applicable",
+          reviewer: "reviewer",
+          reviewedAt: "2021-02-01",
+        },
+      ],
+    });
+    const burden = evaluateAnalysisReadiness(
+      parsed.cases[0],
+      parsed,
+      "burden",
+    );
+    expect(burden.gate).toBe("blocked");
+    expect(burden.applicabilityConcerns.map((concern) => concern.dimension))
+      .toContain("geography");
+  });
+
+  it("blocks a parameter whose condition label differs from the case", () => {
+    const parsed = registry({
+      cases: [researchCase({ condition: { label: "Condition B" } })],
+    });
+    const burden = evaluateAnalysisReadiness(
+      parsed.cases[0],
+      parsed,
+      "burden",
+    );
+    expect(burden.gate).toBe("blocked");
+    expect(burden.applicabilityConcerns.map((concern) => concern.dimension))
+      .toContain("condition");
+
+    const transported = registry({
+      cases: [researchCase({ condition: { label: "Condition B" } })],
+      transportability: [
+        {
+          id: "transport-condition",
+          parameterId: "prev",
+          parameterVersion: 1,
+          dimension: "condition",
+          fromLabel: "Condition A",
+          toLabel: "Condition B",
+          assumption:
+            "Reviewer states the Condition A prevalence applies to Condition B.",
+          decision: "applicable",
+          reviewer: "reviewer",
+          reviewedAt: "2021-02-01",
+        },
+      ],
+    });
+    const cleared = evaluateAnalysisReadiness(
+      transported.cases[0],
+      transported,
+      "burden",
+    );
+    expect(cleared.applicabilityConcerns).toHaveLength(0);
+    expect(cleared.gate).toBe("ready");
+  });
+
+  it("blocks a monetary input whose currency differs from the case", () => {
+    const cost = parameter("cost", "unit_cost", "cost", "obs-cost", {
+      value: { value: 40, unit: "USD per visit" },
+      monetary: true,
+      priceYear: 2020,
+      currency: "EUR",
+      sourceRole: "fee_schedule",
+    });
+    const parsed = registry({
+      observations: [observation("obs-prev"), observation("obs-cost")],
+      parameters: [
+        parameter("prev", "prevalence", "epidemiology", "obs-prev"),
+        cost,
+      ],
+      cases: [
+        researchCase({
+          currency: "USD",
+          priceYear: 2020,
+          parameterPins: [
+            { id: "prev", version: 1 },
+            { id: "cost", version: 1 },
+          ],
+        }),
+      ],
+    });
+    const burden = evaluateAnalysisReadiness(
+      parsed.cases[0],
+      parsed,
+      "burden",
+    );
+    expect(burden.gate).toBe("blocked");
+    expect(burden.applicabilityConcerns.map((concern) => concern.dimension))
+      .toContain("currency");
+
+    const converted = registry({
+      observations: [observation("obs-prev"), observation("obs-cost")],
+      parameters: [
+        parameter("prev", "prevalence", "epidemiology", "obs-prev"),
+        cost,
+      ],
+      cases: [
+        researchCase({
+          currency: "USD",
+          priceYear: 2020,
+          parameterPins: [
+            { id: "prev", version: 1 },
+            { id: "cost", version: 1 },
+          ],
+        }),
+      ],
+      transportability: [
+        {
+          id: "transport-currency",
+          parameterId: "cost",
+          parameterVersion: 1,
+          dimension: "currency",
+          fromLabel: "EUR",
+          toLabel: "USD",
+          assumption:
+            "Reviewer records an explicit EUR to USD conversion for this case. The rate is not invented here.",
+          decision: "applicable",
+          reviewer: "reviewer",
+          reviewedAt: "2021-02-01",
+        },
+      ],
+    });
+    const cleared = evaluateAnalysisReadiness(
+      converted.cases[0],
+      converted,
+      "burden",
+    );
+    expect(cleared.applicabilityConcerns).toHaveLength(0);
+    expect(cleared.gate).toBe("ready");
+  });
+
   it("rejects a point parameter built from an inequality observation", () => {
     expect(() =>
       registry({
@@ -269,6 +416,149 @@ describe("health economics readiness", () => {
     expect(missingReport.gate).toBe("blocked");
     expect(missingReport.missing.some((slot) => slot.id === "burden_measure"))
       .toBe(true);
+  });
+
+  it("rejects a sourced parameter that cites a synthetic observation", () => {
+    expect(() =>
+      registry({
+        observations: [
+          {
+            ...observation("obs-prev"),
+            status: "synthetic_fixture",
+            source: { ...source, extractionNotes: "synthetic fixture" },
+          },
+        ],
+      })
+    ).toThrow(/synthetic fixture observation/);
+
+    const parsed = registry();
+    const dirty: HealthEconomicsRegistry = {
+      ...parsed,
+      observations: parsed.observations.map((item) => ({
+        ...item,
+        status: "synthetic_fixture",
+        source: { ...source, extractionNotes: "synthetic fixture" },
+      })),
+    };
+    const burden = evaluateAnalysisReadiness(dirty.cases[0], dirty, "burden");
+    expect(burden.gate).toBe("blocked");
+    expect(burden.available[0]?.admissible).toBe(false);
+    expect(burden.missing.some((slot) => slot.id === "burden_measure")).toBe(
+      true,
+    );
+    expect(burden.unresolvedDecisions.join(" ")).toContain("synthetic");
+  });
+
+  it("requires a natural-unit consequence in the declared outcome unit", () => {
+    const shared = {
+      analysisType: "cost_effectiveness" as const,
+      intervention: { id: "int-a", label: "Intervention A" },
+      comparators: [{ id: "comp-a", label: "Status quo" }],
+      outcomes: [{ id: "out-deaths", label: "Deaths", unit: "deaths" }],
+      currency: "USD",
+      priceYear: 2020,
+      perspective: { role: "payer" as const, definition: "Payer costs" },
+    };
+    const ratioOnly = registry({
+      observations: [
+        observation("obs-prev"),
+        observation("obs-effect", "empirical_study"),
+      ],
+      parameters: [
+        parameter("prev", "prevalence", "epidemiology", "obs-prev"),
+        parameter("effect", "hazard_ratio", "effectiveness", "obs-effect", {
+          value: { value: 0.8, unit: "ratio" },
+          interventionId: "int-a",
+          outcomeId: "out-deaths",
+        }),
+      ],
+      cases: [
+        researchCase({
+          ...shared,
+          parameterPins: [
+            { id: "prev", version: 1 },
+            { id: "effect", version: 1 },
+          ],
+        }),
+      ],
+    });
+    const ratioReport = evaluateAnalysisReadiness(
+      ratioOnly.cases[0],
+      ratioOnly,
+      "cost_effectiveness",
+    );
+    expect(ratioReport.missing.map((slot) => slot.id)).toContain(
+      "consequence",
+    );
+
+    const counted = registry({
+      observations: [
+        observation("obs-prev"),
+        observation("obs-effect", "empirical_study"),
+        observation("obs-deaths"),
+      ],
+      parameters: [
+        parameter("prev", "prevalence", "epidemiology", "obs-prev"),
+        parameter("effect", "hazard_ratio", "effectiveness", "obs-effect", {
+          value: { value: 0.8, unit: "ratio" },
+          interventionId: "int-a",
+          outcomeId: "out-deaths",
+        }),
+        parameter("deaths", "deaths", "mortality", "obs-deaths", {
+          value: { value: 12, unit: "deaths" },
+          outcomeId: "out-deaths",
+        }),
+      ],
+      cases: [
+        researchCase({
+          ...shared,
+          parameterPins: [
+            { id: "prev", version: 1 },
+            { id: "effect", version: 1 },
+            { id: "deaths", version: 1 },
+          ],
+        }),
+      ],
+    });
+    const countedReport = evaluateAnalysisReadiness(
+      counted.cases[0],
+      counted,
+      "cost_effectiveness",
+    );
+    expect(countedReport.missing.map((slot) => slot.id)).not.toContain(
+      "consequence",
+    );
+  });
+
+  it("asks for discount rates when the horizon is more than 365 days", () => {
+    const horizonCase = (amount: number) =>
+      registry({
+        cases: [
+          researchCase({
+            analysisType: "budget_impact",
+            timeHorizon: { unit: "days", amount },
+            intervention: { id: "int-a", label: "Intervention A" },
+            comparators: [{ id: "comp-a", label: "Status quo" }],
+            currency: "USD",
+            priceYear: 2020,
+            perspective: { role: "payer", definition: "Payer costs" },
+          }),
+        ],
+      });
+    const long = evaluateAnalysisReadiness(
+      horizonCase(730).cases[0],
+      horizonCase(730),
+      "budget_impact",
+    );
+    expect(long.unresolvedDecisions.join(" ")).toContain("Discount rates");
+    const oneYear = evaluateAnalysisReadiness(
+      horizonCase(365).cases[0],
+      horizonCase(365),
+      "budget_impact",
+    );
+    expect(oneYear.unresolvedDecisions.join(" ")).not.toContain(
+      "Discount rates",
+    );
   });
 
   it("does not treat trial completion as a treatment effect", () => {

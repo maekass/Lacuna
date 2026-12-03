@@ -92,6 +92,18 @@ function pinned(
   });
 }
 
+function citesSyntheticObservation(
+  parameter: Parameter,
+  registry: HealthEconomicsRegistry,
+): boolean {
+  return parameter.observationIds.some((pin) => {
+    const observation = registry.observations.find((item) =>
+      item.id === pin.id && item.version === pin.version
+    );
+    return observation?.status === "synthetic_fixture";
+  });
+}
+
 function prohibitedEffectiveness(
   parameter: Parameter,
   registry: HealthEconomicsRegistry,
@@ -224,7 +236,8 @@ export function evaluateAnalysisReadiness(
   const admissible = parameters.filter((parameter) => {
     if (
       parameter.status === "missing" ||
-      parameter.status === "synthetic_fixture"
+      parameter.status === "synthetic_fixture" ||
+      citesSyntheticObservation(parameter, registry)
     ) {
       return false;
     }
@@ -286,13 +299,14 @@ export function evaluateAnalysisReadiness(
     add(
       "consequence",
       "Natural-unit consequence",
-      CONSEQUENCE_QUANTITIES.some((quantity) => hasQuantity(quantity)) ||
-        admissible.some((parameter) =>
-          parameter.outcomeId !== undefined &&
-          researchCase.outcomes.some((outcome) =>
-            outcome.id === parameter.outcomeId
-          )
-        ),
+      admissible.some((parameter) =>
+        (CONSEQUENCE_QUANTITIES as readonly string[]).includes(
+          parameter.quantity,
+        ) &&
+        researchCase.outcomes.some((outcome) =>
+          outcome.unit === parameter.value.unit
+        )
+      ),
     );
   }
 
@@ -314,9 +328,10 @@ export function evaluateAnalysisReadiness(
     }
   }
 
-  const multiYear = researchCase.timeHorizon.unit === "lifetime" ||
-    (researchCase.timeHorizon.unit === "years" &&
-      researchCase.timeHorizon.amount > 1);
+  const horizon = researchCase.timeHorizon;
+  const multiYear = horizon.unit === "lifetime" ||
+    (horizon.unit === "years" && horizon.amount > 1) ||
+    (horizon.unit === "days" && horizon.amount > 365);
   if (needsCosts && multiYear && !researchCase.discountRate) {
     unresolved.push(
       "Discount rates for costs and consequences are not recorded.",
@@ -324,7 +339,10 @@ export function evaluateAnalysisReadiness(
   }
 
   for (const parameter of parameters) {
-    if (parameter.status === "synthetic_fixture") {
+    if (
+      parameter.status === "synthetic_fixture" ||
+      citesSyntheticObservation(parameter, registry)
+    ) {
       unresolved.push(
         `${parameter.id} is a synthetic test fixture and cannot satisfy a research case.`,
       );

@@ -76,6 +76,7 @@ CREATE TABLE IF NOT EXISTS he_transportability (
   parameter_version INTEGER NOT NULL,
   dimension TEXT NOT NULL CHECK (dimension IN (
     'population',
+    'condition',
     'severity',
     'subtype',
     'geography',
@@ -84,7 +85,8 @@ CREATE TABLE IF NOT EXISTS he_transportability (
     'intervention',
     'comparator',
     'outcome',
-    'price_year'
+    'price_year',
+    'currency'
   )),
   decision TEXT NOT NULL CHECK (decision IN (
     'applicable',

@@ -6,8 +6,8 @@ budget-impact, and cost-effectiveness engines are not implemented. A blocked
 gate returns no ratio. **Audit date:** 2026-12-03. **Spec note:** The follow-on
 specification confirmed case geography, time horizon, cycle length, outcomes,
 currency, price year, evidence cutoff, and model-template id. Discount rates
-remain an unresolved methodological decision when a multi-year cost analysis
-does not record them.
+remain an unresolved methodological decision when a cost analysis covers more
+than one year, including a horizon recorded as more than 365 days.
 
 ## Product boundary
 

@@ -35,18 +35,24 @@ is anything other than `eq`.
 `sourced_empirical`, `derived`, `analyst_assumption`, `synthetic_fixture`, and
 `missing`.
 
-A synthetic fixture and a missing value do not satisfy a required input. An
-analyst assumption can satisfy the input and remains listed under unresolved
-decisions. Trial registration, trial completion, acquisitions, valuations,
-funding, and investment returns do not satisfy a comparative-effectiveness
-input.
+A synthetic fixture and a missing value do not satisfy a required input. A
+parameter labeled `sourced_empirical` does not either, when any observation it
+cites is a synthetic fixture. An analyst assumption can satisfy the input and
+remains listed under unresolved decisions. Trial registration, trial completion,
+acquisitions, valuations, funding, and investment returns do not satisfy a
+comparative-effectiveness input. A cost-consequence or cost-effectiveness case
+needs a natural-unit consequence whose unit matches a declared outcome. Linking
+a hazard ratio to that outcome does not fill the slot. A horizon longer than one
+year, including a horizon recorded in days, leaves discount rates as an
+unresolved decision.
 
 ## Applicability
 
-A pinned parameter whose population, severity, subtype, geography, payer,
-period, intervention, comparator, outcome, or price year differs from the case
-is an applicability concern. The concern clears only when a transportability
-record states the assumption and marks that dimension `applicable`.
+A pinned parameter whose condition, population, severity, subtype, geography,
+payer, period, intervention, comparator, outcome, price year, or currency
+differs from the case is an applicability concern. The concern clears only when
+a transportability record states the assumption for those two endpoints and
+marks that dimension `applicable`.
 
 ## HTTP and UI
 
