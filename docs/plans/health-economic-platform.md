@@ -1,13 +1,13 @@
 # Plan: multi-condition health-economic research platform
 
-**Status:** plan only. Do not change `src/`, `ml/`, schemas, engines, or UI from
-this document. **Audit date:** 2026-12-03, on `main` after
-`git fetch origin main`. **Spec note:** The commissioning note ends mid-sentence
-in the research-case layer, at “perspective,”. Sections marked **Proposed
-completion** finish that sentence from the three named analyses and from CHEERS
-2022 items those analyses already require (time horizon, discounting, outcome
-set, currency, price year, model structure). Treat them as a proposal until the
-rest of the spec is confirmed.
+**Status:** evidence registry, research-case schema, readiness gate, and
+readiness view are implemented in `src/lib/healthEconomics`. Numeric burden,
+budget-impact, and cost-effectiveness engines are not implemented. A blocked
+gate returns no ratio. **Audit date:** 2026-12-03. **Spec note:** The follow-on
+specification confirmed case geography, time horizon, cycle length, outcomes,
+currency, price year, evidence cutoff, and model-template id. Discount rates
+remain an unresolved methodological decision when a cost analysis covers more
+than one year, including a horizon recorded as more than 365 days.
 
 ## Product boundary
 
@@ -351,13 +351,15 @@ rNPV import ban in `eslint.config.mjs` and
 `npm run validate:dataset` stays the deal-file guard. Economic fixtures are not
 added to that file.
 
-## Confirmation still required
+## What the follow-on specification confirmed
 
-The commissioning note stopped at “perspective,”. Before step 3, confirm or
-replace the **Proposed completion** fields: time horizon, discount rates,
-currency, price year, outcome set, and per-case `structureId`. Also confirm that
-cost-consequence ships as its own `analysis` value rather than as a mode of
-cost-effectiveness.
+The research-case contract now includes geography, care setting, time horizon,
+cycle length where the template requires it, outcome definitions, currency,
+price year, evidence cutoff, and a model-template id and version.
+Cost-consequence is its own analysis type. Discount rates are recorded when the
+case supplies them. A multi-year cost analysis that omits them stays visible as
+an unresolved methodological decision.
 
-Until that confirmation, this document is the implementation plan and no engine
-code should land.
+The implemented slice is the registry, the readiness gate, the run manifest, and
+the readiness view. Step 5 and later in this plan, the numeric engines, are
+still unbuilt. `buildRunManifest` records `executed: false`.
