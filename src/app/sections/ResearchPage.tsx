@@ -70,6 +70,14 @@ export default function ResearchPage({
         valuation and exit-similarity panels.{" "}
         <Link
           className="font-semibold text-lacuna-plum underline"
+          href="/research/health-economics"
+        >
+          Health-economic evidence readiness
+        </Link>{" "}
+        lists missing inputs for burden, budget impact, and cost-effectiveness
+        and does not compute a ratio.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
           href="/research/evidence"
         >
           Evidence ask

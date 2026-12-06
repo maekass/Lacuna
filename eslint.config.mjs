@@ -95,6 +95,55 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    name: "lacuna/health-economics-no-deal-inference",
+    files: [
+      "src/lib/healthEconomics/**/*.{ts,tsx}",
+      "src/components/healthEconomics/**/*.{ts,tsx}",
+      "src/app/**/health-economics/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@/data/dataset.verified.json",
+              message:
+                "Health-economic cases do not read acquisition rows as effects or costs.",
+            },
+            {
+              name: "@/lib/valuation/burdenCapitalGap",
+              message:
+                "Burden-capital scores are investment context, not epidemiology parameters.",
+            },
+            {
+              name: "@/lib/research/rnpvSimulator",
+              message:
+                "rNPV is an investment sandbox and is not a cost-effectiveness engine.",
+            },
+            {
+              name: "@/lib/research/rnpvBenchmarks",
+              message:
+                "rNPV benchmarks stay isolated from health-economic parameters.",
+            },
+          ],
+          patterns: [
+            {
+              group: [
+                "**/dataset.verified.json",
+                "**/burdenCapitalGap",
+                "**/rnpvSimulator",
+                "**/rnpvBenchmarks",
+              ],
+              message:
+                "Health-economic infrastructure does not infer effects from deals, valuations, or rNPV.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     name: "lacuna/client-no-static-verified-dataset",
     // Client-component surfaces (`"use client"`). Server pages/layouts under
     // src/app/(product) may still import staticDataset for build-time paths.
