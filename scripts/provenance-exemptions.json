@@ -153,5 +153,15 @@
     "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::step.placement",
     "category": "ui-count",
     "reason": "Continuum legend numeral beside the placement label. It names a rubric step, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::dossierCount",
+    "category": "ui-count",
+    "reason": "Count of dossiers that carry a curated assay note in this catalog. It is an index of records on the page, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::groups.length",
+    "category": "ui-count",
+    "reason": "Count of companies with a curated assay note in this catalog. It is an index of records on the page, not a verified-dataset statistic, and must not use Metric."
   }
 ]
