@@ -20,6 +20,7 @@ import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
 import RnpvSandboxLink from "@/components/RnpvSandboxLink";
+import AssayReadinessSummary from "@/components/research/AssayReadinessSummary";
 import MarketContextLookup from "@/components/research/MarketContextLookup";
 import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
 
@@ -154,8 +155,9 @@ export default function ResearchPage({
       <MotionSection id="evidence-maturity" delay={0.05} className={SECTION}>
         <SectionHeader
           title="Registry fields"
-          description="ClinicalTrials.gov and openFDA fields on verified targets when a lookup returns them. Missing records stay blank. They are not a clinical-validation score."
+          description="ClinicalTrials.gov and openFDA fields on verified targets when a lookup returns them. Missing records stay blank. They are not a clinical-validation score. A separate curated note lists targets with a documented assay-readiness record."
         />
+        <AssayReadinessSummary />
         <EvidenceMaturityDashboard />
       </MotionSection>
 

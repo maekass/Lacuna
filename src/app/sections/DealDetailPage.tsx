@@ -8,6 +8,7 @@ import DealKeyedRegulatoryCitations from "@/components/DealKeyedRegulatoryCitati
 import DealTargetLastKnownValuation from "@/components/DealTargetLastKnownValuation";
 import DealVerifiedProvenance from "@/components/DealVerifiedProvenance";
 import SampleBoundaryNote from "@/components/SampleBoundaryNote";
+import AssayReadinessCard from "@/components/AssayReadinessCard";
 import EvidenceLadder from "@/components/EvidenceLadder";
 import MotionSection from "@/components/ui/MotionSection";
 import type { DealDetailView } from "@/lib/deals";
@@ -174,6 +175,9 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           Evidence ladder
         </h2>
         <EvidenceLadder ladder={ladder} />
+        <div className="mt-6">
+          <AssayReadinessCard companyIdentifier={deal.target.name} />
+        </div>
       </MotionSection>
 
       <MotionSection delay={0.1} className="mb-10">
