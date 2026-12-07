@@ -858,7 +858,7 @@ export default function PayerOpsPage({
         </div>
       </MotionSection>
 
-      <MotionSection id="heart-diligence" delay={0.22} className={SECTION}>
+      <MotionSection id="heart-diligence" className={SECTION}>
         <SectionHeader
           title="Catalytic & health equity diligence"
           description="HEART-aligned descriptive placements for Mae and Millie. Affordability questions point at the prior-authorization benchmarks above. They are not company rates, not a forecast, and not investment advice."

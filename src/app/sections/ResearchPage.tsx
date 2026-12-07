@@ -187,7 +187,7 @@ export default function ResearchPage({
         <HealthEquityDashboard empowermentInsight={empowermentInsight} />
       </MotionSection>
 
-      <MotionSection id="heart-diligence" delay={0.17} className={SECTION}>
+      <MotionSection id="heart-diligence" className={SECTION}>
         <SectionHeader
           title="Catalytic & health equity diligence"
           description="HEART-aligned descriptive placements for Mae and Millie, then Lifecycle Capital's published instruments. Question, evidence, uncertainty, and a next diligence step. Not a Rhia Ventures score, not a forecast, and not investment advice."

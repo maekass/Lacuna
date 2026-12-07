@@ -36,7 +36,7 @@ export default function HeartPillarRubric({
         <ol className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
           {HEART_CONTINUUM.map((step) => (
             <li
-              key={step.placement}
+              key={step.label}
               className="rounded-xl border border-lacuna-plum/20 bg-white p-3"
             >
               <p className={PATH_LABEL}>
@@ -64,7 +64,7 @@ export default function HeartPillarRubric({
               aria-labelledby={headingId}
               className="flex flex-col rounded-2xl border border-lacuna-plum/30 bg-[#fffcfd] p-4 sm:p-5"
               data-heart-pillar={pillar.pillarId}
-              data-heart-placement={pillar.placement}
+              data-heart-placement={String(pillar.placement)}
             >
               <p className={PATH_LABEL}>
                 HEART · {definition.heartIndicator}
@@ -96,7 +96,7 @@ export default function HeartPillarRubric({
               >
                 {HEART_CONTINUUM.map((item) => (
                   <li
-                    key={item.placement}
+                    key={item.label}
                     className={item.placement === pillar.placement
                       ? "h-1.5 rounded-full bg-lacuna-plum"
                       : "h-1.5 rounded-full bg-lacuna-lavender/40"}
