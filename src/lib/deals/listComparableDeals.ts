@@ -9,10 +9,28 @@ const YEAR_WINDOW = 3;
 export const VALUE_BAND_MIN = 0.25;
 export const VALUE_BAND_MAX = 4;
 
+export type AdjacencyExclusion =
+  | "value_outside_band"
+  | "different_evidence_class";
+
 export interface AdjacentNonPeer extends ComparableDealSummary {
-  exclusionReason: "value_outside_band";
+  exclusionReason: AdjacencyExclusion;
   valueRatio: number;
 }
+
+/**
+ * A reviewer may keep a cross-class pair in the valuation-peer list by
+ * recording why that comparison is appropriate for this reference deal.
+ * The committed list is empty, so cross-class rows stay adjacent context.
+ */
+export interface ReviewedCrossClassComparison {
+  readonly referenceDealId: string;
+  readonly candidateDealId: string;
+  readonly reason: string;
+}
+
+export const REVIEWED_CROSS_CLASS_COMPARISONS:
+  readonly ReviewedCrossClassComparison[] = [];
 
 export interface ComparableDealSets {
   peers: ComparableDealSummary[];
@@ -44,6 +62,30 @@ function valueRatio(
 
 function inValueBand(ratio: number): boolean {
   return ratio >= VALUE_BAND_MIN && ratio <= VALUE_BAND_MAX;
+}
+
+function isDifferentEvidenceClass(
+  referenceClass: string | undefined,
+  candidateClass: string | undefined,
+): boolean {
+  return Boolean(
+    referenceClass &&
+      candidateClass &&
+      referenceClass !== candidateClass,
+  );
+}
+
+function reviewedComparisonReason(
+  referenceDealId: string,
+  candidateDealId: string,
+  reviewed: readonly ReviewedCrossClassComparison[],
+): string | null {
+  const match = reviewed.find((row) =>
+    row.referenceDealId === referenceDealId &&
+    row.candidateDealId === candidateDealId &&
+    row.reason.trim().length > 0
+  );
+  return match?.reason ?? null;
 }
 
 function toSummary(
@@ -87,6 +129,9 @@ function peerScore(
 /**
  * Same-sector, same-type deals within ±`yearWindow` years.
  * Valuation peers require a disclosed value inside 0.25×–4× of the reference.
+ * A different evidence class is adjacent context unless `reviewed` records
+ * why that pair is appropriate. Same class is a screen, not proof the
+ * businesses are comparable.
  * Same-sector outliers (e.g. a $21B ADC takeout next to a $230M diagnostic)
  * are returned separately as clinical adjacency — not valuation peers.
  * Research/intelligence affinity scores must not be consulted.
@@ -96,6 +141,8 @@ export function listComparableDealSets(
   dealId: string,
   limit = DEFAULT_LIMIT,
   yearWindow = YEAR_WINDOW,
+  reviewed: readonly ReviewedCrossClassComparison[] =
+    REVIEWED_CROSS_CLASS_COMPARISONS,
 ): ComparableDealSets {
   const reference = dataset.acquisitions.find((a) => a.id === dealId);
   if (!reference) return { peers: [], adjacencyNotPeers: [] };
@@ -131,6 +178,21 @@ export function listComparableDealSets(
           valueRatio: ratio,
         });
       }
+      continue;
+    }
+    if (
+      isDifferentEvidenceClass(refMeta.evidenceClass, summary.evidenceClass)
+    ) {
+      const reason = reviewedComparisonReason(reference.id, row.id, reviewed);
+      if (!reason) {
+        adjacencyNotPeers.push({
+          ...summary,
+          exclusionReason: "different_evidence_class",
+          valueRatio: ratio,
+        });
+        continue;
+      }
+      peers.push({ ...summary, comparisonNote: reason });
       continue;
     }
     peers.push(summary);

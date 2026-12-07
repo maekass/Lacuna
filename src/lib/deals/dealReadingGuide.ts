@@ -1,4 +1,5 @@
 import type { DealDetail } from "./dealTypes";
+import type { DealPremiumAdmission } from "./premiumAdmission";
 
 export interface DealReadingGuide {
   readonly evidence: readonly string[];
@@ -16,6 +17,7 @@ export interface DealReadingGuide {
 export function buildDealReadingGuide(
   deal: DealDetail,
   regulatoryCitationCount: number,
+  premium?: DealPremiumAdmission,
 ): DealReadingGuide {
   const acq = deal.acquisition;
   const evidence: string[] = [
@@ -80,6 +82,10 @@ export function buildDealReadingGuide(
     "Check whether contingent payments or working-capital adjustments are inside the headline number.",
     "Treat sector comparisons on other pages as descriptions of this file, not of the market.",
   ];
+  if (premium && !premium.admissible && premium.detail) {
+    unknowns.push(premium.detail);
+    diligence.unshift(premium.nextDiligence);
+  }
 
   return { evidence, interpretation, unknowns, diligence };
 }

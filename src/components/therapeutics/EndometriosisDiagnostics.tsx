@@ -1,6 +1,7 @@
 import Metric from "@/components/Metric";
 import { endometriosisTherapeuticsGraph } from "@/data/therapeutics/endometriosis";
 import { getTherapeuticStateAt } from "@/lib/therapeutics/pointInTime";
+import { verifiedCompanyIdForOrganization } from "@/lib/therapeutics/reviewedCompanyLink";
 
 const SNAPSHOTS = [
   { subjectId: "asset-elagolix", date: "2018-07-23" },
@@ -23,6 +24,10 @@ function orgName(id: string): string {
 export default function EndometriosisDiagnostics() {
   const graph = endometriosisTherapeuticsGraph;
   const disease = graph.diseases[0];
+  const linkedOrganizations =
+    graph.organizations.filter((org) =>
+      verifiedCompanyIdForOrganization(org.id)
+    ).length;
 
   return (
     <main className="mx-auto max-w-4xl px-4 py-8 text-lacuna-text-primary">
@@ -34,6 +39,11 @@ export default function EndometriosisDiagnostics() {
         Reference vertical for the therapeutics ontology. This page inspects
         committed records. It is not a comprehensive therapeutics database and
         it does not score an investment.
+      </p>
+      <p className="mt-2 text-sm text-lacuna-text-secondary">
+        {linkedOrganizations === 0
+          ? "No organization on this graph has a reviewed link to a verified company. This page stays research context. A shared sponsor or disease name is not that link."
+          : `${linkedOrganizations} of ${graph.organizations.length} organizations have a reviewed verified-company link. The others stay in this research view.`}
       </p>
 
       <section className="mt-6">
