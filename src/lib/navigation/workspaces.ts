@@ -57,6 +57,7 @@ export const WORKSPACES: Workspace[] = [
       { id: "triage", label: "Queues" },
       { id: "solution", label: "Solution" },
       { id: "governance", label: "Governance" },
+      { id: "heart-diligence", label: "HEART" },
     ],
   },
   {
@@ -76,6 +77,7 @@ export const WORKSPACES: Workspace[] = [
       { id: "market-context", label: "After market" },
       { id: "variant-callsets", label: "Genetics" },
       { id: "health-equity", label: "Markers" },
+      { id: "heart-diligence", label: "HEART" },
       { id: "impact-assessment", label: "Impact" },
     ],
   },

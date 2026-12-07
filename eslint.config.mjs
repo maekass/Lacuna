@@ -82,12 +82,23 @@ const eslintConfig = defineConfig([
                 "rNPV benchmarks are analyst reference only and must not feed " +
                 "scores, valuations, or models. See docs/RNPV_BENCHMARKS.md.",
             },
+            {
+              name: "@/lib/research/heartDiligence",
+              message:
+                "HEART placements are a descriptive research rubric and must not " +
+                "feed scores, valuations, or models.",
+            },
           ],
           patterns: [
             {
               group: ["**/rnpvBenchmarks"],
               message:
                 "rNPV benchmarks are analyst reference only. See docs/RNPV_BENCHMARKS.md.",
+            },
+            {
+              group: ["**/heartDiligence"],
+              message:
+                "HEART placements are descriptive research context, not a model input.",
             },
           ],
         },
@@ -126,6 +137,11 @@ const eslintConfig = defineConfig([
               message:
                 "rNPV benchmarks stay isolated from health-economic parameters.",
             },
+            {
+              name: "@/lib/research/heartDiligence",
+              message:
+                "HEART placements are descriptive diligence context, not health-economic parameters.",
+            },
           ],
           patterns: [
             {
@@ -134,9 +150,10 @@ const eslintConfig = defineConfig([
                 "**/burdenCapitalGap",
                 "**/rnpvSimulator",
                 "**/rnpvBenchmarks",
+                "**/heartDiligence",
               ],
               message:
-                "Health-economic infrastructure does not infer effects from deals, valuations, or rNPV.",
+                "Health-economic infrastructure does not infer effects from deals, valuations, rNPV, or HEART placements.",
             },
           ],
         },

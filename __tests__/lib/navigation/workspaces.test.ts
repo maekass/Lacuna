@@ -22,6 +22,15 @@ describe("sectionsForPath", () => {
     expect(sectionsForPath("/deals/staging/deal1")).toEqual([]);
   });
 
+  it("lists HEART diligence on the research and payer-ops outlines", () => {
+    expect(sectionsForPath("/research").map((section) => section.id))
+      .toContain("heart-diligence");
+    expect(sectionsForPath("/payer-ops").map((section) => section.id))
+      .toContain("heart-diligence");
+    expect(sectionsForPath("/deals").map((section) => section.id)).not
+      .toContain("heart-diligence");
+  });
+
   it("hides the outline on nested research routes", () => {
     expect(workspaceForPath("/research/biotheranostics")?.slug).toBe(
       "research",
