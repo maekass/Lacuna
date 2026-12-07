@@ -39,6 +39,7 @@ import {
   VC_SIGNAL_MODEL_FOOTNOTE,
 } from "@/lib/payerOps/vcSignalModel";
 import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
+import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
 import { cn } from "@/lib/utils/cn";
 
 const SECTION = "mb-16 scroll-mt-20 sm:scroll-mt-28";
@@ -252,6 +253,16 @@ export default function PayerOpsPage({
             </span>
           ))}
         </div>
+        <p className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
+          <a
+            className="font-semibold text-lacuna-plum underline"
+            href="#heart-diligence"
+          >
+            Catalytic and health-equity diligence
+          </a>{" "}
+          is a separate descriptive rubric for two public maternal-health cases.
+          It does not feed this simulator.
+        </p>
       </header>
 
       <MotionSection id="vc-signals" className={SECTION}>
@@ -845,6 +856,15 @@ export default function PayerOpsPage({
             text="Dashboards compare overturn rates, processing time, and missing-doc burden across geography and provider type."
           />
         </div>
+      </MotionSection>
+
+      <MotionSection id="heart-diligence" className={SECTION}>
+        <SectionHeader
+          title="Catalytic & health equity diligence"
+          description="HEART-aligned descriptive placements for Mae and Millie. Affordability questions point at the prior-authorization benchmarks above. They are not company rates, not a forecast, and not investment advice."
+          descriptionClassName={SECTION_DESC}
+        />
+        <HeartDiligencePanel workspace="payer-ops" />
       </MotionSection>
     </div>
   );

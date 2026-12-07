@@ -183,6 +183,8 @@ describe("no synthetic M&A demo data in src/", () => {
       /analyzeCompetitiveDynamics/,
       /heuristicProvenance/,
       /gapScoreForSector/,
+      /heartDiligence/,
+      /HeartDiligencePanel/,
     ];
     const violations: string[] = [];
     for (const relative of files) {

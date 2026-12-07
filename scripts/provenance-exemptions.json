@@ -143,5 +143,15 @@
     "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::80",
     "category": "ui-control",
     "reason": "Name-field maximum length. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::pillar.placement",
+    "category": "ui-count",
+    "reason": "Descriptive 1–4 HEART continuum mark for the selected public case. It is a diligence placement, not a verified outcome, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::step.placement",
+    "category": "ui-count",
+    "reason": "Continuum legend numeral beside the placement label. It names a rubric step, not a verified-dataset statistic, and must not use Metric."
   }
 ]

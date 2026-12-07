@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "total": 911,
+  "total": 913,
   "covered": 21,
-  "exempt": 27,
+  "exempt": 29,
   "uncovered": 863,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
@@ -5474,6 +5474,22 @@
       "kind": "numeric-jsx",
       "key": "src/components/research/GapIndexBar.tsx::GapIndexBar::gapIndexPct#2",
       "class": "uncovered"
+    },
+    {
+      "file": "src/components/research/HeartPillarRubric.tsx",
+      "functionName": "HeartPillarRubric",
+      "expression": "pillar.placement",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::pillar.placement",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/HeartPillarRubric.tsx",
+      "functionName": "HeartPillarRubric",
+      "expression": "step.placement",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::step.placement",
+      "class": "exempt"
     },
     {
       "file": "src/components/research/MarketContextLookup.tsx",

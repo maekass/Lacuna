@@ -21,6 +21,7 @@ import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
 import RnpvSandboxLink from "@/components/RnpvSandboxLink";
 import MarketContextLookup from "@/components/research/MarketContextLookup";
+import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
 
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
 import type { PatientEmpowermentSnapshot } from "@/lib/research/patientEmpowermentPipeline";
@@ -83,7 +84,15 @@ export default function ResearchPage({
           Evidence ask
         </Link>{" "}
         retrieves dated public CMS excerpts and abstains when they do not
-        support the question.
+        support the question.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
+          href="#heart-diligence"
+        >
+          Catalytic and health-equity diligence
+        </Link>{" "}
+        places two public maternal-health cases on a descriptive HEART
+        continuum. It is not a forecast or investment advice.
       </p>
 
       <MotionSection id="burden-capital-gap" className={SECTION}>
@@ -176,6 +185,14 @@ export default function ResearchPage({
           description="Maternal mortality, PCOS, hereditary breast cancer, sickle cell, lupus, and Lynch syndrome — with disparities that disproportionately affect Black women in the verified portfolio."
         />
         <HealthEquityDashboard empowermentInsight={empowermentInsight} />
+      </MotionSection>
+
+      <MotionSection id="heart-diligence" className={SECTION}>
+        <SectionHeader
+          title="Catalytic & health equity diligence"
+          description="HEART-aligned descriptive placements for Mae and Millie, then Lifecycle Capital's published instruments. Question, evidence, uncertainty, and a next diligence step. Not a Rhia Ventures score, not a forecast, and not investment advice."
+        />
+        <HeartDiligencePanel workspace="research" />
       </MotionSection>
 
       <MotionSection id="impact-assessment" delay={0.2} className={SECTION}>
