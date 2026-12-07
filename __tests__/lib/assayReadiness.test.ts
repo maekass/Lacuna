@@ -116,6 +116,11 @@ describe("assay readiness lookup", () => {
         /forecast|will grow|expected to|predicted adoption/,
       );
     }
+    const b42 = ASSAY_RECORDS.biotheranostics.uncertaintyFlags.join(" ");
+    expect(b42).toMatch(/extended-letrozole benefit/);
+    expect(b42).not.toMatch(
+      /groups did not differ significantly on the primary/,
+    );
     const moduleSource = readFileSync(
       path.join(ROOT, "src/lib/assayReadiness.ts"),
       "utf8",

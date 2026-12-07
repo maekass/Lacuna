@@ -37,7 +37,7 @@ const BIOTHERANOSTICS: AssayRecord = {
     "Public labeling describes a gene-expression test ordered for specified early-stage, hormone-receptor-positive invasive breast cancers, including a manufacturer statement about distant-recurrence estimates and extended endocrine therapy. Hologic's filing describes a cancer-diagnostics laboratory business. Those sentences report what the sources say. A clinical paper still has to be read on its own endpoints before anyone treats the intended-use language as confirmed benefit.",
   uncertaintyFlags: [
     "The manufacturer's requisition states this test has not been cleared or approved by the U.S. FDA. The stage badge is this module's clinical-use bucket for a test in routine laboratory use.",
-    "In the published NSABP B-42 analysis, Breast Cancer Index groups did not differ significantly on the primary recurrence-free-interval endpoint.",
+    "In the published NSABP B-42 analysis, Breast Cancer Index groups did not significantly differ in extended-letrozole benefit for the primary recurrence-free-interval endpoint. A time-dependent secondary distant-recurrence analysis found benefit in the BCI-high group after four years.",
     "The Hologic purchase-price disclosure covers the acquired business. It does not isolate Breast Cancer Index revenue or patient access.",
   ],
 };
