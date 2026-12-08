@@ -14,14 +14,12 @@ import {
   applyWatchlistParams,
   candidateFromSearchParams,
   citationHref,
+  filtersFromSearchParams,
   filterWatchlistCandidates,
+  pathwayMatchesRegulatoryFilter,
   pathWithQuery,
 } from "@/lib/watchlist/watchlistQuery";
-import {
-  WATCHLIST_INDICATIONS,
-  WATCHLIST_MODALITIES,
-  WATCHLIST_STAGES,
-} from "@/types/watchlist";
+import { WATCHLIST_INDICATIONS, WATCHLIST_STAGES } from "@/types/watchlist";
 
 const ROOT = path.resolve(__dirname, "../../..");
 
@@ -35,6 +33,9 @@ describe("precision watchlist isolation", () => {
       "detelladx",
       "curiva",
       "duke-lynch-endometrial",
+      "femsmaht-wyss",
+      "menosense-wyss",
+      "wyss-pas-diagnostic",
     ]);
     expect(dataset.provenance.datasetVersion).toBe("v11");
     expect(dataset.companies).toHaveLength(152);
@@ -109,6 +110,18 @@ describe("precision watchlist isolation", () => {
       PRECISION_WATCHLIST.find((row) => row.id === "duke-lynch-endometrial")
         ?.acquirerOverlap.matchedV11Acquirers,
     ).toEqual(["LabCorp"]);
+    expect(
+      PRECISION_WATCHLIST.find((row) => row.id === "wyss-pas-diagnostic")
+        ?.acquirerOverlap.matchedV11Acquirers,
+    ).toEqual(["LabCorp", "Hologic"]);
+    expect(dealsHrefForExactAcquirer("CooperSurgical", acquirerNames))
+      .toBeNull();
+    expect(dealsHrefForExactAcquirer("Organon", acquirerNames)).toContain(
+      "/deals?acquirer=",
+    );
+    expect(pedigreeBadge(
+      PRECISION_WATCHLIST.find((row) => row.id === "femsmaht-wyss")!,
+    )).toBe("Wyss · Harvard");
     expect(dealsHrefForExactAcquirer("Labcorp", acquirerNames)).toBeNull();
     for (
       const plain of [
@@ -124,14 +137,31 @@ describe("precision watchlist isolation", () => {
   });
 
   it("filters notes and drops a trailing question mark when the query is empty", () => {
-    const endometrial = filterWatchlistCandidates(PRECISION_WATCHLIST, {
-      indication: "Endometrial Cancer",
+    const gyn = filterWatchlistCandidates(PRECISION_WATCHLIST, {
+      indication: "Gyn & Breast Oncology",
       stage: null,
       regulatory: null,
     });
-    expect(endometrial.map((row) => row.id)).toEqual([
+    expect(gyn.map((row) => row.id)).toEqual([
       "endoguard",
+      "detelladx",
+      "curiva",
       "duke-lynch-endometrial",
+    ]);
+    const endometriosis = filterWatchlistCandidates(PRECISION_WATCHLIST, {
+      indication: "Endometriosis",
+      stage: null,
+      regulatory: null,
+    });
+    expect(endometriosis.map((row) => row.id)).toEqual(["femsmaht-wyss"]);
+    const maternal = filterWatchlistCandidates(PRECISION_WATCHLIST, {
+      indication: "Maternal & Endocrine",
+      stage: null,
+      regulatory: null,
+    });
+    expect(maternal.map((row) => row.id)).toEqual([
+      "menosense-wyss",
+      "wyss-pas-diagnostic",
     ]);
     const clia = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: null,
@@ -142,13 +172,31 @@ describe("precision watchlist isolation", () => {
       "endoguard",
       "detelladx",
       "duke-lynch-endometrial",
+      "femsmaht-wyss",
+      "wyss-pas-diagnostic",
     ]);
     const device = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: null,
       stage: null,
-      regulatory: "FDA Device (POC)",
+      regulatory: "FDA Device / Imaging",
     });
-    expect(device.map((row) => row.id)).toEqual(["curiva"]);
+    expect(device.map((row) => row.id)).toEqual(["curiva", "menosense-wyss"]);
+    expect(pathwayMatchesRegulatoryFilter(
+      "FDA 510(k) / De Novo (Imaging / Hardware)",
+      "FDA Device / Imaging",
+    )).toBe(true);
+    expect(pathwayMatchesRegulatoryFilter(
+      "FDA PMA / De Novo (Class II/III Diagnostic)",
+      "FDA Device / Imaging",
+    )).toBe(true);
+    expect(pathwayMatchesRegulatoryFilter(
+      "RUO / Pharma Companion-Dx → FDA PMA",
+      "RUO / Companion-Dx",
+    )).toBe(true);
+    expect(pathwayMatchesRegulatoryFilter(
+      "CLIA LDT Registry → FDA PMA",
+      "CLIA LDT First",
+    )).toBe(true);
     const preSpinout = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: null,
       stage: "Pre-Spinout / Academic Lab",
@@ -156,13 +204,21 @@ describe("precision watchlist isolation", () => {
     });
     expect(preSpinout.map((row) => row.id)).toEqual([
       "duke-lynch-endometrial",
+      "femsmaht-wyss",
+      "menosense-wyss",
+      "wyss-pas-diagnostic",
     ]);
     const none = filterWatchlistCandidates(PRECISION_WATCHLIST, {
-      indication: "Endometriosis",
+      indication: "Autoimmune & Exposome",
       stage: null,
       regulatory: null,
     });
     expect(none).toEqual([]);
+    expect(
+      filtersFromSearchParams(
+        new URLSearchParams("indication=Endometrial+Cancer"),
+      ).indication,
+    ).toBeNull();
 
     const open = applyWatchlistParams(new URLSearchParams(), {
       view: "watchlist",
@@ -191,7 +247,7 @@ describe("precision watchlist isolation", () => {
       candidateFromSearchParams(open, PRECISION_WATCHLIST)?.id,
     ).toBe("endoguard");
     const hiddenByFilter = new URLSearchParams(
-      "view=watchlist&candidate=endoguard&indication=Ovarian+Cancer",
+      "view=watchlist&candidate=endoguard&indication=Endometriosis",
     );
     expect(
       candidateFromSearchParams(hiddenByFilter, PRECISION_WATCHLIST)?.id,
@@ -213,9 +269,13 @@ describe("precision watchlist isolation", () => {
 
   it("keeps unused taxonomy values and shows two badges on a card", () => {
     expect(WATCHLIST_INDICATIONS).toContain("Endometriosis");
-    expect(WATCHLIST_INDICATIONS).toContain("Autoimmune");
+    expect(WATCHLIST_INDICATIONS).toContain("Autoimmune & Metabolic");
+    expect(WATCHLIST_INDICATIONS).toContain("Multi-System Exposome & Aging");
     expect(WATCHLIST_STAGES).toContain("Pre-Spinout / Academic Lab");
-    expect(WATCHLIST_MODALITIES).toContain("MSI / Somatic ctDNA Liquid Biopsy");
+    expect(
+      PRECISION_WATCHLIST.find((row) => row.id === "duke-lynch-endometrial")
+        ?.modality,
+    ).toBe("MSI / Somatic ctDNA Liquid Biopsy");
     expect(pedigreeBadge(PRECISION_WATCHLIST[0]!)).toBe(
       "UArizona · $250K Award",
     );

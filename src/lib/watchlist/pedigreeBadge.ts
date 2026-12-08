@@ -6,6 +6,9 @@ const PEDIGREE_BADGES: Readonly<Record<string, string>> = {
   detelladx: "UW CoMotion · $0 VC",
   curiva: "Gyn-Onc · Angel-backed",
   "duke-lynch-endometrial": "Duke · ECRF Seed",
+  "femsmaht-wyss": "Wyss · Harvard",
+  "menosense-wyss": "Wyss · OVPR",
+  "wyss-pas-diagnostic": "Wyss · Catalyst",
 };
 
 /** Institutional pedigree, shortened for the collapsed row. */

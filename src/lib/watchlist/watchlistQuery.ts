@@ -16,16 +16,40 @@ export const WATCHLIST_QUERY = {
 
 export const WATCHLIST_VIEW = "watchlist";
 
-/** Indications the filter bar offers. Unused taxonomy values stay off the bar. */
+/** Grouped indication pills. Individual indications stay on the note, not the bar. */
 export const WATCHLIST_FILTER_INDICATIONS = [
-  "Endometrial Cancer",
-  "Ovarian Cancer",
-  "Cervical Cancer",
-] as const satisfies readonly WatchlistIndication[];
+  "Gyn & Breast Oncology",
+  "Endometriosis",
+  "Maternal & Endocrine",
+  "Autoimmune & Exposome",
+] as const;
+
+export type WatchlistIndicationFilter =
+  (typeof WATCHLIST_FILTER_INDICATIONS)[number];
+
+const INDICATION_FILTER_MEMBERS: Record<
+  WatchlistIndicationFilter,
+  readonly WatchlistIndication[]
+> = {
+  "Gyn & Breast Oncology": [
+    "Endometrial Cancer",
+    "Ovarian Cancer",
+    "Cervical Cancer",
+    "Breast Cancer",
+    "Urologic Oncology",
+  ],
+  "Endometriosis": ["Endometriosis"],
+  "Maternal & Endocrine": ["Maternal-Fetal", "Menopause & Endocrine"],
+  "Autoimmune & Exposome": [
+    "Autoimmune & Metabolic",
+    "Multi-System Exposome & Aging",
+  ],
+};
 
 export const REGULATORY_PATH_FILTERS = [
   "CLIA LDT First",
-  "FDA Device (POC)",
+  "FDA Device / Imaging",
+  "RUO / Companion-Dx",
 ] as const;
 
 export type RegulatoryPathFilter = (typeof REGULATORY_PATH_FILTERS)[number];
@@ -42,7 +66,7 @@ export const WATCHLIST_PANELS: readonly {
 ];
 
 export interface WatchlistFilters {
-  indication: WatchlistIndication | null;
+  indication: WatchlistIndicationFilter | null;
   stage: WatchlistStage | null;
   regulatory: RegulatoryPathFilter | null;
 }
@@ -88,16 +112,32 @@ function knownValue<T extends string>(
   return allowed.find((item) => item === value) ?? null;
 }
 
-/** "CLIA LDT First" matches any pathway that starts with "CLIA LDT". */
+/**
+ * "CLIA LDT First" matches pathways that start with "CLIA LDT".
+ * "FDA Device / Imaging" matches 510(k)/De Novo device, imaging, and Class II/III diagnostic pathways.
+ * "RUO / Companion-Dx" matches the pharma companion-diagnostic pathway.
+ */
 export function pathwayMatchesRegulatoryFilter(
   pathway: string,
   filter: RegulatoryPathFilter,
 ): boolean {
   if (filter === "CLIA LDT First") return pathway.startsWith("CLIA LDT");
-  return pathway === "FDA 510(k) / De Novo + CLIA Waiver (POC Device)";
+  if (filter === "RUO / Companion-Dx") {
+    return pathway.startsWith("RUO / Pharma Companion-Dx");
+  }
+  return pathway.startsWith("FDA 510(k) / De Novo") ||
+    pathway.startsWith("FDA PMA / De Novo");
 }
 
-/** Exact enum match. An unknown query value is treated as no filter. */
+/** True when a note's indication sits in the selected pill group. */
+export function indicationMatchesFilter(
+  indication: WatchlistIndication,
+  filter: WatchlistIndicationFilter,
+): boolean {
+  return INDICATION_FILTER_MEMBERS[filter].some((item) => item === indication);
+}
+
+/** Known pill values only. An unknown query value is treated as no filter. */
 export function filtersFromSearchParams(
   params: SearchParamReader,
 ): WatchlistFilters {
@@ -149,7 +189,10 @@ export function filterWatchlistCandidates(
   filters: WatchlistFilters,
 ): readonly WatchlistCandidate[] {
   return rows.filter((row) => {
-    if (filters.indication && row.indication !== filters.indication) {
+    if (
+      filters.indication &&
+      !indicationMatchesFilter(row.indication, filters.indication)
+    ) {
       return false;
     }
     if (filters.stage && row.stage !== filters.stage) return false;
