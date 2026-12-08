@@ -7,13 +7,22 @@ test.describe("measurement layer visibility", () => {
       page.getByRole("heading", { name: /Measurement layer/i }),
     ).toBeVisible();
     await expect(page.getByText(/Published/)).toBeVisible();
-    await expect(page.getByText(/Withheld/)).toBeVisible();
+    // Pipeline rows also say "Withheld". The census line is the one that
+    // names how many registered metrics are withheld.
+    const withheldCensus = page.getByText(/^Withheld of /);
+    await expect(withheldCensus).toHaveCount(1);
+    await expect(withheldCensus).toBeVisible();
     await expect(page.getByText(/computedPremium/i)).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /Data Pipeline Status/i }),
     ).toBeVisible();
-    await expect(page.getByText(/Not configured \(static dataset\)/i))
-      .toBeVisible();
+    // f2038eaa replaced the "Not configured (static dataset)" badge with the
+    // public ingest sentence. Static mode has no recorded SEC run.
+    const ingest = page.getByText(
+      /SEC filing ingest is not running in this deployment/i,
+    );
+    await expect(ingest).toHaveCount(1);
+    await expect(ingest).toBeVisible();
     await expect(page.getByText("Avg Stage Duration")).toHaveCount(0);
     await expect(page.getByText("Success Rate", { exact: true })).toHaveCount(
       0,
@@ -25,10 +34,15 @@ test.describe("measurement layer visibility", () => {
       "data-provenance-class",
       "assumption",
     );
-    await expect(published).toContainText("7");
+    // 87d5739d stopped publishing funding ratios whose denominators the
+    // evidence ledger does not admit. Two sector.moic.median rows and
+    // acquirer.premium.totalFunding left the published set (7 -> 4).
+    // Acquirers with no admitted denominator also dropped out of the
+    // registry, so withheld moved 214 -> 205 (registered 221 -> 209).
+    await expect(published).toContainText("4");
     await expect(
       page.getByRole("button", { name: "Why this number: Withheld metrics" }),
-    ).toContainText("214");
+    ).toContainText("205");
     const layerOpacity = await page
       .getByRole("heading", { name: /Measurement layer/i })
       .evaluate((el) => {
@@ -40,9 +54,14 @@ test.describe("measurement layer visibility", () => {
 
   test("methods leads with the weakest quality grades", async ({ page }) => {
     await page.goto("/methods#data-quality");
-    await expect(page.getByText(/62 of 150/i)).toBeVisible();
-    await expect(page.getByText(/41\.3%/)).toBeVisible();
-    await expect(page.getByText(/D or F/i)).toBeVisible();
+    // 111cda33 capped composite grades at source quality, moving D/F companies
+    // from 62 of 150 (41.3%) to 66 of 150. e18bfa50 brought the file to 152
+    // companies; 66 of those are still D or F, which is 43.4%.
+    const lead = page.getByText(
+      /66 of 152 company records \(43\.4%\) are graded D or F/i,
+    );
+    await expect(lead).toHaveCount(1);
+    await expect(lead).toBeVisible();
   });
 
   test("deals and consumer show the census under coverage", async ({ page }) => {
@@ -78,8 +97,9 @@ test.describe("measurement layer visibility", () => {
       metrics: { published: number; withheld: number };
       premiums: { computed: number; reproducible: number };
     };
-    expect(body.metrics.published).toBe(7);
-    expect(body.metrics.withheld).toBe(214);
+    // Same census as the measurement-layer tiles. See 87d5739d.
+    expect(body.metrics.published).toBe(4);
+    expect(body.metrics.withheld).toBe(205);
     expect(body.premiums.reproducible).toBe(body.premiums.computed);
   });
 });
