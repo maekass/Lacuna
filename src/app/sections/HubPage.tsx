@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type ReactNode, useMemo } from "react";
+import { Compass, Microscope, ShieldCheck, TrendingUp } from "lucide-react";
 import {
   HubDatasetNote,
   HubPrimaryCta,
@@ -24,21 +25,25 @@ const RESEARCH_PATHS = [
     verb: "Explore",
     href: "/deals",
     line: "Companies, sectors, and acquisitions.",
+    icon: Compass,
   },
   {
     verb: "Investigate",
     href: "/research",
     line: "Clinical evidence and research.",
+    icon: Microscope,
   },
   {
     verb: "Analyze",
     href: "/intelligence",
     line: "Market intelligence and payer operations.",
+    icon: TrendingUp,
   },
   {
     verb: "Validate",
     href: "/methods",
     line: "Sources, methodology, and data quality.",
+    icon: ShieldCheck,
   },
 ] as const;
 
@@ -187,6 +192,10 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
               href={path.href}
               className="group rounded-xl border border-lacuna-lavender/40 bg-white/85 p-5 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender sm:p-6"
             >
+              <path.icon
+                aria-hidden="true"
+                className="mb-3 h-5 w-5 text-lacuna-plum/70"
+              />
               <h3 className="font-elegant text-2xl font-normal tracking-normal text-lacuna-plum group-hover:text-lacuna-blue">
                 {path.verb}
               </h3>
