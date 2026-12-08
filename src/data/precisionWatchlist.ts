@@ -285,4 +285,181 @@ export const PRECISION_WATCHLIST: readonly WatchlistCandidate[] = [
       "The lifetime-risk range is a statement in this note, not an endpoint from the verified file.",
     ],
   },
+  {
+    id: "femsmaht-wyss",
+    name: "FemSmaht (Wyss Institute)",
+    hqLocation: "Boston, MA",
+    entityStatusNote:
+      "Academic translational validation program at Harvard's Wyss Institute (pre-spinout)",
+    indication: "Endometriosis",
+    modality: "Menstrual Effluent Multi-Omic & Cellular Assay",
+    biospecimenMatrix: "At-Home Collected Menstrual Fluid",
+    institutionalPedigree: {
+      institution: "Wyss Institute at Harvard University",
+      nonDilutiveBacking:
+        "Wyss Women's Health Catalyst / Institutional Validation",
+      sourceCitation: "Wyss Institute FemSmaht Study public protocol (2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "Non-invasive menstrual effluent diagnostic eliminating the 7–10 year surgical delay in endometriosis.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Profiles shed endometrial stromal/immune cell signatures and molecular biomarkers in menstrual effluent normalized against cycle phase and cellular viability controls",
+      intendedUse: "Symptomatic Triage (Rule-Out)",
+      targetCohort:
+        "Reproductive-aged women (18–64) presenting with chronic pelvic pain or dysmenorrhea",
+      procedureReplaced: "Diagnostic laparoscopy under general anesthesia",
+      goldStandardEndpoint:
+        "Laparoscopic visualization with histopathologic lesion confirmation",
+      primaryStatisticalGate:
+        "≥90% sensitivity across superficial peritoneal and deep infiltrating endometriosis with ≥90% NPV",
+      healthEquityImpact:
+        "Eliminates surgical gatekeeping and compresses the 7–10 year diagnostic delay across primary care and OB-GYN settings",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT First → FDA De Novo / PMA",
+      codingAndPricingStrategy:
+        "Spinout IP from Harvard OTD → CLIA lab launch → AMA CPT PLA (XXXXU) Crosswalk/Gapfill ($600–$1,200 target)",
+      reimbursementBenchmark:
+        "Avoids $6,000–$12,000+ diagnostic laparoscopy and years of fragmented specialty visits",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Locked classifier validation on multi-cycle menstrual effluent cohort (n=200) vs. laparoscopic controls",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "LabCorp", "Organon"],
+      strategicRationale:
+        "Hologic, LabCorp, and Organon are exact names on the verified acquirer list. The overlap is historical profile context for a menstrual-fluid assay. It does not name a buyer.",
+      publicBenchmarks:
+        "Validates menstrual-fluid diagnostic category alongside early-stage epigenetic/proteomic peers",
+    },
+    observedEvidence: [
+      "Active Wyss Institute IRB-approved human menstrual fluid collection study (FemSmaht) enrolling endometriosis-positive and control cohorts in Boston.",
+    ],
+    analyticalInterpretation: [
+      "Menstrual effluent provides direct, non-invasive access to shed endometrial tissue microenvironment without peritoneal surgical sampling.",
+    ],
+    explicitUncertainty: [
+      "Pre-spinout academic program; commercial entity formation, locked assay panel, and multi-site prospective PPV/NPV are not yet disclosed.",
+    ],
+  },
+  {
+    id: "menosense-wyss",
+    name: "MenoSense (Wyss / MIT / BWH)",
+    hqLocation: "Boston, MA",
+    entityStatusNote:
+      "2026–2027 Wyss Institute Validation Project (Harvard, MIT & Brigham and Women's Hospital)",
+    indication: "Menopause & Endocrine",
+    modality: "Hydrogel Microneedle ISF Hormone Patch + Reader",
+    biospecimenMatrix: "Dermal Interstitial Fluid (ISF)",
+    institutionalPedigree: {
+      institution: "Wyss Institute / MIT / Brigham & Women's Hospital",
+      nonDilutiveBacking:
+        "Harvard Office of the Vice Provost for Research (2026–2027 Validation Project)",
+      sourceCitation:
+        "Wyss Institute 2026–2027 Validation Projects announcement (July 2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "Minimally invasive hydrogel microneedle patch tracking longitudinal perimenopause hormone dynamics at home.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Swelling hydrogel microneedle array samples dermal ISF paired with a compact reader quantifying three reproductive hormones longitudinally, calibrated against serum reference curves",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort:
+        "Perimenopausal and menopausal women (~2M U.S. women entering transition annually) with vasomotor, sleep, or cognitive symptoms",
+      procedureReplaced:
+        "Repeated episodic venous phlebotomy snapshots that miss rapid hormonal volatility",
+      goldStandardEndpoint:
+        "LC-MS/MS venous serum estradiol, progesterone, and FSH/LH reference panels",
+      primaryStatisticalGate:
+        "Analytical CV <10% across longitudinal home measurements with strong concordance (r ≥ 0.90) to venous LC-MS/MS",
+      healthEquityImpact:
+        "Replaces symptom-only guesswork with objective endocrine trajectories to guide precision HRT dosing",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "FDA 510(k) / De Novo + CLIA Waiver (POC Device)",
+      codingAndPricingStrategy:
+        "510(k) predicate pathway for quantitative hormone immunoassays + home-use OTC/Rx device clearance",
+      reimbursementBenchmark:
+        "Remote patient monitoring (CPT 99453/99454/99457) + longitudinal endocrine panel billing",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Human feasibility study comparing hydrogel microneedle reader outputs vs. serial venous draws in perimenopausal women",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "Organon"],
+      strategicRationale:
+        "Hologic and Organon are exact names on the verified acquirer list. The overlap is historical profile context for a hormone-monitoring patch. It does not name a buyer.",
+      publicBenchmarks:
+        "Follows post-2025 FDA HRT label modernization and renewed pharma investment in menopause",
+    },
+    observedEvidence: [
+      "Selected as a 2026–2027 Wyss Institute Validation Project led by Natalie Artzi, Jim Collins, and Kathryn Rexrode (BWH) with Harvard OVPR backing.",
+    ],
+    analyticalInterpretation: [
+      "Hydrogel microneedles overcome low-volume ISF extraction barriers without blood draw pain.",
+    ],
+    explicitUncertainty: [
+      "Pre-spinout academic validation project; commercial hardware BOM cost and FDA predicate strategy remain pre-disclosure.",
+    ],
+  },
+  {
+    id: "wyss-pas-diagnostic",
+    name: "Wyss Placenta Accreta Spectrum (PAS) Diagnostic",
+    hqLocation: "Boston, MA",
+    entityStatusNote:
+      "Academic translational program at Harvard's Wyss Institute (pre-spinout)",
+    indication: "Maternal-Fetal",
+    modality: "Maternal Plasma Proteomic / Molecular Panel",
+    biospecimenMatrix: "Maternal Peripheral Plasma",
+    institutionalPedigree: {
+      institution: "Wyss Institute at Harvard University",
+      nonDilutiveBacking: "Wyss Women's Health Catalyst Translational Program",
+      sourceCitation:
+        "Wyss Institute Women's Health technology portfolio (2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "First/second-trimester maternal blood test detecting occult placenta accreta spectrum before delivery hemorrhage.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Quantifies placenta-derived circulating protein/molecular signatures in maternal plasma reflecting abnormal trophoblast invasion into the myometrium, normalized for gestational age and prior cesarean status",
+      intendedUse: "Asymptomatic Screening",
+      targetCohort:
+        "Pregnant patients with prior cesarean delivery, placenta previa, or IVF history—plus unscreened pregnancies",
+      procedureReplaced:
+        "Emergency intrapartum diagnosis during massive obstetric hemorrhage; supplements inconclusive ultrasound/MRI",
+      goldStandardEndpoint:
+        "Delivery placental histopathology and surgical/clinical accreta grading",
+      primaryStatisticalGate:
+        "≥90% sensitivity and ≥95% NPV to enable planned tertiary-center multidisciplinary cesarean hysterectomy",
+      healthEquityImpact:
+        "Over 50% of PAS cases go undetected before delivery; early blood triage prevents maternal mortality in community hospitals",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT First → FDA De Novo / PMA",
+      codingAndPricingStrategy:
+        "CLIA high-complexity LDT launch → AMA CPT PLA code + Medicaid/commercial prenatal coverage",
+      reimbursementBenchmark:
+        "Avoids $50,000–$150,000+ ICU/massive transfusion maternal morbidity events",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Multi-center banked maternal plasma validation across gestational windows (16–28 weeks)",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["LabCorp", "Hologic"],
+      strategicRationale:
+        "LabCorp and Hologic are exact names on the verified acquirer list. The overlap is historical profile context for a maternal plasma assay. It does not name a buyer.",
+      publicBenchmarks:
+        "Mirrors prenatal preeclampsia blood biomarker commercialization",
+    },
+    observedEvidence: [
+      "Active translational technology program within Wyss Institute's Women's Health Catalyst addressing the 10-fold rise in PAS incidence.",
+    ],
+    analyticalInterpretation: [
+      "Plug-and-play workflow fit with existing second-trimester maternal serum screening blood draws.",
+    ],
+    explicitUncertainty: [
+      "Pre-spinout academic program; prospective sensitivity in non-previa pregnancies requires multi-site validation.",
+    ],
+  },
 ];

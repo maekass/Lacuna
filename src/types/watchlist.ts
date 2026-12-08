@@ -7,8 +7,13 @@ export type WatchlistIndication =
   | "Endometrial Cancer"
   | "Ovarian Cancer"
   | "Cervical Cancer"
+  | "Breast Cancer"
+  | "Urologic Oncology"
   | "Endometriosis"
-  | "Autoimmune";
+  | "Maternal-Fetal"
+  | "Menopause & Endocrine"
+  | "Autoimmune & Metabolic"
+  | "Multi-System Exposome & Aging";
 
 export type IntendedUseCategory =
   | "Symptomatic Triage (Rule-Out)"
@@ -19,13 +24,10 @@ export type IntendedUseCategory =
 export type RegulatoryPathway =
   | "CLIA LDT First → FDA De Novo / PMA"
   | "FDA 510(k) / De Novo + CLIA Waiver (POC Device)"
+  | "FDA 510(k) / De Novo (Imaging / Hardware)"
+  | "FDA PMA / De Novo (Class II/III Diagnostic)"
+  | "RUO / Pharma Companion-Dx → FDA PMA"
   | "CLIA LDT Registry → FDA PMA";
-
-export type WatchlistModality =
-  | "Cervicovaginal Metabolome / Microbiome Swab"
-  | "Error-Corrected Duplex Sequencing"
-  | "Dermal ISF MicroRNA Microneedle"
-  | "MSI / Somatic ctDNA Liquid Biopsy";
 
 export const WATCHLIST_STAGES = [
   "Pre-Spinout / Academic Lab",
@@ -37,16 +39,14 @@ export const WATCHLIST_INDICATIONS = [
   "Endometrial Cancer",
   "Ovarian Cancer",
   "Cervical Cancer",
+  "Breast Cancer",
+  "Urologic Oncology",
   "Endometriosis",
-  "Autoimmune",
+  "Maternal-Fetal",
+  "Menopause & Endocrine",
+  "Autoimmune & Metabolic",
+  "Multi-System Exposome & Aging",
 ] as const satisfies readonly WatchlistIndication[];
-
-export const WATCHLIST_MODALITIES = [
-  "Cervicovaginal Metabolome / Microbiome Swab",
-  "Error-Corrected Duplex Sequencing",
-  "Dermal ISF MicroRNA Microneedle",
-  "MSI / Somatic ctDNA Liquid Biopsy",
-] as const satisfies readonly WatchlistModality[];
 
 export interface WatchlistCandidate {
   id: string;
@@ -55,7 +55,8 @@ export interface WatchlistCandidate {
   /** Incorporated spinout versus an academic lab project. */
   entityStatusNote: string;
   indication: WatchlistIndication;
-  modality: WatchlistModality;
+  /** Assay format. Free text so a new matrix does not require a type edit. */
+  modality: string;
   /** Example: cervicovaginal swab, peripheral plasma, dermal interstitial fluid. */
   biospecimenMatrix: string;
   institutionalPedigree: {
