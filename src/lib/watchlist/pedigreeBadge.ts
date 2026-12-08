@@ -12,6 +12,11 @@ const PEDIGREE_BADGES: Readonly<Record<string, string>> = {
   "homescope-mgb": "MGB · HMS",
   "avant-genomics": "UVA · LVG",
   "mosaic-uva": "UVA · NIH",
+  "calidar-duke": "Duke · RTP",
+  "callascope-duke": "Duke · GWHT",
+  "stanford-biodesign-poc-biomarker": "Stanford · Biodesign",
+  "iollo-stanford": "Stanford",
+  "trudiagnostic-womens-epigenetics": "BWH · Duke",
 };
 
 /** Institutional pedigree, shortened for the collapsed row. */

@@ -640,4 +640,302 @@ export const PRECISION_WATCHLIST: readonly WatchlistCandidate[] = [
       "Early NIH consortium build (Sept 2026); commercial spinout entity and proprietary IP licensing path are not yet formed.",
     ],
   },
+  {
+    id: "calidar-duke",
+    name: "Calidar (Eidos Prism)",
+    hqLocation: "Durham / Research Triangle Park, NC",
+    entityStatusNote:
+      "Incorporated Duke University medtech spinout preparing 2027 pivotal trial",
+    indication: "Breast Cancer",
+    modality: "Volumetric X-Ray Diffraction (VXD) Molecular Breast Imaging",
+    biospecimenMatrix: "Non-Invasive In Vivo Breast Tissue Diffraction",
+    institutionalPedigree: {
+      institution: "Duke University Spinout (RTP)",
+      nonDilutiveBacking:
+        "Grant & Early Angel-Backed; First-in-Human Study Initiated (Aug 2025)",
+      sourceCitation:
+        "Duke spinout & first-in-human clinical study disclosures (2025–2026)",
+    },
+    stage: "Pre-Seed / Angel-Backed",
+    oneLineWedge:
+      "4D volumetric X-ray diffraction analyzing molecular tissue signatures in dense breasts without biopsy.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Applies Volumetric X-Ray Diffraction (Eidos Prism) to measure molecular/structural scattering signatures of breast lesions in vivo, resolving benign vs. malignant tissue in dense breasts.",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort:
+        "Women with dense breast tissue (BI-RADS C/D) and indeterminate mammography/ultrasound findings.",
+      procedureReplaced:
+        "Unnecessary stereotactic and ultrasound-guided core needle breast biopsies (~70–80% of breast biopsies are benign).",
+      goldStandardEndpoint:
+        "Core needle biopsy histopathology and 12-month imaging follow-up.",
+      primaryStatisticalGate:
+        "≥98% NPV to safely downgrade BI-RADS 4A/4B lesions and cut benign biopsy rates by >40%.",
+      healthEquityImpact:
+        "Eliminates high false-positive biopsy anxiety and access bottlenecks for the ~45% of women with dense breasts.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "FDA PMA / De Novo (Class II/III Diagnostic)",
+      codingAndPricingStrategy:
+        "FDA De Novo/PMA clearance → Category I/III CPT diagnostic breast imaging code.",
+      reimbursementBenchmark:
+        "Compares against $1,500–$3,500 image-guided breast biopsy + pathology episode cost.",
+      catalyticMilestoneCheck:
+        "$250K: First-in-human data readout and multi-site 2027 pivotal trial site activation.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic"],
+      strategicRationale:
+        "Hologic is the dominant global mammography/breast biopsy incumbent (Biotheranostics, Faxitron, Somatex acquisitions).",
+      publicBenchmarks:
+        "Founded by CEO Stefan Stryker and CTO Josh Carpenter out of Duke; launched first-in-human study at Baptist Health Hardin in Aug 2025.",
+    },
+    observedEvidence: [
+      "Duke spinout in RTP; initiated first-in-human clinical study in Aug 2025 ahead of a planned 2027 multi-site U.S. pivotal trial.",
+    ],
+    analyticalInterpretation: [
+      "Solves the #1 clinical pain point in dense-breast screening: benign biopsy over-referral.",
+    ],
+    explicitUncertainty: [
+      "Hardware capital equipment cycle and FDA pivotal trial sample size/cost require institutional syndicate backing.",
+    ],
+  },
+  {
+    id: "callascope-duke",
+    name: "Callascope / CARE AI (Duke GWHT)",
+    hqLocation: "Durham, NC",
+    entityStatusNote:
+      "Translational device & AI program at Duke Center for Global Women's Health Technologies",
+    indication: "Cervical Cancer",
+    modality: "Speculum-Free Self-Imaging + CARE Risk AI",
+    biospecimenMatrix: "In Vivo Cervical Optical & Contrast-Kinetics Imaging",
+    institutionalPedigree: {
+      institution: "Duke Univ. Pratt School of Engineering / Duke OB-GYN",
+      nonDilutiveBacking: "NIH / Foundation Translational Grants (2025–2026)",
+      sourceCitation:
+        "Duke Pratt / Duke OB-GYN & Nature Scientific Reports publications (2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "Speculum-free self-inserted cervical imager with real-time AI risk scoring for single-visit triage.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Speculum-free, slim-profile digital imager (Callascope) paired with Colposcopy Automated Risk Evaluation (CARE) deep-learning algorithm analyzing acetic acid/contrast uptake kinetics.",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort:
+        "Under-screened women and hrHPV+ patients in rural U.S. and low-resource clinics lacking colposcopy specialists.",
+      procedureReplaced:
+        "Painful metal speculum exams and multi-visit colposcopy referral drop-off.",
+      goldStandardEndpoint:
+        "Colposcopy-directed biopsy histopathology (CIN2+/CIN3+).",
+      primaryStatisticalGate:
+        "Non-inferior sensitivity/specificity to expert physician colposcopy with ≥90% patient self-insertion acceptability.",
+      healthEquityImpact:
+        "Directly eliminates speculum trauma and specialist bottlenecks in rural Medicaid and safety-net clinics.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "FDA 510(k) / De Novo (Imaging / Hardware)",
+      codingAndPricingStrategy:
+        "Builds on FDA 510(k)-cleared Pocket Colposcope predicate; bills under colposcopy/cervical imaging CPT codes.",
+      reimbursementBenchmark:
+        "Enables primary care / FQHC clinics to capture $250–$450 colposcopy triage reimbursement.",
+      catalyticMilestoneCheck:
+        "$150K–$250K: U.S. FQHC/primary care clinical concordance study for speculum-free Callascope + CARE AI.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic"],
+      strategicRationale:
+        "Pairs naturally with HPV primary screening incumbents (Hologic ThinPrep/Aptima) seeking point-of-care triage.",
+      publicBenchmarks:
+        "Developed by Nimmi Ramanujam, PhD and Megan Huchko, MD, MPH at Duke; prior Pocket Colposcope deployed across 8,000+ women.",
+    },
+    observedEvidence: [
+      "Published speculum-free Callascope clinical feasibility and CARE AI validation data in 2026 out of Duke GWHT.",
+    ],
+    analyticalInterpretation: [
+      "Combines hardware usability breakthrough (no speculum) with AI decision support for non-specialist providers.",
+    ],
+    explicitUncertainty: [
+      "Currently operated via academic/foundation translation (Calla Health Foundation); U.S. commercial entity structure requires clarification.",
+    ],
+  },
+  {
+    id: "stanford-biodesign-poc-biomarker",
+    name: "Triple Ring / Stanford Biodesign Women's POC Platform",
+    hqLocation: "Menlo Park / Stanford, CA",
+    entityStatusNote:
+      "Early-stage diagnostic concept co-developed by former Stanford Biodesign Innovation Fellows at Triple Ring",
+    indication: "Menopause & Endocrine",
+    modality: "CLIA-Waived Semi-Quantitative At-Home Biomarker Reader",
+    biospecimenMatrix: "Capillary Fingerstick / Non-Invasive Home Sample",
+    institutionalPedigree: {
+      institution: "Stanford Biodesign Alumni / Triple Ring Technologies",
+      nonDilutiveBacking: "Venture Studio Concept / Pre-Seed Formation (2026)",
+      sourceCitation:
+        "Triple Ring Technologies / Stanford Biodesign case disclosure (2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "Low-cost, CLIA-waived semi-quantitative home biomarker platform built via Stanford Biodesign needs-finding.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Semi-quantitative optical/electrochemical cartridge reader engineered for low-cost, CLIA-waived home measurement of longitudinal female endocrine/inflammatory biomarkers.",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort:
+        "Women managing chronic hormonal, perimenopausal, or inflammatory conditions requiring serial biomarker titration.",
+      procedureReplaced:
+        "High-cost central-lab mail-in kits ($150–$300/test) with multi-day turnaround delays.",
+      goldStandardEndpoint:
+        "Central-lab CLIA reference analyzer concordance across clinically actionable thresholds.",
+      primaryStatisticalGate:
+        "≥95% categorical agreement across semi-quantitative clinical decision zones with <$15/test target COGS.",
+      healthEquityImpact:
+        "Drives per-test COGS down for Medicaid/HSA and longitudinal subscription affordability.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "FDA 510(k) / De Novo + CLIA Waiver (POC Device)",
+      codingAndPricingStrategy:
+        "FDA 510(k) + CLIA Waiver dual submission for home/POC deployment.",
+      reimbursementBenchmark:
+        "HSA/FSA + remote physiologic monitoring and chronic care management bundles.",
+      catalyticMilestoneCheck:
+        "$150K–$250K: NewCo spinout formation and analytical precision/shelf-life verification.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "LabCorp"],
+      strategicRationale:
+        "Diagnostics incumbents actively seek low-COGS, CLIA-waived home cartridge platforms to extend lab menus into the home.",
+      publicBenchmarks:
+        "Built using Stanford Mussallem Center for Biodesign clinical needs-finding methodology.",
+    },
+    observedEvidence: [
+      "Documented 2026 venture-studio diagnostic build led by former Stanford Biodesign Innovation Fellows at Triple Ring Technologies.",
+    ],
+    analyticalInterpretation: [
+      "Solves the unit-economics trap of consumer mail-in blood kits by shifting readout to a low-cost CLIA-waived home device.",
+    ],
+    explicitUncertainty: [
+      "Venture-studio concept stage; specific lead analyte panel and NewCo incorporation timeline are not yet publicly disclosed.",
+    ],
+  },
+  {
+    id: "iollo-stanford",
+    name: "Iollo",
+    hqLocation: "Stanford / Palo Alto, CA",
+    entityStatusNote:
+      "Incorporated Stanford University metabolomics spinout (commercial/clinical partner stage)",
+    indication: "Multi-System Exposome & Aging",
+    modality: "At-Home Dried Blood Spot LC-MS/MS Metabolomics",
+    biospecimenMatrix: "Capillary Dried Blood Spot (At-Home)",
+    institutionalPedigree: {
+      institution: "Stanford University Spinout",
+      nonDilutiveBacking: "Stanford Ecosystem & Angel-Backed",
+      sourceCitation:
+        "Iollo clinical hormone & metabolomic testing disclosures (2024–2026)",
+    },
+    stage: "Pre-Seed / Angel-Backed",
+    oneLineWedge:
+      "500+ metabolite at-home bloodspot mass spectrometry mapping female hormonal, metabolic & environmental axes.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Targeted/untargeted LC-MS/MS panel quantifying >500 circulating metabolites (steroid hormones, acylcarnitines, amino acids, oxidative stress & microbiome-derived indoles) normalized to dried blood spot hematocrit/volume controls.",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort:
+        "Women navigating perimenopause, PCOS, endometriosis-linked inflammation, or cardiometabolic shifts.",
+      procedureReplaced:
+        "Fragmented single-analyte hormone blood draws that miss downstream metabolic and inflammatory phenotypes.",
+      goldStandardEndpoint:
+        "Venous LC-MS/MS reference panels and longitudinal clinical symptom/metabolic outcomes.",
+      primaryStatisticalGate:
+        "Reproducible dried-blood-spot analytical CV <10% across longitudinal home collections.",
+      healthEquityImpact:
+        "Reveals systemic metabolic and inflammatory shifts across reproductive transitions without repeated lab visits.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT First → FDA De Novo / PMA",
+      codingAndPricingStrategy:
+        "CLIA LDT multi-metabolite mass-spec panel -> HSA/FSA & specialty longevity/women's health clinic reimbursement.",
+      reimbursementBenchmark:
+        "Replaces $500–$1,500 fragmented endocrine, lipid, and inflammatory lab orders.",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Prospective longitudinal metabolomic signature validation in perimenopausal/PCOS cohorts.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["LabCorp", "Hologic"],
+      strategicRationale:
+        "High-throughput mass-spec metabolomics extends traditional reference lab hormone menus into longitudinal multi-system profiling.",
+      publicBenchmarks:
+        "Spun out of Stanford metabolomics research; adopted in integrative women's health practices.",
+    },
+    observedEvidence: [
+      "Commercializes at-home dried blood spot LC-MS/MS metabolomics covering female hormone evaluation and >500 systemic metabolites.",
+    ],
+    analyticalInterpretation: [
+      "Directly measures the downstream circulating metabolome linking environmental/metabolic stressors to female endocrine health.",
+    ],
+    explicitUncertainty: [
+      "Broad wellness/longevity positioning requires narrow clinical indication lock for traditional medical-policy payer coverage.",
+    ],
+  },
+  {
+    id: "trudiagnostic-womens-epigenetics",
+    name: "TruDiagnostic (Harvard / Duke Epigenetic Clocks)",
+    hqLocation: "Lexington, KY (Harvard / Duke IP Network)",
+    entityStatusNote:
+      "Incorporated epigenetic testing lab commercializing Harvard/BWH & Duke DNA methylation clocks",
+    indication: "Multi-System Exposome & Aging",
+    modality: "High-Density DNA Methylation (DNAm) Epigenetic Array",
+    biospecimenMatrix: "Capillary Dried Blood Spot (At-Home)",
+    institutionalPedigree: {
+      institution:
+        "Brigham & Women's Hospital / Harvard & Duke IP Collaborations",
+      nonDilutiveBacking:
+        "80+ Academic Research Partnerships & 50+ Peer-Reviewed Studies",
+      sourceCitation:
+        "TruDiagnostic / Brigham & Women's Hospital multi-omic aging & Duke DunedinPACE disclosures",
+    },
+    stage: "Pre-Seed / Angel-Backed",
+    oneLineWedge:
+      "Bloodspot DNA methylation clocks quantifying female reproductive aging, environmental toxin burden & multi-organ pace of aging.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Illumina EPIC-scale methylation array (>900K–1M CpG sites) running multi-omic clocks (OMICmAge with Brigham & Women's Hospital; DunedinPACE licensed from Duke) measuring organ-specific aging, immune inflammation, and environmental exposure signatures.",
+      intendedUse: "Asymptomatic Screening",
+      targetCohort:
+        "Women assessing ovarian/reproductive aging trajectories, menopausal transition risk, and environmental/PM2.5 exposure impact.",
+      procedureReplaced:
+        "Chronological-age-only risk stratification that misses accelerated biological and reproductive aging.",
+      goldStandardEndpoint:
+        "Longitudinal morbidity, menopause timing, and multi-organ clinical biomarker outcomes across large epidemiological cohorts.",
+      primaryStatisticalGate:
+        "Intraclass correlation coefficient (ICC) >0.90 test-retest reliability across longitudinal bloodspot collections.",
+      healthEquityImpact:
+        "Quantifies cumulative environmental and social stressor burden on female biological aging.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT First → FDA De Novo / PMA",
+      codingAndPricingStrategy:
+        "CLIA LDT epigenetic array -> clinical research biomarker partnerships & specialty women's longevity/preventive clinics.",
+      reimbursementBenchmark:
+        "Direct/clinic specialty diagnostic pricing (~$399) with pharma trial biomarker licensing upside.",
+      catalyticMilestoneCheck:
+        "$200K–$250K: Dedicated female reproductive aging / early menopause epigenetic sub-panel clinical validation.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["LabCorp"],
+      strategicRationale:
+        "Large academic validation base (Harvard/BWH, Duke) positions DNAm clocks as companion biomarkers for reproductive longevity and chronic disease prevention.",
+      publicBenchmarks:
+        "Co-developed OMICmAge with Brigham and Women's Hospital investigators; licenses Duke's DunedinPACE clock.",
+    },
+    observedEvidence: [
+      "Co-developed multi-omic biological aging clock with Brigham and Women's Hospital investigators and commercializes Duke-developed DunedinPACE methylation algorithms.",
+    ],
+    analyticalInterpretation: [
+      "Captures the exact environmental-to-epigenetic bridge linking chronic exposures (such as PM2.5) to multi-system female disease risk.",
+    ],
+    explicitUncertainty: [
+      "Not an institutional VC-backed pre-seed spinout in the traditional sense; primarily cash-flow/partnership-funded specialty CLIA lab.",
+    ],
+  },
 ];
