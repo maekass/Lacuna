@@ -23,6 +23,19 @@ export interface AvailableInput {
   admissible: boolean;
 }
 
+/**
+ * Structural completeness for one analysis.
+ *
+ * `ready` means every required slot is met and no applicability concern
+ * remains. A multi-year budget-impact, cost-consequence, or
+ * cost-effectiveness horizon requires recorded discount rates, and an
+ * explicit rate of 0 counts. `ready` does not read review status and does
+ * not authorize a published ratio.
+ *
+ * `unresolvedDecisions` is a separate list. It can still be non-empty when
+ * the gate is `ready`, which is how a disclosed analyst assumption stays
+ * visible. `isStructurallyComplete` is the predicate the gate uses.
+ */
 export interface ReadinessReport {
   caseId: string;
   caseVersion: number;
@@ -35,6 +48,33 @@ export interface ReadinessReport {
   unresolvedDecisions: string[];
   reviewStatus: ResearchCase["reviewStatus"];
 }
+
+/**
+ * Structural completeness for one analysis.
+ *
+ * True only when every required slot is met and no applicability concern
+ * remains. Unresolved methodological decisions and review status are not
+ * inputs. A missing discount rate blocks a multi-year cost analysis because
+ * that rate is a required slot, not because the same sentence is also stored
+ * as an unresolved decision. An explicit rate of 0 counts as recorded.
+ */
+export function isStructurallyComplete(
+  report: Pick<ReadinessReport, "missing" | "applicabilityConcerns">,
+): boolean {
+  return report.missing.length === 0 &&
+    report.applicabilityConcerns.length === 0;
+}
+
+/** Analyst-facing label. The machine value remains `ready` or `blocked`. */
+export function readinessGateLabel(gate: ReadinessReport["gate"]): string {
+  return gate === "ready" ? "structurally complete" : "blocked";
+}
+
+/**
+ * Sentence shown with a readiness result so `ready` is not read as approval.
+ */
+export const READINESS_GATE_CONTRACT =
+  "Structurally complete means every required input is present and no applicability concern remains. Review status does not open or close that result. Unresolved methodological decisions stay listed, including a disclosed analyst assumption. An open result is not approval to publish a ratio.";
 
 const BURDEN_QUANTITIES = [
   "incidence",
@@ -135,7 +175,13 @@ function hasConcern(
 
 /**
  * Readiness for one analysis type.
+ *
  * Lists required, available, and missing inputs. It does not emit a score.
+ * The gate is `isStructurallyComplete`: missing required slots and
+ * applicability concerns close it. Review status is copied onto the report
+ * and does not open or close the gate. A reviewed case that is still missing
+ * an input is recorded under unresolved decisions. An analyst assumption can
+ * leave the gate open.
  */
 export function evaluateAnalysisReadiness(
   researchCase: ResearchCase,
@@ -332,10 +378,18 @@ export function evaluateAnalysisReadiness(
   const multiYear = horizon.unit === "lifetime" ||
     (horizon.unit === "years" && horizon.amount > 1) ||
     (horizon.unit === "days" && horizon.amount > 365);
-  if (needsCosts && multiYear && !researchCase.discountRate) {
-    unresolved.push(
-      "Discount rates for costs and consequences are not recorded.",
+  if (needsCosts && multiYear) {
+    const discountRecorded = researchCase.discountRate !== undefined;
+    add(
+      "discount_rate",
+      "Discount rates for costs and consequences",
+      discountRecorded,
     );
+    if (!discountRecorded) {
+      unresolved.push(
+        "Discount rates for costs and consequences are not recorded.",
+      );
+    }
   }
 
   for (const parameter of parameters) {
@@ -359,7 +413,6 @@ export function evaluateAnalysisReadiness(
   }
 
   const missing = slots.filter((slot) => !slot.met);
-  const blockedByApplicability = concerns.length > 0;
   const available: AvailableInput[] = parameters.map((parameter) => ({
     parameterId: parameter.id,
     version: parameter.version,
@@ -374,7 +427,12 @@ export function evaluateAnalysisReadiness(
     caseId: researchCase.id,
     caseVersion: researchCase.version,
     analysisType,
-    gate: missing.length === 0 && !blockedByApplicability ? "ready" : "blocked",
+    gate: isStructurallyComplete({
+        missing,
+        applicabilityConcerns: concerns,
+      })
+      ? "ready"
+      : "blocked",
     required: slots,
     available,
     missing,

@@ -1,9 +1,17 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { GET } from "@/app/api/research/health-economics/readiness/route";
+import ReadinessView from "@/components/healthEconomics/ReadinessView";
 import { HEALTH_ECONOMICS_REGISTRY } from "@/lib/healthEconomics/catalog";
-import { evaluateAnalysisReadiness } from "@/lib/healthEconomics/readiness";
+import { buildRunManifest } from "@/lib/healthEconomics/manifest";
+import {
+  evaluateAnalysisReadiness,
+  isStructurallyComplete,
+  READINESS_GATE_CONTRACT,
+} from "@/lib/healthEconomics/readiness";
 import { listCatalogReadiness } from "@/lib/healthEconomics/service";
 import {
   type HealthEconomicsRegistry,
@@ -550,11 +558,17 @@ describe("health economics readiness", () => {
       horizonCase(730),
       "budget_impact",
     );
+    expect(long.missing.map((slot) => slot.id)).toContain("discount_rate");
+    expect(long.gate).toBe("blocked");
+    expect(isStructurallyComplete(long)).toBe(false);
     expect(long.unresolvedDecisions.join(" ")).toContain("Discount rates");
     const oneYear = evaluateAnalysisReadiness(
       horizonCase(365).cases[0],
       horizonCase(365),
       "budget_impact",
+    );
+    expect(oneYear.required.map((slot) => slot.id)).not.toContain(
+      "discount_rate",
     );
     expect(oneYear.unresolvedDecisions.join(" ")).not.toContain(
       "Discount rates",
@@ -615,9 +629,165 @@ describe("health economics readiness", () => {
       "burden",
     );
     expect(burden.gate).toBe("ready");
+    expect(isStructurallyComplete(burden)).toBe(true);
     expect(burden.unresolvedDecisions.join(" ")).toContain(
       "analyst assumption",
     );
+    const manifest = buildRunManifest(parsed.cases[0], burden);
+    expect(manifest.decision).toBe("accepted_not_executed");
+    expect(manifest.executed).toBe(false);
+    expect(manifest.reasons.join(" ")).toContain("analyst assumption");
+    expect(manifest.reasons.join(" ")).toContain("No numeric engine");
+  });
+});
+
+describe("readiness gate contract", () => {
+  function budgetRegistry(
+    extra: Record<string, unknown> = {},
+  ) {
+    return registry({
+      cases: [
+        researchCase({
+          analysisType: "budget_impact",
+          timeHorizon: { unit: "years", amount: 2 },
+          intervention: { id: "int-a", label: "Intervention A" },
+          comparators: [{ id: "comp-a", label: "Status quo" }],
+          currency: "USD",
+          priceYear: 2020,
+          perspective: { role: "payer", definition: "Payer costs" },
+          ...extra,
+        }),
+      ],
+    });
+  }
+
+  it("treats an explicit zero discount rate as recorded and still blocks when the rate is absent", () => {
+    const missingRegistry = budgetRegistry();
+    const missing = evaluateAnalysisReadiness(
+      missingRegistry.cases[0],
+      missingRegistry,
+      "budget_impact",
+    );
+    expect(missing.gate).toBe("blocked");
+    expect(missing.missing.map((slot) => slot.id)).toContain("discount_rate");
+    expect(missing.unresolvedDecisions.join(" ")).toContain("Discount rates");
+    const refused = buildRunManifest(missingRegistry.cases[0], missing);
+    expect(refused.decision).toBe("refused");
+    expect(refused.reasons.join(" ")).toContain("Discount rates");
+
+    const zeroRegistry = budgetRegistry({
+      discountRate: { costs: 0, consequences: 0 },
+    });
+    const zero = evaluateAnalysisReadiness(
+      zeroRegistry.cases[0],
+      zeroRegistry,
+      "budget_impact",
+    );
+    expect(zero.missing.map((slot) => slot.id)).not.toContain("discount_rate");
+    expect(zero.required.find((slot) => slot.id === "discount_rate")?.met)
+      .toBe(true);
+    expect(zero.unresolvedDecisions.join(" ")).not.toContain("Discount rates");
+    expect(zero.gate).toBe(
+      isStructurallyComplete(zero) ? "ready" : "blocked",
+    );
+  });
+
+  it("does not ask a burden analysis for a discount rate", () => {
+    const parsed = registry({
+      cases: [
+        researchCase({
+          timeHorizon: { unit: "lifetime", amount: 1 },
+        }),
+      ],
+    });
+    const burden = evaluateAnalysisReadiness(
+      parsed.cases[0],
+      parsed,
+      "burden",
+    );
+    expect(burden.required.map((slot) => slot.id)).not.toContain(
+      "discount_rate",
+    );
+    expect(burden.gate).toBe("ready");
+    expect(burden.unresolvedDecisions.join(" ")).not.toContain(
+      "Discount rates",
+    );
+  });
+
+  it("keeps review status from opening or closing the gate", () => {
+    for (const reviewStatus of ["draft", "in_review", "reviewed", "rejected"]) {
+      const parsed = registry({
+        cases: [researchCase({ reviewStatus })],
+      });
+      const burden = evaluateAnalysisReadiness(
+        parsed.cases[0],
+        parsed,
+        "burden",
+      );
+      expect(burden.gate, reviewStatus).toBe("ready");
+      expect(burden.reviewStatus).toBe(reviewStatus);
+      expect(isStructurallyComplete(burden)).toBe(true);
+      expect(burden.unresolvedDecisions.join(" ")).not.toContain(
+        "Review status",
+      );
+    }
+
+    const reviewedIncomplete = registry({
+      cases: [
+        researchCase({ reviewStatus: "reviewed", parameterPins: [] }),
+      ],
+    });
+    const blocked = evaluateAnalysisReadiness(
+      reviewedIncomplete.cases[0],
+      reviewedIncomplete,
+      "burden",
+    );
+    expect(blocked.gate).toBe("blocked");
+    expect(blocked.reviewStatus).toBe("reviewed");
+    expect(isStructurallyComplete(blocked)).toBe(false);
+    expect(blocked.unresolvedDecisions.join(" ")).toContain(
+      "Review status is reviewed while required inputs are still missing.",
+    );
+    expect(
+      buildRunManifest(reviewedIncomplete.cases[0], blocked).reasons.join(
+        " ",
+      ),
+    ).toContain("Review status is reviewed");
+  });
+
+  it("labels an open gate as structurally complete and keeps assumptions visible", () => {
+    const parsed = registry({
+      parameters: [
+        parameter("prev", "prevalence", "epidemiology", "obs-prev", {
+          status: "analyst_assumption",
+          assumptionRationale: "Held at the observation pending a local study.",
+          observationIds: [],
+          source: undefined,
+          sourceRole: undefined,
+        }),
+      ],
+      cases: [researchCase({ reviewStatus: "rejected" })],
+    });
+    const burden = evaluateAnalysisReadiness(
+      parsed.cases[0],
+      parsed,
+      "burden",
+    );
+    const markup = renderToStaticMarkup(
+      createElement(ReadinessView, {
+        records: [{
+          researchCase: parsed.cases[0],
+          readiness: [burden],
+          manifest: buildRunManifest(parsed.cases[0], burden),
+        }],
+      }),
+    );
+    expect(markup).toContain(READINESS_GATE_CONTRACT);
+    expect(markup).toContain("structurally complete");
+    expect(markup).toContain("Unresolved methodological decisions remain");
+    expect(markup).toContain("not approval to publish a ratio");
+    expect(markup).toContain("Review status: rejected");
+    expect(markup).not.toContain(">ready<");
   });
 });
 

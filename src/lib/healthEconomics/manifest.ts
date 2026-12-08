@@ -35,7 +35,10 @@ function canonical(value: unknown): string {
 
 /**
  * Immutable record of whether a case may be executed.
- * An open gate still does not run a numeric engine.
+ *
+ * An open gate still does not run a numeric engine. Unresolved decisions,
+ * including a disclosed analyst assumption, stay in `reasons` when the
+ * snapshot is accepted so acceptance cannot hide them.
  */
 export function buildRunManifest(
   researchCase: ResearchCase,
@@ -53,13 +56,12 @@ export function buildRunManifest(
   const reasons = report.gate === "ready"
     ? [
       "No numeric engine is registered for this template. The manifest records the input snapshot only.",
+      ...report.unresolvedDecisions,
     ]
     : [
       ...report.missing.map((slot) => `Missing: ${slot.label}`),
       ...report.applicabilityConcerns.map((concern) => concern.detail),
-      ...report.unresolvedDecisions.filter((decision) =>
-        decision.includes("synthetic") || decision.includes("cannot support")
-      ),
+      ...report.unresolvedDecisions,
     ];
   return {
     schemaVersion: "1.0.0",

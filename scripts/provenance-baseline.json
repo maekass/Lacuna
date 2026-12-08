@@ -1,93 +1,103 @@
 {
   "version": 1,
-  "total": 930,
+  "total": 1008,
   "covered": 21,
   "exempt": 46,
-  "uncovered": 863,
+  "uncovered": 941,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
+    "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx": 3,
     "src/app/lazyDashboard.tsx": 10,
-    "src/app/sections/ConsumerHealthPage.tsx": 6,
+    "src/app/sections/ConsumerHealthPage.tsx": 7,
     "src/app/sections/DealDetailPage.tsx": 5,
     "src/app/sections/DealsPage.tsx": 12,
     "src/app/sections/HubPage.tsx": 6,
     "src/app/sections/IntelligencePage.tsx": 4,
     "src/app/sections/MethodsPage.tsx": 1,
-    "src/app/sections/PayerOpsPage.tsx": 49,
+    "src/app/sections/PayerOpsPage.tsx": 50,
     "src/app/sections/ResearchPage.tsx": 10,
     "src/app/sections/StagingDealDetailPage.tsx": 2,
     "src/components/AcquirerPredictionDashboard.tsx": 7,
     "src/components/AIInsightsPanel.tsx": 1,
-    "src/components/BurdenCapitalGap.tsx": 16,
-    "src/components/BurdenCapitalGapValuation.tsx": 19,
+    "src/components/brand/EvidenceField.tsx": 1,
+    "src/components/BurdenCapitalGap.tsx": 17,
+    "src/components/BurdenCapitalGapValuation.tsx": 24,
     "src/components/business-model-classifier.tsx": 18,
     "src/components/CandidateImportPanel.tsx": 4,
-    "src/components/ClinicalTrialTracker.tsx": 8,
+    "src/components/ClinicalTrialTracker.tsx": 9,
     "src/components/ClusteringAnalysis.tsx": 6,
     "src/components/CommercializationReadiness.tsx": 2,
-    "src/components/CompanySimilarity.tsx": 3,
-    "src/components/CompetitiveAnalysisDashboard.tsx": 33,
+    "src/components/CompanySimilarity.tsx": 5,
+    "src/components/CompetitiveAnalysisDashboard.tsx": 34,
     "src/components/CuratedDatasetBanner.tsx": 3,
     "src/components/DataCoverageCard.tsx": 14,
+    "src/components/DataCoverageStatBoxes.tsx": 2,
     "src/components/DataExport.tsx": 8,
     "src/components/DataIngestPanel.tsx": 5,
     "src/components/DataProvenanceBanner.tsx": 1,
-    "src/components/DataQualityVisibility.tsx": 1,
+    "src/components/DataQualityVisibility.tsx": 10,
     "src/components/DatasetCoverageFootnote.tsx": 1,
-    "src/components/DatasetScopeBanner.tsx": 2,
+    "src/components/DatasetScopeBanner.tsx": 3,
     "src/components/DealFlowChart.tsx": 22,
-    "src/components/DealReviewQueue.tsx": 2,
+    "src/components/DealReviewQueue.tsx": 3,
     "src/components/DiscreteSources.tsx": 1,
     "src/components/DomesticStudyCatalog.tsx": 10,
     "src/components/EnrichmentDiffPanel.tsx": 2,
+    "src/components/evals/EvalOnlinePanel.tsx": 4,
+    "src/components/evals/OfflineScorecard.tsx": 1,
     "src/components/EvidenceMaturityDashboard.tsx": 8,
     "src/components/EvidenceTimeline.tsx": 8,
     "src/components/ExitPredictor.tsx": 6,
     "src/components/FairnessAuditV2.tsx": 46,
-    "src/components/FairnessLimitations.tsx": 11,
+    "src/components/FairnessLimitations.tsx": 12,
     "src/components/ForceNetwork.tsx": 3,
     "src/components/FounderCharacteristics.tsx": 33,
-    "src/components/FundingEventsPanel.tsx": 5,
+    "src/components/FundingEventsPanel.tsx": 6,
     "src/components/GenderInferenceQuality.tsx": 26,
-    "src/components/HealthEquityDashboard.tsx": 9,
+    "src/components/healthEconomics/ReadinessView.tsx": 1,
+    "src/components/HealthEquityDashboard.tsx": 10,
     "src/components/hub/HubCredibility.tsx": 2,
     "src/components/ImpactOpportunityCard.tsx": 5,
     "src/components/InvestmentGradeReimbursementIntel.tsx": 1,
     "src/components/KeyboardShortcuts.tsx": 1,
     "src/components/layout/SiteFooter.tsx": 1,
-    "src/components/MetricEvidence.tsx": 16,
-    "src/components/NetworkAnalysisHonest.tsx": 83,
+    "src/components/MetricEvidence.tsx": 17,
+    "src/components/NetworkAnalysisHonest.tsx": 85,
     "src/components/ObservedSectorComposition.tsx": 4,
     "src/components/PatientEmpowermentInsight.tsx": 12,
-    "src/components/PatientEmpowermentPanel.tsx": 22,
+    "src/components/PatientEmpowermentPanel.tsx": 29,
     "src/components/PipelineStatusStrip.tsx": 1,
     "src/components/PitchBrief.tsx": 5,
-    "src/components/PromotionForm.tsx": 3,
+    "src/components/PromotionForm.tsx": 4,
     "src/components/Providers.tsx": 2,
-    "src/components/QuantValuationPanel.tsx": 9,
+    "src/components/QuantValuationPanel.tsx": 12,
     "src/components/QueueMetricsBreakdown.tsx": 4,
-    "src/components/ReimbursementIntelligenceDashboard.tsx": 15,
+    "src/components/ReimbursementIntelligenceDashboard.tsx": 16,
+    "src/components/research/EvidenceAskPanel.tsx": 1,
     "src/components/research/GapAnalystPanel.tsx": 1,
     "src/components/research/GapDistributionChart.tsx": 3,
-    "src/components/research/GapIndexBar.tsx": 4,
+    "src/components/research/GapIndexBar.tsx": 5,
     "src/components/ReviewConsole.tsx": 3,
-    "src/components/RhCapitalPortfolioContext.tsx": 4,
-    "src/components/SpaceWhResearchGapsPanel.tsx": 5,
+    "src/components/RhCapitalPortfolioContext.tsx": 7,
+    "src/components/rnpv/RnpvResults.tsx": 2,
+    "src/components/SpaceWhResearchGapsPanel.tsx": 9,
     "src/components/StrategicPositioningMap.tsx": 61,
     "src/components/SurvivalCurve.tsx": 11,
-    "src/components/SystemHealthDashboard.tsx": 3,
-    "src/components/TemporalValidation.tsx": 3,
-    "src/components/TherapeuticAreaCoveragePanel.tsx": 11,
+    "src/components/SystemHealthDashboard.tsx": 5,
+    "src/components/TemporalValidation.tsx": 4,
+    "src/components/TherapeuticAreaCoveragePanel.tsx": 12,
+    "src/components/therapeutics/EndometriosisDiagnostics.tsx": 1,
     "src/components/ui/LlmQualityBadge.tsx": 1,
     "src/components/ui/ModelProvenanceHint.tsx": 1,
     "src/components/ui/StatTile.tsx": 4,
     "src/components/ui/Tooltip.tsx": 1,
     "src/components/ValidationTracker.tsx": 4,
     "src/components/ValuationMatrix.tsx": 3,
-    "src/components/ValuationMatrixCell.tsx": 3,
+    "src/components/ValuationMatrixCell.tsx": 4,
+    "src/components/ValuationMatrixGrid.tsx": 1,
     "src/components/VariantCallsetBrowser.tsx": 4,
-    "src/components/WhiteSpaceAnalysis.tsx": 86,
-    "src/components/WomensHealthExitsContext.tsx": 10,
+    "src/components/WhiteSpaceAnalysis.tsx": 90,
+    "src/components/WomensHealthExitsContext.tsx": 13,
     "src/components/WorkspacePopulationNote.tsx": 1
   },
   "sites": [
@@ -110,6 +120,14 @@
     {
       "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
       "functionName": "CodingReviewDemo",
+      "expression": "`${shown.length} of ${inScope.length} cases shown.`",
+      "kind": "coerced-numeric",
+      "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::CodingReviewDemo::`${shown.length} of ${inScope.length} cases shown.`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
+      "functionName": "CodingReviewDemo",
       "expression": "count",
       "kind": "numeric-jsx",
       "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::CodingReviewDemo::count",
@@ -122,6 +140,22 @@
       "kind": "numeric-jsx",
       "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::DisagreeForm::3",
       "class": "exempt"
+    },
+    {
+      "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
+      "functionName": "RecordCard",
+      "expression": "facts.units === undefined ? \"—\" : String(facts.units)",
+      "kind": "coerced-numeric",
+      "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::RecordCard::facts.units === undefined ? \"—\" : String(facts.units)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
+      "functionName": "RecordCard",
+      "expression": "String(record.model.confidence)",
+      "kind": "coerced-numeric",
+      "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::RecordCard::String(record.model.confidence)",
+      "class": "uncovered"
     },
     {
       "file": "src/app/lazyDashboard.tsx",
@@ -233,6 +267,14 @@
       "expression": "0.12",
       "kind": "numeric-jsx",
       "key": "src/app/sections/ConsumerHealthPage.tsx::ConsumerHealthPage::0.12",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/ConsumerHealthPage.tsx",
+      "functionName": "ConsumerHealthPage",
+      "expression": "featuredDeal.acquisition.dealValue ? ` · $${featuredDeal.acquisition.dealValue}M disclosed · ${BASIS_NOT_RECORDED}` : \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/app/sections/ConsumerHealthPage.tsx::ConsumerHealthPage::featuredDeal.acquisition.dealValue ? ` · $${featuredDeal.acquisition.dealValue}M disclosed · ${BASIS_NOT_RECORDED}` : \"\"",
       "class": "uncovered"
     },
     {
@@ -497,6 +539,14 @@
       "expression": "new Intl.NumberFormat(\"en-US\").format(value)",
       "kind": "formatting-call",
       "key": "src/app/sections/PayerOpsPage.tsx::formatNumber::new Intl.NumberFormat(\"en-US\").format(value)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/PayerOpsPage.tsx",
+      "functionName": "PayerOpsPage",
+      "expression": "`${queue.automation}%`",
+      "kind": "coerced-numeric",
+      "key": "src/app/sections/PayerOpsPage.tsx::PayerOpsPage::`${queue.automation}%`",
       "class": "uncovered"
     },
     {
@@ -1060,6 +1110,14 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/brand/EvidenceField.tsx",
+      "functionName": "EvidenceField",
+      "expression": "String(index + 1).padStart(2, \"0\")",
+      "kind": "coerced-numeric",
+      "key": "src/components/brand/EvidenceField.tsx::EvidenceField::String(index + 1).padStart(2, \"0\")",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/BurdenCapitalGap.tsx",
       "functionName": "BurdenCapitalGap",
       "expression": "BURDEN_CAPITAL_GAP_DATA.find((r) => r.id === \"cardiovascular\") ?.fundingEvents",
@@ -1142,6 +1200,14 @@
     {
       "file": "src/components/BurdenCapitalGap.tsx",
       "functionName": "BurdenCapitalGap",
+      "expression": "row.valuationGapScore !== null ? `${row.valuationGapScore}/100` : \"—\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/BurdenCapitalGap.tsx::BurdenCapitalGap::row.valuationGapScore !== null ? `${row.valuationGapScore}/100` : \"—\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/BurdenCapitalGap.tsx",
+      "functionName": "BurdenCapitalGap",
       "expression": "summary.mapped",
       "kind": "numeric-jsx",
       "key": "src/components/BurdenCapitalGap.tsx::BurdenCapitalGap::summary.mapped",
@@ -1209,6 +1275,38 @@
       "expression": "(selectedArea.vcDeployedMillion / 1000).toFixed(1)",
       "kind": "formatting-call",
       "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::(selectedArea.vcDeployedMillion / 1000).toFixed(1)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/BurdenCapitalGapValuation.tsx",
+      "functionName": "BurdenCapitalGapValuation",
+      "expression": "`${selectedArea.neglectScore}/5`",
+      "kind": "coerced-numeric",
+      "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::`${selectedArea.neglectScore}/5`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/BurdenCapitalGapValuation.tsx",
+      "functionName": "BurdenCapitalGapValuation",
+      "expression": "`${selectedArea.prevalenceMillion}M women`",
+      "kind": "coerced-numeric",
+      "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::`${selectedArea.prevalenceMillion}M women`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/BurdenCapitalGapValuation.tsx",
+      "functionName": "BurdenCapitalGapValuation",
+      "expression": "`$${selectedArea.economicBurdenBillion}B/yr`",
+      "kind": "coerced-numeric",
+      "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::`$${selectedArea.economicBurdenBillion}B/yr`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/BurdenCapitalGapValuation.tsx",
+      "functionName": "BurdenCapitalGapValuation",
+      "expression": "`$${selectedArea.nihFundingMillionPerYear}M/yr`",
+      "kind": "coerced-numeric",
+      "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::`$${selectedArea.nihFundingMillionPerYear}M/yr`",
       "class": "uncovered"
     },
     {
@@ -1321,6 +1419,14 @@
       "expression": "result.whocea.programCostM.toFixed(1)",
       "kind": "formatting-call",
       "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::result.whocea.programCostM.toFixed(1)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/BurdenCapitalGapValuation.tsx",
+      "functionName": "BurdenCapitalGapValuation",
+      "expression": "selectedArea.vcDeployedMillion >= 1000 ? `$${(selectedArea.vcDeployedMillion / 1000).toFixed(1)}B` : `$${selectedArea.vcDeployedMillion}M`",
+      "kind": "coerced-numeric",
+      "key": "src/components/BurdenCapitalGapValuation.tsx::BurdenCapitalGapValuation::selectedArea.vcDeployedMillion >= 1000 ? `$${(selectedArea.vcDeployedMillion / 1000).toFixed(1)}B` : `$${selectedArea.vcDeployedMillion}M`",
       "class": "uncovered"
     },
     {
@@ -1518,6 +1624,14 @@
     {
       "file": "src/components/ClinicalTrialTracker.tsx",
       "functionName": "ClinicalTrialTracker",
+      "expression": "`Enrollment (${enrollmentSummary.reportedTrials} of ${trials.length} shown report)`",
+      "kind": "coerced-numeric",
+      "key": "src/components/ClinicalTrialTracker.tsx::ClinicalTrialTracker::`Enrollment (${enrollmentSummary.reportedTrials} of ${trials.length} shown report)`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/ClinicalTrialTracker.tsx",
+      "functionName": "ClinicalTrialTracker",
       "expression": "count",
       "kind": "numeric-jsx",
       "key": "src/components/ClinicalTrialTracker.tsx::ClinicalTrialTracker::count",
@@ -1662,6 +1776,22 @@
     {
       "file": "src/components/CompanySimilarity.tsx",
       "functionName": "CompanySimilarity",
+      "expression": "portfolioMatches.portfolioCount === 0 ? `No ${activePortfolio.shortName} portfolio companies were found in the verified dataset, so a portfolio centroid could not be computed.` : `Only ${portfolioMatches.portfolioCount} of ${activePortfolio.companies.length} ${activePortfolio.shortName} portfolio compan${ portfolioMatches.portfolioCount === 1 ? \"y is\" : \"ies are\" } in the verified dataset — the \"centroid\" is effectively that compan${ portfolioMatches.portfolioCount === 1 ? \"y's profile\" : \"ies' average\" }, so treat these matches as directional, not representative of the full portfolio.`",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompanySimilarity.tsx::CompanySimilarity::portfolioMatches.portfolioCount === 0 ? `No ${activePortfolio.shortName} portfolio companies were found in the verified dataset, so a portfolio centroid could not be computed.` : `Only ${portfolioMatches.portfolioCount} of ${activePortfolio.companies.length} ${activePortfolio.shortName} portfolio compan${ portfolioMatches.portfolioCount === 1 ? \"y is\" : \"ies are\" } in the verified dataset — the \"centroid\" is effectively that compan${ portfolioMatches.portfolioCount === 1 ? \"y's profile\" : \"ies' average\" }, so treat these matches as directional, not representative of the full portfolio.`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CompanySimilarity.tsx",
+      "functionName": "CompanySimilarity",
+      "expression": "selected.totalFunding != null && selected.sources[0] ? ` · ${selected.totalFunding}M raised · ${ ledgerBasisLabel(selected.id, \"totalFunding\") } (${selected.sources[0]})` : null",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompanySimilarity.tsx::CompanySimilarity::selected.totalFunding != null && selected.sources[0] ? ` · ${selected.totalFunding}M raised · ${ ledgerBasisLabel(selected.id, \"totalFunding\") } (${selected.sources[0]})` : null",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CompanySimilarity.tsx",
+      "functionName": "CompanySimilarity",
       "expression": "verifiedCompanies.length",
       "kind": "numeric-jsx",
       "key": "src/components/CompanySimilarity.tsx::CompanySimilarity::verifiedCompanies.length",
@@ -1673,6 +1803,14 @@
       "expression": "(s.rate * 100).toFixed(0)",
       "kind": "formatting-call",
       "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::(s.rate * 100).toFixed(0)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CompetitiveAnalysisDashboard.tsx",
+      "functionName": "CompetitiveAnalysisDashboard",
+      "expression": "`${d.year}: ${d.count} deals`",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::`${d.year}: ${d.count} deals`",
       "class": "uncovered"
     },
     {
@@ -2084,6 +2222,22 @@
       "class": "covered"
     },
     {
+      "file": "src/components/DataCoverageStatBoxes.tsx",
+      "functionName": "CoverageRateTiles",
+      "expression": "`(${stats.dealsWithValueNote} with notes)`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataCoverageStatBoxes.tsx::CoverageRateTiles::`(${stats.dealsWithValueNote} with notes)`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataCoverageStatBoxes.tsx",
+      "functionName": "CoverageRateTiles",
+      "expression": "`/${stats.companiesTotal} companies (`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataCoverageStatBoxes.tsx::CoverageRateTiles::`/${stats.companiesTotal} companies (`",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/DataExport.tsx",
       "functionName": "DataExport",
       "expression": "lastExport.recordCount",
@@ -2198,6 +2352,70 @@
     {
       "file": "src/components/DataQualityVisibility.tsx",
       "functionName": "DataQualityVisibility",
+      "expression": "` ${replay.replayEligible}/${replay.activeRecords} active economic records. ${replay.currentOnlyMissingPublicAsOf} are current-only because publicAsOfDate is missing (${ replay.byField.map((row) => `${row.field} ${row.currentOnlyMissingPublicAsOf}/${row.active}` ).join(\", \") }). Missing dates stay missing.`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::` ${replay.replayEligible}/${replay.activeRecords} active economic records. ${replay.currentOnlyMissingPublicAsOf} are current-only because publicAsOfDate is missing (${ replay.byField.map((row) => `${row.field} ${row.currentOnlyMissingPublicAsOf}/${row.active}` ).join(\", \") }). Missing dates stay missing.`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`/${premiums.computed} computedPremium rows exactly reproducible · Deal values use announcement date only (${vintage.dealValues.withEventDate}/${vintage.dealValues.total}) — not a value vintage. · Pre-deal valuations with date: ${vintage.preDealValuations.withDedicatedAsOf}/${vintage.preDealValuations.total}.`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`/${premiums.computed} computedPremium rows exactly reproducible · Deal values use announcement date only (${vintage.dealValues.withEventDate}/${vintage.dealValues.total}) — not a value vintage. · Pre-deal valuations with date: ${vintage.preDealValuations.withDedicatedAsOf}/${vintage.preDealValuations.total}.`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`${row.count}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`${row.count}`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`Artifact ${census.datasetVersion ?? \"unknown\"} · hash ${ census.datasetHash.slice(0, 12) } · ${census.generatedAt}${ quality.lowGradeCompanies.length + quality.lowGradeDeals.length > 0 ? ` · ${quality.lowGradeCompanies.length} companies and ${quality.lowGradeDeals.length} deal${ quality.lowGradeDeals.length === 1 ? \"\" : \"s\" } graded D/F` : \"\" }`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`Artifact ${census.datasetVersion ?? \"unknown\"} · hash ${ census.datasetHash.slice(0, 12) } · ${census.generatedAt}${ quality.lowGradeCompanies.length + quality.lowGradeDeals.length > 0 ? ` · ${quality.lowGradeCompanies.length} companies and ${quality.lowGradeDeals.length} deal${ quality.lowGradeDeals.length === 1 ? \"\" : \"s\" } graded D/F` : \"\" }`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`Missing dedicated as-of (${vintage.missingDedicatedAsOf}/${vintage.primaryNumbers})`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`Missing dedicated as-of (${vintage.missingDedicatedAsOf}/${vintage.primaryNumbers})`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`Published (${metrics.publishedWithFullProvenance}/${metrics.published} fully provenanced)`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`Published (${metrics.publishedWithFullProvenance}/${metrics.published} fully provenanced)`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`Uncovered display sites of ${displayProvenance.total}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`Uncovered display sites of ${displayProvenance.total}`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
+      "expression": "`Withheld of ${metrics.registered} (${pct(metrics.withheldRate)})`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::`Withheld of ${metrics.registered} (${pct(metrics.withheldRate)})`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "DataQualityVisibility",
       "expression": "score.toFixed(1)",
       "kind": "formatting-call",
       "key": "src/components/DataQualityVisibility.tsx::DataQualityVisibility::score.toFixed(1)",
@@ -2213,6 +2431,14 @@
     },
     {
       "file": "src/components/DataQualityVisibility.tsx",
+      "functionName": "GradeStrip",
+      "expression": "`${label} ${count}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DataQualityVisibility.tsx::GradeStrip::`${label} ${count}`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DataQualityVisibility.tsx",
       "functionName": "pct",
       "expression": "(rate * 100).toFixed(1)",
       "kind": "formatting-call",
@@ -2225,6 +2451,14 @@
       "expression": "formatTierCoverageDefinition( { verifiedDealCount: changelog.currentDealCount, stagingCandidateCount: candidateCount, }, { metricsUnavailable: unavailable }, )",
       "kind": "formatting-call",
       "key": "src/components/DatasetCoverageFootnote.tsx::DatasetCoverageFootnote::formatTierCoverageDefinition( { verifiedDealCount: changelog.currentDealCount, stagingCandidateCount: candidateCount, }, { metricsUnavailable: unavailable }, )",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DatasetScopeBanner.tsx",
+      "functionName": "DatasetScopeBanner",
+      "expression": "census ? ` The curated file has ${census.curated.acquisitionCount} verified deals and ${census.curated.companyCount} companies (${ census.datasetVersion ?? \"version not recorded\" }, ${census.lastUpdated ?? \"update date not recorded\"}).` : \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/DatasetScopeBanner.tsx::DatasetScopeBanner::census ? ` The curated file has ${census.curated.acquisitionCount} verified deals and ${census.curated.companyCount} companies (${ census.datasetVersion ?? \"version not recorded\" }, ${census.lastUpdated ?? \"update date not recorded\"}).` : \"\"",
       "class": "uncovered"
     },
     {
@@ -2461,6 +2695,14 @@
     },
     {
       "file": "src/components/DealReviewQueue.tsx",
+      "functionName": "DealReviewQueue",
+      "expression": "loading ? \"Loading queue…\" : `${reviewableTotal} candidate${ reviewableTotal === 1 ? \"\" : \"s\" } awaiting review`",
+      "kind": "coerced-numeric",
+      "key": "src/components/DealReviewQueue.tsx::DealReviewQueue::loading ? \"Loading queue…\" : `${reviewableTotal} candidate${ reviewableTotal === 1 ? \"\" : \"s\" } awaiting review`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/DealReviewQueue.tsx",
       "functionName": "formatDealValue",
       "expression": "millions.toLocaleString()",
       "kind": "formatting-call",
@@ -2601,6 +2843,46 @@
       "expression": "formatCell(change.before)",
       "kind": "formatting-call",
       "key": "src/components/EnrichmentDiffPanel.tsx::EnrichmentDiffPanel::formatCell(change.before)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/evals/EvalOnlinePanel.tsx",
+      "functionName": "EvalOnlinePanel",
+      "expression": "`${trace.latencyMs} ms`",
+      "kind": "coerced-numeric",
+      "key": "src/components/evals/EvalOnlinePanel.tsx::EvalOnlinePanel::`${trace.latencyMs} ms`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/evals/EvalOnlinePanel.tsx",
+      "functionName": "EvalOnlinePanel",
+      "expression": "payload.summary.hallucinationCount ?? \"insufficient data\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/evals/EvalOnlinePanel.tsx::EvalOnlinePanel::payload.summary.hallucinationCount ?? \"insufficient data\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/evals/EvalOnlinePanel.tsx",
+      "functionName": "EvalOnlinePanel",
+      "expression": "payload.summary.latencyMs ? `${payload.summary.latencyMs.min}–${payload.summary.latencyMs.max} ms` : \"insufficient data\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/evals/EvalOnlinePanel.tsx::EvalOnlinePanel::payload.summary.latencyMs ? `${payload.summary.latencyMs.min}–${payload.summary.latencyMs.max} ms` : \"insufficient data\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/evals/EvalOnlinePanel.tsx",
+      "functionName": "EvalOnlinePanel",
+      "expression": "String(payload.summary.count)",
+      "kind": "coerced-numeric",
+      "key": "src/components/evals/EvalOnlinePanel.tsx::EvalOnlinePanel::String(payload.summary.count)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/evals/OfflineScorecard.tsx",
+      "functionName": "OfflineScorecard",
+      "expression": "`${report.byBucket[bucket].passed}/${ report.byBucket[bucket].cases }`",
+      "kind": "coerced-numeric",
+      "key": "src/components/evals/OfflineScorecard.tsx::OfflineScorecard::`${report.byBucket[bucket].passed}/${ report.byBucket[bucket].cases }`",
       "class": "uncovered"
     },
     {
@@ -3206,6 +3488,14 @@
     {
       "file": "src/components/FairnessLimitations.tsx",
       "functionName": "FairnessLimitations",
+      "expression": "recommendedSampleSize < 10000 ? recommendedSampleSize : \"∞\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::recommendedSampleSize < 10000 ? recommendedSampleSize : \"∞\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/FairnessLimitations.tsx",
+      "functionName": "FairnessLimitations",
       "expression": "sampleSize",
       "kind": "numeric-jsx",
       "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::sampleSize",
@@ -3564,6 +3854,14 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/FundingEventsPanel.tsx",
+      "functionName": "FundingEventsPanel",
+      "expression": "loading ? \"Loading…\" : `${reviewableTotal} pending funding event(s)`",
+      "kind": "coerced-numeric",
+      "key": "src/components/FundingEventsPanel.tsx::FundingEventsPanel::loading ? \"Loading…\" : `${reviewableTotal} pending funding event(s)`",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/GenderInferenceQuality.tsx",
       "functionName": "GenderInferenceQuality",
       "expression": "((1 - overallAccuracy) * 100).toFixed(0)",
@@ -3772,6 +4070,14 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/healthEconomics/ReadinessView.tsx",
+      "functionName": "ReadinessView",
+      "expression": "[ `Case ${record.researchCase.id} version ${record.researchCase.version}`, `Review status: ${record.researchCase.reviewStatus}`, `Template ${record.researchCase.modelTemplateId} version ${record.researchCase.modelTemplateVersion}`, `Evidence cutoff ${record.researchCase.evidenceCutoff}`, ].join(\". \")",
+      "kind": "coerced-numeric",
+      "key": "src/components/healthEconomics/ReadinessView.tsx::ReadinessView::[ `Case ${record.researchCase.id} version ${record.researchCase.version}`, `Review status: ${record.researchCase.reviewStatus}`, `Template ${record.researchCase.modelTemplateId} version ${record.researchCase.modelTemplateVersion}`, `Evidence cutoff ${record.researchCase.evidenceCutoff}`, ].join(\". \")",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/HealthEquityDashboard.tsx",
       "functionName": "CompanyOverlapRow",
       "expression": "company.sources.length",
@@ -3801,6 +4107,14 @@
       "expression": "filteredAreas.length",
       "kind": "numeric-jsx",
       "key": "src/components/HealthEquityDashboard.tsx::HealthEquityDashboard::filteredAreas.length",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/HealthEquityDashboard.tsx",
+      "functionName": "HealthEquityDashboard",
+      "expression": "filteredAreas.reduce((n, a) => n + a.verifiedCompanies.length, 0) > 0 ? ` · ${ filteredAreas.reduce((n, a) => n + a.verifiedCompanies.length, 0) } company rows` : \" · no matching companies for current filters\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/HealthEquityDashboard.tsx::HealthEquityDashboard::filteredAreas.reduce((n, a) => n + a.verifiedCompanies.length, 0) > 0 ? ` · ${ filteredAreas.reduce((n, a) => n + a.verifiedCompanies.length, 0) } company rows` : \" · no matching companies for current filters\"",
       "class": "uncovered"
     },
     {
@@ -4001,6 +4315,14 @@
       "expression": "count",
       "kind": "numeric-jsx",
       "key": "src/components/MetricEvidence.tsx::ExclusionRollup::count",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/MetricEvidence.tsx",
+      "functionName": "ExclusionRollup",
+      "expression": "expected === undefined ? \"\" : ` of ${expected}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/MetricEvidence.tsx::ExclusionRollup::expected === undefined ? \"\" : ` of ${expected}`",
       "class": "uncovered"
     },
     {
@@ -4217,6 +4539,22 @@
       "expression": "(stats.nullModel.randomBaseline.top3.mean * 100).toFixed( 0, )",
       "kind": "formatting-call",
       "key": "src/components/NetworkAnalysisHonest.tsx::NetworkAnalysisHonest::(stats.nullModel.randomBaseline.top3.mean * 100).toFixed( 0, )",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/NetworkAnalysisHonest.tsx",
+      "functionName": "NetworkAnalysisHonest",
+      "expression": "`${count} nodes with degree ${degree}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/NetworkAnalysisHonest.tsx::NetworkAnalysisHonest::`${count} nodes with degree ${degree}`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/NetworkAnalysisHonest.tsx",
+      "functionName": "NetworkAnalysisHonest",
+      "expression": "`${d.year}: ${d.count} deals`",
+      "kind": "coerced-numeric",
+      "key": "src/components/NetworkAnalysisHonest.tsx::NetworkAnalysisHonest::`${d.year}: ${d.count} deals`",
       "class": "uncovered"
     },
     {
@@ -4966,6 +5304,38 @@
     {
       "file": "src/components/PatientEmpowermentPanel.tsx",
       "functionName": "PatientEmpowermentPanel",
+      "expression": "`${summary.maxGapIndexPct}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::`${summary.maxGapIndexPct}`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
+      "expression": "`${summary.meanHighSeverityGapIndexPct}/100`",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::`${summary.meanHighSeverityGapIndexPct}/100`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
+      "expression": "`${summary.medianGapIndexPct}/100`",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::`${summary.medianGapIndexPct}/100`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
+      "expression": "`${summary.weightedBurdenIndexPct}/100`",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::`${summary.weightedBurdenIndexPct}/100`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
       "expression": "dimensions.length",
       "kind": "numeric-jsx",
       "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::dimensions.length",
@@ -4985,6 +5355,30 @@
       "expression": "phase.meanGapIndexPct",
       "kind": "numeric-jsx",
       "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::phase.meanGapIndexPct",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
+      "expression": "String(summary.criticalMetricCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::String(summary.criticalMetricCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
+      "expression": "String(summary.curatedLinkCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::String(summary.curatedLinkCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/PatientEmpowermentPanel.tsx",
+      "functionName": "PatientEmpowermentPanel",
+      "expression": "String(summary.evidenceBackedLinkCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/PatientEmpowermentPanel.tsx::PatientEmpowermentPanel::String(summary.evidenceBackedLinkCount)",
       "class": "uncovered"
     },
     {
@@ -5164,6 +5558,14 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/PromotionForm.tsx",
+      "functionName": "PromotionForm",
+      "expression": "value.companyFounded ?? \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/PromotionForm.tsx::PromotionForm::value.companyFounded ?? \"\"",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/Providers.tsx",
       "functionName": "Providers",
       "expression": "100",
@@ -5222,6 +5624,14 @@
     {
       "file": "src/components/QuantValuationPanel.tsx",
       "functionName": "QuantValuationPanel",
+      "expression": "isSufficient(priors.overallExitRateEstimate) ? `${(priors.overallExitRateEstimate.value * 100).toFixed(0)}% (${ priors.acquiredCompanyCount ?? \"—\" }/${priors.companyCount})` : \"unavailable\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/QuantValuationPanel.tsx::QuantValuationPanel::isSufficient(priors.overallExitRateEstimate) ? `${(priors.overallExitRateEstimate.value * 100).toFixed(0)}% (${ priors.acquiredCompanyCount ?? \"—\" }/${priors.companyCount})` : \"unavailable\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/QuantValuationPanel.tsx",
+      "functionName": "QuantValuationPanel",
       "expression": "priors.dealCount",
       "kind": "numeric-jsx",
       "key": "src/components/QuantValuationPanel.tsx::QuantValuationPanel::priors.dealCount",
@@ -5246,9 +5656,25 @@
     {
       "file": "src/components/QuantValuationPanel.tsx",
       "functionName": "QuantValuationPanel",
+      "expression": "row.similarityIndex != null ? Math.round(row.similarityIndex * 100) : \"—\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/QuantValuationPanel.tsx::QuantValuationPanel::row.similarityIndex != null ? Math.round(row.similarityIndex * 100) : \"—\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/QuantValuationPanel.tsx",
+      "functionName": "QuantValuationPanel",
       "expression": "rows.length",
       "kind": "numeric-jsx",
       "key": "src/components/QuantValuationPanel.tsx::QuantValuationPanel::rows.length",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/QuantValuationPanel.tsx",
+      "functionName": "QuantValuationPanel",
+      "expression": "showAll ? \"Show fewer\" : `Show all ${rows.length} companies`",
+      "kind": "coerced-numeric",
+      "key": "src/components/QuantValuationPanel.tsx::QuantValuationPanel::showAll ? \"Show fewer\" : `Show all ${rows.length} companies`",
       "class": "uncovered"
     },
     {
@@ -5321,6 +5747,14 @@
       "expression": "(analysis.classification.estimatedInsuranceRevenue / (analysis.company.revenue || 1) * 100).toFixed(0)",
       "kind": "formatting-call",
       "key": "src/components/ReimbursementIntelligenceDashboard.tsx::ReimbursementIntelligenceDashboard::(analysis.classification.estimatedInsuranceRevenue / (analysis.company.revenue || 1) * 100).toFixed(0)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/ReimbursementIntelligenceDashboard.tsx",
+      "functionName": "ReimbursementIntelligenceDashboard",
+      "expression": "analysis.classification.reimbursementStatus.codeCount || \"-\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/ReimbursementIntelligenceDashboard.tsx::ReimbursementIntelligenceDashboard::analysis.classification.reimbursementStatus.codeCount || \"-\"",
       "class": "uncovered"
     },
     {
@@ -5436,6 +5870,14 @@
       "class": "exempt"
     },
     {
+      "file": "src/components/research/EvidenceAskPanel.tsx",
+      "functionName": "EvidenceResult",
+      "expression": "citation.dataYear ? ` · data year ${citation.dataYear}` : \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/research/EvidenceAskPanel.tsx::EvidenceResult::citation.dataYear ? ` · data year ${citation.dataYear}` : \"\"",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/research/GapAnalystPanel.tsx",
       "functionName": "GapAnalystPanel",
       "expression": "500",
@@ -5465,6 +5907,14 @@
       "expression": "metrics.length",
       "kind": "numeric-jsx",
       "key": "src/components/research/GapDistributionChart.tsx::GapDistributionChart::metrics.length",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/research/GapIndexBar.tsx",
+      "functionName": "GapIndexBar",
+      "expression": "`Gap index ${gapIndexPct} out of 100`",
+      "kind": "coerced-numeric",
+      "key": "src/components/research/GapIndexBar.tsx::GapIndexBar::`Gap index ${gapIndexPct} out of 100`",
       "class": "uncovered"
     },
     {
@@ -5700,6 +6150,30 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/RhCapitalPortfolioContext.tsx",
+      "functionName": "RhCapitalPortfolioContext",
+      "expression": "String(summary.companyCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/RhCapitalPortfolioContext.tsx::RhCapitalPortfolioContext::String(summary.companyCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/RhCapitalPortfolioContext.tsx",
+      "functionName": "RhCapitalPortfolioContext",
+      "expression": "String(summary.exitCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/RhCapitalPortfolioContext.tsx::RhCapitalPortfolioContext::String(summary.exitCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/RhCapitalPortfolioContext.tsx",
+      "functionName": "RhCapitalPortfolioContext",
+      "expression": "String(summary.withCitedFunding)",
+      "kind": "coerced-numeric",
+      "key": "src/components/RhCapitalPortfolioContext.tsx::RhCapitalPortfolioContext::String(summary.withCitedFunding)",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/rnpv/RnpvFields.tsx",
       "functionName": "RnpvFields",
       "expression": "0",
@@ -5829,6 +6303,22 @@
     },
     {
       "file": "src/components/rnpv/RnpvResults.tsx",
+      "functionName": "RnpvResults",
+      "expression": "`${deterministic.developmentYears} years`",
+      "kind": "coerced-numeric",
+      "key": "src/components/rnpv/RnpvResults.tsx::RnpvResults::`${deterministic.developmentYears} years`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/rnpv/RnpvResults.tsx",
+      "functionName": "RnpvResults",
+      "expression": "progress ? `, ${progress.completed} of ${progress.total} paths` : \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/rnpv/RnpvResults.tsx::RnpvResults::progress ? `, ${progress.completed} of ${progress.total} paths` : \"\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/rnpv/RnpvResults.tsx",
       "functionName": "usd",
       "expression": "new Intl.NumberFormat(\"en-US\", { minimumFractionDigits: 2, maximumFractionDigits: 2, }).format(value)",
       "kind": "formatting-call",
@@ -5873,6 +6363,38 @@
       "expression": "snapshot.summary.stageCounts[stage]",
       "kind": "numeric-jsx",
       "key": "src/components/SpaceWhResearchGapsPanel.tsx::SpaceWhResearchGapsPanel::snapshot.summary.stageCounts[stage]",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/SpaceWhResearchGapsPanel.tsx",
+      "functionName": "SpaceWhResearchGapsPanel",
+      "expression": "String( snapshot.summary.provenanceCounts.space_physiology_only ?? 0, )",
+      "kind": "coerced-numeric",
+      "key": "src/components/SpaceWhResearchGapsPanel.tsx::SpaceWhResearchGapsPanel::String( snapshot.summary.provenanceCounts.space_physiology_only ?? 0, )",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/SpaceWhResearchGapsPanel.tsx",
+      "functionName": "SpaceWhResearchGapsPanel",
+      "expression": "String(snapshot.summary.assetCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/SpaceWhResearchGapsPanel.tsx::SpaceWhResearchGapsPanel::String(snapshot.summary.assetCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/SpaceWhResearchGapsPanel.tsx",
+      "functionName": "SpaceWhResearchGapsPanel",
+      "expression": "String(snapshot.summary.commercialGapCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/SpaceWhResearchGapsPanel.tsx::SpaceWhResearchGapsPanel::String(snapshot.summary.commercialGapCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/SpaceWhResearchGapsPanel.tsx",
+      "functionName": "SpaceWhResearchGapsPanel",
+      "expression": "String(snapshot.summary.transactionCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/SpaceWhResearchGapsPanel.tsx::SpaceWhResearchGapsPanel::String(snapshot.summary.transactionCount)",
       "class": "uncovered"
     },
     {
@@ -6454,6 +6976,22 @@
     {
       "file": "src/components/SystemHealthDashboard.tsx",
       "functionName": "SystemHealthDashboard",
+      "expression": "check.latencyMs !== null ? `${check.latencyMs}ms` : \"-\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/SystemHealthDashboard.tsx::SystemHealthDashboard::check.latencyMs !== null ? `${check.latencyMs}ms` : \"-\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/SystemHealthDashboard.tsx",
+      "functionName": "SystemHealthDashboard",
+      "expression": "stats.avgLatency > 0 ? `${Math.round(stats.avgLatency)}ms` : \"-\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/SystemHealthDashboard.tsx::SystemHealthDashboard::stats.avgLatency > 0 ? `${Math.round(stats.avgLatency)}ms` : \"-\"",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/SystemHealthDashboard.tsx",
+      "functionName": "SystemHealthDashboard",
       "expression": "stats.degraded",
       "kind": "numeric-jsx",
       "key": "src/components/SystemHealthDashboard.tsx::SystemHealthDashboard::stats.degraded",
@@ -6478,6 +7016,14 @@
     {
       "file": "src/components/TemporalValidation.tsx",
       "functionName": "TemporalValidation",
+      "expression": "`${d.count} deal(s)`",
+      "kind": "coerced-numeric",
+      "key": "src/components/TemporalValidation.tsx::TemporalValidation::`${d.count} deal(s)`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/TemporalValidation.tsx",
+      "functionName": "TemporalValidation",
       "expression": "d.count",
       "kind": "numeric-jsx",
       "key": "src/components/TemporalValidation.tsx::TemporalValidation::d.count",
@@ -6497,6 +7043,14 @@
       "expression": "d.year",
       "kind": "numeric-jsx",
       "key": "src/components/TemporalValidation.tsx::TemporalValidation::d.year#2",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/TherapeuticAreaCoveragePanel.tsx",
+      "functionName": "FundingBadge",
+      "expression": "showAmount ? ` · $${company.totalFundingM}M · ${BASIS_NOT_RECORDED}` : \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/TherapeuticAreaCoveragePanel.tsx::FundingBadge::showAmount ? ` · $${company.totalFundingM}M · ${BASIS_NOT_RECORDED}` : \"\"",
       "class": "uncovered"
     },
     {
@@ -6585,6 +7139,14 @@
       "expression": "stats.verifiedOverlap",
       "kind": "numeric-jsx",
       "key": "src/components/TherapeuticAreaCoveragePanel.tsx::TherapeuticAreaCoveragePanel::stats.verifiedOverlap#2",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/therapeutics/EndometriosisDiagnostics.tsx",
+      "functionName": "EndometriosisDiagnostics",
+      "expression": "linkedOrganizations === 0 ? \"No organization on this graph has a reviewed link to a verified company. This page stays research context. A shared sponsor or disease name is not that link.\" : `${linkedOrganizations} of ${graph.organizations.length} organizations have a reviewed verified-company link. The others stay in this research view.`",
+      "kind": "coerced-numeric",
+      "key": "src/components/therapeutics/EndometriosisDiagnostics.tsx::EndometriosisDiagnostics::linkedOrganizations === 0 ? \"No organization on this graph has a reviewed link to a verified company. This page stays research context. A shared sponsor or disease name is not that link.\" : `${linkedOrganizations} of ${graph.organizations.length} organizations have a reviewed verified-company link. The others stay in this research view.`",
       "class": "uncovered"
     },
     {
@@ -6702,6 +7264,14 @@
     {
       "file": "src/components/ValuationMatrixCell.tsx",
       "functionName": "ValuationMatrixCell",
+      "expression": "cell.valuations.length >= 34 ? `Adequately powered (n=${cell.valuations.length} ≥ 34) to detect d=0.5 at 80% power.` : `Underpowered: n=${cell.valuations.length} disclosed. Need n≥34 for 80% power.`",
+      "kind": "coerced-numeric",
+      "key": "src/components/ValuationMatrixCell.tsx::ValuationMatrixCell::cell.valuations.length >= 34 ? `Adequately powered (n=${cell.valuations.length} ≥ 34) to detect d=0.5 at 80% power.` : `Underpowered: n=${cell.valuations.length} disclosed. Need n≥34 for 80% power.`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/ValuationMatrixCell.tsx",
+      "functionName": "ValuationMatrixCell",
       "expression": "interval.B",
       "kind": "numeric-jsx",
       "key": "src/components/ValuationMatrixCell.tsx::ValuationMatrixCell::interval.B",
@@ -6721,6 +7291,14 @@
       "expression": "Math.round(interval.lower)",
       "kind": "numeric-jsx",
       "key": "src/components/ValuationMatrixCell.tsx::ValuationMatrixCell::Math.round(interval.lower)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/ValuationMatrixGrid.tsx",
+      "functionName": "ValuationMatrixGrid",
+      "expression": "cell.totalCount > 0 ? `${cell.totalCount} compan${ cell.totalCount === 1 ? \"y\" : \"ies\" } · ${cell.valuations.length} disclosed` : \"No companies in this cell\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/ValuationMatrixGrid.tsx::ValuationMatrixGrid::cell.totalCount > 0 ? `${cell.totalCount} compan${ cell.totalCount === 1 ? \"y\" : \"ies\" } · ${cell.valuations.length} disclosed` : \"No companies in this cell\"",
       "class": "uncovered"
     },
     {
@@ -6785,6 +7363,22 @@
       "expression": "(MT + H - MB) / 2",
       "kind": "numeric-jsx",
       "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::(MT + H - MB) / 2",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WhiteSpaceAnalysis.tsx",
+      "functionName": "WhiteSpaceAnalysis",
+      "expression": "`${p.companyCount} cos`",
+      "kind": "coerced-numeric",
+      "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::`${p.companyCount} cos`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WhiteSpaceAnalysis.tsx",
+      "functionName": "WhiteSpaceAnalysis",
+      "expression": "`${p.dealCount} deals`",
+      "kind": "coerced-numeric",
+      "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::`${p.dealCount} deals`",
       "class": "uncovered"
     },
     {
@@ -7398,6 +7992,22 @@
     {
       "file": "src/components/WhiteSpaceAnalysis.tsx",
       "functionName": "WhiteSpaceAnalysis",
+      "expression": "String(hoveredPoint.companyCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::String(hoveredPoint.companyCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WhiteSpaceAnalysis.tsx",
+      "functionName": "WhiteSpaceAnalysis",
+      "expression": "String(hoveredPoint.dealCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::String(hoveredPoint.dealCount)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WhiteSpaceAnalysis.tsx",
+      "functionName": "WhiteSpaceAnalysis",
       "expression": "visiblePoints.length",
       "kind": "numeric-jsx",
       "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::visiblePoints.length",
@@ -7441,6 +8051,22 @@
       "expression": "whiteSpaceSectors.length",
       "kind": "numeric-jsx",
       "key": "src/components/WhiteSpaceAnalysis.tsx::WhiteSpaceAnalysis::whiteSpaceSectors.length#2",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WomensHealthExitsContext.tsx",
+      "functionName": "WomensHealthExitsContext",
+      "expression": "`${headline.maSharePct}%`",
+      "kind": "coerced-numeric",
+      "key": "src/components/WomensHealthExitsContext.tsx::WomensHealthExitsContext::`${headline.maSharePct}%`",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WomensHealthExitsContext.tsx",
+      "functionName": "WomensHealthExitsContext",
+      "expression": "`Exits ${headline.periodStart}–${headline.periodEnd} (AOA Dx)`",
+      "kind": "coerced-numeric",
+      "key": "src/components/WomensHealthExitsContext.tsx::WomensHealthExitsContext::`Exits ${headline.periodStart}–${headline.periodEnd} (AOA Dx)`",
       "class": "uncovered"
     },
     {
@@ -7521,6 +8147,14 @@
       "expression": "lacuna.verifiedDeals",
       "kind": "numeric-jsx",
       "key": "src/components/WomensHealthExitsContext.tsx::WomensHealthExitsContext::lacuna.verifiedDeals",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WomensHealthExitsContext.tsx",
+      "functionName": "WomensHealthExitsContext",
+      "expression": "String(headline.billionDollarDealCount)",
+      "kind": "coerced-numeric",
+      "key": "src/components/WomensHealthExitsContext.tsx::WomensHealthExitsContext::String(headline.billionDollarDealCount)",
       "class": "uncovered"
     },
     {
