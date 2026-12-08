@@ -4,7 +4,10 @@ import { describe, expect, it } from "vitest";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { applyDatasetScope } from "@/lib/data/medBiotechFilters";
 import { getDealById, getDealDetailView } from "@/lib/deals";
-import { workspaceDealLinks } from "@/lib/deals/verifiedDealLinks";
+import {
+  dealMatchesAcquirerQuery,
+  workspaceDealLinks,
+} from "@/lib/deals/verifiedDealLinks";
 
 describe("workspace deal links", () => {
   const dataset = getStaticVerifiedDataset();
@@ -86,6 +89,32 @@ describe("workspace deal links", () => {
     expect(page).toMatch(/dynamicParams = true/);
     expect(image).toMatch(/getRequestDatasetSnapshot/);
     expect(image).not.toMatch(/getStaticVerifiedDataset/);
+  });
+
+  it("matches an acquirer on the row label or the record name, exactly", () => {
+    const med = workspaceDealLinks(dataset, "med_biotech");
+    const hologic = med.filter((link) =>
+      dealMatchesAcquirerQuery(link, "Hologic")
+    );
+    expect(hologic.length).toBeGreaterThan(0);
+    expect(
+      hologic.every((link) =>
+        link.acquirerName === "Hologic" ||
+        link.canonicalAcquirerName === "Hologic"
+      ),
+    ).toBe(true);
+    expect(med.some((link) => dealMatchesAcquirerQuery(link, "Labcorp")))
+      .toBe(false);
+    expect(med.some((link) => dealMatchesAcquirerQuery(link, "PinkDx")))
+      .toBe(false);
+
+    const consumer = workspaceDealLinks(dataset, "consumer_health");
+    const byRecordName = consumer.filter((link) =>
+      dealMatchesAcquirerQuery(link, "Teladoc Health")
+    );
+    expect(byRecordName.length).toBeGreaterThan(0);
+    expect(byRecordName.every((link) => link.acquirerName === "Teladoc"))
+      .toBe(true);
   });
 
   it("keeps consumer transactions on the consumer scope", () => {

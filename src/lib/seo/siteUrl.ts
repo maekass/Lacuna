@@ -1,9 +1,36 @@
 /**
+ * Hosts that may publish this app.
+ * The default stays the current demo. A deploy on intel.kass.fund sets
+ * NEXT_PUBLIC_SITE_URL to that origin so canonicals and social URLs follow it.
+ * Other hosts are ignored so a stray env value cannot retarget the site.
+ */
+export const SUPPORTED_SITE_ORIGINS = [
+  "https://lacuna-maekass.vercel.app",
+  "https://intel.kass.fund",
+] as const;
+
+const DEFAULT_SITE_ORIGIN = SUPPORTED_SITE_ORIGINS[0];
+
+/**
+ * Pick a supported origin. A trailing slash is ignored.
+ * An empty or unknown value uses the default demo origin.
+ */
+export function resolveSiteOrigin(configured?: string | null): string {
+  const trimmed = configured?.trim().replace(/\/$/, "") ?? "";
+  if (
+    (SUPPORTED_SITE_ORIGINS as readonly string[]).includes(trimmed)
+  ) {
+    return trimmed;
+  }
+  return DEFAULT_SITE_ORIGIN;
+}
+
+/**
  * Production origin for the Lacuna application.
  * Canonicals, sitemap entries, robots references, structured data, and
  * absolute social URLs use this host. The brand site stays separate.
  */
-export const SITE_ORIGIN = "https://lacuna-maekass.vercel.app";
+export const SITE_ORIGIN = resolveSiteOrigin(process.env.NEXT_PUBLIC_SITE_URL);
 
 /** Public source repository. This is the project, not a corporate entity. */
 export const GITHUB_REPOSITORY_URL = "https://github.com/maekass/Lacuna";

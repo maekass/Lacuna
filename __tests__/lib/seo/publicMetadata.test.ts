@@ -39,9 +39,11 @@ import {
 } from "@/lib/seo/socialCards";
 import {
   absoluteUrl,
+  resolveSiteOrigin,
   SITE_ORIGIN,
   siteMetadataBase,
   SOURCE_LICENSE_URL,
+  SUPPORTED_SITE_ORIGINS,
 } from "@/lib/seo/siteUrl";
 import sitemap from "@/app/sitemap";
 import {
@@ -483,6 +485,22 @@ describe("public structured data", () => {
       expect(positioningProblems(text)).toEqual([]);
     }
     expect(SITE_ORIGIN).toBe("https://lacuna-maekass.vercel.app");
+  });
+
+  it("lets intel.kass.fund own canonicals when configured, and ignores other hosts", () => {
+    expect(SUPPORTED_SITE_ORIGINS).toContain("https://intel.kass.fund");
+    expect(resolveSiteOrigin("https://intel.kass.fund")).toBe(
+      "https://intel.kass.fund",
+    );
+    expect(resolveSiteOrigin("https://intel.kass.fund/")).toBe(
+      "https://intel.kass.fund",
+    );
+    expect(resolveSiteOrigin("https://example.com")).toBe(
+      "https://lacuna-maekass.vercel.app",
+    );
+    expect(resolveSiteOrigin(undefined)).toBe(
+      "https://lacuna-maekass.vercel.app",
+    );
   });
 
   it("keeps an unofficial estimate and a product-line target accurate", () => {

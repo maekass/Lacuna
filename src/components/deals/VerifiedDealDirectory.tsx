@@ -8,6 +8,8 @@ interface VerifiedDealDirectoryProps {
   id?: string;
   moreHref?: string;
   moreLabel?: string;
+  /** Replaces the default empty sentence. The census is not involved. */
+  emptyMessage?: string;
 }
 
 /** Server-rendered table of verified dossier links. Charts stay separate. */
@@ -18,6 +20,7 @@ export default function VerifiedDealDirectory({
   id = "verified-transactions",
   moreHref,
   moreLabel,
+  emptyMessage = "No verified transactions are in this workspace.",
 }: VerifiedDealDirectoryProps) {
   return (
     <section id={id} className="mb-10">
@@ -28,7 +31,7 @@ export default function VerifiedDealDirectory({
       {links.length === 0
         ? (
           <p className="mt-3 text-sm text-lacuna-blue/80">
-            No verified transactions are in this workspace.
+            {emptyMessage}
           </p>
         )
         : (

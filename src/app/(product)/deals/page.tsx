@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import DealsPage from "@/app/sections/DealsPage";
+import AcquirerFilteredDirectory from "@/components/deals/AcquirerFilteredDirectory";
 import VerifiedDealDirectory from "@/components/deals/VerifiedDealDirectory";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
@@ -21,11 +23,21 @@ export default async function Page() {
       />
       <DealsPage
         dealDirectory={
-          <VerifiedDealDirectory
-            heading="Verified transactions"
-            summary="Newest announcement first. Each name opens that dossier."
-            links={deals}
-          />
+          <Suspense
+            fallback={
+              <VerifiedDealDirectory
+                heading="Verified transactions"
+                summary="Newest announcement first. Each name opens that dossier."
+                links={deals}
+              />
+            }
+          >
+            <AcquirerFilteredDirectory
+              heading="Verified transactions"
+              summary="Newest announcement first. Each name opens that dossier."
+              links={deals}
+            />
+          </Suspense>
         }
       />
     </>
