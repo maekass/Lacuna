@@ -6,7 +6,7 @@ import { noindexPageMetadata } from "@/lib/seo/publicMetadata";
 export const metadata = noindexPageMetadata({
   title: "Health economic evidence readiness",
   description:
-    "Required, available, and missing inputs for burden, budget-impact, cost-consequence, and cost-effectiveness cases. No result is computed when the gate is blocked.",
+    "Required, available, and missing inputs for burden, budget-impact, cost-consequence, and cost-effectiveness cases. Structurally complete is not review approval, and no ratio is computed.",
   path: "/research/health-economics",
 });
 

@@ -1,5 +1,9 @@
 import type { CaseReadinessRecord } from "@/lib/healthEconomics/service";
-import type { ReadinessReport } from "@/lib/healthEconomics/readiness";
+import {
+  READINESS_GATE_CONTRACT,
+  readinessGateLabel,
+  type ReadinessReport,
+} from "@/lib/healthEconomics/readiness";
 
 const ANALYSIS_LABEL: Record<ReadinessReport["analysisType"], string> = {
   burden: "Burden of disease",
@@ -40,9 +44,17 @@ function AnalysisPanel({ report }: { report: ReadinessReport }) {
       <h3 className="text-lg font-semibold text-lacuna-text-primary">
         {ANALYSIS_LABEL[report.analysisType]}
         <span className="ml-2 text-sm font-semibold uppercase tracking-wide text-lacuna-blue">
-          {report.gate}
+          {readinessGateLabel(report.gate)}
         </span>
       </h3>
+      {report.gate === "ready" && report.unresolvedDecisions.length > 0
+        ? (
+          <p className="mt-2 text-sm text-lacuna-blue">
+            Unresolved methodological decisions remain. This result is not
+            approval to publish a ratio.
+          </p>
+        )
+        : null}
       <div className="mt-3 grid gap-4 md:grid-cols-2">
         <SlotList title="Required inputs" items={report.required} />
         <SlotList title="Missing inputs" items={report.missing} />
@@ -113,9 +125,8 @@ export default function ReadinessView({
         </h1>
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue sm:text-base">
           Each case is judged separately for burden, budget impact,
-          cost-consequence, and cost-effectiveness. A blocked gate lists the
-          missing input. It is not a confidence score, and it does not produce a
-          ratio.
+          cost-consequence, and cost-effectiveness. A blocked result lists the
+          missing input. {READINESS_GATE_CONTRACT}
         </p>
       </header>
       {records.map((record) => (

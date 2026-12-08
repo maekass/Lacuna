@@ -22,9 +22,17 @@ each case:
 inputs, missing inputs, applicability concerns, unresolved methodological
 decisions, and review status. It does not return a score or a ratio.
 
+`gate: "ready"` means structural completeness, from `isStructurallyComplete()`.
+Every required slot is met and no applicability concern remains. Review status
+is copied onto the report and does not open or close the gate. Unresolved
+methodological decisions can still be non-empty, which is how a disclosed
+analyst assumption stays visible. The open gate does not approve a published
+ratio. The page labels that state "structurally complete".
+
 `buildRunManifest()` hashes the pinned inputs. The decision is `refused` when
-the gate is blocked and `accepted_not_executed` when the gate is open. No
-numeric engine is registered, so `executed` is false.
+the gate is blocked and `accepted_not_executed` when the gate is open. Both
+decisions keep the unresolved-decision list in `reasons`. No numeric engine is
+registered, so `executed` is false.
 
 `parseRegistry()` validates observations, parameters, transportability records,
 templates, and cases. A parameter cannot adopt an observation whose comparator
@@ -42,9 +50,11 @@ remains listed under unresolved decisions. Trial registration, trial completion,
 acquisitions, valuations, funding, and investment returns do not satisfy a
 comparative-effectiveness input. A cost-consequence or cost-effectiveness case
 needs a natural-unit consequence whose unit matches a declared outcome. Linking
-a hazard ratio to that outcome does not fill the slot. A horizon longer than one
-year, including a horizon recorded in days, leaves discount rates as an
-unresolved decision.
+a hazard ratio to that outcome does not fill the slot. A budget-impact,
+cost-consequence, or cost-effectiveness horizon longer than one year, including
+more than 365 days or a lifetime horizon, makes discount rates a required slot.
+A missing rate blocks the gate and is also listed as an unresolved decision. An
+explicit rate of 0 counts as recorded. A burden analysis does not ask for one.
 
 ## Applicability
 
