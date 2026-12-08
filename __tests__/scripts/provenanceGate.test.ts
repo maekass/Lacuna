@@ -59,6 +59,29 @@ describe("provenance census", () => {
     expect(collectCensus(options)).toEqual(collectCensus(options));
   });
 
+  it("counts inline string coercion and ignores layout attributes and bound strings", () => {
+    const census = collectCensus({
+      cwd: process.cwd(),
+      files: fixtureFiles,
+      exemptions: [],
+    });
+    const coerced = census.sites.filter((site) =>
+      site.kind === "coerced-numeric"
+    );
+    expect(coerced.map((site) => site.functionName).sort()).toEqual([
+      "CoercedChild",
+      "CoercedProp",
+      "CoercedTemplate",
+    ]);
+    expect(coerced.every((site) => site.class === "uncovered")).toBe(true);
+    expect(
+      census.sites.some((site) =>
+        site.functionName === "LayoutTemplate" ||
+        site.functionName === "BoundString"
+      ),
+    ).toBe(false);
+  });
+
   it("rejects exemptions without a category or reason", () => {
     expect(() => validateExemptions([{ key: "x", category: "", reason: " " }]))
       .toThrow("key, supported category, and reason are required");

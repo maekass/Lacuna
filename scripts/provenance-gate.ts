@@ -25,7 +25,7 @@ export interface ProvenanceSite {
   readonly file: string;
   readonly functionName: string;
   readonly expression: string;
-  readonly kind: "formatting-call" | "numeric-jsx";
+  readonly kind: "formatting-call" | "numeric-jsx" | "coerced-numeric";
   readonly class: ProvenanceSiteClass;
 }
 
@@ -159,6 +159,145 @@ function isFormattingCall(
   return false;
 }
 
+/**
+ * Attributes whose string values are layout, identity, or control chrome.
+ * A number rendered as text uses a JSX child or one of the display attributes
+ * below. `className={`${n}px`}` stays out of the census.
+ */
+const DISPLAY_VALUE_ATTRIBUTES = new Set([
+  "alt",
+  "aria-description",
+  "aria-label",
+  "aria-valuetext",
+  "caption",
+  "content",
+  "defaultValue",
+  "description",
+  "detail",
+  "heading",
+  "hint",
+  "label",
+  "message",
+  "note",
+  "placeholder",
+  "subtitle",
+  "summary",
+  "text",
+  "title",
+  "tooltip",
+  "value",
+]);
+
+function jsxAttributeName(attribute: ts.JsxAttribute): string {
+  return ts.isIdentifier(attribute.name)
+    ? attribute.name.text
+    : attribute.name.getText();
+}
+
+/** JSX text, or an attribute that renders a value rather than layout. */
+function isDisplayedJsxExpression(node: ts.JsxExpression): boolean {
+  const parent = node.parent;
+  if (ts.isJsxAttribute(parent)) {
+    return DISPLAY_VALUE_ATTRIBUTES.has(jsxAttributeName(parent));
+  }
+  return ts.isJsxElement(parent) || ts.isJsxFragment(parent);
+}
+
+function unwrapExpression(node: ts.Expression): ts.Expression {
+  let current = node;
+  while (
+    ts.isParenthesizedExpression(current) ||
+    ts.isAsExpression(current) ||
+    ts.isTypeAssertionExpression(current) ||
+    ts.isNonNullExpression(current) ||
+    ts.isSatisfiesExpression(current)
+  ) {
+    current = current.expression;
+  }
+  return current;
+}
+
+function isJsxElementLike(node: ts.Node): boolean {
+  return ts.isJsxElement(node) ||
+    ts.isJsxSelfClosingElement(node) ||
+    ts.isJsxFragment(node);
+}
+
+/**
+ * True when an expression renders a number by coercing it to a string.
+ *
+ * The check is syntactic. `{String(value)}`, `{value.toString()}`, and
+ * `` {`${value}`} `` count. A string identifier such as `const label =
+ * String(value)` does not: the census does not follow assignments. Formatting
+ * calls stay on their own site, so `{value.toFixed(1)}` is not also a coerced
+ * site.
+ */
+function expressionRendersCoercedNumber(
+  node: ts.Expression,
+  checker: ts.TypeChecker,
+): boolean {
+  const current = unwrapExpression(node);
+  if (ts.isCallExpression(current) && isFormattingCall(current, checker)) {
+    return false;
+  }
+  if (isNumericType(checker.getTypeAtLocation(current))) return true;
+  if (ts.isTemplateExpression(current)) {
+    return current.templateSpans.some((span) =>
+      expressionRendersCoercedNumber(span.expression, checker)
+    );
+  }
+  if (ts.isConditionalExpression(current)) {
+    return expressionRendersCoercedNumber(current.whenTrue, checker) ||
+      expressionRendersCoercedNumber(current.whenFalse, checker);
+  }
+  if (ts.isBinaryExpression(current)) {
+    const operator = current.operatorToken.kind;
+    if (
+      operator === ts.SyntaxKind.QuestionQuestionToken ||
+      operator === ts.SyntaxKind.BarBarToken ||
+      operator === ts.SyntaxKind.PlusToken
+    ) {
+      return expressionRendersCoercedNumber(current.left, checker) ||
+        expressionRendersCoercedNumber(current.right, checker);
+    }
+    if (operator === ts.SyntaxKind.AmpersandAmpersandToken) {
+      if (isJsxElementLike(current.right)) return false;
+      return expressionRendersCoercedNumber(current.left, checker) ||
+        expressionRendersCoercedNumber(current.right, checker);
+    }
+  }
+  if (!ts.isCallExpression(current)) return false;
+  const expression = current.expression;
+  if (ts.isIdentifier(expression) && expression.text === "String") {
+    const argument = current.arguments[0];
+    return argument !== undefined &&
+      expressionRendersCoercedNumber(argument, checker);
+  }
+  if (!ts.isPropertyAccessExpression(expression)) return false;
+  const method = expression.name.text;
+  if (method === "toString" || method === "padStart") {
+    return expressionRendersCoercedNumber(expression.expression, checker);
+  }
+  if (method === "map" || method === "flatMap") {
+    const callback = current.arguments[0];
+    if (
+      !callback ||
+      (!ts.isArrowFunction(callback) && !ts.isFunctionExpression(callback))
+    ) {
+      return false;
+    }
+    if (ts.isExpression(callback.body)) {
+      return expressionRendersCoercedNumber(callback.body, checker);
+    }
+    return callback.body.statements.some((statement) =>
+      ts.isReturnStatement(statement) &&
+      statement.expression !== undefined &&
+      expressionRendersCoercedNumber(statement.expression, checker)
+    );
+  }
+  return false;
+}
+
 function siteKey(
   file: string,
   fn: string,
@@ -215,17 +354,28 @@ export function collectCensus(options: CensusOptions): ProvenanceCensus {
           covered: isInsideMetric(node, sourceFile, usesSharedMetric),
         });
       }
-      if (
-        ts.isJsxExpression(node) && node.expression &&
-        isNumericType(checker.getTypeAtLocation(node.expression))
-      ) {
-        rawSites.push({
-          file: relativeFile,
-          functionName: functionName(node, sourceFile),
-          expression: nodeText(node.expression, sourceFile),
-          kind: "numeric-jsx",
-          covered: isInsideMetric(node, sourceFile, usesSharedMetric),
-        });
+      if (ts.isJsxExpression(node) && node.expression) {
+        const expressionType = checker.getTypeAtLocation(node.expression);
+        if (isNumericType(expressionType)) {
+          rawSites.push({
+            file: relativeFile,
+            functionName: functionName(node, sourceFile),
+            expression: nodeText(node.expression, sourceFile),
+            kind: "numeric-jsx",
+            covered: isInsideMetric(node, sourceFile, usesSharedMetric),
+          });
+        } else if (
+          isDisplayedJsxExpression(node) &&
+          expressionRendersCoercedNumber(node.expression, checker)
+        ) {
+          rawSites.push({
+            file: relativeFile,
+            functionName: functionName(node, sourceFile),
+            expression: nodeText(node.expression, sourceFile),
+            kind: "coerced-numeric",
+            covered: isInsideMetric(node, sourceFile, usesSharedMetric),
+          });
+        }
       }
       ts.forEachChild(node, visit);
     };

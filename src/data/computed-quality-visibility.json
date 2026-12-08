@@ -562,19 +562,19 @@
     "reproducible": 47
   },
   "displayProvenance": {
-    "total": 930,
+    "total": 1007,
     "covered": 21,
     "exempt": 46,
-    "uncovered": 863,
-    "uncoveredRate": 0.9279569892473118,
+    "uncovered": 940,
+    "uncoveredRate": 0.9334657398212513,
     "topUncoveredFiles": [
       {
         "file": "src/components/WhiteSpaceAnalysis.tsx",
-        "count": 86
+        "count": 90
       },
       {
         "file": "src/components/NetworkAnalysisHonest.tsx",
-        "count": 83
+        "count": 85
       },
       {
         "file": "src/components/StrategicPositioningMap.tsx",
@@ -582,7 +582,7 @@
       },
       {
         "file": "src/app/sections/PayerOpsPage.tsx",
-        "count": 49
+        "count": 50
       },
       {
         "file": "src/components/FairnessAuditV2.tsx",
@@ -590,15 +590,15 @@
       },
       {
         "file": "src/components/CompetitiveAnalysisDashboard.tsx",
-        "count": 33
+        "count": 34
       },
       {
         "file": "src/components/FounderCharacteristics.tsx",
         "count": 33
       },
       {
-        "file": "src/components/GenderInferenceQuality.tsx",
-        "count": 26
+        "file": "src/components/PatientEmpowermentPanel.tsx",
+        "count": 29
       }
     ]
   }
