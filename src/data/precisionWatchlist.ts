@@ -462,4 +462,182 @@ export const PRECISION_WATCHLIST: readonly WatchlistCandidate[] = [
       "Pre-spinout academic program; prospective sensitivity in non-previa pregnancies requires multi-site validation.",
     ],
   },
+  {
+    id: "homescope-mgb",
+    name: "HomeScope (MGB / HMS HealthTech)",
+    hqLocation: "Boston, MA",
+    entityStatusNote:
+      "Incubated inside Harvard Medical School HealthTech Fellowship & Harvard Innovation Labs (2026)",
+    indication: "Urologic Oncology",
+    modality: "At-Home Single-Use Digital Cystoscopy System",
+    biospecimenMatrix: "Direct Urothelial Optical Imaging",
+    institutionalPedigree: {
+      institution: "Mass General Brigham / Harvard Medical School",
+      nonDilutiveBacking: "HMS HealthTech Fellowship & Harvard i-lab (2026)",
+      sourceCitation:
+        "HMS HealthTech Fellowship / Harvard Innovation Labs cohort listing (2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "At-home digital cystoscopy device solving high surveillance drop-off in recurrent bladder cancer.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Miniaturized flexible optical imaging catheter designed for patient self-administered bladder surveillance with automated image quality verification.",
+      intendedUse: "High-Risk Genetic Surveillance",
+      targetCohort:
+        "Non-muscle-invasive bladder cancer (NMIBC) survivors requiring quarterly in-office cystoscopy surveillance (women frequently diagnosed at later stages).",
+      procedureReplaced:
+        "Painful, high-cost quarterly in-clinic flexible cystoscopies (CPT 52000).",
+      goldStandardEndpoint:
+        "Urologist white-light cystoscopy and TURBT biopsy histopathology.",
+      primaryStatisticalGate:
+        "≥95% sensitivity for papillary recurrence >3mm with ≥98% patient usability/completion rate.",
+      healthEquityImpact:
+        "Eliminates travel burden and painful office procedures that cause high surveillance non-adherence.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "FDA 510(k) / De Novo (Imaging / Hardware)",
+      codingAndPricingStrategy:
+        "FDA 510(k) predicate pathway via existing single-use digital cystoscopes + remote urologist interpretation CPT.",
+      reimbursementBenchmark:
+        "Compares against $400–$900 facility/office cystoscopy bundle.",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Human-factors usability study and FDA Pre-Submission (Q-Sub) alignment.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "LabCorp"],
+      strategicRationale:
+        "Aligns with diagnostics and minimally invasive surgical acquirers expanding into outpatient urology/oncology surveillance.",
+      publicBenchmarks: "Follows single-use digital endoscopy adoption.",
+    },
+    observedEvidence: [
+      "Led by MGB Urologic Oncology Fellow Emily Huang, MD inside the 2025–2026 HMS HealthTech Fellowship and Harvard i-lab.",
+    ],
+    analyticalInterpretation: [
+      "Strong clinical pull from urologic oncologists facing severe clinic cystoscopy backlog.",
+    ],
+    explicitUncertainty: [
+      "Pre-seed fellowship project; sterilization/single-use COGS and home-use FDA human-factors bar remain to be proven.",
+    ],
+  },
+  {
+    id: "avant-genomics",
+    name: "Avant Genomics",
+    hqLocation: "Charlottesville, VA",
+    entityStatusNote:
+      "Incorporated UVA spinout at Commonwealth Bio Accelerator (North Fork Research Park)",
+    indication: "Ovarian Cancer",
+    modality: "Automated Microfluidic cfDNA Sample Preparation Platform",
+    biospecimenMatrix: "Peripheral Plasma (cfDNA)",
+    institutionalPedigree: {
+      institution: "University of Virginia (LVG / Coulter / CvilleBioHub)",
+      nonDilutiveBacking:
+        "UVA Seed Fund, VIPC, UVA Comprehensive Cancer Center AIF & NSF I-Corps",
+      sourceCitation:
+        "UVA Licensing & Ventures Group & CvilleBioHub announcements (2025–2026)",
+    },
+    stage: "Incorporated · Grant-Backed ($0 VC)",
+    oneLineWedge:
+      "Automated microfluidic cfDNA extraction & prep eliminating pre-analytical loss in low-shedding liquid biopsies.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Microfluidic acoustic/centrifugal sample preparation from James Landers' lab automating plasma cfDNA isolation with high recovery and minimal genomic DNA contamination.",
+      intendedUse: "Symptomatic Triage (Rule-Out)",
+      targetCohort:
+        "Early-stage liquid biopsy assays (including gynecologic and ovarian cancers) limited by low circulating tumor DNA yield.",
+      procedureReplaced:
+        "Manual, multi-hour column/bead cfDNA extraction workflows prone to operator variability and yield loss.",
+      goldStandardEndpoint:
+        "cfDNA recovery efficiency, fragment-size integrity (167 bp nucleosomal peak), and downstream sequencing concordance.",
+      primaryStatisticalGate:
+        "≥2x recovery improvement at low input volumes with <5% inter-run CV.",
+      healthEquityImpact:
+        "Enables decentralized CLIA labs and regional cancer centers to run high-sensitivity liquid biopsies without massive robotic capital.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "RUO / Pharma Companion-Dx → FDA PMA",
+      codingAndPricingStrategy:
+        "Initial RUO/CLIA lab workflow instrumentation & consumables revenue (no direct CPT dependency), followed by IVD kitting.",
+      reimbursementBenchmark:
+        "Captures per-sample consumable margin across CLIA liquid biopsy labs.",
+      catalyticMilestoneCheck:
+        "$150K–$250K: External CLIA lab beta validation comparing cfDNA recovery in Stage I gynecologic oncology plasma.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "LabCorp"],
+      strategicRationale:
+        "Essential sample-prep infrastructure for centralized reference labs and diagnostics acquirers scaling liquid biopsy menus.",
+      publicBenchmarks:
+        "Co-founded by UVA analytical chemistry PhDs Rachelle Turiello and Renna Nouwairi.",
+    },
+    observedEvidence: [
+      "Incorporated UVA spinout backed by UVA LVG Seed Fund, VIPC, and UVA Cancer Center; operating at Commonwealth Bio Accelerator in Charlottesville.",
+    ],
+    analyticalInterpretation: [
+      "Pre-analytical cfDNA yield is the #1 physical bottleneck in Stage I ovarian and endometrial liquid biopsies.",
+    ],
+    explicitUncertainty: [
+      "Platform-enabling tool; commercial traction depends on securing anchor CLIA lab and IVD kit partnerships.",
+    ],
+  },
+  {
+    id: "mosaic-uva",
+    name: "MOSAIC Sex-Specific Systems Platform (UVA)",
+    hqLocation: "Charlottesville, VA",
+    entityStatusNote:
+      "NIH-funded translational computational platform at UVA Biomedical Engineering (pre-spinout)",
+    indication: "Autoimmune & Metabolic",
+    modality: "Multi-Omic Sex-Specific Host-Microbiome Modeling",
+    biospecimenMatrix: "Vaginal Microbiome & Multi-Omic Clinical Cohorts",
+    institutionalPedigree: {
+      institution: "University of Virginia (Dept. of Biomedical Engineering)",
+      nonDilutiveBacking:
+        "$4M Initial Installment of up to $12M NIH Award (Sept 2026)",
+      sourceCitation:
+        "University of Virginia / NIH award announcement (Sept 2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "Computational sex-specific biomarker & drug-response platform targeting bacterial vaginosis and PCOS/menopause MASLD.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Integrates hormonal, genomic, metabolomic, and microbiome data (led by Jason Papin, PhD) to stratify treatment response and recurrence in bacterial vaginosis (BV, affecting ~29% of U.S. women) and PCOS/menopause-linked MASLD.",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort:
+        "Women with recurrent bacterial vaginosis or PCOS/menopausal metabolic dysfunction-associated steatotic liver disease.",
+      procedureReplaced:
+        "Trial-and-error empiric antibiotic regimens in recurrent BV and late-stage liver fibrosis biopsies.",
+      goldStandardEndpoint:
+        "Nugent/Amsel clinical cure durability in BV and MRI-PDFF / biopsy staging in female MASLD.",
+      primaryStatisticalGate:
+        "Validated multi-omic predictive signature separating antibiotic responders vs. high-recurrence phenotypes.",
+      healthEquityImpact:
+        "Directly models female-specific hormonal and microbiome interactions historically excluded from drug trials.",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "RUO / Pharma Companion-Dx → FDA PMA",
+      codingAndPricingStrategy:
+        "Companion diagnostic / pharma biomarker licensing + CLIA microbiome/metabolite stratification assay.",
+      reimbursementBenchmark:
+        "Pairs with existing molecular vaginitis panels (CPT 87798/87481) and non-invasive liver diagnostics.",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Spinout scoping and retrospective biomarker validation on UVA clinical BV/MASLD cohorts.",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "LabCorp", "Organon"],
+      strategicRationale:
+        "Hologic and LabCorp dominate molecular vaginitis testing; predictive recurrence stratification creates high-margin reflex testing.",
+      publicBenchmarks:
+        "Backed by up to $12M in NIH funding starting Sept 2026.",
+    },
+    observedEvidence: [
+      "UVA researchers led by Jason Papin received $4M first installment of an NIH award up to $12M in Sept 2026 to build MOSAIC.",
+    ],
+    analyticalInterpretation: [
+      "Translates directly into companion diagnostics for recurrent BV and female-specific cardiometabolic therapeutics.",
+    ],
+    explicitUncertainty: [
+      "Early NIH consortium build (Sept 2026); commercial spinout entity and proprietary IP licensing path are not yet formed.",
+    ],
+  },
 ];

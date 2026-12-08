@@ -9,6 +9,9 @@ const PEDIGREE_BADGES: Readonly<Record<string, string>> = {
   "femsmaht-wyss": "Wyss · Harvard",
   "menosense-wyss": "Wyss · OVPR",
   "wyss-pas-diagnostic": "Wyss · Catalyst",
+  "homescope-mgb": "MGB · HMS",
+  "avant-genomics": "UVA · LVG",
+  "mosaic-uva": "UVA · NIH",
 };
 
 /** Institutional pedigree, shortened for the collapsed row. */
