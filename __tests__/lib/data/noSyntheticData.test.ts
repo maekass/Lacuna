@@ -185,6 +185,8 @@ describe("no synthetic M&A demo data in src/", () => {
       /gapScoreForSector/,
       /heartDiligence/,
       /HeartDiligencePanel/,
+      /catalyticVehicles/,
+      /CatalyticVehiclesPanel/,
       /gallupPivotalSurvey/,
       /GallupPivotalSurveyPanel/,
     ];

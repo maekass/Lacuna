@@ -89,6 +89,12 @@ const eslintConfig = defineConfig([
                 "feed scores, valuations, or models.",
             },
             {
+              name: "@/lib/research/catalyticVehicles",
+              message:
+                "Catalytic vehicle figures are a descriptive catalog and must not " +
+                "feed scores, valuations, or models.",
+            },
+            {
               name: "@/lib/research/sbirSttrNotices",
               message:
                 "SBIR/STTR notices are a cited application calendar and must not " +
@@ -111,6 +117,11 @@ const eslintConfig = defineConfig([
               group: ["**/heartDiligence"],
               message:
                 "HEART placements are descriptive research context, not a model input.",
+            },
+            {
+              group: ["**/catalyticVehicles"],
+              message:
+                "Catalytic vehicle figures are descriptive research context, not a model input.",
             },
             {
               group: ["**/sbirSttrNotices"],
@@ -165,6 +176,11 @@ const eslintConfig = defineConfig([
                 "HEART placements are descriptive diligence context, not health-economic parameters.",
             },
             {
+              name: "@/lib/research/catalyticVehicles",
+              message:
+                "Catalytic vehicle figures are descriptive diligence context, not health-economic parameters.",
+            },
+            {
               name: "@/lib/research/sbirSttrNotices",
               message:
                 "SBIR/STTR award caps are application limits, not health-economic parameters.",
@@ -183,6 +199,7 @@ const eslintConfig = defineConfig([
                 "**/rnpvSimulator",
                 "**/rnpvBenchmarks",
                 "**/heartDiligence",
+                "**/catalyticVehicles",
                 "**/sbirSttrNotices",
                 "**/gallupPivotalSurvey",
               ],
