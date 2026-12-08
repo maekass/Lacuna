@@ -3,6 +3,7 @@
 import { usePathname, useSearchParams } from "next/navigation";
 import { PRECISION_WATCHLIST } from "@/data/precisionWatchlist";
 import { useWatchlistCommit } from "@/lib/watchlist/useWatchlistCommit";
+import { watchlistNoteCountLabel } from "@/lib/watchlist/watchlistProvenance";
 import {
   candidateFromSearchParams,
   filtersFromSearchParams,
@@ -20,42 +21,28 @@ import WatchlistFilters from "./WatchlistFilters";
 
 interface PrecisionWatchlistProps {
   v11AcquirerNames: readonly string[];
-  verifiedDealCount: number;
-  datasetVersion: string;
+  /** Finished sentence. The deal count is interpolated outside this component. */
+  provenance: string;
 }
 
-const PROVENANCE =
-  "Analytical Watchlist · Institutionally incubated & precision-medicine pre-Series A assets · Public grant/disclosure data only · Excluded from";
-
-function ProvenanceBanner(
-  { datasetVersion, verifiedDealCount }: {
-    datasetVersion: string;
-    verifiedDealCount: number;
-  },
-) {
+function ProvenanceBanner({ provenance }: { provenance: string }) {
   return (
     <p className="mt-3 rounded-lg border border-dashed border-border bg-muted px-3 py-2 text-sm leading-relaxed text-muted-foreground">
-      {`${PROVENANCE} ${datasetVersion} verified M&A counts (n=${verifiedDealCount}).`}
+      {provenance}
     </p>
   );
 }
 
 /** Static card list for the Suspense fallback. No search-param hook. */
 export function PrecisionWatchlistFallback(
-  { datasetVersion, verifiedDealCount }: {
-    datasetVersion: string;
-    verifiedDealCount: number;
-  },
+  { provenance }: { provenance: string },
 ) {
   return (
     <div>
       <h2 className="font-heading text-2xl text-foreground">
         Precision Watchlist
       </h2>
-      <ProvenanceBanner
-        datasetVersion={datasetVersion}
-        verifiedDealCount={verifiedDealCount}
-      />
+      <ProvenanceBanner provenance={provenance} />
       <ul className="mt-4 space-y-3">
         {PRECISION_WATCHLIST.map((candidate) => (
           <li key={candidate.id}>
@@ -74,8 +61,7 @@ export function PrecisionWatchlistFallback(
 
 export default function PrecisionWatchlist({
   v11AcquirerNames,
-  verifiedDealCount,
-  datasetVersion,
+  provenance,
 }: PrecisionWatchlistProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -90,6 +76,10 @@ export default function PrecisionWatchlist({
     pathname,
     new URLSearchParams(searchParams.toString()),
   );
+  const noteCountLabel = watchlistNoteCountLabel(
+    visible.length,
+    PRECISION_WATCHLIST.length,
+  );
 
   function selectPanel(next: WatchlistPanel) {
     commit({
@@ -102,15 +92,11 @@ export default function PrecisionWatchlist({
       <h2 className="font-heading text-2xl text-foreground">
         Precision Watchlist
       </h2>
-      <ProvenanceBanner
-        datasetVersion={datasetVersion}
-        verifiedDealCount={verifiedDealCount}
-      />
+      <ProvenanceBanner provenance={provenance} />
       <div className="mt-4">
         <WatchlistFilters
           filters={filters}
-          shown={visible.length}
-          total={PRECISION_WATCHLIST.length}
+          noteCountLabel={noteCountLabel}
           onChange={(key, value) => commit({ [key]: value })}
         />
       </div>

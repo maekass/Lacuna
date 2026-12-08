@@ -6,6 +6,7 @@ import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
 import { loadSummaryPipelines } from "@/lib/ingestion/loadSummaryPipelines";
 import { INTELLIGENCE_PAGE } from "@/lib/seo/pageCopy";
 import { publicPageMetadata } from "@/lib/seo/publicMetadata";
+import { watchlistProvenanceLine } from "@/lib/watchlist/watchlistProvenance";
 
 export const revalidate = 86_400;
 
@@ -16,14 +17,15 @@ export default async function Page() {
     ? await loadSummaryPipelines()
     : undefined;
   const { full, census } = await getRequestDatasetSnapshot();
-  const datasetVersion = census.datasetVersion ?? "verified file";
   return (
     <IntelligencePage
       pipelinePanel={<DataPipelineStatus pipelines={pipelines} />}
       catalystWatchlist={<CatalystWatchlistSection />}
       v11AcquirerNames={full.acquirers.map((row) => row.name)}
-      verifiedDealCount={census.curated.acquisitionCount}
-      datasetVersion={datasetVersion}
+      watchlistProvenance={watchlistProvenanceLine(
+        census.datasetVersion ?? "verified file",
+        census.curated.acquisitionCount,
+      )}
     />
   );
 }

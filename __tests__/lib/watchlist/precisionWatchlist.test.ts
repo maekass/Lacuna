@@ -7,6 +7,10 @@ import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { dealsHrefForExactAcquirer } from "@/lib/watchlist/acquirerLink";
 import { pedigreeBadge } from "@/lib/watchlist/pedigreeBadge";
 import {
+  watchlistNoteCountLabel,
+  watchlistProvenanceLine,
+} from "@/lib/watchlist/watchlistProvenance";
+import {
   applyWatchlistParams,
   candidateFromSearchParams,
   citationHref,
@@ -198,6 +202,13 @@ describe("precision watchlist isolation", () => {
         PRECISION_WATCHLIST,
       ),
     ).toBeNull();
+  });
+
+  it("keeps the watchlist census sentence outside the verified file", () => {
+    expect(watchlistProvenanceLine("v11", 61)).toBe(
+      "Analytical Watchlist · Institutionally incubated & precision-medicine pre-Series A assets · Public grant/disclosure data only · Excluded from v11 verified M&A counts (n=61).",
+    );
+    expect(watchlistNoteCountLabel(2, 4)).toBe("2 of 4 notes");
   });
 
   it("keeps unused taxonomy values and shows two badges on a card", () => {

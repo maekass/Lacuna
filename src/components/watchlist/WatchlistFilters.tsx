@@ -53,8 +53,8 @@ function FilterGroup({ label, value, options, onChange }: FilterGroupProps) {
 
 interface WatchlistFiltersProps {
   filters: WatchlistFilters;
-  shown: number;
-  total: number;
+  /** Preformatted visible-note count, for example "2 of 4 notes". */
+  noteCountLabel: string;
   onChange: (
     key: "indication" | "stage" | "regulatory",
     value: string | null,
@@ -64,14 +64,13 @@ interface WatchlistFiltersProps {
 /** Three pill groups and the count of notes those groups leave visible. */
 export default function WatchlistFilters({
   filters,
-  shown,
-  total,
+  noteCountLabel,
   onChange,
 }: WatchlistFiltersProps) {
   return (
     <div className="space-y-4">
       <p className="text-sm text-muted-foreground" aria-live="polite">
-        {shown} of {total} notes
+        {noteCountLabel}
       </p>
       <FilterGroup
         label="Indication"
