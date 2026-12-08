@@ -1,6 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   AcquirerPredictionDashboard,
@@ -9,8 +10,17 @@ import {
   ReimbursementEvidencePanel,
   SystemHealthDashboard,
 } from "@/app/lazyDashboard";
+import {
+  IntelligenceViewFallback,
+  IntelligenceViewState,
+  IntelligenceViewToggle,
+} from "@/components/watchlist/IntelligenceViewSwitch";
+import PrecisionWatchlist, {
+  PrecisionWatchlistFallback,
+} from "@/components/watchlist/PrecisionWatchlist";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { sectionsForPath } from "@/lib/navigation/workspaces";
 
 const SECTION = "mb-16 scroll-mt-20 sm:scroll-mt-28";
 
@@ -19,25 +29,35 @@ interface IntelligencePageProps {
   pipelinePanel: ReactNode;
   /** Server-rendered catalyst CSV table — no client dataset import. */
   catalystWatchlist?: ReactNode;
+  /** Exact acquirer names from the verified file. Used only for Deals links. */
+  v11AcquirerNames: readonly string[];
+  verifiedDealCount: number;
+  datasetVersion: string;
 }
 
-export default function IntelligencePage(
-  { pipelinePanel, catalystWatchlist }: IntelligencePageProps,
+function AcquirerPayerSections(
+  { pipelinePanel, catalystWatchlist }: {
+    pipelinePanel: ReactNode;
+    catalystWatchlist?: ReactNode;
+  },
 ) {
+  const subTabs = sectionsForPath("/intelligence");
   return (
-    <div>
-      <header className="mb-10">
-        <h1 className="lacuna-gradient-text text-3xl font-bold">
-          Intelligence workspace
-        </h1>
-        <p className="mt-2 max-w-2xl text-lacuna-blue">
-          Reimbursement questions, historical acquirer-profile overlap, and
-          export tools. Verified transactions are listed in{" "}
-          <Link href="/deals" className="font-medium underline">Deals</Link>.
-          Overlap indexes are descriptive heuristics — they do not feed deal
-          economics, valuation peers, or dual-source badges.
-        </p>
-      </header>
+    <>
+      <nav
+        aria-label="Intelligence sections"
+        className="mb-8 flex flex-wrap gap-2"
+      >
+        {subTabs.map((section) => (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
+          >
+            {section.label}
+          </a>
+        ))}
+      </nav>
 
       <MotionSection id="system-health" immediate className={SECTION}>
         <SectionHeader
@@ -115,6 +135,67 @@ export default function IntelligencePage(
         />
         <DeveloperTools />
       </MotionSection>
+    </>
+  );
+}
+
+export default function IntelligencePage(
+  {
+    pipelinePanel,
+    catalystWatchlist,
+    v11AcquirerNames,
+    verifiedDealCount,
+    datasetVersion,
+  }: IntelligencePageProps,
+) {
+  return (
+    <div>
+      <header className="mb-10">
+        <h1 className="lacuna-gradient-text text-3xl font-bold">
+          Intelligence workspace
+        </h1>
+        <p className="mt-2 max-w-2xl text-lacuna-blue">
+          Reimbursement questions, historical acquirer-profile overlap, export
+          tools, and an isolated precision watchlist. Verified transactions are
+          listed in{" "}
+          <Link href="/deals" className="font-medium underline">Deals</Link>.
+          The watchlist is not part of that file. Overlap indexes are
+          descriptive heuristics — they do not feed deal economics, valuation
+          peers, or dual-source badges.
+        </p>
+      </header>
+
+      <IntelligenceViewState>
+        {(view) => (
+          <>
+            <Suspense fallback={<IntelligenceViewFallback />}>
+              <IntelligenceViewToggle />
+            </Suspense>
+            <div hidden={view === "watchlist"}>
+              <AcquirerPayerSections
+                pipelinePanel={pipelinePanel}
+                catalystWatchlist={catalystWatchlist}
+              />
+            </div>
+            <div hidden={view !== "watchlist"} id="precision-watchlist">
+              <Suspense
+                fallback={
+                  <PrecisionWatchlistFallback
+                    datasetVersion={datasetVersion}
+                    verifiedDealCount={verifiedDealCount}
+                  />
+                }
+              >
+                <PrecisionWatchlist
+                  v11AcquirerNames={v11AcquirerNames}
+                  verifiedDealCount={verifiedDealCount}
+                  datasetVersion={datasetVersion}
+                />
+              </Suspense>
+            </div>
+          </>
+        )}
+      </IntelligenceViewState>
     </div>
   );
 }

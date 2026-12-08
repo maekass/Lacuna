@@ -66,7 +66,7 @@ export const INTELLIGENCE_PAGE: PublicPageMetadataInput = {
   title: "Reimbursement Context and Acquirer Overlap",
   socialTitle: "Reimbursement Context and Acquirer Overlap",
   description:
-    "Reimbursement questions and historical acquirer-profile overlap. Verified transactions are listed on the Deals workspace. Overlap indexes are descriptive heuristics, not an acquisition forecast or an investment recommendation.",
+    "Reimbursement questions, historical acquirer-profile overlap, and a separate pre-Series A precision watchlist. The watchlist is not part of the verified transaction file. Verified transactions are listed on the Deals workspace. Overlap indexes are descriptive heuristics, not an acquisition forecast or an investment recommendation.",
   path: "/intelligence",
 };
 

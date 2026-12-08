@@ -1,0 +1,21 @@
+import type { WatchlistCandidate } from "@/types/watchlist";
+
+/** One short pedigree badge per note. The card shows this and the indication only. */
+const PEDIGREE_BADGES: Readonly<Record<string, string>> = {
+  endoguard: "UArizona · $250K Award",
+  detelladx: "UW CoMotion · $0 VC",
+  curiva: "Gyn-Onc · Angel-backed",
+  "duke-lynch-endometrial": "Duke · ECRF Seed",
+};
+
+/** Institutional pedigree, shortened for the collapsed row. */
+export function pedigreeBadge(candidate: WatchlistCandidate): string {
+  return PEDIGREE_BADGES[candidate.id] ??
+    candidate.institutionalPedigree.institution;
+}
+
+/** Muted profile line. Not a badge and not a Deals link. */
+export function profileFitLabel(names: readonly string[]): string {
+  if (names.length === 0) return "Profile fit: none on the verified list";
+  return `Profile fit: ${names.join(", ")}`;
+}

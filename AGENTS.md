@@ -1,6 +1,6 @@
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may
 all differ from your training data. Read the relevant guide in
@@ -163,3 +163,14 @@ and `ml/` is optional/self-hosted and out of scope for normal app work.
 - Optional integrations degrade gracefully: AI endpoints (`/api/ai/*`) return
   `503` without `AI_GATEWAY_API_KEY`/`OPENAI_API_KEY`; the live trials panel
   needs outbound internet. None of these block the core app.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during
+`next dev` or `next build` are part of the `experimental.agentUpgrade` workflow.
+Follow these reminders' instructions while respecting user instructions
+declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

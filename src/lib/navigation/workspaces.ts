@@ -99,8 +99,8 @@ export const WORKSPACES: Workspace[] = [
     href: "/intelligence",
     label: "Intelligence",
     description:
-      "Reimbursement questions, historical acquirer-profile overlap, and dataset export. Transactions are listed in Deals.",
-    tags: ["reimbursement", "overlap", "export"],
+      "Reimbursement questions, historical acquirer-profile overlap, dataset export, and an isolated precision watchlist. Transactions are listed in Deals.",
+    tags: ["reimbursement", "overlap", "export", "watchlist"],
     sections: [
       { id: "reimbursement-intelligence", label: "Reimbursement" },
       { id: "acquirer-prediction", label: "Overlap" },

@@ -1,0 +1,288 @@
+import type { WatchlistCandidate } from "@/types/watchlist";
+
+/**
+ * Pre-Series A women's oncology notes.
+ * This module is not an input to the verified deal file, headline census,
+ * valuation peers, or dual-source badges. Citations without a public URL
+ * omit `sourceUrl`.
+ */
+export const PRECISION_WATCHLIST: readonly WatchlistCandidate[] = [
+  {
+    id: "endoguard",
+    name: "ENDOGuard",
+    hqLocation: "Phoenix, AZ",
+    entityStatusNote:
+      "Incorporated spinout associated with the University of Arizona and Banner Health. Grant-backed, with $0 venture capital disclosed. Not an academic-lab project still housed only inside the university.",
+    indication: "Endometrial Cancer",
+    modality: "Cervicovaginal Metabolome / Microbiome Swab",
+    biospecimenMatrix: "Cervicovaginal Swab",
+    institutionalPedigree: {
+      institution: "Univ. of Arizona / Banner Health",
+      nonDilutiveBacking: "$250K Big Idea Challenge Award (Nov 2026)",
+      sourceCitation:
+        "Univ. of Arizona College of Medicine – Phoenix / Banner Health Big Idea Challenge announcement (Nov 2026)",
+    },
+    stage: "Incorporated · Grant-Backed ($0 VC)",
+    oneLineWedge:
+      "Cervicovaginal swab intended to rule out endometrial cancer in postmenopausal bleeding before an office endometrial biopsy.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Vaginal swab of the cervicovaginal metabolome plus a microbiome ratio (Prevotella/Porphyromonas vs. Lactobacillus), normalized against host swab cellularity and pH/antibiotic confounders.",
+      intendedUse: "Symptomatic Triage (Rule-Out)",
+      targetCohort: "Postmenopausal bleeding (PMB)",
+      procedureReplaced:
+        "Office endometrial biopsy (EMB, ~30% tissue insufficiency in postmenopausal women)",
+      goldStandardEndpoint: "Hysteroscopy / D&C histopathology",
+      primaryStatisticalGate:
+        "≥98–99% NPV at ~5–10% PMB prevalence across endometrioid and non-endometrioid (serous) subtypes",
+      healthEquityImpact:
+        "Addresses rising endometrial cancer mortality in Black women, where transvaginal ultrasound (<4mm stripe) misses ~15–20% of non-endometrioid tumors",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT First → FDA De Novo / PMA",
+      codingAndPricingStrategy:
+        "CLIA analytical validation → AMA CPT PLA (XXXXU) Crosswalk/Gapfill ($400–$900 target)",
+      reimbursementBenchmark:
+        "Compares against $350–$600 EMB + TVUS diagnostic bundle",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Multi-site banked PMB swab validation (n=250) stratified by race & histology",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic", "LabCorp"],
+      strategicRationale:
+        "Hologic and LabCorp are exact names on the verified acquirer list and have acquired diagnostics businesses. The overlap is historical profile context for a cervicovaginal swab. It does not name a buyer.",
+      publicBenchmarks:
+        "PinkDx ($45M Series B, Dec 2026) validates endometrial swab appetite",
+    },
+    observedEvidence: [
+      "Institution recorded on this note: Univ. of Arizona / Banner Health.",
+      "Non-dilutive backing recorded on this note: $250K Big Idea Challenge Award (Nov 2026).",
+      "Citation on file: Univ. of Arizona College of Medicine – Phoenix / Banner Health Big Idea Challenge announcement (Nov 2026). No source URL is stored.",
+      "Stage recorded on this note: Incorporated · Grant-Backed ($0 VC).",
+      "Biospecimen recorded on this note: cervicovaginal swab.",
+    ],
+    analyticalInterpretation: [
+      "The thesis reads the metabolome and Prevotella/Porphyromonas versus Lactobacillus ratio, after cellularity and pH/antibiotic normalization, as a rule-out test in postmenopausal bleeding.",
+      "A negative result is described as a way to avoid office endometrial biopsy. This note records about 30% tissue insufficiency for that biopsy in postmenopausal women. The named reference standard is hysteroscopy / D&C histopathology.",
+      "The statistical gate is a design target: at least 98–99% NPV at about 5–10% postmenopausal-bleeding prevalence, across endometrioid and non-endometrioid (serous) subtypes. It is not a measured result in this note.",
+      "The equity reading is rising endometrial cancer mortality in Black women, and a transvaginal-ultrasound stripe under 4 mm missing about 15–20% of non-endometrioid tumors.",
+      "Hologic and LabCorp are listed because those strings are exact verified acquirer names. PinkDx ($45M Series B, Dec 2026) is a public benchmark in this note, not a verified acquirer row.",
+    ],
+    explicitUncertainty: [
+      "No peer-reviewed performance file, CLIA validation report, or assigned CPT PLA code is cited here.",
+      "The NPV, prevalence, tissue-insufficiency, and ultrasound-miss figures are statements in this note. They are not endpoints computed from the verified deal file.",
+      "The Big Idea Challenge citation has no sourceUrl. This module does not re-fetch the announcement.",
+      "PinkDx is not an acquirer name in the verified file, so it is not a Deals link.",
+      "$0 VC disclosed means this note does not record a venture round. It does not prove that no round exists.",
+    ],
+  },
+  {
+    id: "detelladx",
+    name: "DetellaDx",
+    hqLocation: "Seattle, WA / Cambridge, MA",
+    entityStatusNote:
+      "Incorporated spinout of the University of Washington (CoMotion). Bootstrapped / pre-seed, with $0 venture capital disclosed. Not an unincorporated academic-lab project.",
+    indication: "Ovarian Cancer",
+    modality: "Error-Corrected Duplex Sequencing",
+    biospecimenMatrix: "Non-Invasive / Peripheral Matrix",
+    institutionalPedigree: {
+      institution: "Univ. of Washington (CoMotion)",
+      nonDilutiveBacking: "Bootstrapped / Pre-Seed ($0 VC disclosed)",
+      sourceCitation:
+        "Univ. of Washington CoMotion spinout disclosure (2025–2026)",
+    },
+    stage: "Incorporated · Grant-Backed ($0 VC)",
+    oneLineWedge:
+      "Error-corrected duplex sequencing aimed at precursor STIC signatures before peritoneal spread, to inform timing of risk-reducing salpingo-oophorectomy.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Error-corrected duplex sequencing (suppressing sequencing error rates <10^-6) isolating rare somatic/precursor molecular signatures associated with fallopian tube serous tubal intraepithelial carcinoma (STIC) lesions prior to peritoneal seeding.",
+      intendedUse: "High-Risk Genetic Surveillance",
+      targetCohort: "High-risk genetic carriers (BRCA1/2, RAD51C/D, BRIP1)",
+      procedureReplaced:
+        "Premature risk-reducing salpingo-oophorectomy (RRSO) / informs surgical timing",
+      goldStandardEndpoint: "RRSO SEE-FIM serial sectioning pathology",
+      primaryStatisticalGate:
+        "Ultra-low VAF analytical LoD (<0.01%) with ≥99% per-test specificity to prevent false-positive oophorectomies",
+      healthEquityImpact:
+        "Expands non-invasive early surveillance for hereditary ovarian cancer carriers lacking reliable screening",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT Registry → FDA PMA",
+      codingAndPricingStrategy:
+        "CLIA high-complexity LDT → AMA CPT PLA + MolDX Gapfill ($1,500–$2,500+ target)",
+      reimbursementBenchmark:
+        "High-risk genetic carrier surveillance vs. premature surgical menopause morbidity",
+      catalyticMilestoneCheck:
+        "$150K–$250K: Analytical sensitivity benchmark on banked BRCA RRSO specimens with occult STIC lesions",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic"],
+      strategicRationale:
+        "Hologic is an exact verified acquirer name with a diagnostics acquisition record. This note places DetellaDx upstream of blood-based ovarian tests named as public benchmarks. Those benchmarks are not Deals links, and this is not a named buyer.",
+      publicBenchmarks:
+        "Upstream precursor complement to blood-based ovarian diagnostics (Mercy BioAnalytics, AOA Dx)",
+    },
+    observedEvidence: [
+      "Institution recorded on this note: Univ. of Washington (CoMotion).",
+      "Backing recorded on this note: Bootstrapped / Pre-Seed ($0 VC disclosed).",
+      "Citation on file: Univ. of Washington CoMotion spinout disclosure (2025–2026). No source URL is stored.",
+      "Stage recorded on this note: Incorporated · Grant-Backed ($0 VC).",
+      "Modality recorded on this note: error-corrected duplex sequencing on a non-invasive / peripheral matrix.",
+    ],
+    analyticalInterpretation: [
+      "The thesis reads duplex sequencing, with sequencing error held below 10^-6, as a way to isolate rare somatic or precursor signatures tied to fallopian-tube STIC lesions before peritoneal seeding.",
+      "Intended use is high-risk genetic surveillance in BRCA1/2, RAD51C/D, and BRIP1 carriers, to inform timing of risk-reducing salpingo-oophorectomy rather than a premature operation.",
+      "The named reference standard is RRSO SEE-FIM serial sectioning pathology. The statistical gate is a design target: analytical limit of detection under 0.01% variant allele fraction and at least 99% per-test specificity, so a false positive does not lead to oophorectomy.",
+      "The equity reading is non-invasive surveillance for hereditary ovarian cancer carriers who lack a reliable screening test.",
+      "Hologic is listed because that string is an exact verified acquirer name. Mercy BioAnalytics and AOA Dx are public benchmarks in this sentence, not acquirer chips.",
+    ],
+    explicitUncertainty: [
+      "No analytical validation report, banked-specimen result, or CLIA menu listing is cited here. The limit of detection and specificity figures are design targets.",
+      "The CoMotion citation has no sourceUrl. This module does not re-fetch the disclosure.",
+      "Mercy BioAnalytics is not an exact verified acquirer name. The verified file has a separate company row named Mercy Bio. This note does not merge those strings.",
+      "AOA Dx is a company row in the verified file, not an acquirer. This note does not open a Deals filter for that name.",
+      "$0 VC disclosed means this note does not record a venture round. It does not prove that no round exists.",
+    ],
+  },
+  {
+    id: "curiva",
+    name: "Curiva (diaPatch™)",
+    hqLocation: "New England / South Bend, IN",
+    entityStatusNote:
+      "Independent medtech project with gyn-onc angel backing. Pre-seed / angel-backed. Not described as a university spinout or an academic-lab project.",
+    indication: "Cervical Cancer",
+    modality: "Dermal ISF MicroRNA Microneedle",
+    biospecimenMatrix: "Dermal Interstitial Fluid (ISF)",
+    institutionalPedigree: {
+      institution: "Independent Medtech / Gyn-Onc Angels",
+      nonDilutiveBacking: "~$300K Non-Dilutive Grants + ~$100K Angel",
+      sourceCitation:
+        "Public pitch & non-dilutive grant disclosures (2025–2026)",
+    },
+    stage: "Pre-Seed / Angel-Backed",
+    oneLineWedge:
+      "Dermal microneedle patch that reads host microRNA in interstitial fluid at the point of care, to triage an abnormal Pap or hrHPV-positive result before a separate colposcopy visit.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Stratum-corneum dermal microneedle patch sampling microliter-scale (~1–10 uL) blood-free ISF with RNase stabilization for rapid (<30 min) host microRNA quantification (miR-21, miR-34a, miR-155).",
+      intendedUse: "Adjunctive Point-of-Care Triage",
+      targetCohort: "Abnormal Pap / hrHPV-positive patients",
+      procedureReplaced: "Multi-visit colposcopy bottleneck & patient drop-off",
+      goldStandardEndpoint:
+        "Colposcopy-directed biopsy histopathology (CIN2+/CIN3+)",
+      primaryStatisticalGate:
+        "≥95% sensitivity for CIN2/3+ with ≥98% NPV for CIN3+ at point of care",
+      healthEquityImpact:
+        "Eliminates multi-week follow-up loss in rural and safety-net OB-GYN clinics",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "FDA 510(k) / De Novo + CLIA Waiver (POC Device)",
+      codingAndPricingStrategy:
+        "FDA hardware/assay clearance + CLIA Waiver for in-clinic OB-GYN billing",
+      reimbursementBenchmark:
+        "Must clear OB-GYN clinic margin vs. in-office colposcopy (CPT 57454, ~$250–$450)",
+      catalyticMilestoneCheck:
+        "$100K–$250K: FDA Pre-Submission (Q-Sub) regulatory package & OB-GYN usability testing",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["Hologic"],
+      strategicRationale:
+        "Hologic is an exact verified acquirer name and has acquired women's health diagnostics and devices. Ananya Health is a public benchmark in this note, not a verified acquirer, so it is not a Deals link.",
+      publicBenchmarks:
+        "Complements point-of-care cervical precancer intervention platforms (Ananya Health)",
+    },
+    observedEvidence: [
+      "Institution recorded on this note: Independent Medtech / Gyn-Onc Angels.",
+      "Backing recorded on this note: about $300K non-dilutive grants plus about $100K angel.",
+      "Citation on file: Public pitch & non-dilutive grant disclosures (2025–2026). No source URL is stored.",
+      "Stage recorded on this note: Pre-Seed / Angel-Backed.",
+      "Biospecimen recorded on this note: dermal interstitial fluid sampled by a microneedle patch.",
+    ],
+    analyticalInterpretation: [
+      "The thesis reads a stratum-corneum microneedle patch, collecting about 1–10 uL of blood-free interstitial fluid with RNase stabilization, as a point-of-care read of miR-21, miR-34a, and miR-155 in under 30 minutes.",
+      "Intended use is adjunctive triage after an abnormal Pap or hrHPV-positive result, separating immediate colposcopy from surveillance in one visit.",
+      "The named reference standard is colposcopy-directed biopsy histopathology (CIN2+/CIN3+). The statistical gate is a design target: at least 95% sensitivity for CIN2/3+ and at least 98% NPV for CIN3+ at the point of care.",
+      "The equity sentence says the patch eliminates multi-week follow-up loss in rural and safety-net OB-GYN clinics. That is the thesis, not a measured access result.",
+      "Hologic is listed because that string is an exact verified acquirer name. Ananya Health is a public benchmark, not a Deals link.",
+    ],
+    explicitUncertainty: [
+      "No analytical file, usability study, or FDA Q-Submission record is cited here. Sensitivity and NPV figures are design targets.",
+      "The pitch and grant citation has no sourceUrl. This module does not re-fetch those disclosures.",
+      "“Eliminates multi-week follow-up loss” is the recorded thesis. This note does not report a measured reduction in loss to follow-up.",
+      "Ananya Health is not an acquirer name in the verified file.",
+      "Grant and angel amounts are recorded as approximate figures in this note.",
+    ],
+  },
+  {
+    id: "duke-lynch-endometrial",
+    name: "Duke Lynch Syndrome Endometrial Assay",
+    hqLocation: "Durham, NC",
+    entityStatusNote:
+      "Academic-lab project in the Duke University School of Medicine (Counter Lab). Pre-spinout. Not an incorporated company. No venture round is recorded on this note.",
+    indication: "Endometrial Cancer",
+    modality: "MSI / Somatic ctDNA Liquid Biopsy",
+    biospecimenMatrix: "Peripheral Plasma",
+    institutionalPedigree: {
+      institution: "Duke Univ. School of Medicine (Counter Lab)",
+      nonDilutiveBacking: "Inaugural ECRF Seed Grant (Nov 2026)",
+      sourceCitation:
+        "Endometrial Cancer Research Foundation (ECRF) inaugural seed grant announcement (Nov 2026)",
+    },
+    stage: "Pre-Spinout / Academic Lab",
+    oneLineWedge:
+      "Peripheral-plasma assay for MSI-H and frameshift ctDNA in Lynch syndrome carriers, aimed at standing in for the annual surveillance endometrial biopsy.",
+    clinicalThesis: {
+      biologicalSignalAndControl:
+        "Blood-based liquid biopsy targeting microsatellite instability (MSI-H) and frameshift neoantigen/ctDNA signatures in germline mismatch-repair (MLH1, MSH2, MSH6, PMS2) carriers, while filtering background clonal hematopoiesis (CHIP).",
+      intendedUse: "High-Risk Genetic Surveillance",
+      targetCohort:
+        "Lynch syndrome women (40%–60% lifetime endometrial cancer risk)",
+      procedureReplaced: "Painful annual surveillance endometrial biopsies",
+      goldStandardEndpoint:
+        "Surveillance endometrial biopsy / hysterectomy pathology",
+      primaryStatisticalGate:
+        "≥90% Stage I sensitivity at ≥98% specificity across longitudinal 6–12 month intervals",
+      healthEquityImpact:
+        "Replaces invasive annual office biopsies that drive poor surveillance adherence in Lynch carriers",
+    },
+    payerAndRegulatory: {
+      regulatoryPathway: "CLIA LDT First → FDA De Novo / PMA",
+      codingAndPricingStrategy:
+        "University IP spinout → CLIA validation → AMA CPT PLA + MolDX Gapfill",
+      reimbursementBenchmark: "Annual hereditary cancer surveillance bundle",
+      catalyticMilestoneCheck:
+        "$100K: Duke OTC IP license, company formation & 50-patient longitudinal Lynch plasma pilot",
+    },
+    acquirerOverlap: {
+      matchedV11Acquirers: ["LabCorp"],
+      strategicRationale:
+        "LabCorp is an exact name on the verified acquirer list and has acquired diagnostics businesses. The overlap is historical profile context for a plasma assay in Lynch syndrome surveillance. It does not name a buyer.",
+      publicBenchmarks: "Hereditary cancer liquid biopsy monitoring",
+    },
+    observedEvidence: [
+      "Institution recorded on this note: Duke Univ. School of Medicine (Counter Lab).",
+      "Location recorded on this note: Durham, NC.",
+      "Non-dilutive backing recorded on this note: Inaugural ECRF Seed Grant (Nov 2026).",
+      "Citation on file: Endometrial Cancer Research Foundation (ECRF) inaugural seed grant announcement (Nov 2026). No source URL is stored.",
+      "Stage recorded on this note: Pre-Spinout / Academic Lab.",
+      "Biospecimen recorded on this note: peripheral plasma.",
+    ],
+    analyticalInterpretation: [
+      "The thesis reads MSI-H and frameshift neoantigen/ctDNA signatures in MLH1, MSH2, MSH6, and PMS2 carriers, after filtering clonal hematopoiesis, as surveillance for Lynch syndrome.",
+      "Intended use is high-risk genetic surveillance. A result is described as a way to avoid annual surveillance endometrial biopsy. The named reference is surveillance endometrial biopsy or hysterectomy pathology.",
+      "The statistical gate is a design target: at least 90% Stage I sensitivity and at least 98% specificity across 6–12 month intervals. It is not a measured result in this note.",
+      "The cohort sentence records a 40%–60% lifetime endometrial cancer risk for Lynch syndrome women. That figure is stated here. It is not computed from the verified deal file.",
+      "The equity sentence says the assay replaces invasive annual office biopsies that drive poor surveillance adherence. That is the thesis, not a measured adherence result.",
+      "LabCorp is listed because that string is an exact verified acquirer name. Hereditary cancer liquid biopsy monitoring is a public benchmark phrase, not an acquirer chip.",
+    ],
+    explicitUncertainty: [
+      "No analytical validation file, CLIA menu listing, or assigned CPT PLA code is cited here. Sensitivity and specificity figures are design targets.",
+      "The ECRF citation has no sourceUrl. This module does not re-fetch the announcement.",
+      "The project is recorded as pre-spinout. This note does not record a formed company, an OTC license, or a completed plasma pilot.",
+      "“Replaces invasive annual office biopsies” and the adherence claim are the recorded thesis. This note does not report a measured change in surveillance adherence.",
+      "LabCorp is profile context on this note. It is not a named buyer. No other verified acquirer name is recorded as a match.",
+      "The lifetime-risk range is a statement in this note, not an endpoint from the verified file.",
+    ],
+  },
+];
