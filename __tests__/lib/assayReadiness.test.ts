@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import {
   ASSAY_RECORD_MISSING,
   ASSAY_RECORDS,
+  assayStagesInUse,
+  filterDealsByAssayStage,
   getAssayRecord,
   groupAssayDossiers,
 } from "@/lib/assayReadiness";
@@ -106,6 +108,45 @@ describe("assay readiness lookup", () => {
     expect(
       byName.get("BioReference Health")?.dossiers.map((d) => d.dealId),
     ).toEqual(["deal60", "deal61"]);
+  });
+
+  it("filters deal rows by a curated stage without dropping the full list", () => {
+    const rows = [
+      { id: "deal7", targetName: "Biotheranostics" },
+      { id: "deal9", targetName: "Gynesonics" },
+      { id: "deal18", targetName: "Celmatix" },
+      {
+        id: "deal61",
+        targetName:
+          "BioReference Health (clinical, women's health, urology and 4Kscore assets)",
+      },
+      { id: "deal1", targetName: "Maven Clinic" },
+    ];
+    expect(assayStagesInUse()).toEqual([
+      "Cell-Based / Functional",
+      "Analytically Validated (LDT/CLIA)",
+      "Clinically Validated (IVD/FDA)",
+    ]);
+    expect(filterDealsByAssayStage(rows, "all").map((row) => row.id)).toEqual(
+      rows.map((row) => row.id),
+    );
+    expect(
+      filterDealsByAssayStage(rows, "Clinically Validated (IVD/FDA)").map((
+        row,
+      ) => row.id),
+    ).toEqual(["deal7", "deal9"]);
+    expect(
+      filterDealsByAssayStage(rows, "Analytically Validated (LDT/CLIA)").map((
+        row,
+      ) => row.targetName),
+    ).toEqual([
+      "BioReference Health (clinical, women's health, urology and 4Kscore assets)",
+    ]);
+    expect(
+      filterDealsByAssayStage(rows, "Cell-Based / Functional").map((row) =>
+        row.id
+      ),
+    ).toEqual(["deal18"]);
   });
 
   it("keeps interpretation descriptive and stays out of the verified file", () => {

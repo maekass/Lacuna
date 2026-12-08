@@ -11,6 +11,14 @@ export type AssayStage =
   | "Analytically Validated (LDT/CLIA)"
   | "Clinically Validated (IVD/FDA)";
 
+/** Catalog order for filter controls. A stage appears only when a record uses it. */
+const ASSAY_STAGE_ORDER: readonly AssayStage[] = [
+  "Discovery / Biochemical",
+  "Cell-Based / Functional",
+  "Analytically Validated (LDT/CLIA)",
+  "Clinically Validated (IVD/FDA)",
+];
+
 export interface AssayRecord {
   companySlugOrName: string;
   stage: AssayStage;
@@ -187,6 +195,31 @@ export function getAssayRecord(companyIdentifier: string): AssayRecord | null {
     }
   }
   return best?.record ?? null;
+}
+
+/**
+ * Stages present on at least one curated record, in catalog order.
+ * Empty catalogs return an empty list. Discovery stays hidden until a record uses it.
+ */
+export function assayStagesInUse(): AssayStage[] {
+  const present = new Set(
+    Object.values(ASSAY_RECORDS).map((record) => record.stage),
+  );
+  return ASSAY_STAGE_ORDER.filter((stage) => present.has(stage));
+}
+
+/**
+ * Keep deals whose target resolves to `stage`. `"all"` returns a copy of every row.
+ * Targets with no curated record drop out of a stage filter.
+ */
+export function filterDealsByAssayStage<T extends { targetName: string }>(
+  deals: readonly T[],
+  stage: AssayStage | "all",
+): T[] {
+  if (stage === "all") return [...deals];
+  return deals.filter((deal) =>
+    getAssayRecord(deal.targetName)?.stage === stage
+  );
 }
 
 export interface AssayDossierLink {
