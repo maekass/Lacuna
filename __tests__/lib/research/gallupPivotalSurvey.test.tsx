@@ -78,6 +78,9 @@ describe("Gallup–Pivotal cited survey", () => {
     expect(byId["family-responsibilities"]?.printedPage).toBe("11");
     expect(byId["family-responsibilities"]?.statement).toContain("16%");
     expect(byId["family-responsibilities"]?.statement).toContain("10%");
+    expect(byId["family-responsibilities"]?.statement).toContain(
+      "could not find time because of family responsibilities",
+    );
     expect(byId["diagnosis-wait"]?.printedPage).toBe("13");
     expect(byId["diagnosis-wait"]?.statement).toContain("22%");
     expect(byId["diagnosis-wait"]?.statement).toContain("14%");
@@ -85,6 +88,11 @@ describe("Gallup–Pivotal cited survey", () => {
     expect(byId["cost-delay-by-race"]?.statement).toContain("41%");
     expect(byId["cost-delay-by-race"]?.statement).toContain("35%");
     expect(byId["cost-delay-by-race"]?.statement).toContain("29%");
+    expect(byId["cost-delay-by-race"]?.statement).toContain("past 12 months");
+    expect(byId["cost-delay-by-race"]?.statement).toContain(
+      "skipped or delayed needed care because of cost",
+    );
+    expect(byId["cost-delay-by-race"]?.alsoPrintedOn).toContain("page 11");
     expect(byId["pregnancy-mental-health"]?.printedPage).toBe("3");
     expect(byId["pregnancy-mental-health"]?.statement).toContain("54%");
     expect(byId["menopause-symptoms"]?.printedPage).toBe("5");

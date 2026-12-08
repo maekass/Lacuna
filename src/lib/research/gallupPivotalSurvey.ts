@@ -100,7 +100,7 @@ export const GALLUP_PIVOTAL_FIGURES: readonly GallupSurveyFigure[] = [
   {
     id: "family-responsibilities",
     statement:
-      "16% of women, compared with 10% of men, skipped or delayed needed care in the past 12 months because they could not find time for family responsibilities.",
+      "16% of women, compared with 10% of men, skipped or delayed needed care in the past 12 months because they could not find time because of family responsibilities.",
     population: "Women in the Gallup–Pivotal Women’s Health Survey.",
     comparison: "Men in the same survey.",
     printedPage: "11",
@@ -125,11 +125,12 @@ export const GALLUP_PIVOTAL_FIGURES: readonly GallupSurveyFigure[] = [
   {
     id: "cost-delay-by-race",
     statement:
-      "Cost-related delays in care are reported by 41% of Hispanic women, 35% of Black women, and 29% of White women.",
+      "In the past 12 months, 41% of Hispanic women, 35% of Black women, and 29% of White women skipped or delayed needed care because of cost.",
     population: "Women in the Gallup–Pivotal Women’s Health Survey.",
     comparison: "Hispanic women, Black women, and White women.",
     printedPage: "12",
-    alsoPrintedOn: "",
+    alsoPrintedOn:
+      "Printed page 12 states these shares as cost-related delays. The past-12-month skipped-or-delayed wording is the cost question on printed page 11.",
     fieldStart: GALLUP_PIVOTAL_FIELD_START,
     fieldEnd: GALLUP_PIVOTAL_FIELD_END,
     measure: "self-reported",
