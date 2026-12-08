@@ -22,7 +22,9 @@ import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink"
 import RnpvSandboxLink from "@/components/RnpvSandboxLink";
 import AssayReadinessSummary from "@/components/research/AssayReadinessSummary";
 import MarketContextLookup from "@/components/research/MarketContextLookup";
+import CatalyticVehiclesPanel from "@/components/research/CatalyticVehiclesPanel";
 import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
+import GallupPivotalSurveyPanel from "@/components/research/GallupPivotalSurveyPanel";
 import SbirSttrNoticePanel from "@/components/research/SbirSttrNoticePanel";
 
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
@@ -97,12 +99,21 @@ export default function ResearchPage({
         rounds, or deal values.{" "}
         <Link
           className="font-semibold text-lacuna-plum underline"
+          href="#gallup-pivotal"
+        >
+          Gallup–Pivotal survey
+        </Link>{" "}
+        records self-reported answers from the July 2026 full report. Those
+        answers are not clinical prevalence and are not deal inputs.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
           href="#heart-diligence"
         >
           Catalytic and health-equity diligence
         </Link>{" "}
         places two public maternal-health cases on a descriptive HEART
-        continuum. It is not a forecast or investment advice.
+        continuum. The same section lists cited catalytic vehicles. Those
+        amounts are not deal values, a forecast, or investment advice.
       </p>
 
       <MotionSection id="burden-capital-gap" className={SECTION}>
@@ -126,6 +137,14 @@ export default function ResearchPage({
           description="Open parent announcements from NIH SEED as of December 8, 2026. Normal total-cost limits for small businesses in areas Lacuna already covers. Approved waiver topics may exceed the SBA guideline. A notice is not an award, a Form D offering, or a valuation input."
         />
         <SbirSttrNoticePanel />
+      </MotionSection>
+
+      <MotionSection id="gallup-pivotal" className={SECTION}>
+        <SectionHeader
+          title="Gallup–Pivotal Women’s Health Survey"
+          description="Cited survey answers from the full Gallup–Pivotal report, fielded July 14–22, 2026. Each figure keeps its question population, comparison group, printed page, and field dates. These are self-reported answers, not clinical prevalence, and they do not enter deal economics."
+        />
+        <GallupPivotalSurveyPanel />
       </MotionSection>
 
       <MotionSection id="womens-health-exits" delay={0.03} className={SECTION}>
@@ -209,9 +228,10 @@ export default function ResearchPage({
       <MotionSection id="heart-diligence" className={SECTION}>
         <SectionHeader
           title="Catalytic & health equity diligence"
-          description="HEART-aligned descriptive placements for Mae and Millie, then Lifecycle Capital's published instruments. Question, evidence, uncertainty, and a next diligence step. Not a Rhia Ventures score, not a forecast, and not investment advice."
+          description="HEART-aligned descriptive placements for Mae and Millie, then Lifecycle Capital's published instruments. A cited catalog of catalytic vehicles follows in this section. Not a Rhia Ventures score, not a forecast, and not investment advice."
         />
         <HeartDiligencePanel workspace="research" />
+        <CatalyticVehiclesPanel />
       </MotionSection>
 
       <MotionSection id="impact-assessment" delay={0.2} className={SECTION}>

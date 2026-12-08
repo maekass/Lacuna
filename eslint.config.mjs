@@ -89,9 +89,21 @@ const eslintConfig = defineConfig([
                 "feed scores, valuations, or models.",
             },
             {
+              name: "@/lib/research/catalyticVehicles",
+              message:
+                "Catalytic vehicle figures are a descriptive catalog and must not " +
+                "feed scores, valuations, or models.",
+            },
+            {
               name: "@/lib/research/sbirSttrNotices",
               message:
                 "SBIR/STTR notices are a cited application calendar and must not " +
+                "feed scores, valuations, company funding totals, or models.",
+            },
+            {
+              name: "@/lib/research/gallupPivotalSurvey",
+              message:
+                "The Gallup–Pivotal survey is a cited self-report and must not " +
                 "feed scores, valuations, company funding totals, or models.",
             },
           ],
@@ -107,9 +119,19 @@ const eslintConfig = defineConfig([
                 "HEART placements are descriptive research context, not a model input.",
             },
             {
+              group: ["**/catalyticVehicles"],
+              message:
+                "Catalytic vehicle figures are descriptive research context, not a model input.",
+            },
+            {
               group: ["**/sbirSttrNotices"],
               message:
                 "SBIR/STTR notices are application context, not a valuation or funding total.",
+            },
+            {
+              group: ["**/gallupPivotalSurvey"],
+              message:
+                "The Gallup–Pivotal survey is cited self-report, not a valuation or prevalence input.",
             },
           ],
         },
@@ -154,9 +176,19 @@ const eslintConfig = defineConfig([
                 "HEART placements are descriptive diligence context, not health-economic parameters.",
             },
             {
+              name: "@/lib/research/catalyticVehicles",
+              message:
+                "Catalytic vehicle figures are descriptive diligence context, not health-economic parameters.",
+            },
+            {
               name: "@/lib/research/sbirSttrNotices",
               message:
                 "SBIR/STTR award caps are application limits, not health-economic parameters.",
+            },
+            {
+              name: "@/lib/research/gallupPivotalSurvey",
+              message:
+                "Gallup–Pivotal answers are self-reported survey context, not health-economic parameters.",
             },
           ],
           patterns: [
@@ -167,7 +199,9 @@ const eslintConfig = defineConfig([
                 "**/rnpvSimulator",
                 "**/rnpvBenchmarks",
                 "**/heartDiligence",
+                "**/catalyticVehicles",
                 "**/sbirSttrNotices",
+                "**/gallupPivotalSurvey",
               ],
               message:
                 "Health-economic infrastructure does not infer effects from deals, valuations, rNPV, or HEART placements.",
