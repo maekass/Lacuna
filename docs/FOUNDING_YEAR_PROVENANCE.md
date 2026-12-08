@@ -18,11 +18,6 @@ ledger drifts from the catalog.
 
 <!-- FOUNDING_YEAR_STATS_BEGIN -->
 
-- Companies: **150**
-- With a founded year: **103** (68.7%)
-- Missing a founded year: **47** (31.3%)
-- Non-null founded span: **1948–2022**
-- Open founding-year review rows: **47**
 - Companies: **152**
 - With a founded year: **103** (67.8%)
 - Missing a founded year: **49** (32.2%)
@@ -146,6 +141,5 @@ integer.
 
 Kaplan-Meier curves and the acquisition-time hazard fit still exclude companies
 without a founding year. The survival curve also keeps only top sectors with a
-founding year after 1990. Neither surface is a company-year panel of all 150
 founding year after 1990. Neither surface is a company-year panel of all 152
 companies.
