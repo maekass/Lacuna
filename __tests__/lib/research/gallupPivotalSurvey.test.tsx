@@ -122,6 +122,9 @@ describe("Gallup–Pivotal cited survey", () => {
     expect(html).toContain("not clinical prevalence");
     expect(html).toContain('data-gallup-figure="cost-delay-by-race"');
     expect(html).toContain("Self-reported survey answer");
+    expect(html).toContain("Cited figures");
+    expect(html).toContain("overflow-y-auto");
+    expect(html).toContain("<details");
     expect(html).not.toContain("dataset.verified");
   });
 });
