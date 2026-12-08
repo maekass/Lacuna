@@ -7,7 +7,6 @@ import Card from "@/components/ui/SurfaceCard";
 import AssayReadinessDealFilter, {
   type AssayDealFilterValue,
 } from "@/components/AssayReadinessDealFilter";
-import Card from "@/components/ui/Card";
 import Metric from "@/components/Metric";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
 import { filterDealsByAssayStage } from "@/lib/assayReadiness";
