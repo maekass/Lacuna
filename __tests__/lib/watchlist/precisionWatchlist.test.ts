@@ -219,6 +219,17 @@ describe("precision watchlist isolation", () => {
         new URLSearchParams("indication=Endometrial+Cancer"),
       ).indication,
     ).toBeNull();
+    const legacyDevice = filtersFromSearchParams(
+      new URLSearchParams(
+        "view=watchlist&candidate=curiva&regulatory=FDA+Device+%28POC%29",
+      ),
+    );
+    expect(legacyDevice.regulatory).toBe("FDA Device / Imaging");
+    expect(
+      filterWatchlistCandidates(PRECISION_WATCHLIST, legacyDevice).map((row) =>
+        row.id
+      ),
+    ).toEqual(["curiva", "menosense-wyss"]);
 
     const open = applyWatchlistParams(new URLSearchParams(), {
       view: "watchlist",

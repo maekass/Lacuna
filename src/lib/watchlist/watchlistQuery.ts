@@ -112,6 +112,21 @@ function knownValue<T extends string>(
   return allowed.find((item) => item === value) ?? null;
 }
 
+/** Copied links from before the pill rename. Not shown on the filter bar. */
+const LEGACY_REGULATORY_FILTERS: Record<string, RegulatoryPathFilter> = {
+  "FDA Device (POC)": "FDA Device / Imaging",
+};
+
+function regulatoryFromSearchParam(
+  value: string | null,
+): RegulatoryPathFilter | null {
+  if (value == null) return null;
+  return knownValue(
+    LEGACY_REGULATORY_FILTERS[value] ?? value,
+    REGULATORY_PATH_FILTERS,
+  );
+}
+
 /**
  * "CLIA LDT First" matches pathways that start with "CLIA LDT".
  * "FDA Device / Imaging" matches 510(k)/De Novo device, imaging, and Class II/III diagnostic pathways.
@@ -137,7 +152,10 @@ export function indicationMatchesFilter(
   return INDICATION_FILTER_MEMBERS[filter].some((item) => item === indication);
 }
 
-/** Known pill values only. An unknown query value is treated as no filter. */
+/**
+ * Known pill values only. An unknown query value is treated as no filter.
+ * `FDA Device (POC)` is the previous device pill and still selects FDA Device / Imaging.
+ */
 export function filtersFromSearchParams(
   params: SearchParamReader,
 ): WatchlistFilters {
@@ -147,9 +165,8 @@ export function filtersFromSearchParams(
       WATCHLIST_FILTER_INDICATIONS,
     ),
     stage: knownValue(params.get(WATCHLIST_QUERY.stage), WATCHLIST_STAGES),
-    regulatory: knownValue(
+    regulatory: regulatoryFromSearchParam(
       params.get(WATCHLIST_QUERY.regulatory),
-      REGULATORY_PATH_FILTERS,
     ),
   };
 }
