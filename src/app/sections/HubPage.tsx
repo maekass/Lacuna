@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { type ReactNode, useMemo } from "react";
 import { Compass, Microscope, ShieldCheck, TrendingUp } from "lucide-react";
+import Metric from "@/components/Metric";
 import {
   HubDatasetNote,
   HubPrimaryCta,
@@ -11,6 +12,7 @@ import {
 import MotionSection from "@/components/ui/MotionSection";
 import StatTile from "@/components/ui/StatTile";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
+import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { useDashboardData } from "@/lib/data/useDashboardData";
 
@@ -57,8 +59,9 @@ function announcedYear(value: unknown): number | null {
 }
 
 export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
-  const { verifiedAcquisitions } = useVerifiedDataset();
+  const { verifiedAcquisitions, activeScope } = useVerifiedDataset();
   const { headlineStats } = useDashboardData();
+  const population = activityPopulationLabel(activeScope);
 
   const dealsByYear = useMemo(() => {
     const counts = new Map<number, number>();
@@ -103,16 +106,31 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
             company disclosures.
           </p>
           <HubPrimaryCta />
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
+          <div className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
             {dealsByYear
               ? (
                 <span className="mb-2 block font-medium text-lacuna-plum">
-                  Covers acquisitions announced {dealsByYear.range}.
+                  Covers{" "}
+                  <Metric
+                    label={`Dated acquisitions in the ${population}`}
+                    className="font-medium text-lacuna-plum"
+                    provenance={{
+                      kind: "assumption",
+                      value: dealsByYear.datedCount,
+                      model: {
+                        module: "src/app/sections/HubPage.tsx",
+                        exportName: "HubPage",
+                        definition:
+                          "Dated acquisitions in the active workspace: verified acquisitions whose announcedDate starts with a four-digit year. The year chart sums the same rows. The population name is activityPopulationLabel(activeScope).",
+                      },
+                    }}
+                  />
+                  {` acquisitions in the ${population}, announced ${dealsByYear.range}.`}
                 </span>
               )
               : null}
             <HubDatasetNote changelog={changelog} />
-          </p>
+          </div>
         </div>
       </MotionSection>
 
@@ -137,7 +155,8 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                 Verified acquisitions by year announced
               </h3>
               <p className="mt-1 text-xs text-lacuna-blue/75">
-                {dealsByYear.range}, n = {dealsByYear.datedCount} dated deals.
+                {`${population}, announced ${dealsByYear.range}, n = `}
+                {dealsByYear.datedCount} dated deals.
               </p>
               <ol className="mt-4 flex items-end gap-2 overflow-x-auto pb-1">
                 {dealsByYear.rows.map((row) => (

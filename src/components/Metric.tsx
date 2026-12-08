@@ -6,6 +6,7 @@ import {
   lineageForMetric,
   type MetricProvenance,
 } from "@/lib/provenance/metricProvenance";
+import { metricTriggerName } from "@/lib/provenance/metricTriggerName";
 import { LacunaTooltip } from "@/components/ui/Tooltip";
 import {
   Sheet,
@@ -96,7 +97,7 @@ export default function Metric({
           className={`inline-flex items-center gap-1 rounded-md focus-visible:ring-2 focus-visible:ring-lacuna-lavender ${
             className ?? ""
           }`}
-          aria-label={`Why this number: ${label ?? display}`}
+          aria-label={metricTriggerName(display, label)}
           data-provenance-class={provenanceClass}
           {...(metricId ? { "data-metric-id": metricId } : {})}
           {...(modelModule ? { "data-provenance-model": modelModule } : {})}
