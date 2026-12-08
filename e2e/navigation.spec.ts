@@ -49,6 +49,9 @@ test.describe("Lacuna workspace navigation", () => {
       exact: true,
     });
     await expect(coverage).toHaveCount(1);
+    await expect(page.getByRole("heading", {
+      name: /Where women's health financing is heading/i,
+    })).toBeVisible();
 
     await followWorkspace(page, /^Deals\b/);
     await expect(page).toHaveURL(/\/deals$/);
