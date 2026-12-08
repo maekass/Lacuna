@@ -4,8 +4,13 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Card from "@/components/ui/SurfaceCard";
+import AssayReadinessDealFilter, {
+  type AssayDealFilterValue,
+} from "@/components/AssayReadinessDealFilter";
+import Card from "@/components/ui/Card";
 import Metric from "@/components/Metric";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
+import { filterDealsByAssayStage } from "@/lib/assayReadiness";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 import {
@@ -23,6 +28,7 @@ export default function InvestmentGradeReimbursementIntel() {
   const { verifiedCompanies, verifiedAcquisitions } = useVerifiedDataset();
   const requestedSector = useSearchParams().get("sector");
   const [pickedSector, setPickedSector] = useState<string | null>(null);
+  const [assayFilter, setAssayFilter] = useState<AssayDealFilterValue>("all");
 
   const sectors = useMemo(
     () =>
@@ -43,6 +49,10 @@ export default function InvestmentGradeReimbursementIntel() {
     : null;
   const activeKey = pickedSector ?? requestedKnown ?? sectors[0] ?? null;
   const active = sectorRows.find((r) => r.sector === activeKey) ?? null;
+  const visibleDeals = useMemo(
+    () => filterDealsByAssayStage(active?.deals ?? [], assayFilter),
+    [active, assayFilter],
+  );
 
   return (
     <div className="space-y-6">
@@ -75,6 +85,11 @@ export default function InvestmentGradeReimbursementIntel() {
             </button>
           ))}
         </div>
+
+        <AssayReadinessDealFilter
+          value={assayFilter}
+          onChange={setAssayFilter}
+        />
 
         {active
           ? (
@@ -173,8 +188,31 @@ export default function InvestmentGradeReimbursementIntel() {
                 )
                 : null}
 
-              {active.deals.length > 0
+              {assayFilter !== "all"
                 ? (
+                  <p className="text-xs text-lacuna-blue/80">
+                    The table lists targets in this sector whose curated assay
+                    note is{" "}
+                    {assayFilter}. The counts above stay the full sector.
+                  </p>
+                )
+                : null}
+
+              {active.deals.length === 0
+                ? (
+                  <p className="rounded-lg border border-dashed border-lacuna-lavender/50 px-4 py-6 text-center text-sm text-lacuna-blue/80">
+                    No verified acquisitions tagged to this sector in the
+                    dataset.
+                  </p>
+                )
+                : visibleDeals.length === 0
+                ? (
+                  <p className="rounded-lg border border-dashed border-lacuna-lavender/50 px-4 py-6 text-center text-sm text-lacuna-blue/80">
+                    No verified target in this sector has a curated assay note
+                    at {assayFilter}.
+                  </p>
+                )
+                : (
                   <div className="overflow-x-auto rounded-lg border border-lacuna-lavender/40">
                     <table className="min-w-full text-sm">
                       <thead className="bg-lacuna-lavender/20 text-left text-xs uppercase text-lacuna-plum/80">
@@ -186,7 +224,7 @@ export default function InvestmentGradeReimbursementIntel() {
                         </tr>
                       </thead>
                       <tbody>
-                        {active.deals.map((d) => (
+                        {visibleDeals.map((d) => (
                           <tr
                             key={d.id}
                             className="border-t border-lacuna-lavender/30"
@@ -214,12 +252,6 @@ export default function InvestmentGradeReimbursementIntel() {
                       </tbody>
                     </table>
                   </div>
-                )
-                : (
-                  <p className="rounded-lg border border-dashed border-lacuna-lavender/50 px-4 py-6 text-center text-sm text-lacuna-blue/80">
-                    No verified acquisitions tagged to this sector in the
-                    dataset.
-                  </p>
                 )}
             </div>
           )

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AssayReadinessCard from "@/components/AssayReadinessCard";
 import EvidenceLadder from "@/components/EvidenceLadder";
 import EnrichmentDiffPanel from "@/components/EnrichmentDiffPanel";
 import PromotionChecklist from "@/components/PromotionChecklist";
@@ -388,6 +389,9 @@ export default function StagingDealDetailPage(
         <div className="space-y-4">
           <h2 className="text-lg font-semibold text-lacuna-plum">Evidence</h2>
           {ladder ? <EvidenceLadder ladder={ladder} /> : null}
+          <AssayReadinessCard
+            companyIdentifier={deal.targetName ?? ""}
+          />
           {preview?.missingFields.length
             ? (
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
