@@ -398,22 +398,6 @@
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "0.06",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.06",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "0.065",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.065",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
       "expression": "0.07",
       "kind": "numeric-jsx",
       "key": "src/app/sections/HubPage.tsx::HubPage::0.07",
@@ -422,17 +406,33 @@
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "0.15",
+      "expression": "dealsByYear.datedCount",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.15",
+      "key": "src/app/sections/HubPage.tsx::HubPage::dealsByYear.datedCount",
       "class": "uncovered"
     },
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "census ? census.medBiotech.acquisitionCount : verifiedAcquisitions.length",
+      "expression": "row.count",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::census ? census.medBiotech.acquisitionCount : verifiedAcquisitions.length",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.count",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/HubPage.tsx",
+      "functionName": "HubPage",
+      "expression": "row.year",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.year",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/HubPage.tsx",
+      "functionName": "HubPage",
+      "expression": "row.year",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.year#2",
       "class": "uncovered"
     },
     {

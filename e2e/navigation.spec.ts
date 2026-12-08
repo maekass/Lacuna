@@ -3,8 +3,9 @@ import { expect, test } from "@playwright/test";
 test.describe("Lacuna workspace navigation", () => {
   test("hub loads and workspace routes resolve", async ({ page }) => {
     await page.goto("/");
-    await expect(page.getByRole("heading", { name: /Diligence Stack/i }))
-      .toBeVisible();
+    await expect(page.getByRole("heading", {
+      name: /Where women's health financing is heading/i,
+    })).toBeVisible();
 
     await page.getByRole("link", { name: "Deals", exact: true }).click();
     await expect(page).toHaveURL(/\/deals$/);
