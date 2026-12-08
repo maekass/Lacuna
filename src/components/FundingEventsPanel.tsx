@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 import { FUNDING_QUEUE_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
@@ -88,7 +89,14 @@ export default function FundingEventsPanel({
             SEC Form D private placements in{" "}
             <code className="text-xs">lacuna_funding_events</code>{" "}
             — funding rounds, not acquisitions. Enrichment context only until
-            reviewed.
+            reviewed.{" "}
+            <Link
+              href="/research#sbir-sttr"
+              className="font-semibold text-lacuna-plum underline"
+            >
+              NIH SBIR/STTR parent notices
+            </Link>{" "}
+            are the non-dilutive calendar and stay on the research page.
           </p>
         </div>
         <button

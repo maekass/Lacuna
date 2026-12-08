@@ -23,6 +23,7 @@ import RnpvSandboxLink from "@/components/RnpvSandboxLink";
 import AssayReadinessSummary from "@/components/research/AssayReadinessSummary";
 import MarketContextLookup from "@/components/research/MarketContextLookup";
 import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
+import SbirSttrNoticePanel from "@/components/research/SbirSttrNoticePanel";
 
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
 import type { PatientEmpowermentSnapshot } from "@/lib/research/patientEmpowermentPipeline";
@@ -88,6 +89,14 @@ export default function ResearchPage({
         support the question.{" "}
         <Link
           className="font-semibold text-lacuna-plum underline"
+          href="#sbir-sttr"
+        >
+          NIH SBIR/STTR notices
+        </Link>{" "}
+        are the open non-dilutive parent calendar. They are not awards, equity
+        rounds, or deal values.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
           href="#heart-diligence"
         >
           Catalytic and health-equity diligence
@@ -109,6 +118,14 @@ export default function ResearchPage({
           description="Burden–Capital Opportunity Context continued: US GBD 2021 burden and historical VC context — WEF-aligned for CVD/metabolic. Dollar output is the verified-dataset stage funding median only; editorial Rock Health / PitchBook medians and gap multipliers are not used as a price."
         />
         <BurdenCapitalGapValuation />
+      </MotionSection>
+
+      <MotionSection id="sbir-sttr" delay={0.02} className={SECTION}>
+        <SectionHeader
+          title="NIH SBIR and STTR notices"
+          description="Open parent announcements from NIH SEED as of December 8, 2026. Non-dilutive application limits for small businesses in areas Lacuna already covers. A notice is not an award, a Form D offering, or a valuation input."
+        />
+        <SbirSttrNoticePanel />
       </MotionSection>
 
       <MotionSection id="womens-health-exits" delay={0.03} className={SECTION}>
