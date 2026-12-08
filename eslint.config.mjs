@@ -94,6 +94,12 @@ const eslintConfig = defineConfig([
                 "SBIR/STTR notices are a cited application calendar and must not " +
                 "feed scores, valuations, company funding totals, or models.",
             },
+            {
+              name: "@/lib/research/gallupPivotalSurvey",
+              message:
+                "The Gallup–Pivotal survey is a cited self-report and must not " +
+                "feed scores, valuations, company funding totals, or models.",
+            },
           ],
           patterns: [
             {
@@ -110,6 +116,11 @@ const eslintConfig = defineConfig([
               group: ["**/sbirSttrNotices"],
               message:
                 "SBIR/STTR notices are application context, not a valuation or funding total.",
+            },
+            {
+              group: ["**/gallupPivotalSurvey"],
+              message:
+                "The Gallup–Pivotal survey is cited self-report, not a valuation or prevalence input.",
             },
           ],
         },
@@ -158,6 +169,11 @@ const eslintConfig = defineConfig([
               message:
                 "SBIR/STTR award caps are application limits, not health-economic parameters.",
             },
+            {
+              name: "@/lib/research/gallupPivotalSurvey",
+              message:
+                "Gallup–Pivotal answers are self-reported survey context, not health-economic parameters.",
+            },
           ],
           patterns: [
             {
@@ -168,6 +184,7 @@ const eslintConfig = defineConfig([
                 "**/rnpvBenchmarks",
                 "**/heartDiligence",
                 "**/sbirSttrNotices",
+                "**/gallupPivotalSurvey",
               ],
               message:
                 "Health-economic infrastructure does not infer effects from deals, valuations, rNPV, or HEART placements.",

@@ -120,19 +120,20 @@ scoped for a workspace.
 
 ## UI surfaces
 
-| Surface                              | Data tier                                                                                |
-| ------------------------------------ | ---------------------------------------------------------------------------------------- |
-| `/deals/[id]`                        | Verified M&A + target-keyed citations only                                               |
-| `/deals/staging/[dealId]`            | Staging candidate                                                                        |
-| `/deals#review` M&A tab              | `lacuna_deals`                                                                           |
-| `/deals#review` Funding tab          | `lacuna_funding_events`                                                                  |
-| `/research` trial / FDA / CMS panels | Name-search enrichment — not verified M&A                                                |
-| `/research#market-context`           | CDC ART, Open Payments, Medicaid drug utilization, Orange Book, MAUDE — context only     |
-| `/research#sbir-sttr`                | NIH SEED SBIR/STTR parent notices, snapshot December 8, 2026 — application context only  |
-| `/research` cited / affinity panels  | `cited_*` / `affinity` heuristics — research only                                        |
-| `/deals#sector-deals`                | Verified acquisitions joined to the target sector. Not a reimbursement estimate.         |
-| `/intelligence` fit / reimbursement  | Affinity scores — not deal premiums or comps. SA051 evidence card is investigation-only. |
-| Company enrichment panels            | Context only — does not increment deal counts                                            |
+| Surface                              | Data tier                                                                                                                    |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| `/deals/[id]`                        | Verified M&A + target-keyed citations only                                                                                   |
+| `/deals/staging/[dealId]`            | Staging candidate                                                                                                            |
+| `/deals#review` M&A tab              | `lacuna_deals`                                                                                                               |
+| `/deals#review` Funding tab          | `lacuna_funding_events`                                                                                                      |
+| `/research` trial / FDA / CMS panels | Name-search enrichment — not verified M&A                                                                                    |
+| `/research#market-context`           | CDC ART, Open Payments, Medicaid drug utilization, Orange Book, MAUDE — context only                                         |
+| `/research#sbir-sttr`                | NIH SEED SBIR/STTR parent notices, snapshot December 8, 2026 — application context only                                      |
+| `/research#gallup-pivotal`           | Gallup–Pivotal Women’s Health Survey, `cited_survey_2026` — self-reported answers, not clinical prevalence or deal economics |
+| `/research` cited / affinity panels  | `cited_*` / `affinity` heuristics — research only                                                                            |
+| `/deals#sector-deals`                | Verified acquisitions joined to the target sector. Not a reimbursement estimate.                                             |
+| `/intelligence` fit / reimbursement  | Affinity scores — not deal premiums or comps. SA051 evidence card is investigation-only.                                     |
+| Company enrichment panels            | Context only — does not increment deal counts                                                                                |
 
 ---
 
