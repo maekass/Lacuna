@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useMemo, useState } from "react";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import SectionHeader from "@/components/ui/SectionHeader";
 import {
   buildTestCaseCandidate,

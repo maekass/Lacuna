@@ -1,4 +1,4 @@
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import { buildQualityTrendView } from "@/lib/data/qualityTrendView";
 
 const SERIES = [

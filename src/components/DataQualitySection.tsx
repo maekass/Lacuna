@@ -1,4 +1,4 @@
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import DataQualityWeakestTable from "@/components/DataQualityWeakestTable";
 import QualityTrend from "@/components/QualityTrend";
 import { buildDataQualityView } from "@/lib/data/dataQualityView";
