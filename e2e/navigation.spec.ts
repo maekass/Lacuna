@@ -35,6 +35,21 @@ test.describe("Lacuna workspace navigation", () => {
     await expect(heading).toHaveCount(1);
     await expect(heading).toBeVisible();
 
+    const caption = page.getByText(/, n = \d+ dated deals\./);
+    await expect(caption).toHaveCount(1);
+    const captionText = (await caption.innerText()).replace(/\s+/g, " ");
+    const counted = captionText.match(
+      /^(.*), announced .*, n = (\d+) dated deals\.$/,
+    );
+    expect(counted).not.toBeNull();
+    const coverage = page.getByRole("button", {
+      name: `Why this number: ${counted?.[2]}. Dated acquisitions in the ${
+        counted?.[1]
+      }`,
+      exact: true,
+    });
+    await expect(coverage).toHaveCount(1);
+
     await followWorkspace(page, /^Deals\b/);
     await expect(page).toHaveURL(/\/deals$/);
     const dealsHeading = page.getByRole("heading", {

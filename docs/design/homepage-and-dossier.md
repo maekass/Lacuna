@@ -28,6 +28,9 @@ workspaces.
 - Delete any sentence that could appear unchanged on another product's site.
 - Every count on a public page names the population it covers, and counts shown
   together describe the same population.
+- A metric control's accessible name is "Why this number: " followed by the
+  formatted value. When the control has a label, the name continues with ". "
+  and that label. The evidence panel title stays the label.
 
 ## Layout rules
 

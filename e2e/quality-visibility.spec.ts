@@ -28,8 +28,10 @@ test.describe("measurement layer visibility", () => {
       0,
     );
     const published = page.getByRole("button", {
-      name: "Why this number: Published gated metrics",
+      name: "Why this number: 4. Published gated metrics",
+      exact: true,
     });
+    await expect(published).toHaveCount(1);
     await expect(published).toHaveAttribute(
       "data-provenance-class",
       "assumption",
@@ -40,9 +42,12 @@ test.describe("measurement layer visibility", () => {
     // Acquirers with no admitted denominator also dropped out of the
     // registry, so withheld moved 214 -> 205 (registered 221 -> 209).
     await expect(published).toContainText("4");
-    await expect(
-      page.getByRole("button", { name: "Why this number: Withheld metrics" }),
-    ).toContainText("205");
+    const withheld = page.getByRole("button", {
+      name: "Why this number: 205. Withheld metrics",
+      exact: true,
+    });
+    await expect(withheld).toHaveCount(1);
+    await expect(withheld).toContainText("205");
     const layerOpacity = await page
       .getByRole("heading", { name: /Measurement layer/i })
       .evaluate((el) => {
@@ -73,9 +78,14 @@ test.describe("measurement layer visibility", () => {
       page.getByRole("heading", { name: /Measurement layer/i }),
     ).toBeVisible();
     const companies = page.getByRole("button", {
-      name: "Why this number: Companies",
-      exact: true,
+      name: /^Why this number: \d+\. Companies$/,
     });
+    await expect(companies).toHaveCount(1);
+    const companyCount = (await companies.innerText()).match(/\d+/)?.[0];
+    expect(companyCount).toBeTruthy();
+    await expect(companies).toHaveAccessibleName(
+      `Why this number: ${companyCount}. Companies`,
+    );
     await expect(companies).toHaveAttribute(
       "data-provenance-class",
       "assumption",
