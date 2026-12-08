@@ -1,4 +1,4 @@
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import type { ResponseEvalReport } from "@/lib/ai/evals/responseTypes";
 
 interface OfflineScorecardProps {

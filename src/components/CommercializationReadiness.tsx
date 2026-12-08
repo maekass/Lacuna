@@ -11,7 +11,7 @@ import {
   SVB_H2_2026_METHODOLOGY_NOTE,
   SVB_H2_2026_SOURCE,
 } from "@/lib/research/evidenceBoundaries";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import { Bookmark, BookmarkCheck, FileText } from "lucide-react";
 
 function isMaternalHealth(company: VerifiedCompanyView): boolean {

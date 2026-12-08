@@ -1,7 +1,7 @@
 "use client";
 
 import Metric from "@/components/Metric";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import { getQualityVisibility } from "@/lib/data/qualityVisibilityProvider";
 import { QUALITY_VISIBILITY_MODELS } from "@/lib/data/qualityVisibility";
 

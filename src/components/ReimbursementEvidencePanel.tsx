@@ -1,7 +1,7 @@
 "use client";
 
 import Metric from "@/components/Metric";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import { reimbursementEvidenceSa051 } from "@/data/reimbursement-evidence-sa051";
 import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
 import { SA051_LINEAGE_ORDER } from "@/lib/reimbursement/lineage";

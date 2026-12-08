@@ -1,0 +1,39 @@
+---
+description: shadcn/ui primitives, Lacuna theme tokens, and icon rules
+alwaysApply: true
+---
+
+# UI system
+
+Lacuna uses Tailwind CSS v4 and a copy-owned shadcn/ui layer (`radix-nova`) in `src/components/ui`. Brand colors, fonts, and the page gradient live in `src/app/globals.css`. Do not replace them with the shadcn neutral preset or the Geist font.
+
+## Primitives
+
+Check `src/components/ui` and reuse an existing primitive before adding custom markup.
+
+| Need | Import |
+| --- | --- |
+| Button | `@/components/ui/button` |
+| Card sections | `@/components/ui/card` |
+| Existing padded panel | `@/components/ui/SurfaceCard` |
+| Dialog | `@/components/ui/dialog` |
+| Input | `@/components/ui/input` |
+| Tabs | `@/components/ui/tabs` |
+| Badge | `@/components/ui/badge` |
+| Icons | `lucide-react` |
+
+`card.tsx` and `dialog.tsx` are lowercase on purpose. Do not add `Card.tsx` or `Dialog.tsx` beside them — macOS checkouts cannot hold both casings. `SurfaceCard.tsx` is the padded panel already used on product screens. New layouts should compose `Card`, `CardHeader`, `CardContent`, and `CardFooter`.
+
+Primitives import `cn` from the `cn` package. `src/lib/utils.ts` re-exports it. Existing modules may keep `@/lib/utils/cn`.
+
+## Theme
+
+Use semantic utilities (`bg-background`, `text-foreground`, `bg-primary`, `text-primary-foreground`, `bg-muted`, `border-border`, `ring-ring`). Those variables alias the Lacuna palette (`--lacuna-plum`, `--lacuna-lavender`, `--lacuna-surface`, and the rest). Do not hardcode hex colors in new UI.
+
+Leave the Tailwind `rounded-*` scale alone. `--radius` is `0.75rem` (the same size as `rounded-xl`) and is not wired over `--radius-lg` or `--radius-xl`.
+
+`--font-sans` stays Source Serif 4. `--font-heading` points at Bodoni (`--font-display`). Interface chrome stays on Jost (`--font-label`).
+
+## Do not add
+
+Do not install another component library (MUI, Chakra, Ant Design, Mantine, or similar). Icons come from `lucide-react` only.
