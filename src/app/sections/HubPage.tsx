@@ -60,39 +60,8 @@ function announcedYear(value: unknown): number | null {
 
 export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
   const { verifiedAcquisitions, activeScope } = useVerifiedDataset();
-  const { verifiedAcquisitions } = useVerifiedDataset();
   const { headlineStats } = useDashboardData();
   const population = activityPopulationLabel(activeScope);
-
-  const dealsByYear = useMemo(() => {
-    const counts = new Map<number, number>();
-    for (const deal of verifiedAcquisitions) {
-      const year = announcedYear(deal.announcedDate);
-      if (year === null) continue;
-      counts.set(year, (counts.get(year) ?? 0) + 1);
-    }
-    const years = [...counts.keys()].sort((a, b) => a - b);
-    const firstYear = years[0];
-    const lastYear = years[years.length - 1];
-    if (firstYear === undefined || lastYear === undefined) return null;
-
-    const maxCount = Math.max(...counts.values());
-    const rows: { year: number; count: number; barPx: number }[] = [];
-    let datedCount = 0;
-    for (let year = firstYear; year <= lastYear; year += 1) {
-      const count = counts.get(year) ?? 0;
-      datedCount += count;
-      rows.push({
-        year,
-        count,
-        barPx: count === 0
-          ? 2
-          : Math.max(4, Math.round((count / maxCount) * MAX_BAR_PX)),
-      });
-    }
-    const range = `${firstYear} to ${lastYear}`;
-    return { rows, range, datedCount };
-  }, [verifiedAcquisitions]);
 
   const dealsByYear = useMemo(() => {
     const counts = new Map<number, number>();
@@ -128,7 +97,6 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
     <div id="top">
       <MotionSection immediate className="mb-12">
         <div className="max-w-3xl">
-          <h1 className="lacuna-gradient-text mb-5 max-w-4xl text-[2rem] font-medium leading-[0.98] tracking-[-0.03em] min-[400px]:text-4xl sm:text-5xl md:text-6xl">
           <h1 className="lacuna-gradient-text mb-5 max-w-4xl text-[2rem] font-medium leading-[1.15] tracking-normal min-[400px]:text-4xl sm:text-5xl md:text-6xl">
             Where women&apos;s health financing is heading
           </h1>
@@ -158,17 +126,11 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                     }}
                   />
                   {` acquisitions in the ${population}, announced ${dealsByYear.range}.`}
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
-            {dealsByYear
-              ? (
-                <span className="mb-2 block font-medium text-lacuna-plum">
-                  Covers acquisitions announced {dealsByYear.range}.
                 </span>
               )
               : null}
             <HubDatasetNote changelog={changelog} />
           </div>
-          </p>
         </div>
       </MotionSection>
 
@@ -195,7 +157,6 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
               <p className="mt-1 text-xs text-lacuna-blue/75">
                 {`${population}, announced ${dealsByYear.range}, n = `}
                 {dealsByYear.datedCount} dated deals.
-                {dealsByYear.range}, n = {dealsByYear.datedCount} dated deals.
               </p>
               <ol className="mt-4 flex items-end gap-2 overflow-x-auto pb-1">
                 {dealsByYear.rows.map((row) => (
