@@ -819,8 +819,7 @@ that competes as women’s-health M&A intelligence needs a separate license
 ([mps5cy@virginia.edu](mailto:mps5cy@virginia.edu)). The license converts to
 Apache 2.0 in May 2030.
 
-**[Mae Kass](https://github.com/maekass)** — MS/MPH; PsyD candidate; incoming
-MBA (2027). Signatory to the
+**[Mae Kass](https://github.com/maekass)** — MS/MPH; PsyD candidate; Signatory to the
 [G20 & G7 Health and Development Partnership H20 Call to
 Action](https://www.icn.ch/sites/default/files/2024-08/H20%20Call%20to%20action%20-%20Final%20version.pdf)
 (August 2024).
