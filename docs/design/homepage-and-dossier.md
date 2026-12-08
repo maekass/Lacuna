@@ -26,6 +26,8 @@ workspaces.
 - Keep internal state off public pages. That includes build labels, pipeline
   status, configuration hints, and variable names.
 - Delete any sentence that could appear unchanged on another product's site.
+- Every count on a public page names the population it covers, and counts shown
+  together describe the same population.
 
 ## Layout rules
 
@@ -53,6 +55,15 @@ npm run gate:provenance -- --record
 
 Review the baseline diff before committing it. Prefer wrapping real metrics in
 the shared `Metric` component so the value carries its source.
+
+## Testing
+
+- CI runs only the smoke spec, `e2e/deploy-smoke.spec.ts`.
+- The full suite runs locally against a production build: `npm run build:ci`,
+  then `npm run start:ci`, then `npm run test:e2e`.
+- Workspace link names include their descriptions, so tests scope to the
+  navigation landmark and match the start of the name. For example,
+  `nav.getByRole("link", { name: /^Deals\b/ })`.
 
 ## Dossier page
 
