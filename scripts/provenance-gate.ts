@@ -226,9 +226,10 @@ function isJsxElementLike(node: ts.Node): boolean {
 /**
  * True when an expression renders a number by coercing it to a string.
  *
- * The check is syntactic. `{String(value)}`, `{value.toString()}`, and
- * `` {`${value}`} `` count. A string identifier such as `const label =
- * String(value)` does not: the census does not follow assignments. Formatting
+ * The check is syntactic. `{String(value)}`, `{value.toString()}`, a template
+ * literal, and `.join()` on an inline array of those templates count. A
+ * string identifier such as `const label = String(value)`, and `.join()` on
+ * a bound array, do not: the census does not follow assignments. Formatting
  * calls stay on their own site, so `{value.toFixed(1)}` is not also a coerced
  * site.
  */
@@ -266,6 +267,15 @@ function expressionRendersCoercedNumber(
         expressionRendersCoercedNumber(current.right, checker);
     }
   }
+  if (ts.isArrayLiteralExpression(current)) {
+    return current.elements.some((element) => {
+      if (ts.isOmittedExpression(element)) return false;
+      const expression = ts.isSpreadElement(element)
+        ? element.expression
+        : element;
+      return expressionRendersCoercedNumber(expression, checker);
+    });
+  }
   if (!ts.isCallExpression(current)) return false;
   const expression = current.expression;
   if (ts.isIdentifier(expression) && expression.text === "String") {
@@ -275,7 +285,7 @@ function expressionRendersCoercedNumber(
   }
   if (!ts.isPropertyAccessExpression(expression)) return false;
   const method = expression.name.text;
-  if (method === "toString" || method === "padStart") {
+  if (method === "toString" || method === "padStart" || method === "join") {
     return expressionRendersCoercedNumber(expression.expression, checker);
   }
   if (method === "map" || method === "flatMap") {

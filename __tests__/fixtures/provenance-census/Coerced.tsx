@@ -18,3 +18,20 @@ export function BoundString({ value }: { value: number }) {
   const label = String(value);
   return <span>{label}</span>;
 }
+
+export function JoinedVersions(
+  { version, templateVersion }: { version: number; templateVersion: number },
+) {
+  return (
+    <p>
+      {[
+        `Case version ${version}`,
+        `Template version ${templateVersion}`,
+      ].join(". ")}.
+    </p>
+  );
+}
+
+export function JoinedBinding({ parts }: { parts: readonly string[] }) {
+  return <p>{parts.join(". ")}</p>;
+}

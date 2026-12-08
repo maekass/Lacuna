@@ -72,12 +72,14 @@ describe("provenance census", () => {
       "CoercedChild",
       "CoercedProp",
       "CoercedTemplate",
+      "JoinedVersions",
     ]);
     expect(coerced.every((site) => site.class === "uncovered")).toBe(true);
     expect(
       census.sites.some((site) =>
         site.functionName === "LayoutTemplate" ||
-        site.functionName === "BoundString"
+        site.functionName === "BoundString" ||
+        site.functionName === "JoinedBinding"
       ),
     ).toBe(false);
   });
