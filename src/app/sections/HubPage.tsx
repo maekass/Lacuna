@@ -81,7 +81,8 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
           : Math.max(4, Math.round((count / maxCount) * MAX_BAR_PX)),
       });
     }
-    return { rows, firstYear, lastYear, datedCount };
+    const range = `${firstYear} to ${lastYear}`;
+    return { rows, range, datedCount };
   }, [verifiedAcquisitions]);
 
   return (
@@ -93,16 +94,15 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
           </h1>
           <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-lacuna-blue">
             Track the acquisitions, investors, and clinical evidence shaping
-            women&apos;s health, built from SEC filings, ClinicalTrials.gov,
-            and company disclosures.
+            women&apos;s health, built from SEC filings, ClinicalTrials.gov, and
+            company disclosures.
           </p>
           <HubPrimaryCta />
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
             {dealsByYear
               ? (
                 <span className="mb-2 block font-medium text-lacuna-plum">
-                  Covers acquisitions announced {dealsByYear.firstYear} to{" "}
-                  {dealsByYear.lastYear}.
+                  Covers acquisitions announced {dealsByYear.range}.
                 </span>
               )
               : null}
@@ -132,8 +132,7 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                 Verified acquisitions by year announced
               </h3>
               <p className="mt-1 text-xs text-lacuna-blue/75">
-                {dealsByYear.firstYear} to {dealsByYear.lastYear}, n ={" "}
-                {dealsByYear.datedCount} with an announcement date.
+                {dealsByYear.range}, n = {dealsByYear.datedCount} dated deals.
               </p>
               <ol className="mt-4 flex items-end gap-2 overflow-x-auto pb-1">
                 {dealsByYear.rows.map((row) => (
@@ -197,23 +196,20 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
             </Link>
           ))}
         </div>
-        <p className="mt-4 text-sm text-lacuna-blue">
-          Also inside:{" "}
+        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <Link
             href="/consumer"
-            className="underline underline-offset-2 hover:text-lacuna-plum"
+            className="text-lacuna-blue underline underline-offset-2 hover:text-lacuna-plum"
           >
             Consumer health deals
-          </Link>{" "}
-          and{" "}
+          </Link>
           <Link
             href="/payer-ops"
-            className="underline underline-offset-2 hover:text-lacuna-plum"
+            className="text-lacuna-blue underline underline-offset-2 hover:text-lacuna-plum"
           >
             Payer operations
           </Link>
-          .
-        </p>
+        </div>
       </MotionSection>
 
       {dealDirectory}
