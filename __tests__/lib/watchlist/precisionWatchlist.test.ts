@@ -39,6 +39,11 @@ describe("precision watchlist isolation", () => {
       "homescope-mgb",
       "avant-genomics",
       "mosaic-uva",
+      "calidar-duke",
+      "callascope-duke",
+      "stanford-biodesign-poc-biomarker",
+      "iollo-stanford",
+      "trudiagnostic-womens-epigenetics",
     ]);
     expect(dataset.provenance.datasetVersion).toBe("v11");
     expect(dataset.companies).toHaveLength(152);
@@ -124,6 +129,17 @@ describe("precision watchlist isolation", () => {
     expect(pedigreeBadge(
       PRECISION_WATCHLIST.find((row) => row.id === "mosaic-uva")!,
     )).toBe("UVA · NIH");
+    expect(
+      PRECISION_WATCHLIST.find((row) => row.id === "callascope-duke")
+        ?.acquirerOverlap.matchedV11Acquirers,
+    ).toEqual(["Hologic"]);
+    expect(
+      PRECISION_WATCHLIST.find((row) =>
+        row.id === "trudiagnostic-womens-epigenetics"
+      )
+        ?.acquirerOverlap.matchedV11Acquirers,
+    ).toEqual(["LabCorp"]);
+    expect(PRECISION_WATCHLIST).toHaveLength(15);
     expect(dealsHrefForExactAcquirer("CooperSurgical", acquirerNames))
       .toBeNull();
     expect(dealsHrefForExactAcquirer("Organon", acquirerNames)).toContain(
@@ -159,6 +175,8 @@ describe("precision watchlist isolation", () => {
       "duke-lynch-endometrial",
       "homescope-mgb",
       "avant-genomics",
+      "calidar-duke",
+      "callascope-duke",
     ]);
     const endometriosis = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: "Endometriosis",
@@ -174,6 +192,7 @@ describe("precision watchlist isolation", () => {
     expect(maternal.map((row) => row.id)).toEqual([
       "menosense-wyss",
       "wyss-pas-diagnostic",
+      "stanford-biodesign-poc-biomarker",
     ]);
     const clia = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: null,
@@ -186,6 +205,8 @@ describe("precision watchlist isolation", () => {
       "duke-lynch-endometrial",
       "femsmaht-wyss",
       "wyss-pas-diagnostic",
+      "iollo-stanford",
+      "trudiagnostic-womens-epigenetics",
     ]);
     const device = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: null,
@@ -196,6 +217,9 @@ describe("precision watchlist isolation", () => {
       "curiva",
       "menosense-wyss",
       "homescope-mgb",
+      "calidar-duke",
+      "callascope-duke",
+      "stanford-biodesign-poc-biomarker",
     ]);
     expect(pathwayMatchesRegulatoryFilter(
       "FDA 510(k) / De Novo (Imaging / Hardware)",
@@ -225,13 +249,30 @@ describe("precision watchlist isolation", () => {
       "wyss-pas-diagnostic",
       "homescope-mgb",
       "mosaic-uva",
+      "callascope-duke",
+      "stanford-biodesign-poc-biomarker",
     ]);
     const autoimmune = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: "Autoimmune & Exposome",
       stage: null,
       regulatory: null,
     });
-    expect(autoimmune.map((row) => row.id)).toEqual(["mosaic-uva"]);
+    expect(autoimmune.map((row) => row.id)).toEqual([
+      "mosaic-uva",
+      "iollo-stanford",
+      "trudiagnostic-womens-epigenetics",
+    ]);
+    const preSeed = filterWatchlistCandidates(PRECISION_WATCHLIST, {
+      indication: null,
+      stage: "Pre-Seed / Angel-Backed",
+      regulatory: null,
+    });
+    expect(preSeed.map((row) => row.id)).toEqual([
+      "curiva",
+      "calidar-duke",
+      "iollo-stanford",
+      "trudiagnostic-womens-epigenetics",
+    ]);
     const ruo = filterWatchlistCandidates(PRECISION_WATCHLIST, {
       indication: null,
       stage: null,
@@ -269,7 +310,14 @@ describe("precision watchlist isolation", () => {
       filterWatchlistCandidates(PRECISION_WATCHLIST, legacyDevice).map((row) =>
         row.id
       ),
-    ).toEqual(["curiva", "menosense-wyss", "homescope-mgb"]);
+    ).toEqual([
+      "curiva",
+      "menosense-wyss",
+      "homescope-mgb",
+      "calidar-duke",
+      "callascope-duke",
+      "stanford-biodesign-poc-biomarker",
+    ]);
 
     const open = applyWatchlistParams(new URLSearchParams(), {
       view: "watchlist",
