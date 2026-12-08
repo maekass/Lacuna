@@ -34,52 +34,9 @@ export function HubDatasetNote(
         suffix={scopeLine ? `. ${scopeLine}` : ""}
       />
       <span className="mt-2 block">
-        Descriptive counts on a curated public-source sample. Not live market
-        coverage, not a filing feed, and not a HIPAA or GDPR certification. Not
-        PitchBook and not investment advice.
+        Public sources only. Descriptive research, not investment advice.
       </span>
     </>
-  );
-}
-
-/** Secondary paths. The featured transaction stays the primary action. */
-export function HubSecondaryPaths() {
-  return (
-    <div>
-      <h2 className="mb-3 text-xl font-semibold text-lacuna-plum">
-        Other places to look
-      </h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Link
-          href="/research#health-equity"
-          className="group rounded-xl border border-lacuna-lavender/50 bg-white/90 p-5 shadow-sm transition-shadow hover:shadow-md"
-        >
-          <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
-            Evidence &amp; equity
-          </p>
-          <p className="font-elegant mt-2 text-2xl text-lacuna-plum group-hover:text-lacuna-blue">
-            Health equity lens
-          </p>
-          <p className="mt-1 text-sm text-lacuna-blue">
-            Patient empowerment dimensions and policy context on public data.
-          </p>
-        </Link>
-        <Link
-          href="/methods#data-quality"
-          className="group rounded-xl border border-lacuna-lavender/50 bg-white/90 p-5 shadow-sm transition-shadow hover:shadow-md"
-        >
-          <p className="lacuna-kicker text-[10px] text-lacuna-plum/70">
-            How it&apos;s built
-          </p>
-          <p className="font-elegant mt-2 text-2xl text-lacuna-plum group-hover:text-lacuna-blue">
-            Methods &amp; infrastructure
-          </p>
-          <p className="mt-1 text-sm text-lacuna-blue">
-            Record quality, coverage, and observed deal timing.
-          </p>
-        </Link>
-      </div>
-    </div>
   );
 }
 
