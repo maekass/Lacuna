@@ -163,5 +163,80 @@
     "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::groups.length",
     "category": "ui-count",
     "reason": "Count of companies with a curated assay note in this catalog. It is an index of records on the page, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.02",
+    "category": "ui-control",
+    "reason": "Entrance delay for the SBIR/STTR section. It is an animation setting, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(SBIR_STTR_SNAPSHOT_AS_OF)",
+    "category": "date",
+    "reason": "Formats the December 8, 2026 SEED snapshot date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(omnibusNext)",
+    "category": "date",
+    "reason": "Formats the next PA-27-100 standard receipt date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.postedOn)",
+    "category": "date",
+    "reason": "Formats a parent-notice posting date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.lastResponseOn)",
+    "category": "date",
+    "reason": "Formats a Grants.gov final response date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(nextReceipt)",
+    "category": "date",
+    "reason": "Formats the next SEED standard receipt for one notice. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBIR_STTR_SPECIFIC_OPPORTUNITIES.count",
+    "category": "ui-count",
+    "reason": "Count of topic-specific SBIR/STTR notices on the SEED snapshot. It indexes that page, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseI)",
+    "category": "citation",
+    "reason": "PA-27-100 normal Phase I total-cost limit, or the published words SBA guideline. A cited application ceiling, not a Lacuna company total, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseII)",
+    "category": "citation",
+    "reason": "PA-27-100 normal Phase II total-cost limit, or the published words SBA guideline. A cited application ceiling, not a Lacuna company total, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })",
+    "category": "citation",
+    "reason": "SEED basics Phase I SBA guideline of $335,937. A cited program cap, not a verified-dataset figure, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIIUsd })",
+    "category": "citation",
+    "reason": "SEED basics Phase II SBA guideline of $2,239,578. A cited program cap, not a verified-dataset figure, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.crpUsd })",
+    "category": "citation",
+    "reason": "SEED basics Commercialization Readiness Pilot limit of $4,479,156. A cited program cap, not a verified-dataset figure, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.setAsideMoreThanUsd, })",
+    "category": "citation",
+    "reason": "SEED statement that NIH sets aside more than $1.4 billion for the small-business programs. A cited program figure, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sbirShareOfRAndDPercent",
+    "category": "citation",
+    "reason": "Published SBIR share of the NIH R&D budget, 3.2 percent. A cited program figure, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
+    "category": "citation",
+    "reason": "Published STTR share of the NIH R&D budget, 0.45 percent. A cited program figure, not a verified-dataset statistic, and must not use Metric."
   }
 ]
