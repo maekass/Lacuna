@@ -562,11 +562,11 @@
     "reproducible": 47
   },
   "displayProvenance": {
-    "total": 913,
+    "total": 915,
     "covered": 21,
-    "exempt": 29,
+    "exempt": 31,
     "uncovered": 863,
-    "uncoveredRate": 0.9452354874041621,
+    "uncoveredRate": 0.9431693989071038,
     "topUncoveredFiles": [
       {
         "file": "src/components/WhiteSpaceAnalysis.tsx",
