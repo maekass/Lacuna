@@ -123,7 +123,7 @@ export default function ResearchPage({
       <MotionSection id="sbir-sttr" delay={0.02} className={SECTION}>
         <SectionHeader
           title="NIH SBIR and STTR notices"
-          description="Open parent announcements from NIH SEED as of December 8, 2026. Non-dilutive application limits for small businesses in areas Lacuna already covers. A notice is not an award, a Form D offering, or a valuation input."
+          description="Open parent announcements from NIH SEED as of December 8, 2026. Normal total-cost limits for small businesses in areas Lacuna already covers. Approved waiver topics may exceed the SBA guideline. A notice is not an award, a Form D offering, or a valuation input."
         />
         <SbirSttrNoticePanel />
       </MotionSection>

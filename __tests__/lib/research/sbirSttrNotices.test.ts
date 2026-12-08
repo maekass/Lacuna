@@ -5,6 +5,7 @@ import {
   formatAwardCap,
   nextStandardReceipt,
   noticeNextReceipt,
+  PA_27_100_NORMAL_LIMITS,
   rollStandardReceiptDate,
   SBA_BUDGET_GUIDELINES,
   SBIR_STTR_NOTICES,
@@ -71,6 +72,10 @@ describe("sbirSttrNotices", () => {
     expect(SBA_BUDGET_GUIDELINES.phaseIUsd).toBe(335_937);
     expect(SBA_BUDGET_GUIDELINES.phaseIIUsd).toBe(2_239_578);
     expect(SBA_BUDGET_GUIDELINES.crpUsd).toBe(4_479_156);
+    expect(PA_27_100_NORMAL_LIMITS).toContain("normal total-cost limits");
+    expect(PA_27_100_NORMAL_LIMITS).toContain(
+      "may exceed the SBA guideline",
+    );
   });
 
   it("rolls September 5, 2026 past the weekend and Labor Day", () => {

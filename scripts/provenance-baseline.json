@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "total": 915,
+  "total": 930,
   "covered": 21,
-  "exempt": 31,
+  "exempt": 46,
   "uncovered": 863,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
@@ -866,6 +866,14 @@
       "kind": "formatting-call",
       "key": "src/app/sections/PayerOpsPage.tsx::SegmentComparisonTable::formatNumber(row.monthlySavings)",
       "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/ResearchPage.tsx",
+      "functionName": "ResearchPage",
+      "expression": "0.02",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.02",
+      "class": "exempt"
     },
     {
       "file": "src/app/sections/ResearchPage.tsx",
@@ -5521,6 +5529,118 @@
       "expression": "80",
       "kind": "numeric-jsx",
       "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::80",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.crpUsd })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.crpUsd })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIIUsd })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIIUsd })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.setAsideMoreThanUsd, })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.setAsideMoreThanUsd, })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap(row.phaseI)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseI)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap(row.phaseII)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseII)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(nextReceipt)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(nextReceipt)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(notice.lastResponseOn)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.lastResponseOn)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(notice.postedOn)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.postedOn)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(omnibusNext)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(omnibusNext)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(SBIR_STTR_SNAPSHOT_AS_OF)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(SBIR_STTR_SNAPSHOT_AS_OF)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "SBA_BUDGET_GUIDELINES.sbirShareOfRAndDPercent",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sbirShareOfRAndDPercent",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "SBIR_STTR_SPECIFIC_OPPORTUNITIES.count",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBIR_STTR_SPECIFIC_OPPORTUNITIES.count",
       "class": "exempt"
     },
     {

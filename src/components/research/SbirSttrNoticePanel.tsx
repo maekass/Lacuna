@@ -9,6 +9,7 @@ import {
   noticeNextReceipt,
   PA_27_100_CYCLES,
   PA_27_100_DUE_TIME,
+  PA_27_100_NORMAL_LIMITS,
   PA_27_100_STATUTORY_PERIOD,
   SBA_BUDGET_GUIDELINES,
   SBIR_STTR_CITATIONS,
@@ -156,7 +157,8 @@ export default function SbirSttrNoticePanel() {
       <div className="overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-xs text-lacuna-blue">
           <caption className="mb-2 text-left text-sm font-semibold text-lacuna-plum">
-            PA-27-100 total-cost caps for institutes that cover Lacuna areas
+            PA-27-100 normal total-cost limits for institutes that cover Lacuna
+            areas
           </caption>
           <thead>
             <tr className="border-b border-lacuna-lavender/30 text-lacuna-plum">
@@ -189,9 +191,17 @@ export default function SbirSttrNoticePanel() {
       </div>
 
       <p className="text-xs leading-relaxed text-lacuna-blue">
-        Caps are total funding support (direct costs, indirect costs, and fee)
-        from PA-27-100. “SBA guideline” is the cell text on that notice. The
-        SEED basics page defines the guideline as{" "}
+        {PA_27_100_NORMAL_LIMITS}{" "}
+        <a
+          href={SBIR_STTR_ICO_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-lacuna-plum underline underline-offset-2"
+        >
+          ICO funding considerations
+        </a>{" "}
+        page. “SBA guideline” is the cell text on that notice. The SEED basics
+        page defines the guideline as{" "}
         {formatAwardCap({ kind: "usd", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })}
         {" "}
         for Phase I and{" "}

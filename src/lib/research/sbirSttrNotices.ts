@@ -86,6 +86,13 @@ export const PA_27_100_STATUTORY_PERIOD = {
   notice: "PA-27-100",
 } as const;
 
+/**
+ * PA-27-100 award-budget language. The institute table is a normal limit.
+ * Approved waiver topics may exceed the SBA guideline.
+ */
+export const PA_27_100_NORMAL_LIMITS =
+  "PA-27-100 calls these figures normal total-cost limits (direct costs, indirect costs, and fee). For specific topics, NIH and CDC may exceed the SBA guideline. An applicant planning a larger budget contacts the participating component early. Approved waiver topics are listed on the";
+
 export const PA_27_100_DUE_TIME =
   "5:00 p.m. local time of the applicant organization";
 
