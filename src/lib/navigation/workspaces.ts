@@ -32,13 +32,14 @@ export const WORKSPACES: Workspace[] = [
     href: "/deals",
     label: "Deals",
     description:
-      "Network graph, deal flow, valuation matrix, and acquirer landscape.",
+      "Network graph, deal flow, deals by sector, valuation matrix, and acquirer landscape.",
     tags: ["network", "valuation", "acquirers"],
     sections: [
       { id: "data-coverage", label: "Coverage" },
       { id: "data-pipelines", label: "Pipelines" },
       { id: "network", label: "Network" },
       { id: "analytics", label: "Activity" },
+      { id: "sector-deals", label: "By sector" },
       { id: "matrix", label: "Matrix" },
     ],
   },
@@ -56,6 +57,7 @@ export const WORKSPACES: Workspace[] = [
       { id: "triage", label: "Queues" },
       { id: "solution", label: "Solution" },
       { id: "governance", label: "Governance" },
+      { id: "heart-diligence", label: "HEART" },
     ],
   },
   {
@@ -64,15 +66,18 @@ export const WORKSPACES: Workspace[] = [
     label: "Research",
     description:
       "Clinical trials, evidence maturity, genomics, health equity, and patient empowerment baselines.",
-    tags: ["clinical trials", "evidence", "empowerment"],
+    tags: ["clinical trials", "evidence", "empowerment", "rnpv"],
     sections: [
+      { id: "rnpv-sandbox", label: "rNPV" },
       { id: "burden-capital-gap", label: "Gap" },
       { id: "womens-health-exits", label: "Exits" },
       { id: "patient-empowerment", label: "Empowerment" },
       { id: "clinical-trials", label: "Trials" },
       { id: "evidence-maturity", label: "Evidence" },
+      { id: "market-context", label: "After market" },
       { id: "variant-callsets", label: "Genetics" },
       { id: "health-equity", label: "Markers" },
+      { id: "heart-diligence", label: "HEART" },
       { id: "impact-assessment", label: "Impact" },
     ],
   },
@@ -94,11 +99,11 @@ export const WORKSPACES: Workspace[] = [
     href: "/intelligence",
     label: "Intelligence",
     description:
-      "Reimbursement context, historical acquirer-profile overlap, and dataset export.",
+      "Reimbursement questions, historical acquirer-profile overlap, and dataset export. Transactions are listed in Deals.",
     tags: ["reimbursement", "overlap", "export"],
     sections: [
       { id: "reimbursement-intelligence", label: "Reimbursement" },
-      { id: "acquirer-prediction", label: "Precedent map" },
+      { id: "acquirer-prediction", label: "Overlap" },
       { id: "export", label: "Export" },
     ],
   },
@@ -115,4 +120,24 @@ export function workspaceForPath(pathname: string): Workspace | undefined {
   const slug = pathname.replace(/^\//, "").split("/")[0];
   if (!slug) return undefined;
   return WORKSPACES.find((w) => w.slug === slug);
+}
+
+function pathWithoutTrailingSlash(pathname: string): string {
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    return pathname.slice(0, -1);
+  }
+  return pathname;
+}
+
+/**
+ * In-page section links for a workspace root.
+ * Nested routes such as `/methods/evals` do not share those anchors.
+ * Nested routes such as `/deals/[id]` stay in the workspace but do not share
+ * those anchors, so they get no section menu.
+ */
+export function sectionsForPath(pathname: string): SectionLink[] {
+  const workspace = workspaceForPath(pathname);
+  if (!workspace) return [];
+  if (pathWithoutTrailingSlash(pathname) !== workspace.href) return [];
+  return workspace.sections;
 }

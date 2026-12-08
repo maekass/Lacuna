@@ -61,6 +61,123 @@ const eslintConfig = defineConfig([
     },
   },
   {
+    name: "lacuna/rnpv-benchmarks-reference-only",
+    // rNPV benchmarks are analyst reference figures. Scoring, quant,
+    // valuation, biopharma-model and ML code must not compute from them.
+    files: [
+      "src/lib/scoring/**/*.{ts,tsx}",
+      "src/lib/quant/**/*.{ts,tsx}",
+      "src/lib/valuation/**/*.{ts,tsx}",
+      "src/lib/biopharma/**/*.{ts,tsx}",
+      "src/lib/ml/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@/lib/research/rnpvBenchmarks",
+              message:
+                "rNPV benchmarks are analyst reference only and must not feed " +
+                "scores, valuations, or models. See docs/RNPV_BENCHMARKS.md.",
+            },
+            {
+              name: "@/lib/research/heartDiligence",
+              message:
+                "HEART placements are a descriptive research rubric and must not " +
+                "feed scores, valuations, or models.",
+            },
+            {
+              name: "@/lib/research/sbirSttrNotices",
+              message:
+                "SBIR/STTR notices are a cited application calendar and must not " +
+                "feed scores, valuations, company funding totals, or models.",
+            },
+          ],
+          patterns: [
+            {
+              group: ["**/rnpvBenchmarks"],
+              message:
+                "rNPV benchmarks are analyst reference only. See docs/RNPV_BENCHMARKS.md.",
+            },
+            {
+              group: ["**/heartDiligence"],
+              message:
+                "HEART placements are descriptive research context, not a model input.",
+            },
+            {
+              group: ["**/sbirSttrNotices"],
+              message:
+                "SBIR/STTR notices are application context, not a valuation or funding total.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    name: "lacuna/health-economics-no-deal-inference",
+    files: [
+      "src/lib/healthEconomics/**/*.{ts,tsx}",
+      "src/components/healthEconomics/**/*.{ts,tsx}",
+      "src/app/**/health-economics/**/*.{ts,tsx}",
+    ],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@/data/dataset.verified.json",
+              message:
+                "Health-economic cases do not read acquisition rows as effects or costs.",
+            },
+            {
+              name: "@/lib/valuation/burdenCapitalGap",
+              message:
+                "Burden-capital scores are investment context, not epidemiology parameters.",
+            },
+            {
+              name: "@/lib/research/rnpvSimulator",
+              message:
+                "rNPV is an investment sandbox and is not a cost-effectiveness engine.",
+            },
+            {
+              name: "@/lib/research/rnpvBenchmarks",
+              message:
+                "rNPV benchmarks stay isolated from health-economic parameters.",
+            },
+            {
+              name: "@/lib/research/heartDiligence",
+              message:
+                "HEART placements are descriptive diligence context, not health-economic parameters.",
+            },
+            {
+              name: "@/lib/research/sbirSttrNotices",
+              message:
+                "SBIR/STTR award caps are application limits, not health-economic parameters.",
+            },
+          ],
+          patterns: [
+            {
+              group: [
+                "**/dataset.verified.json",
+                "**/burdenCapitalGap",
+                "**/rnpvSimulator",
+                "**/rnpvBenchmarks",
+                "**/heartDiligence",
+                "**/sbirSttrNotices",
+              ],
+              message:
+                "Health-economic infrastructure does not infer effects from deals, valuations, rNPV, or HEART placements.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
     name: "lacuna/client-no-static-verified-dataset",
     // Client-component surfaces (`"use client"`). Server pages/layouts under
     // src/app/(product) may still import staticDataset for build-time paths.

@@ -6,6 +6,7 @@
 import qualityScores from "@/data/computed-data-quality-scores.json";
 import datasetSummary from "@/data/computed-dataset-summary.json";
 import type { DatasetPipelineStatus } from "@/lib/data/buildDatasetSummary";
+import { formatPublicSecIngestStatus } from "@/lib/ingestion/publicSecStatus";
 import provenanceBaseline from "../../../scripts/provenance-baseline.json";
 
 export interface PipelineHealthView {
@@ -94,11 +95,11 @@ export function buildPipelineHealthView(
     provenanceTotalLabel: String(provenance.total),
     provenanceCoverageLabel:
       `${provenance.covered} / ${provenance.total} (${coveragePct}%)`,
-    secIngestLabel: secConfigured
-      ? `${
-        pipelines.secIngestStatus ?? "unknown"
-      } · last run ${pipelines.secIngestLastRunAt}`
-      : "Not configured (static dataset)",
+    secIngestLabel: formatPublicSecIngestStatus({
+      lastRunAt: pipelines.secIngestLastRunAt,
+      status: pipelines.secIngestStatus,
+      datasetUpdated: lastUpdated,
+    }),
     secIngestConfigured: secConfigured,
   };
 }

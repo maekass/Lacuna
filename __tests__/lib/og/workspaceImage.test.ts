@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   OG_CONTENT_TYPE,
@@ -28,6 +30,7 @@ beforeEach(() => {
 });
 
 const ogRoutes = [
+  ["home", () => import("@/app/(product)/opengraph-image")],
   ["deals", () => import("@/app/(product)/deals/opengraph-image")],
   ["research", () => import("@/app/(product)/research/opengraph-image")],
   [
@@ -35,6 +38,16 @@ const ogRoutes = [
     () => import("@/app/(product)/intelligence/opengraph-image"),
   ],
   ["methods", () => import("@/app/(product)/methods/opengraph-image")],
+  ["consumer", () => import("@/app/(product)/consumer/opengraph-image")],
+  ["payer-ops", () => import("@/app/(product)/payer-ops/opengraph-image")],
+  [
+    "biotheranostics",
+    () => import("@/app/(product)/research/biotheranostics/opengraph-image"),
+  ],
+  [
+    "methods-evals",
+    () => import("@/app/(product)/methods/evals/opengraph-image"),
+  ],
 ] as const;
 
 describe("workspace Open Graph images", () => {
@@ -63,6 +76,34 @@ describe("workspace Open Graph images", () => {
       expect(route.contentType).toBe(OG_CONTENT_TYPE);
       const bytes = new Uint8Array(await route.default().arrayBuffer());
       expect([...bytes.slice(0, 4)]).toEqual(PNG_MAGIC);
+      expect(route.alt).toEqual(expect.any(String));
+      expect(String(route.alt).length).toBeGreaterThan(10);
     },
   );
+
+  it("renders a deal card and keeps a static alt", async () => {
+    const route = await import("@/app/(product)/deals/[id]/opengraph-image");
+    expect(route.alt).toMatch(/curated public-source/i);
+    expect(route.alt).toMatch(/not a forecast/i);
+    const response = await route.default({
+      params: Promise.resolve({ id: "deal2" }),
+    });
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    expect([...bytes.slice(0, 4)]).toEqual(PNG_MAGIC);
+  });
+
+  it("keeps the shared PNG and does not advertise an ML preview", () => {
+    const png = readFileSync(
+      path.join(process.cwd(), "public", "lacuna-og.png"),
+    );
+    expect([...png.subarray(0, 4)]).toEqual(PNG_MAGIC);
+    expect(png.readUInt32BE(16)).toBe(1200);
+    expect(png.readUInt32BE(20)).toBe(630);
+    const svg = readFileSync(
+      path.join(process.cwd(), "public", "social-preview.svg"),
+      "utf8",
+    );
+    expect(svg).not.toMatch(/ML-Powered|FemTech Analytics|M&A INTELLIGENCE/i);
+    expect(svg).toMatch(/Curated public-source research/i);
+  });
 });

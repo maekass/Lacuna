@@ -1,21 +1,22 @@
 {
   "version": 1,
-  "total": 892,
+  "total": 930,
   "covered": 21,
-  "exempt": 2,
-  "uncovered": 869,
+  "exempt": 46,
+  "uncovered": 863,
   "perFileUncovered": {
+    "src/app/(product)/layout.tsx": 1,
     "src/app/lazyDashboard.tsx": 10,
     "src/app/sections/ConsumerHealthPage.tsx": 6,
     "src/app/sections/DealDetailPage.tsx": 5,
     "src/app/sections/DealsPage.tsx": 12,
-    "src/app/sections/HubPage.tsx": 15,
+    "src/app/sections/HubPage.tsx": 6,
     "src/app/sections/IntelligencePage.tsx": 4,
     "src/app/sections/MethodsPage.tsx": 1,
     "src/app/sections/PayerOpsPage.tsx": 49,
     "src/app/sections/ResearchPage.tsx": 10,
     "src/app/sections/StagingDealDetailPage.tsx": 2,
-    "src/components/AcquirerPredictionDashboard.tsx": 9,
+    "src/components/AcquirerPredictionDashboard.tsx": 7,
     "src/components/AIInsightsPanel.tsx": 1,
     "src/components/BurdenCapitalGap.tsx": 16,
     "src/components/BurdenCapitalGapValuation.tsx": 19,
@@ -26,7 +27,7 @@
     "src/components/CommercializationReadiness.tsx": 2,
     "src/components/CompanySimilarity.tsx": 3,
     "src/components/CompetitiveAnalysisDashboard.tsx": 33,
-    "src/components/CuratedDatasetBanner.tsx": 1,
+    "src/components/CuratedDatasetBanner.tsx": 3,
     "src/components/DataCoverageCard.tsx": 14,
     "src/components/DataExport.tsx": 8,
     "src/components/DataIngestPanel.tsx": 5,
@@ -49,10 +50,10 @@
     "src/components/FundingEventsPanel.tsx": 5,
     "src/components/GenderInferenceQuality.tsx": 26,
     "src/components/HealthEquityDashboard.tsx": 9,
+    "src/components/hub/HubCredibility.tsx": 2,
     "src/components/ImpactOpportunityCard.tsx": 5,
     "src/components/InvestmentGradeReimbursementIntel.tsx": 1,
     "src/components/KeyboardShortcuts.tsx": 1,
-    "src/components/layout/GlobalProvenanceBar.tsx": 1,
     "src/components/layout/SiteFooter.tsx": 1,
     "src/components/MetricEvidence.tsx": 16,
     "src/components/NetworkAnalysisHonest.tsx": 83,
@@ -86,9 +87,42 @@
     "src/components/ValuationMatrixCell.tsx": 3,
     "src/components/VariantCallsetBrowser.tsx": 4,
     "src/components/WhiteSpaceAnalysis.tsx": 86,
-    "src/components/WomensHealthExitsContext.tsx": 10
+    "src/components/WomensHealthExitsContext.tsx": 10,
+    "src/components/WorkspacePopulationNote.tsx": 1
   },
   "sites": [
+    {
+      "file": "src/app/(product)/deals/[id]/opengraph-image.tsx",
+      "functionName": "Image",
+      "expression": "formatDealDate(acq.announcedDate)",
+      "kind": "formatting-call",
+      "key": "src/app/(product)/deals/[id]/opengraph-image.tsx::Image::formatDealDate(acq.announcedDate)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/app/(product)/layout.tsx",
+      "functionName": "ProductLayout",
+      "expression": "formatCuratedDatasetLine(census)",
+      "kind": "formatting-call",
+      "key": "src/app/(product)/layout.tsx::ProductLayout::formatCuratedDatasetLine(census)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
+      "functionName": "CodingReviewDemo",
+      "expression": "count",
+      "kind": "numeric-jsx",
+      "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::CodingReviewDemo::count",
+      "class": "exempt"
+    },
+    {
+      "file": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx",
+      "functionName": "DisagreeForm",
+      "expression": "3",
+      "kind": "numeric-jsx",
+      "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::DisagreeForm::3",
+      "class": "exempt"
+    },
     {
       "file": "src/app/lazyDashboard.tsx",
       "functionName": "DealFlowChartSkeleton",
@@ -355,50 +389,10 @@
     },
     {
       "file": "src/app/sections/HubPage.tsx",
-      "functionName": "formatValuationGap",
-      "expression": "multiple.toFixed(0)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::formatValuationGap::multiple.toFixed(0)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "formatValuationGap",
-      "expression": "multiple.toFixed(1)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::formatValuationGap::multiple.toFixed(1)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "formatValuationGap",
-      "expression": "percentDiff.toFixed(0)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::formatValuationGap::percentDiff.toFixed(0)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
       "expression": "0.05",
       "kind": "numeric-jsx",
       "key": "src/app/sections/HubPage.tsx::HubPage::0.05",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "0.06",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.06",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "0.065",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.065",
       "class": "uncovered"
     },
     {
@@ -412,65 +406,33 @@
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "0.1",
+      "expression": "dealsByYear.datedCount",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.1",
+      "key": "src/app/sections/HubPage.tsx::HubPage::dealsByYear.datedCount",
       "class": "uncovered"
     },
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "0.13",
+      "expression": "row.count",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.13",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.count",
       "class": "uncovered"
     },
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "0.15",
+      "expression": "row.year",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::0.15",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.year",
       "class": "uncovered"
     },
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
-      "expression": "dealVelocityTopSector.count",
+      "expression": "row.year",
       "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::dealVelocityTopSector.count",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "formatValuationGap(valuationDisparity.percentDiff)",
-      "kind": "formatting-call",
-      "key": "src/app/sections/HubPage.tsx::HubPage::formatValuationGap(valuationDisparity.percentDiff)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "valuationDisparity .highN",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::valuationDisparity .highN",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "valuationDisparity.lowN",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::valuationDisparity.lowN",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/HubPage.tsx",
-      "functionName": "HubPage",
-      "expression": "verifiedAcquisitions.length",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/HubPage.tsx::HubPage::verifiedAcquisitions.length",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.year#2",
       "class": "uncovered"
     },
     {
@@ -908,6 +870,14 @@
     {
       "file": "src/app/sections/ResearchPage.tsx",
       "functionName": "ResearchPage",
+      "expression": "0.02",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.02",
+      "class": "exempt"
+    },
+    {
+      "file": "src/app/sections/ResearchPage.tsx",
+      "functionName": "ResearchPage",
       "expression": "0.03",
       "kind": "numeric-jsx",
       "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.03",
@@ -944,6 +914,14 @@
       "kind": "numeric-jsx",
       "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.05#2",
       "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/ResearchPage.tsx",
+      "functionName": "ResearchPage",
+      "expression": "0.08",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.08",
+      "class": "exempt"
     },
     {
       "file": "src/app/sections/ResearchPage.tsx",
@@ -1036,25 +1014,9 @@
     {
       "file": "src/components/AcquirerPredictionDashboard.tsx",
       "functionName": "AcquirerPredictionDashboard",
-      "expression": "formatCurrency(deal.dealValue)",
-      "kind": "formatting-call",
-      "key": "src/components/AcquirerPredictionDashboard.tsx::AcquirerPredictionDashboard::formatCurrency(deal.dealValue)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/AcquirerPredictionDashboard.tsx",
-      "functionName": "AcquirerPredictionDashboard",
       "expression": "formatCurrency(match.estimatedValue.median)",
       "kind": "formatting-call",
       "key": "src/components/AcquirerPredictionDashboard.tsx::AcquirerPredictionDashboard::formatCurrency(match.estimatedValue.median)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/AcquirerPredictionDashboard.tsx",
-      "functionName": "AcquirerPredictionDashboard",
-      "expression": "i",
-      "kind": "numeric-jsx",
-      "key": "src/components/AcquirerPredictionDashboard.tsx::AcquirerPredictionDashboard::i",
       "class": "uncovered"
     },
     {
@@ -1972,9 +1934,25 @@
     {
       "file": "src/components/CuratedDatasetBanner.tsx",
       "functionName": "CuratedDatasetBanner",
-      "expression": "formatCuratedDatasetProvenanceLine(dealCount)",
+      "expression": "formatCuratedDatasetLine(census)",
       "kind": "formatting-call",
-      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatCuratedDatasetProvenanceLine(dealCount)",
+      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatCuratedDatasetLine(census)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CuratedDatasetBanner.tsx",
+      "functionName": "CuratedDatasetBanner",
+      "expression": "formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
+      "kind": "formatting-call",
+      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/CuratedDatasetBanner.tsx",
+      "functionName": "CuratedDatasetBanner",
+      "expression": "formatWorkspacePopulationLine(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/CuratedDatasetBanner.tsx::CuratedDatasetBanner::formatWorkspacePopulationLine(census, activeScope)",
       "class": "uncovered"
     },
     {
@@ -2212,9 +2190,9 @@
     {
       "file": "src/components/DataProvenanceBanner.tsx",
       "functionName": "DataProvenanceBanner",
-      "expression": "verifiedAcquisitions.length",
-      "kind": "numeric-jsx",
-      "key": "src/components/DataProvenanceBanner.tsx::DataProvenanceBanner::verifiedAcquisitions.length",
+      "expression": "formatProvenancePopulation(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/DataProvenanceBanner.tsx::DataProvenanceBanner::formatProvenancePopulation(census, activeScope)",
       "class": "uncovered"
     },
     {
@@ -3866,6 +3844,22 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/hub/HubCredibility.tsx",
+      "functionName": "HubDatasetNote",
+      "expression": "formatWorkspacePopulationLine(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/hub/HubCredibility.tsx::HubDatasetNote::formatWorkspacePopulationLine(census, activeScope)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/hub/HubCredibility.tsx",
+      "functionName": "HubSectorActivity",
+      "expression": "formatCuratedSectorActivity(top, activityPopulation)",
+      "kind": "formatting-call",
+      "key": "src/components/hub/HubCredibility.tsx::HubSectorActivity::formatCuratedSectorActivity(top, activityPopulation)",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/ImpactOpportunityCard.tsx",
       "functionName": "ImpactOpportunityCard",
       "expression": "(estimatedPenetration * 100).toFixed(0)",
@@ -3927,14 +3921,6 @@
       "expression": "i",
       "kind": "numeric-jsx",
       "key": "src/components/KeyboardShortcuts.tsx::KeyboardShortcuts::i",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/layout/GlobalProvenanceBar.tsx",
-      "functionName": "GlobalProvenanceBar",
-      "expression": "formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
-      "kind": "formatting-call",
-      "key": "src/components/layout/GlobalProvenanceBar.tsx::GlobalProvenanceBar::formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length)",
       "class": "uncovered"
     },
     {
@@ -5418,6 +5404,38 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/research/AssayReadinessSummary.tsx",
+      "functionName": "AssayReadinessSummary",
+      "expression": "dossierCount",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::dossierCount",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/AssayReadinessSummary.tsx",
+      "functionName": "AssayReadinessSummary",
+      "expression": "groups.length",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::groups.length",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/EvidenceAskPanel.tsx",
+      "functionName": "EvidenceAskPanel",
+      "expression": "1000",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/EvidenceAskPanel.tsx::EvidenceAskPanel::1000",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/EvidenceAskPanel.tsx",
+      "functionName": "EvidenceAskPanel",
+      "expression": "4",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/EvidenceAskPanel.tsx::EvidenceAskPanel::4",
+      "class": "exempt"
+    },
+    {
       "file": "src/components/research/GapAnalystPanel.tsx",
       "functionName": "GapAnalystPanel",
       "expression": "500",
@@ -5482,6 +5500,150 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/research/HeartPillarRubric.tsx",
+      "functionName": "HeartPillarRubric",
+      "expression": "pillar.placement",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::pillar.placement",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/HeartPillarRubric.tsx",
+      "functionName": "HeartPillarRubric",
+      "expression": "step.placement",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::step.placement",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/MarketContextLookup.tsx",
+      "functionName": "MarketContextLookup",
+      "expression": "3",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::3",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/MarketContextLookup.tsx",
+      "functionName": "MarketContextLookup",
+      "expression": "80",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::80",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.crpUsd })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.crpUsd })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIIUsd })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIIUsd })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.setAsideMoreThanUsd, })",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.setAsideMoreThanUsd, })",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap(row.phaseI)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseI)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatAwardCap(row.phaseII)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseII)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(nextReceipt)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(nextReceipt)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(notice.lastResponseOn)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.lastResponseOn)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(notice.postedOn)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.postedOn)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(omnibusNext)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(omnibusNext)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "formatSnapshotDate(SBIR_STTR_SNAPSHOT_AS_OF)",
+      "kind": "formatting-call",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(SBIR_STTR_SNAPSHOT_AS_OF)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "SBA_BUDGET_GUIDELINES.sbirShareOfRAndDPercent",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sbirShareOfRAndDPercent",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/research/SbirSttrNoticePanel.tsx",
+      "functionName": "SbirSttrNoticePanel",
+      "expression": "SBIR_STTR_SPECIFIC_OPPORTUNITIES.count",
+      "kind": "numeric-jsx",
+      "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBIR_STTR_SPECIFIC_OPPORTUNITIES.count",
+      "class": "exempt"
+    },
+    {
       "file": "src/components/ReviewConsole.tsx",
       "functionName": "ReviewConsole",
       "expression": "refreshToken",
@@ -5536,6 +5698,142 @@
       "kind": "formatting-call",
       "key": "src/components/RhCapitalPortfolioContext.tsx::RhCapitalPortfolioContext::formatFunding(summary.citedFundingTotalM)",
       "class": "uncovered"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "0",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "0.1",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0.1",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "0.1",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0.1#2",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "0",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0#2",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "1",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::1",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "1",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::1#2",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "100",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::100",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "1000000",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::1000000",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvFields.tsx",
+      "functionName": "RnpvFields",
+      "expression": "15",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::15",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvInputs.tsx",
+      "functionName": "BoundNumberField",
+      "expression": "field.max",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvInputs.tsx::BoundNumberField::field.max",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvInputs.tsx",
+      "functionName": "BoundNumberField",
+      "expression": "field.min",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvInputs.tsx::BoundNumberField::field.min",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvInputs.tsx",
+      "functionName": "BoundNumberField",
+      "expression": "field.step",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvInputs.tsx::BoundNumberField::field.step",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvInputs.tsx",
+      "functionName": "StageInput",
+      "expression": "max",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvInputs.tsx::StageInput::max",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvInputs.tsx",
+      "functionName": "StageInput",
+      "expression": "min",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvInputs.tsx::StageInput::min",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvInputs.tsx",
+      "functionName": "StageInput",
+      "expression": "step",
+      "kind": "numeric-jsx",
+      "key": "src/components/rnpv/RnpvInputs.tsx::StageInput::step",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvResults.tsx",
+      "functionName": "percent",
+      "expression": "(value * 100).toFixed(digits)",
+      "kind": "formatting-call",
+      "key": "src/components/rnpv/RnpvResults.tsx::percent::(value * 100).toFixed(digits)",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/rnpv/RnpvResults.tsx",
+      "functionName": "usd",
+      "expression": "new Intl.NumberFormat(\"en-US\", { minimumFractionDigits: 2, maximumFractionDigits: 2, }).format(value)",
+      "kind": "formatting-call",
+      "key": "src/components/rnpv/RnpvResults.tsx::usd::new Intl.NumberFormat(\"en-US\", { minimumFractionDigits: 2, maximumFractionDigits: 2, }).format(value)",
+      "class": "exempt"
     },
     {
       "file": "src/components/SpaceWhResearchGapsPanel.tsx",
@@ -7223,6 +7521,14 @@
       "expression": "lacuna.verifiedDeals",
       "kind": "numeric-jsx",
       "key": "src/components/WomensHealthExitsContext.tsx::WomensHealthExitsContext::lacuna.verifiedDeals",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/WorkspacePopulationNote.tsx",
+      "functionName": "WorkspacePopulationNote",
+      "expression": "formatWorkspacePopulationLine(census, activeScope)",
+      "kind": "formatting-call",
+      "key": "src/components/WorkspacePopulationNote.tsx::WorkspacePopulationNote::formatWorkspacePopulationLine(census, activeScope)",
       "class": "uncovered"
     }
   ]

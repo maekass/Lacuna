@@ -10,6 +10,7 @@ import {
 import { closeDurationDays, premiumPercent } from "@/lib/deals/dealTiming";
 import { inferSourceUrl, isEdgarLocatorUrl } from "@/lib/deals/inferSourceUrl";
 import { formatDealDate } from "@/lib/deals/formatDealDate";
+import { citationOrigin } from "@/lib/deals/citationOrigin";
 import { isResearchHeuristicCitation } from "@/lib/deals/researchHeuristicCitation";
 
 describe("evidence ladder", () => {
@@ -21,8 +22,15 @@ describe("evidence ladder", () => {
     const ladder = buildEvidenceLadder(deal!);
     expect(ladder.runs.some((r) => r.citation.includes("Hologic"))).toBe(true);
     expect(ladder.runs.some((r) => r.tier === "primary")).toBe(true);
-    expect(ladder.hasDualSource).toBe(true);
+    expect(ladder.hasDualSource).toBe(false);
+    expect(ladder.sameIssuerDisclosures).toBe(true);
+    expect(ladder.transactionPartyDisclosures).toBe(false);
     expect(ladder.pressOnly).toBe(false);
+    expect(
+      ladder.limitations.some((line) =>
+        /independent author/.test(line) && /same issuer/.test(line)
+      ),
+    ).toBe(true);
     expect(ladder.priceDisclosed).toBe(true);
     const filing = ladder.runs.find((r) => r.tier === "primary");
     expect(filing?.url).toContain("sec.gov");
@@ -85,11 +93,115 @@ describe("evidence ladder", () => {
       ladder.runs.some((r) => /NASDAQ market capitalization/i.test(r.citation)),
     ).toBe(false);
     expect(ladder.hasDualSource).toBe(false);
+    expect(ladder.sameIssuerDisclosures).toBe(false);
     expect(
       ladder.limitations.some((line) =>
         /do not corroborate the acquisition/.test(line)
       ),
     ).toBe(true);
+  });
+
+  it("counts a recognized outside outlet as the independent author", () => {
+    expect(deal).not.toBeNull();
+    const corroborated = {
+      ...deal!,
+      acquisition: {
+        ...deal!.acquisition,
+        source:
+          "Hologic 8-K filing, SEC EDGAR; Fierce Healthcare coverage of the agreement",
+      },
+    };
+    const ladder = buildEvidenceLadder(corroborated);
+    expect(ladder.hasDualSource).toBe(true);
+    expect(ladder.sameIssuerDisclosures).toBe(false);
+  });
+
+  it("keeps MassDevice coverage on deal28 as dual-source", () => {
+    const nvision = getDealById(dataset, "deal28");
+    expect(nvision).not.toBeNull();
+    const ladder = buildEvidenceLadder(nvision!);
+    const massDevice = ladder.runs.find((run) =>
+      /MassDevice/.test(run.citation)
+    );
+    expect(massDevice?.citation).toBe("MassDevice deal coverage");
+    expect(citationOrigin(massDevice!.citation, {
+      acquirerName: nvision!.acquirer.name,
+      targetName: nvision!.target.name,
+    })).toBe("independent");
+    expect(ladder.primaryCount).toBeGreaterThan(0);
+    expect(ladder.hasDualSource).toBe(true);
+    expect(ladder.sameIssuerDisclosures).toBe(false);
+    expect(
+      ladder.limitations.some((line) => /Single-source or weak/.test(line)),
+    ).toBe(false);
+  });
+
+  it("does not treat MassDevice coverage without a filing as dual-source", () => {
+    const stake = getDealById(dataset, "deal46");
+    expect(stake).not.toBeNull();
+    const ladder = buildEvidenceLadder(stake!);
+    expect(ladder.runs.some((run) => /MassDevice/.test(run.citation))).toBe(
+      true,
+    );
+    expect(ladder.primaryCount).toBe(0);
+    expect(ladder.hasDualSource).toBe(false);
+    expect(ladder.pressOnly).toBe(true);
+  });
+
+  it("keeps CLP Magazine coverage on deal60 as dual-source", () => {
+    const assets = getDealById(dataset, "deal60");
+    expect(assets).not.toBeNull();
+    const ladder = buildEvidenceLadder(assets!);
+    const clp = ladder.runs.find((run) => /CLP Magazine/.test(run.citation));
+    expect(clp?.citation).toContain("clpmag.com");
+    const parties = {
+      acquirerName: assets!.acquirer.name,
+      targetName: assets!.target.name,
+    };
+    expect(citationOrigin(clp!.citation, parties)).toBe("independent");
+    expect(citationOrigin(
+      "https://clpmag.com/lab-management/company-news/labcorp-acquires-bioreference-health-assets-4kscore-test/",
+      parties,
+    )).toBe("independent");
+    const issuerRelease = ladder.runs.find((run) =>
+      /ir\.labcorp\.com/.test(run.citation)
+    );
+    expect(citationOrigin(issuerRelease!.citation, parties)).toBe("party");
+    expect(ladder.primaryCount).toBeGreaterThan(0);
+    expect(ladder.hasDualSource).toBe(true);
+    expect(ladder.sameIssuerDisclosures).toBe(false);
+    expect(
+      ladder.limitations.some((line) => /Single-source or weak/.test(line)),
+    ).toBe(false);
+  });
+
+  it("labels buyer and target filings as transaction parties, not one issuer", () => {
+    for (const id of ["deal51", "deal20"]) {
+      const deal = getDealById(dataset, id);
+      expect(deal).not.toBeNull();
+      const ladder = buildEvidenceLadder(deal!);
+      expect(ladder.primaryCount).toBeGreaterThan(0);
+      expect(ladder.hasDualSource).toBe(false);
+      expect(ladder.sameIssuerDisclosures).toBe(false);
+      expect(ladder.transactionPartyDisclosures).toBe(true);
+      expect(
+        ladder.limitations.some((line) =>
+          /buyer and the target/.test(line) && /not one issuer/.test(line)
+        ),
+      ).toBe(true);
+    }
+  });
+
+  it("does not treat a deal title that names both parties as two issuers", () => {
+    for (const id of ["deal4", "deal19", "deal43"]) {
+      const deal = getDealById(dataset, id);
+      expect(deal).not.toBeNull();
+      const ladder = buildEvidenceLadder(deal!);
+      expect(ladder.transactionPartyDisclosures).toBe(false);
+      expect(ladder.hasDualSource).toBe(false);
+    }
+    const exact = getDealById(dataset, "deal43");
+    expect(buildEvidenceLadder(exact!).sameIssuerDisclosures).toBe(true);
   });
 });
 
@@ -146,7 +258,10 @@ describe("formatDealBrief", () => {
     expect(brief).toContain("Cited empowerment gaps");
     expect(brief).toContain("Hologic investor relations");
     expect(brief).toContain("Valuation peers");
-    expect(brief).toContain("Premium: +35%");
+    expect(brief).toContain("Premium: withheld.");
+    expect(brief).toContain("implied");
+    expect(brief).not.toContain("Premium: +35%");
+    expect(brief).toContain("not proof of comparability");
     expect(brief).toContain("Close speed: 48 days");
     expect(brief).toContain("Immunomedics");
     expect(brief).toContain("clinical adjacency");
@@ -167,7 +282,16 @@ describe("getDealDetailView", () => {
     const view = getDealDetailView(dataset, FEATURED_DEAL_ID);
     expect(view?.deal.acquisition.targetName).toBe("Biotheranostics");
     expect(view?.closeDays).toBe(48);
-    expect(view?.premiumMultiple).toBeCloseTo(1.35);
+    expect(view?.deal.acquisition.dealValue).toBe(230);
+    expect(view?.deal.acquisition.computedPremium).toBeCloseTo(1.35);
+    expect(view?.premiumMultiple).toBeNull();
+    expect(view?.premiumAdmission.admissible).toBe(false);
+    expect(view?.premiumAdmission.detail).toMatch(/implied/);
+    expect(view?.readingGuide.diligence[0]).toMatch(
+      /independent pre-acquisition/,
+    );
+    expect(view?.readingGuide.unknowns.some((line) => /implied/.test(line)))
+      .toBe(true);
     expect(view?.comparables.some((c) => c.targetName === "Immunomedics"))
       .toBe(false);
     expect(
@@ -235,7 +359,9 @@ describe("getDealDetailView", () => {
       ladder.runs.some((r) => /NASDAQ market capitalization/i.test(r.citation)),
     ).toBe(false);
     expect(ladder.primaryCount).toBeGreaterThanOrEqual(1);
-    expect(ladder.hasDualSource).toBe(true);
+    expect(ladder.hasDualSource).toBe(false);
+    expect(ladder.sameIssuerDisclosures).toBe(true);
+    expect(ladder.transactionPartyDisclosures).toBe(false);
     expect(ladder.limitations.some((line) => /NASDAQ/.test(line))).toBe(true);
     const view = getDealDetailView(dataset, CONSUMER_FEATURED_DEAL_ID);
     expect(view?.announcedLabel).toBe("Aug 5, 2020");

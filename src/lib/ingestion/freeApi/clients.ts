@@ -14,7 +14,11 @@ import {
   ctgFetchHeaders,
 } from "@/lib/ingestion/publicRecords/ctgovClient";
 import { DELAY_MS, sleep } from "./rateLimit";
-import type { FreeApiSourceId, FreeApiSourceResult } from "./types";
+import {
+  type FreeApiSourceId,
+  type FreeApiSourceResult,
+  MARKET_CONTEXT_SOURCE_IDS,
+} from "./types";
 
 const SEC_DATA_BASE = "https://data.sec.gov";
 const OPENFDA_BASE = "https://api.fda.gov";
@@ -383,4 +387,10 @@ export const ALL_FREE_API_SOURCES: FreeApiSourceId[] = [
   "patentsview",
   "wikidata",
   "eu_clinical_trials",
+];
+
+/** Default batch sources plus the optional after-market files. */
+export const SELECTABLE_FREE_API_SOURCES: FreeApiSourceId[] = [
+  ...ALL_FREE_API_SOURCES,
+  ...MARKET_CONTEXT_SOURCE_IDS,
 ];

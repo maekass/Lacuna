@@ -6,9 +6,9 @@ import {
   displaySectorLabel,
   isPortfolioDiagnosticSector,
   medianDisclosedDealValueM,
-  SECTOR_DEAL_TABLE_LIMIT,
   type SectorDealAcquisition,
   type SectorDealCompany,
+  sectorDealsHref,
   sectorKey,
 } from "@/lib/data/sectorDealIntel";
 
@@ -125,9 +125,9 @@ describe("buildSectorDealIntel", () => {
     expect(fertility.deals[0]?.id).toBe("d-ivf");
   });
 
-  it("reports full dealCount when the table slice is capped (edge)", () => {
+  it("keeps every sector deal in the list, newest first (edge)", () => {
     const manyCompanies: SectorDealCompany[] = Array.from(
-      { length: SECTOR_DEAL_TABLE_LIMIT + 3 },
+      { length: 11 },
       (_, i) => ({ id: `c${i}`, sector: "Fertility" }),
     );
     const manyDeals: SectorDealAcquisition[] = manyCompanies.map((c, i) => ({
@@ -140,10 +140,22 @@ describe("buildSectorDealIntel", () => {
     }));
     const row = buildSectorDealIntel("Fertility", manyCompanies, manyDeals);
 
-    expect(row.dealCount).toBe(SECTOR_DEAL_TABLE_LIMIT + 3);
-    expect(row.deals).toHaveLength(SECTOR_DEAL_TABLE_LIMIT);
-    expect(row.disclosedCount).toBe(SECTOR_DEAL_TABLE_LIMIT + 3);
-    expect(row.deals[0]?.id).toBe(`d${SECTOR_DEAL_TABLE_LIMIT + 2}`);
+    expect(row.dealCount).toBe(11);
+    expect(row.deals).toHaveLength(11);
+    expect(row.disclosedCount).toBe(11);
+    expect(row.deals[0]?.id).toBe("d10");
+    expect(row.deals.at(-1)?.id).toBe("d0");
+  });
+
+  it("builds a sector deep link", () => {
+    expect(sectorDealsHref("Diagnostics")).toBe(
+      "/deals?sector=Diagnostics#sector-deals",
+    );
+    expect(sectorDealsHref("Breast Health")).toBe(
+      "/deals?sector=Breast%20Health#sector-deals",
+    );
+    expect(sectorDealsHref("  ")).toBe("/deals#sector-deals");
+    expect(sectorDealsHref(null)).toBe("/deals#sector-deals");
   });
 
   it("returns empty deals when no target matches the sector (edge)", () => {
@@ -216,7 +228,12 @@ describe("buildSectorDealIntel on verified dataset", () => {
     );
     expect(portfolio.companyCount).toBe(7);
     expect(portfolio.dealCount).toBe(0);
-    expect(diagnostics.dealCount).toBe(11);
+    expect(diagnostics.dealCount).toBe(13);
+    expect(diagnostics.deals).toHaveLength(13);
+    expect(diagnostics.deals.map((d) => d.targetName)).toEqual(
+      expect.arrayContaining(["Sequenom", "nVision Medical", "Igenomix"]),
+    );
+    expect(diagnostics.acquirers).toContain("Hologic");
     expect(diagnostics.deals.some((d) => d.targetName.includes("Sividon")))
       .toBe(false);
   });

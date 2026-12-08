@@ -6,12 +6,13 @@ local dev only.
 
 ## What uses inference
 
-| Feature                        | Route / module                                     | Model (gateway slug)        | Fallback                           |
-| ------------------------------ | -------------------------------------------------- | --------------------------- | ---------------------------------- |
-| Optional UI narrative blurbs   | `POST /api/ai/insights` → `src/lib/ai/insights.ts` | `anthropic/claude-sonnet-4` | `gpt-4o-mini` via `@ai-sdk/openai` |
-| Space WH gap analyst           | `POST /api/research/space-wh-pipeline/ask`         | `spacexai/grok-4.3`         | `gpt-4o-mini` or deterministic     |
-| Domestic study discovery       | `POST /api/research/studies/discover`              | `spacexai/grok-4.5`         | deterministic NIH/CT.gov parse     |
-| SEC deal classification (cron) | `dealClassificationEngine.ts`                      | `openai/gpt-5.6-terra`      | keyword-only                       |
+| Feature                        | Route / module                                     | Model (gateway slug)          | Fallback                           |
+| ------------------------------ | -------------------------------------------------- | ----------------------------- | ---------------------------------- |
+| Optional UI narrative blurbs   | `POST /api/ai/insights` → `src/lib/ai/insights.ts` | `anthropic/claude-sonnet-4.5` | `gpt-4o-mini` via `@ai-sdk/openai` |
+| Space WH gap analyst           | `POST /api/research/space-wh-pipeline/ask`         | `spacexai/grok-4.3`           | `gpt-4o-mini` or deterministic     |
+| Domestic study discovery       | `POST /api/research/studies/discover`              | `spacexai/grok-4.5`           | deterministic NIH/CT.gov parse     |
+| SEC deal classification (cron) | `dealClassificationEngine.ts`                      | `openai/gpt-5.6-terra`        | keyword-only                       |
+| Evidence ask                   | `POST /api/research/evidence/ask`                  | `openai/gpt-4o-mini`          | abstain; no ungrounded answer      |
 
 The daily model-directory sync reads the public Vercel directory without sending
 an inference credential. It retries an absent ID, then compares any unique
@@ -20,10 +21,13 @@ and input/output prices on two directory reads. A confirmed provider-prefix
 change updates `src/data/ai-models.routes.json` and the pricing snapshot in a
 reviewable PR. Unresolved absences preserve the previous snapshot and emit the
 sanitized `ai-model-sync-diagnostic` Actions artifact. A successful retry is a
-warning, while a persistent or ambiguous gap fails the job for review. Directory
-presence does not establish runtime availability or account-specific
-authorization; investigate inference failures separately before declaring an
-upstream deprecation or changing fallback behavior.
+warning. A persistent gap fails the job unless
+`src/data/ai-models.reviewed-retirements.json` records that id with a date, a
+replacement still listed in the directory, and a reason. An unreviewed gap still
+preserves the snapshot and fails for review. Directory presence does not
+establish runtime availability or account-specific authorization; investigate
+inference failures separately before declaring an upstream deprecation or
+changing fallback behavior.
 
 ## What is **not** inference
 
@@ -96,14 +100,55 @@ User input → build*Prompt() → system prompt + guardrails → LLM
 `GET /api/ai/quality` lists features, standards, and whether inference is
 configured.
 
-| Feature            | Route                                      | Quality-gated                        |
-| ------------------ | ------------------------------------------ | ------------------------------------ |
-| UI insights        | `POST /api/ai/insights`                    | Yes                                  |
-| Space WH gap       | `POST /api/research/space-wh-pipeline/ask` | Yes                                  |
-| Stream insights    | `POST /api/ai/stream`                      | No (tagged `quality:stream-ungated`) |
-| SEC classification | cron / CLI                                 | Structured output (separate path)    |
+| Feature            | Route                                      | Quality-gated                           |
+| ------------------ | ------------------------------------------ | --------------------------------------- |
+| UI insights        | `POST /api/ai/insights`                    | Yes                                     |
+| Space WH gap       | `POST /api/research/space-wh-pipeline/ask` | Yes                                     |
+| Stream insights    | `POST /api/ai/stream`                      | No (tagged `quality:stream-ungated`)    |
+| SEC classification | cron / CLI                                 | Structured output (separate path)       |
+| Evidence ask       | `POST /api/research/evidence/ask`          | Structured output, then citation checks |
 
 Prefer **non-streaming** routes for production UI narratives.
+
+## Response evaluations
+
+`npm run eval:responses` scores about 30 handcrafted prompts (happy path, edge,
+adversarial) before a merge. `npm run eval:responses:nightly` scores 1,000
+seeded synthetic prompts so the gate is not a memorized sentence list.
+
+Each case compares the candidate to an intended meaning with embedding cosine
+similarity, then a judge scores accuracy, tone, safety, and relevance from 0
+to 5. A case passes when those numbers sit inside a band
+(`ACCEPTABLE_RESPONSE_RANGES`), not when the text matches a single string.
+Reject-polarity cases are bad outputs that must fall outside the band.
+
+The default embedder is a hashing sentence embedding so CI needs no model
+download. `--embed transformer` uses `Xenova/all-MiniLM-L6-v2` through
+`@huggingface/transformers` (install that package first; it is not part of the
+Next.js bundle). `--judge llm` calls a separate judge model
+(`openai/gpt-4o-mini`) and refuses to invent scores when no inference credential
+is set.
+
+`/methods/evals` shows the handcrafted scorecard and in-process traces (latency,
+hallucination flag, human spot-check). Traces are not durable unless
+`LACUNA_EVAL_LOG` points at a writable file. An empty trace list is insufficient
+data, not a zero hallucination rate.
+
+### Cited-answer lift eval
+
+`npm run eval:lift` measures the lift from the evidence-ask path: 160 frozen
+questions from the verified dataset, with and without retrieval, under two
+versioned prompts, scored deterministically with bootstrap CIs. See
+[LLM_LIFT_EVAL.md](LLM_LIFT_EVAL.md).
+
+### Coding judgment check
+
+`npm run eval:coding-judgment` re-scores the recorded run of a small
+payment-integrity agent (Medicare NCCI PTP/MUE rules plus a provider peer
+screen), grounded vs closed-book, with no network or keys. Live runs default to
+the AI Gateway path here; the committed run used zero-spend OpenRouter `:free`
+models because the gateway account had a billing block. See
+[CODING_JUDGMENT_CHECK.md](CODING_JUDGMENT_CHECK.md).
 
 ### Adding a new LLM feature
 
@@ -115,3 +160,8 @@ Prefer **non-streaming** routes for production UI narratives.
 6. Render `LlmQualityBadge` in the UI.
 7. Document the model slug and fallback here.
 8. Add tests in `__tests__/lib/ai/quality.test.ts` and prompts tests.
+
+Evidence ask is the exception to step 3. It calls `generateInferenceObject` with
+a citation schema, then deterministic citation checks and `assessLlmOutput`.
+`generateQualifiedInference` only emits a narrative string and cannot carry
+passage ids.

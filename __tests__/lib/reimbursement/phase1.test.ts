@@ -115,9 +115,17 @@ describe("evidence engine isolation", () => {
       "utf8",
     );
     expect(page).toMatch(/ReimbursementEvidencePanel/);
+    expect(page).toMatch(/\/deals#sector-deals/);
+    expect(page).not.toMatch(/InvestmentGradeReimbursementIntel/);
     expect(page).not.toMatch(/ReimbursementIntelligenceDashboard/);
     expect(page).not.toMatch(/valuation-premium-calculator/);
     expect(page).not.toMatch(/cms-reimbursement-connector/);
+    const sector = readFileSync(
+      path.join(process.cwd(), "src/app/sections/DealSectorSection.tsx"),
+      "utf8",
+    );
+    expect(sector).toMatch(/InvestmentGradeReimbursementIntel/);
+    expect(sector).toMatch(/id="sector-deals"/);
     const intel = readFileSync(
       path.join(
         process.cwd(),

@@ -3,7 +3,12 @@
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
+import ValueBasisMark from "@/components/ValueBasisMark";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
+import {
+  BASIS_NOT_RECORDED,
+  ledgerBasisLabel,
+} from "@/lib/data/valueBasisLabel";
 import { adaptQuantCompanies } from "@/lib/quant/adaptQuantCompany";
 import { deriveEmpiricalPriors } from "@/lib/quant/empiricalPriors";
 import {
@@ -45,7 +50,11 @@ function formatM(value: number): string {
 }
 
 export default function QuantValuationPanel() {
-  const { verifiedCompanies, verifiedAcquisitions } = useVerifiedDataset();
+  const {
+    verifiedCompanies,
+    verifiedAcquisitions,
+    admitFundingDenominator,
+  } = useVerifiedDataset();
   const [showAll, setShowAll] = useState(false);
 
   const { rows, anchoredCount, priors } = useMemo(() => {
@@ -54,6 +63,7 @@ export default function QuantValuationPanel() {
     const empiricalPriors = deriveEmpiricalPriors(
       verifiedCompanies,
       verifiedAcquisitions,
+      { admitFundingDenominator },
     );
     const engine = new ValuationEngine(empiricalPriors);
     const predictor = new AcquisitionPredictor(empiricalPriors);
@@ -104,7 +114,7 @@ export default function QuantValuationPanel() {
       anchoredCount: built.filter((r) => r.hasComparableAnchor).length,
       priors: empiricalPriors,
     };
-  }, [verifiedCompanies, verifiedAcquisitions]);
+  }, [verifiedCompanies, verifiedAcquisitions, admitFundingDenominator]);
 
   const visibleRows = showAll ? rows : rows.slice(0, 12);
 
@@ -202,7 +212,17 @@ export default function QuantValuationPanel() {
                 </td>
                 <td className="py-2 px-3 text-right text-lacuna-blue">
                   {typeof row.disclosedValuation === "number"
-                    ? formatM(row.disclosedValuation)
+                    ? (
+                      <>
+                        {formatM(row.disclosedValuation)}
+                        <ValueBasisMark
+                          label={ledgerBasisLabel(
+                            row.id,
+                            "lastKnownValuation",
+                          )}
+                        />
+                      </>
+                    )
                     : <span className="text-lacuna-blue/40">—</span>}
                 </td>
                 <td className="py-2 px-3 text-right font-semibold text-lacuna-plum">
@@ -214,6 +234,7 @@ export default function QuantValuationPanel() {
                           : "Heuristic methods only — no sector comparables"}
                       >
                         {formatM(row.modelEstimate)}
+                        <ValueBasisMark label={BASIS_NOT_RECORDED} />
                         {row.hasComparableAnchor && (
                           <span
                             className="ml-1 text-emerald-600"

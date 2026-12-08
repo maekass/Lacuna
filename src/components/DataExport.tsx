@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 
 type ExportFormat = "json" | "csv" | "parquet";

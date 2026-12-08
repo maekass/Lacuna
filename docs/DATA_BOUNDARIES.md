@@ -98,6 +98,26 @@ The catalog is not a company-year panel. Observed non-null years are not an
 eight-year window, and companies without a year are excluded from time-to-event
 displays rather than imputed.
 
+## Public counts
+
+Homepage, header, and workspace notes read `buildPublicDatasetCensus()` in
+`src/lib/data/publicDatasetCensus.ts`, built from the same snapshot that is then
+scoped for a workspace.
+
+- **Curated file:** every company and acquisition in `dataset.verified.json`.
+  Verified means a human-promoted Tier 1 row. Staging candidates are not added.
+- **Company count:** `companies.length` in that population. Identity is the row
+  `id`. The same display name on two ids counts twice. Acquirers are not folded
+  into the company count.
+- **Deal count:** `acquisitions.length`. Repeat transactions stay separate. A
+  workspace includes a deal only when its target company is in that workspace.
+- **Medicine & biotech and consumer health** partition companies. A workspace
+  figure is not added to the curated total, and the two workspace counts are not
+  a third total.
+- **Version and updated date** come from `provenance` on that same object. A
+  missing date is shown as unknown. The page clock is not used as the dataset
+  date.
+
 ## UI surfaces
 
 | Surface                              | Data tier                                                                                |
@@ -107,7 +127,10 @@ displays rather than imputed.
 | `/deals#review` M&A tab              | `lacuna_deals`                                                                           |
 | `/deals#review` Funding tab          | `lacuna_funding_events`                                                                  |
 | `/research` trial / FDA / CMS panels | Name-search enrichment — not verified M&A                                                |
+| `/research#market-context`           | CDC ART, Open Payments, Medicaid drug utilization, Orange Book, MAUDE — context only     |
+| `/research#sbir-sttr`                | NIH SEED SBIR/STTR parent notices, snapshot December 8, 2026 — application context only  |
 | `/research` cited / affinity panels  | `cited_*` / `affinity` heuristics — research only                                        |
+| `/deals#sector-deals`                | Verified acquisitions joined to the target sector. Not a reimbursement estimate.         |
 | `/intelligence` fit / reimbursement  | Affinity scores — not deal premiums or comps. SA051 evidence card is investigation-only. |
 | Company enrichment panels            | Context only — does not increment deal counts                                            |
 
@@ -146,6 +169,31 @@ context only — it does not corroborate that the acquisition occurred.
 Burden–capital gap scores stay on `/research` — they do not decorate
 deal-workspace valuation matrices or dossier comps. Dollar output on that panel
 is the verified-dataset stage funding median only.
+
+### rNPV benchmark layer
+
+`src/lib/research/rnpvBenchmarks.ts` stores published aggregate figures: success
+rates (BIO, Citeline, IQVIA), development timelines, cost and return figures
+(Deloitte), stage medians (J.P. Morgan/DealForma) and venture valuations (SVB).
+It sits outside all three data tiers. It holds no deals, no companies and no
+rows from `dataset.verified.json`.
+
+The withheld items above still apply. In particular:
+
+- J.P. Morgan stage medians are not deal prices, comps or valuation peers, and
+  must not fill gaps in `DealEconomicsCard` or `listComparableDeals`.
+- Deloitte cost-per-launch figures do not reinstate an R&D-cost valuation
+  method.
+- Success rates do not substitute for withheld clinical-trial ML percentages.
+
+The module has no importers in `src/`. A test enforces that, and ESLint blocks
+imports from scoring, quant, valuation, biopharma and ML code. See
+[RNPV_BENCHMARKS.md](RNPV_BENCHMARKS.md).
+
+The analyst sandbox at `/research/rnpv` is a separate hypothetical calculator.
+It does not import this layer, does not copy its figures into defaults, and does
+not write scores, rankings, or verified records. See
+[RNPV_SIMULATOR.md](RNPV_SIMULATOR.md).
 
 ---
 

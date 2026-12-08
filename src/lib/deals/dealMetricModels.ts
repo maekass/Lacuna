@@ -29,7 +29,7 @@ export const PREMIUM_PERCENT_MODEL: ModelProvenance = {
   module: "src/lib/deals/dealTiming.ts",
   exportName: "premiumPercent",
   definition:
-    "(disclosed dealValue / preDealValuation − 1) × 100. Prefers curated computedPremium when present.",
+    "(disclosed dealValue / preDealValuation − 1) × 100 when admitDealPremium accepts the pair. Curated computedPremium does not bypass that check. An implied pre-deal mark is not a premium.",
 };
 
 /** Price / pre-deal multiple (dealValue ÷ preDealValuation). */
@@ -37,7 +37,7 @@ export const PREMIUM_MULTIPLE_MODEL: ModelProvenance = {
   module: "src/lib/deals/dealTiming.ts",
   exportName: "premiumMultiple",
   definition:
-    "Disclosed dealValue / preDealValuation. Prefers curated computedPremium when present.",
+    "Disclosed dealValue / preDealValuation when admitDealPremium accepts the pair. Curated computedPremium does not bypass that check.",
 };
 
 /** UTC calendar days from announcement to close. */
@@ -53,5 +53,5 @@ export const VALUE_RATIO_MODEL: ModelProvenance = {
   module: "src/lib/deals/listComparableDeals.ts",
   exportName: "listComparableDealSets",
   definition:
-    "candidate.dealValue / reference.dealValue. Peers require 0.25×–4×; outside that band is clinical adjacency only.",
+    "candidate.dealValue / reference.dealValue. Valuation peers require 0.25×–4× and are not a different evidence class unless a reviewer recorded why. Other same-sector rows stay adjacent context.",
 };

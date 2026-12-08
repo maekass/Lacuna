@@ -1,5 +1,6 @@
 "use client";
 
+import { considerationCaption } from "@/lib/deals/dealDossierCopy";
 import type {
   EvidenceLadderResult,
   EvidenceTier,
@@ -17,6 +18,16 @@ interface EvidenceLadderProps {
   compact?: boolean;
 }
 
+function corroborationLabel(ladder: EvidenceLadderResult): string {
+  if (ladder.hasDualSource) return "Dual-source corroboration";
+  if (ladder.pressOnly) return "Press only — no primary filing";
+  if (ladder.sameIssuerDisclosures) return "Same-issuer disclosures";
+  if (ladder.transactionPartyDisclosures) {
+    return "Transaction-party disclosures";
+  }
+  return "Single-source";
+}
+
 export default function EvidenceLadder(
   { ladder, compact = false }: EvidenceLadderProps,
 ) {
@@ -32,11 +43,7 @@ export default function EvidenceLadder(
               : "border-amber-300 bg-amber-50 text-amber-800"
           }`}
         >
-          {ladder.hasDualSource
-            ? "Dual-source corroboration"
-            : ladder.pressOnly
-            ? "Press only — no primary filing"
-            : "Single-source"}
+          {corroborationLabel(ladder)}
         </span>
         <span
           className={`rounded-full border px-2.5 py-0.5 text-xs font-medium ${
@@ -45,7 +52,7 @@ export default function EvidenceLadder(
               : "border-gray-300 bg-gray-50 text-gray-700"
           }`}
         >
-          {ladder.priceDisclosed ? "Value disclosed" : "Value undisclosed"}
+          {considerationCaption(ladder.priceDisclosed, ladder.priceNote)}
         </span>
       </div>
 

@@ -2,14 +2,26 @@ import type { AdjacentNonPeer } from "@/lib/deals/listComparableDeals";
 import type { ComparableDealSummary } from "@/lib/deals/dealTypes";
 import type { DealDetail } from "@/lib/deals/dealTypes";
 import type { DealEmpowermentContext } from "@/lib/deals/empowermentContextForDeal";
+import {
+  dealDocumentTitle,
+  missingConsiderationText,
+  recordedConsiderationIsDisclosed,
+} from "@/lib/deals/dealDossierCopy";
 import { buildEvidenceLadder } from "@/lib/deals/evidenceLadder";
 import { premiumPercent } from "@/lib/deals/dealTiming";
 import type { SourcedLastKnownValuation } from "@/lib/deals/sourcedLastKnownValuation";
+import {
+  BASIS_NOT_RECORDED,
+  ledgerBasisLabel,
+  withBasisLabel,
+} from "@/lib/data/valueBasisLabel";
 
 export interface DealBriefExtras {
   adjacencyNotPeers?: AdjacentNonPeer[];
   closeDays?: number | null;
   premiumMultiple?: number | null;
+  /** Set when the ratio is withheld. The recorded amounts stay in the brief. */
+  premiumWithheld?: string;
   targetLastKnownValuation?: SourcedLastKnownValuation | null;
   targetSources?: readonly string[];
   empowerment?: DealEmpowermentContext;
@@ -18,7 +30,7 @@ export interface DealBriefExtras {
 
 function formatMillions(value?: number): string {
   return typeof value === "number"
-    ? `$${value.toLocaleString()}M`
+    ? withBasisLabel(`$${value.toLocaleString()}M`, BASIS_NOT_RECORDED)
     : "undisclosed";
 }
 
@@ -34,10 +46,11 @@ export function formatDealBrief(
   const ladder = buildEvidenceLadder(deal);
   const lines: string[] = [];
 
-  lines.push(`# Deal brief: ${acq.targetName} → ${acq.acquirerName}`);
+  lines.push(`# ${dealDocumentTitle(deal)}`);
   lines.push("");
   lines.push(`Announced: ${acq.announcedDate}`);
   if (acq.closedDate) lines.push(`Closed: ${acq.closedDate}`);
+  else lines.push("Close date: not recorded.");
   if (typeof extras.closeDays === "number") {
     lines.push(`Close speed: ${extras.closeDays} days`);
   }
@@ -51,10 +64,17 @@ export function formatDealBrief(
   lines.push("");
 
   if (typeof acq.dealValue === "number") {
-    lines.push(`Deal value: $${acq.dealValue.toLocaleString()}M`);
+    lines.push(
+      `Deal value: ${
+        withBasisLabel(
+          `$${acq.dealValue.toLocaleString()}M`,
+          BASIS_NOT_RECORDED,
+        )
+      }`,
+    );
     if (acq.dealValueNote) lines.push(`Note: ${acq.dealValueNote}`);
   } else {
-    lines.push("Deal value: Undisclosed");
+    lines.push(`Deal value: ${missingConsiderationText(acq.dealValueNote)}`);
   }
   if (acq.dealStructure) lines.push(`Structure: ${acq.dealStructure}`);
   if (typeof extras.premiumMultiple === "number") {
@@ -63,12 +83,23 @@ export function formatDealBrief(
     lines.push(
       `Premium: ${sign}${pct.toFixed(0)}% (${
         extras.premiumMultiple.toFixed(2)
-      }× disclosed / pre-deal)`,
+      }× ${
+        recordedConsiderationIsDisclosed(acq.dealValue, acq.dealValueNote)
+          ? "disclosed"
+          : "recorded"
+      } / pre-deal)`,
     );
+  } else if (extras.premiumWithheld) {
+    lines.push(`Premium: withheld. ${extras.premiumWithheld}`);
   }
   if (extras.targetLastKnownValuation) {
     lines.push(
-      `Last known valuation: $${extras.targetLastKnownValuation.value.toLocaleString()}M`,
+      `Last known valuation: ${
+        withBasisLabel(
+          `$${extras.targetLastKnownValuation.value.toLocaleString()}M`,
+          ledgerBasisLabel(deal.target.id, "lastKnownValuation"),
+        )
+      }`,
     );
     lines.push(
       `Valuation source: ${extras.targetLastKnownValuation.source}`,
@@ -114,6 +145,9 @@ export function formatDealBrief(
     lines.push(
       "## Valuation peers (same sector, same type, 0.25×–4× disclosed value)",
     );
+    lines.push(
+      "A shared evidence class is not proof of comparability. A different class is adjacent context unless a reviewer recorded why.",
+    );
     for (const c of comparables.slice(0, 5)) {
       lines.push(
         `- ${c.targetName} → ${c.acquirerName} (${c.announcedDate}, ${
@@ -128,10 +162,13 @@ export function formatDealBrief(
   if (adjacency.length > 0) {
     lines.push("## Same-sector adjacency (not valuation peers)");
     for (const c of adjacency) {
+      const why = c.exclusionReason === "different_evidence_class"
+        ? "different evidence class — adjacent context"
+        : `${c.valueRatio.toFixed(0)}× this deal — clinical adjacency only`;
       lines.push(
         `- ${c.targetName} → ${c.acquirerName} (${
           formatMillions(c.dealValue)
-        }, ${c.valueRatio.toFixed(0)}× this deal) — clinical adjacency only`,
+        }, ${why})`,
       );
     }
     lines.push("");

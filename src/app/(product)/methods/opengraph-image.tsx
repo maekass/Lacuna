@@ -3,15 +3,16 @@ import {
   OG_SIZE,
   renderWorkspaceOgImage,
 } from "@/lib/og/workspaceImage";
+import { METHODS_SOCIAL_CARD } from "@/lib/seo/socialCards";
 
-export const alt = "Lacuna · Methods workspace";
+export const alt = METHODS_SOCIAL_CARD.alt;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderWorkspaceOgImage({
-    title: "Methods",
-    subtitle: "Record quality · Observed sector counts · Announcement timing",
-    tags: ["quality", "coverage", "timing"],
+    title: METHODS_SOCIAL_CARD.title,
+    subtitle: METHODS_SOCIAL_CARD.subtitle,
+    tags: [...METHODS_SOCIAL_CARD.tags],
   });
 }

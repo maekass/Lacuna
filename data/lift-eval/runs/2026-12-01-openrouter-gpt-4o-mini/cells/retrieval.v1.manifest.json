@@ -1,0 +1,32 @@
+{
+  "schema": "lacuna.lift-eval.run-manifest/v1",
+  "recordedAt": "2026-12-01T21:30:57.258Z",
+  "route": "openrouter",
+  "upstream": "openai",
+  "upstreamFallback": false,
+  "routeNote": "Same model id and call path as production evidence ask. Routed through OpenRouter because the Vercel AI Gateway account returned a billing block.",
+  "arms": [
+    "retrieval"
+  ],
+  "prompts": [
+    "v1"
+  ],
+  "items": 160,
+  "responses": 160,
+  "errors": 0,
+  "requestedModelIds": [
+    "openai/gpt-4o-mini"
+  ],
+  "servedModels": {
+    "openai/gpt-4o-mini": 160
+  },
+  "reportedCostUsd": 0.042215,
+  "schemaAdaptation": "The app's reply schema was sent in OpenAI strict form: optional fields became required-and-nullable. As shipped, strict mode rejects the schema with HTTP 400.",
+  "replyNormalization": "Null or empty optional fields removed from claim.record and abstentionReason before the app validated the reply. Answer text, disposition, claim text and cited ids untouched.",
+  "httpReplies": 160,
+  "repliesNormalized": 118,
+  "proxyReissues": 0,
+  "paceMs": 2000,
+  "temperature": 0,
+  "concurrency": 1
+}

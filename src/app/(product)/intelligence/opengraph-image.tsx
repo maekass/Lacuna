@@ -3,15 +3,16 @@ import {
   OG_SIZE,
   renderWorkspaceOgImage,
 } from "@/lib/og/workspaceImage";
+import { INTELLIGENCE_SOCIAL_CARD } from "@/lib/seo/socialCards";
 
-export const alt = "Lacuna · Intelligence workspace";
+export const alt = INTELLIGENCE_SOCIAL_CARD.alt;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
 
 export default function Image() {
   return renderWorkspaceOgImage({
-    title: "Intelligence",
-    subtitle: "Reimbursement context · Acquirer fit scores · Deck export",
-    tags: ["reimbursement", "fit scores", "export"],
+    title: INTELLIGENCE_SOCIAL_CARD.title,
+    subtitle: INTELLIGENCE_SOCIAL_CARD.subtitle,
+    tags: [...INTELLIGENCE_SOCIAL_CARD.tags],
   });
 }

@@ -47,6 +47,12 @@ describe("founding year review ledger", () => {
       minFoundedYear: 1948,
       maxFoundedYear: 2022,
       backlogRows: 47,
+      companiesTotal: 152,
+      withFoundedYear: 103,
+      missingFoundedYear: 49,
+      minFoundedYear: 1948,
+      maxFoundedYear: 2022,
+      backlogRows: 49,
       acceptedRows: 0,
     });
     const missingIds = dataset.companies

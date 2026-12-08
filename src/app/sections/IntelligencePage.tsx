@@ -1,16 +1,16 @@
 "use client";
 
+import type { ReactNode } from "react";
+import Link from "next/link";
 import {
   AcquirerPredictionDashboard,
   DataExport,
   DeveloperTools,
-  InvestmentGradeReimbursementIntel,
   ReimbursementEvidencePanel,
   SystemHealthDashboard,
 } from "@/app/lazyDashboard";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
-import type { ReactNode } from "react";
 
 const SECTION = "mb-16 scroll-mt-20 sm:scroll-mt-28";
 
@@ -27,13 +27,15 @@ export default function IntelligencePage(
   return (
     <div>
       <header className="mb-10">
-        <h1 className="text-3xl font-bold text-lacuna-plum">
+        <h1 className="lacuna-gradient-text text-3xl font-bold">
           Intelligence workspace
         </h1>
         <p className="mt-2 max-w-2xl text-lacuna-blue">
-          Reimbursement context, historical acquirer-profile overlap, and export
-          tools. Overlap indexes are descriptive heuristics — they do not feed
-          deal economics, valuation peers, or dual-source badges.
+          Reimbursement questions, historical acquirer-profile overlap, and
+          export tools. Verified transactions are listed in{" "}
+          <Link href="/deals" className="font-medium underline">Deals</Link>.
+          Overlap indexes are descriptive heuristics — they do not feed deal
+          economics, valuation peers, or dual-source badges.
         </p>
       </header>
 
@@ -54,12 +56,27 @@ export default function IntelligencePage(
         className={SECTION}
       >
         <SectionHeader
-          title="Reimbursement & Commercial Due Diligence"
-          description="Verified deal context by sector from the curated dataset — no invented TAM, payer mix, or keyword risk scores. The SA051 card is an investigation target, not a payment conclusion."
+          title="Reimbursement questions"
+          description="The SA051 card is an investigation target, not a payment conclusion. Sector deal lists live in Deals."
         />
         <div className="space-y-6">
           <ReimbursementEvidencePanel />
-          <InvestmentGradeReimbursementIntel />
+          <p className="text-sm text-lacuna-blue">
+            <Link
+              href="/deals#verified-transactions"
+              className="font-medium text-lacuna-plum underline"
+            >
+              Verified transactions
+            </Link>{" "}
+            and{" "}
+            <Link
+              href="/deals#sector-deals"
+              className="font-medium text-lacuna-plum underline"
+            >
+              deals by sector
+            </Link>{" "}
+            are in the Deals workspace.
+          </p>
         </div>
       </MotionSection>
 
@@ -77,8 +94,8 @@ export default function IntelligencePage(
 
       <MotionSection id="acquirer-prediction" delay={0.05} className={SECTION}>
         <SectionHeader
-          title="Acquirer Fit & Precedent Map"
-          description="Verified acquirer profiles and same-sector historical deals beside a company. Historical exits are not an acquisition prediction, and a missing price is not zero."
+          title="Acquirer-profile overlap"
+          description="Historical acquirer-profile overlap beside a company. The index is not an acquisition prediction, and same-sector transactions are listed in Deals."
         />
         <AcquirerPredictionDashboard />
       </MotionSection>

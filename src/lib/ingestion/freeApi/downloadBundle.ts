@@ -4,6 +4,7 @@
 
 import process from "node:process";
 import type { VerifiedDataset } from "@/lib/data/datasetTypes";
+import { fetchMarketContextSource } from "@/lib/ingestion/marketContext";
 import {
   ALL_FREE_API_SOURCES,
   fetchClinicalTrialsGov,
@@ -17,10 +18,11 @@ import {
   fetchWikidataSearch,
   preloadSecTickerMap,
 } from "./clients";
-import type {
-  FreeApiDownloadManifest,
-  FreeApiEntityRecord,
-  FreeApiSourceId,
+import {
+  type FreeApiDownloadManifest,
+  type FreeApiEntityRecord,
+  type FreeApiSourceId,
+  MARKET_CONTEXT_SOURCE_IDS,
 } from "./types";
 
 export interface DownloadEntitiesOptions {
@@ -129,6 +131,11 @@ async function downloadEntity(
   if (sources.includes("eu_clinical_trials")) {
     record.sources.push(await fetchEuClinicalTrials(entity.name));
   }
+  for (const id of MARKET_CONTEXT_SOURCE_IDS) {
+    if (sources.includes(id)) {
+      record.sources.push(await fetchMarketContextSource(id, entity.name));
+    }
+  }
 
   return record;
 }
@@ -183,6 +190,7 @@ export async function downloadFreeApiBundles(
       "SEC endpoints require acquirer tickers; private companies skip SEC.",
       "PatentsView requires PATENTSVIEW_API_KEY (free registration).",
       "Attribution: cite SEC, ClinicalTrials.gov, openFDA, NIH, NCBI, USPTO, Wikidata per their terms.",
+      "After-market files (CDC ART, Open Payments, Medicaid drug utilization, Orange Book, device events) are opt-in. They are context, not verified transactions.",
       "Educational use only — not investment advice.",
     ],
   };

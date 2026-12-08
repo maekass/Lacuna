@@ -12,15 +12,19 @@ import {
   listComparableDealSets,
 } from "./listComparableDeals";
 import type { ComparableDealSummary, DealDetail } from "./dealTypes";
+import { closeDurationDays } from "./dealTiming";
 import {
-  closeDurationDays,
-  premiumMultiple,
-  premiumPercent,
-} from "./dealTiming";
+  admitDealPremium,
+  type DealPremiumAdmission,
+} from "./premiumAdmission";
 import {
   sourcedDistinctLastKnownValuation,
   type SourcedLastKnownValuation,
 } from "./sourcedLastKnownValuation";
+import {
+  buildDealReadingGuide,
+  type DealReadingGuide,
+} from "./dealReadingGuide";
 import {
   type KeyedRegulatoryCitation,
   keyedRegulatoryCitationsForTarget,
@@ -38,6 +42,8 @@ export interface DealDetailView {
   closedLabel: string | null;
   premiumMultiple: number | null;
   premiumPercent: number | null;
+  /** Why a stored pair is or is not shown as a premium. */
+  premiumAdmission: DealPremiumAdmission;
   /** Distinct sourced company valuation — null when it duplicates deal price. */
   targetLastKnownValuation: SourcedLastKnownValuation | null;
   /**
@@ -47,6 +53,9 @@ export interface DealDetailView {
   regulatoryCitations: KeyedRegulatoryCitation[];
   briefMarkdown: string;
   provenanceLine: string;
+  /** `provenance.lastUpdated` on the dataset this view was built from. */
+  datasetUpdated: string;
+  readingGuide: DealReadingGuide;
 }
 
 /**
@@ -71,8 +80,9 @@ export function getDealDetailView(
     deal.acquisition.announcedDate,
     deal.acquisition.closedDate,
   );
-  const multiple = premiumMultiple(deal.acquisition);
+  const premium = admitDealPremium(deal.acquisition);
   const empowerment = empowermentContextForDeal(deal, dataset);
+  const regulatoryCitations = keyedRegulatoryCitationsForTarget(deal.target.id);
   const targetLastKnownValuation = sourcedDistinctLastKnownValuation({
     lastKnownValuation: deal.target.lastKnownValuation,
     valuationSource: deal.target.valuationSource,
@@ -92,14 +102,21 @@ export function getDealDetailView(
     closedLabel: deal.acquisition.closedDate
       ? formatDealDate(deal.acquisition.closedDate)
       : null,
-    premiumMultiple: multiple,
-    premiumPercent: multiple === null ? null : premiumPercent(multiple),
+    premiumMultiple: premium.multiple,
+    premiumPercent: premium.percent,
+    premiumAdmission: premium,
     targetLastKnownValuation,
-    regulatoryCitations: keyedRegulatoryCitationsForTarget(deal.target.id),
+    regulatoryCitations,
+    readingGuide: buildDealReadingGuide(
+      deal,
+      regulatoryCitations.length,
+      premium,
+    ),
     briefMarkdown: formatDealBrief(deal, peers, {
       adjacencyNotPeers,
       closeDays,
-      premiumMultiple: multiple,
+      premiumMultiple: premium.multiple,
+      premiumWithheld: premium.detail || undefined,
       targetLastKnownValuation,
       targetSources: deal.target.sources,
       empowerment,
@@ -115,5 +132,6 @@ export function getDealDetailView(
       `${ladder.runs.length} citations on this deal`,
       dataset.provenance.disclaimer,
     ].join(" · "),
+    datasetUpdated: dataset.provenance.lastUpdated,
   };
 }

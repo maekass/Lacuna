@@ -19,6 +19,11 @@ import SpaceWhResearchGapsPanel from "@/components/SpaceWhResearchGapsPanel";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
+import RnpvSandboxLink from "@/components/RnpvSandboxLink";
+import AssayReadinessSummary from "@/components/research/AssayReadinessSummary";
+import MarketContextLookup from "@/components/research/MarketContextLookup";
+import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
+import SbirSttrNoticePanel from "@/components/research/SbirSttrNoticePanel";
 
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
 import type { PatientEmpowermentSnapshot } from "@/lib/research/patientEmpowermentPipeline";
@@ -40,7 +45,7 @@ export default function ResearchPage({
   return (
     <div>
       <header className="mb-10">
-        <h1 className="text-3xl font-bold text-lacuna-plum">
+        <h1 className="lacuna-gradient-text text-3xl font-bold">
           Research workspace
         </h1>
         <p className="mt-2 max-w-2xl text-lacuna-blue">
@@ -52,6 +57,10 @@ export default function ResearchPage({
         </p>
       </header>
 
+      <MotionSection id="rnpv-sandbox" className={SECTION}>
+        <RnpvSandboxLink />
+      </MotionSection>
+
       <BiotheranosticsDossierLink />
       <p className="mb-8 text-sm text-lacuna-blue">
         <Link
@@ -61,7 +70,39 @@ export default function ResearchPage({
           Oncology Claim-Integrity Monitor
         </Link>{" "}
         compares dated public claims with cited evidence. It is separate from
-        valuation and exit-similarity panels.
+        valuation and exit-similarity panels.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
+          href="/research/health-economics"
+        >
+          Health-economic evidence readiness
+        </Link>{" "}
+        lists missing inputs for burden, budget impact, and cost-effectiveness
+        and does not compute a ratio.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
+          href="/research/evidence"
+        >
+          Evidence ask
+        </Link>{" "}
+        retrieves dated public CMS excerpts and abstains when they do not
+        support the question.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
+          href="#sbir-sttr"
+        >
+          NIH SBIR/STTR notices
+        </Link>{" "}
+        are the open non-dilutive parent calendar. They are not awards, equity
+        rounds, or deal values.{" "}
+        <Link
+          className="font-semibold text-lacuna-plum underline"
+          href="#heart-diligence"
+        >
+          Catalytic and health-equity diligence
+        </Link>{" "}
+        places two public maternal-health cases on a descriptive HEART
+        continuum. It is not a forecast or investment advice.
       </p>
 
       <MotionSection id="burden-capital-gap" className={SECTION}>
@@ -77,6 +118,14 @@ export default function ResearchPage({
           description="Burden–Capital Opportunity Context continued: US GBD 2021 burden and historical VC context — WEF-aligned for CVD/metabolic. Dollar output is the verified-dataset stage funding median only; editorial Rock Health / PitchBook medians and gap multipliers are not used as a price."
         />
         <BurdenCapitalGapValuation />
+      </MotionSection>
+
+      <MotionSection id="sbir-sttr" delay={0.02} className={SECTION}>
+        <SectionHeader
+          title="NIH SBIR and STTR notices"
+          description="Open parent announcements from NIH SEED as of December 8, 2026. Normal total-cost limits for small businesses in areas Lacuna already covers. Approved waiver topics may exceed the SBA guideline. A notice is not an award, a Form D offering, or a valuation input."
+        />
+        <SbirSttrNoticePanel />
       </MotionSection>
 
       <MotionSection id="womens-health-exits" delay={0.03} className={SECTION}>
@@ -123,9 +172,18 @@ export default function ResearchPage({
       <MotionSection id="evidence-maturity" delay={0.05} className={SECTION}>
         <SectionHeader
           title="Registry fields"
-          description="ClinicalTrials.gov and openFDA fields on verified targets when a lookup returns them. Missing records stay blank. They are not a clinical-validation score."
+          description="ClinicalTrials.gov and openFDA fields on verified targets when a lookup returns them. Missing records stay blank. They are not a clinical-validation score. A separate curated note lists targets with a documented assay-readiness record."
         />
+        <AssayReadinessSummary />
         <EvidenceMaturityDashboard />
+      </MotionSection>
+
+      <MotionSection id="market-context" delay={0.08} className={SECTION}>
+        <SectionHeader
+          title="After the product reaches the market"
+          description="Clinic outcomes, manufacturer payments, Medicaid drug rows, listed patent dates, and device-event reports. A name lookup only. Missing matches stay blank. None of these fields enter a verified deal."
+        />
+        <MarketContextLookup />
       </MotionSection>
 
       <MotionSection id="variant-callsets" delay={0.1} className={SECTION}>
@@ -146,6 +204,14 @@ export default function ResearchPage({
           description="Maternal mortality, PCOS, hereditary breast cancer, sickle cell, lupus, and Lynch syndrome — with disparities that disproportionately affect Black women in the verified portfolio."
         />
         <HealthEquityDashboard empowermentInsight={empowermentInsight} />
+      </MotionSection>
+
+      <MotionSection id="heart-diligence" className={SECTION}>
+        <SectionHeader
+          title="Catalytic & health equity diligence"
+          description="HEART-aligned descriptive placements for Mae and Millie, then Lifecycle Capital's published instruments. Question, evidence, uncertainty, and a next diligence step. Not a Rhia Ventures score, not a forecast, and not investment advice."
+        />
+        <HeartDiligencePanel workspace="research" />
       </MotionSection>
 
       <MotionSection id="impact-assessment" delay={0.2} className={SECTION}>

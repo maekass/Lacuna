@@ -1,12 +1,19 @@
-"use client";
+interface GlobalProvenanceBarProps {
+  /**
+   * Honesty line for the unscoped curated file.
+   * Built from `formatCuratedDatasetLine` so the header cannot invent a count.
+   */
+  line: string;
+}
 
-import { formatCuratedDatasetProvenanceLine } from "@/lib/constants/provenance";
-import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
-
-export default function GlobalProvenanceBar() {
-  const { verifiedAcquisitions } = useVerifiedDataset();
-  const line = formatCuratedDatasetProvenanceLine(verifiedAcquisitions.length);
-
+/**
+ * Honesty line for the curated verified file.
+ * Workspace pages keep their own scoped counts. This bar stays on the full file
+ * so Home and Methods do not disagree with the header.
+ */
+export default function GlobalProvenanceBar(
+  { line }: GlobalProvenanceBarProps,
+) {
   return (
     <div
       role="note"

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import {
   ObservedSectorComposition,
   TemporalValidation,
@@ -7,6 +8,7 @@ import {
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import DatasetCoverageFootnote from "@/components/DatasetCoverageFootnote";
+import WorkspacePopulationNote from "@/components/WorkspacePopulationNote";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import type { ReactNode } from "react";
 
@@ -24,7 +26,7 @@ export default function MethodsPage(
   return (
     <div>
       <header className="mb-10">
-        <h1 className="text-3xl font-bold text-lacuna-plum">
+        <h1 className="lacuna-gradient-text text-3xl font-bold">
           Methods workspace
         </h1>
         <p className="mt-2 max-w-2xl text-lacuna-blue">
@@ -35,6 +37,7 @@ export default function MethodsPage(
           changelog={changelog}
           className="mt-3 rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/15 px-3 py-2 text-xs text-lacuna-blue"
         />
+        <WorkspacePopulationNote />
         <p className="mt-2 text-xs text-lacuna-blue/80">
           This page does not publish causal effects, Bayesian posteriors, or
           sensitivity bounds. Disclosed-value headlines use the{" "}
@@ -50,6 +53,16 @@ export default function MethodsPage(
             LIMITATIONS.md
           </a>
           .
+        </p>
+        <p className="mt-3 text-xs text-lacuna-blue/80">
+          <Link
+            href="/methods/evals"
+            className="font-medium text-lacuna-plum underline underline-offset-2"
+          >
+            Model output checks
+          </Link>{" "}
+          score answers by meaning and judge bands. They are separate from these
+          dataset grades.
         </p>
       </header>
 

@@ -8,6 +8,7 @@ import Metric from "@/components/Metric";
 import { INVESTOR_PORTFOLIOS, type PortfolioKey } from "@/lib/data/portfolios";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import type { VerifiedCompanyView } from "@/lib/data/verifiedDataHelpers";
+import { ledgerBasisLabel } from "@/lib/data/valueBasisLabel";
 import { sourcedLastKnownValuationForCompany } from "@/lib/deals/sourcedLastKnownValuation";
 import {
   buildObservedFeatures,
@@ -210,7 +211,7 @@ export default function CompanySimilarity() {
         </div>
         <div className="flex items-center gap-2 px-3 py-1 bg-blue-50 rounded-full">
           <span className="text-xs font-medium text-blue-700">
-            n={verifiedCompanies.length}
+            {verifiedCompanies.length} companies
           </span>
         </div>
       </div>
@@ -277,13 +278,16 @@ export default function CompanySimilarity() {
                   {" · "}
                   <DealTargetLastKnownValuation
                     compact
+                    companyId={selected.id}
                     valuation={selectedSourced}
                   />
                 </>
               )
               : null}
             {selected.totalFunding != null && selected.sources[0]
-              ? ` · ${selected.totalFunding}M raised (${selected.sources[0]})`
+              ? ` · ${selected.totalFunding}M raised · ${
+                ledgerBasisLabel(selected.id, "totalFunding")
+              } (${selected.sources[0]})`
               : null}
           </p>
         </div>

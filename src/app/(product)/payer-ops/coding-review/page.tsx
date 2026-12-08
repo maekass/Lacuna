@@ -1,0 +1,18 @@
+import recorded from "@/data/coding-judgment-reviewer-demo.json";
+import { noindexPageMetadata } from "@/lib/seo/publicMetadata";
+import { reviewerDemoSchema } from "@/lib/payerOps/codingJudgment/reviewerDemoView";
+import CodingReviewDemo from "./CodingReviewDemo";
+
+export const metadata = noindexPageMetadata({
+  title: "Coding judgment reviewer view (recorded run)",
+  description:
+    "Read-only reviewer view of recorded coding-judgment cases: claim facts, model decision, cited rule rows, final route and the reason. Recorded run, not a live model.",
+  path: "/payer-ops/coding-review",
+});
+
+// Parsed at build time so a malformed data file fails the build, not the page.
+const demo = reviewerDemoSchema.parse(recorded);
+
+export default function Page() {
+  return <CodingReviewDemo demo={demo} />;
+}

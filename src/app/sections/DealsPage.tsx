@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo } from "react";
+import { type ReactNode, Suspense, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
 import {
   CompanySimilarity,
@@ -15,6 +15,7 @@ import {
   ValuationMatrix,
   WhiteSpaceAnalysis,
 } from "@/app/lazyDashboard";
+import DealSectorSection from "@/app/sections/DealSectorSection";
 import DataCoverageCard from "@/components/DataCoverageCard";
 import DataQualityVisibility from "@/components/DataQualityVisibility";
 import DatasetScopeBanner from "@/components/DatasetScopeBanner";
@@ -50,7 +51,9 @@ function DealsNetworkWithHighlight({
   );
 }
 
-export default function DealsPage() {
+export default function DealsPage(
+  { dealDirectory }: { dealDirectory?: ReactNode },
+) {
   const { networkNodes, networkLinks, dealsByYear } = useDashboardData();
   const {
     verifiedCompanies,
@@ -79,7 +82,9 @@ export default function DealsPage() {
   return (
     <div>
       <header className="mb-10">
-        <h1 className="text-3xl font-bold text-lacuna-plum">Deals workspace</h1>
+        <h1 className="lacuna-gradient-text text-3xl font-bold">
+          Deals workspace
+        </h1>
         <p className="mt-2 max-w-2xl text-lacuna-blue">
           Medicine and biotech M&A — therapeutics, diagnostics, medtech, and
           clinical women&apos;s health. Descriptive analytics from public
@@ -88,6 +93,8 @@ export default function DealsPage() {
       </header>
 
       <BiotheranosticsDossierLink />
+
+      {dealDirectory}
 
       <MotionSection className="mb-8">
         <DatasetScopeBanner
@@ -155,6 +162,8 @@ export default function DealsPage() {
         />
         <DealFlowChart data={dealsByYear} />
       </MotionSection>
+
+      <DealSectorSection />
 
       <MotionSection id="matrix" delay={0.15} className={SECTION}>
         <ValuationMatrix />
@@ -226,7 +235,7 @@ export default function DealsPage() {
           <MotionSection id="similarity-indicators" className={SECTION}>
             <SectionHeader
               title="Exit Similarity Explorer"
-              description="Deterministic context engine. Ordinal bands from disclosed factor co-occurrence. Acquired companies are a historical baseline; membership in the acquisitions array does not raise data coverage and assumption completeness."
+              description="Deterministic context engine. Ordinal bands from fixed, disclosed factor weights. Not a fitted model and not a time-to-exit forecast. Acquired companies are a historical baseline; membership in the acquisitions array does not raise data coverage and assumption completeness."
             />
             <ExitPredictor />
           </MotionSection>

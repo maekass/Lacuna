@@ -5,8 +5,8 @@
  *
  * ⚠️ ILLUSTRATIVE HEURISTIC — not mounted on `/intelligence`.
  * The live Intelligence reimbursement section is
- * `InvestmentGradeReimbursementIntel` (verified deals only).
- * See `docs/REIMBURSEMENT_AUDIT.md`.
+ * `ReimbursementEvidencePanel`. Verified deals by sector render on Deals via
+ * `InvestmentGradeReimbursementIntel`. See `docs/REIMBURSEMENT_AUDIT.md`.
  */
 
 import React, { useEffect, useMemo, useState } from "react";

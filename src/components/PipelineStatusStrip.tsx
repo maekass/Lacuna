@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import QueueMetricsBreakdown from "@/components/QueueMetricsBreakdown";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import type { SecIngestStatusPayload } from "@/lib/ingestion/buildSecIngestStatus";
+import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 import { formatQueueSlaLabel } from "@/lib/ingestion/queueAge";
 
 interface HealthPayload {
@@ -104,7 +105,7 @@ export default function PipelineStatusStrip({
               )
               : (
                 <span className="text-lacuna-blue/70">
-                  SEC ingest — configure Postgres to enable
+                  {SEC_INGEST_PUBLIC_UNAVAILABLE}
                 </span>
               )
           )

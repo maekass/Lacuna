@@ -1,7 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
+import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
+import { FUNDING_QUEUE_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 import type { FundingEventRecord } from "@/lib/ingestion/fundingEvents";
 
 interface FundingResponse {
@@ -13,9 +16,12 @@ interface FundingResponse {
 
 function formatUsd(value: number | null): string {
   if (value === null) return "—";
-  if (value >= 1_000_000) return `$${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `$${(value / 1_000).toFixed(0)}K`;
-  return `$${value.toLocaleString()}`;
+  const formatted = value >= 1_000_000
+    ? `$${(value / 1_000_000).toFixed(1)}M`
+    : value >= 1_000
+    ? `$${(value / 1_000).toFixed(0)}K`
+    : `$${value.toLocaleString()}`;
+  return withBasisLabel(formatted, BASIS_NOT_RECORDED);
 }
 
 /** SEC Form D funding candidates — separate from M&A review queue. */
@@ -47,10 +53,7 @@ export default function FundingEventsPanel({
             setError(null);
             return;
           }
-          setError(
-            body.error ??
-              "Funding queue unavailable (run sec:ingest-form-d with DATABASE_URL).",
-          );
+          setError(FUNDING_QUEUE_PUBLIC_UNAVAILABLE);
           return;
         }
         setItems(body.items ?? []);
@@ -86,7 +89,14 @@ export default function FundingEventsPanel({
             SEC Form D private placements in{" "}
             <code className="text-xs">lacuna_funding_events</code>{" "}
             — funding rounds, not acquisitions. Enrichment context only until
-            reviewed.
+            reviewed.{" "}
+            <Link
+              href="/research#sbir-sttr"
+              className="font-semibold text-lacuna-plum underline"
+            >
+              NIH SBIR/STTR parent notices
+            </Link>{" "}
+            are the non-dilutive calendar and stay on the research page.
           </p>
         </div>
         <button

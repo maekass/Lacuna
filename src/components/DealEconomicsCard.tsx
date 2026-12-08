@@ -8,6 +8,12 @@ import {
   PREMIUM_PERCENT_MODEL,
 } from "@/lib/deals/dealMetricModels";
 import type { DealDetailView } from "@/lib/deals";
+import {
+  considerationCaption,
+  considerationLabel,
+  missingConsiderationText,
+} from "@/lib/deals/dealDossierCopy";
+import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 
 const metricClass = "align-baseline font-semibold text-lacuna-plum";
 
@@ -32,13 +38,19 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
   return (
     <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5">
       <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
-        Economics
+        Consideration
       </h2>
+      <p className="mt-1 text-xs font-medium text-lacuna-blue/70">
+        {considerationCaption(
+          typeof acq.dealValue === "number",
+          acq.dealValueNote,
+        )}
+      </p>
       <p className="mt-2 text-xl font-bold text-lacuna-plum sm:text-2xl">
         {typeof acq.dealValue === "number"
           ? (
             <Metric
-              label="Disclosed deal value"
+              label={considerationLabel(acq.dealValue, acq.dealValueNote)}
               className="text-xl font-bold text-lacuna-plum sm:text-2xl"
               provenance={{
                 kind: "proxy",
@@ -46,10 +58,14 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                 model: DEAL_VALUE_MODEL,
                 caveat: acq.dealValueNote,
               }}
-              formatValue={(millions) => `$${millions.toLocaleString()}M`}
+              formatValue={(millions) =>
+                withBasisLabel(
+                  `$${millions.toLocaleString()}M`,
+                  BASIS_NOT_RECORDED,
+                )}
             />
           )
-          : "Undisclosed"}
+          : missingConsiderationText(acq.dealValueNote)}
       </p>
       <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm text-lacuna-blue">
         {acq.dealStructure ? <span>{acq.dealStructure}</span> : null}
@@ -65,8 +81,9 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                   kind: "proxy",
                   value: view.premiumPercent,
                   model: PREMIUM_PERCENT_MODEL,
-                  caveat:
-                    "Percent premium vs cited pre-deal valuation. Not a forecast.",
+                  caveat: view.premiumAdmission.dayLevelReplay === "withheld"
+                    ? "Catalog ratio of the recorded amounts. The pre-deal date is coarser than a day, so this is not a day-level replay."
+                    : "Percent premium vs the cited pre-deal amount. Not a forecast.",
                 }}
                 formatValue={(pct) =>
                   `${pct >= 0 ? "+" : ""}${pct.toFixed(0)}% premium`}
@@ -81,7 +98,7 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                     value: view.premiumMultiple,
                     model: PREMIUM_MULTIPLE_MODEL,
                     caveat:
-                      "Disclosed dealValue ÷ preDealValuation (or curated computedPremium).",
+                      "Disclosed dealValue ÷ preDealValuation after the numerator and denominator pass admission.",
                   }}
                   formatValue={(multiple) => `${multiple.toFixed(2)}×`}
                 />
@@ -91,6 +108,13 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
           )
           : null}
       </p>
+      {view.premiumAdmission.detail
+        ? (
+          <p className="mt-2 text-xs leading-relaxed text-lacuna-blue/80">
+            {view.premiumAdmission.detail}
+          </p>
+        )
+        : null}
       {typeof acq.preDealValuation === "number"
         ? (
           <p className="mt-2 text-xs text-lacuna-blue/80">
@@ -104,7 +128,11 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
                 model: PRE_DEAL_VALUATION_MODEL,
                 caveat: acq.preDealValuationSource,
               }}
-              formatValue={(millions) => `~$${millions.toLocaleString()}M`}
+              formatValue={(millions) =>
+                withBasisLabel(
+                  `~$${millions.toLocaleString()}M`,
+                  BASIS_NOT_RECORDED,
+                )}
             />
             {acq.preDealValuationDate
               ? ` · pre-deal mark: ${
@@ -123,7 +151,7 @@ export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
           </p>
         )
         : null}
-      {acq.dealValueNote
+      {typeof acq.dealValue === "number" && acq.dealValueNote
         ? (
           <p className="mt-2 text-xs text-lacuna-blue/70">
             {acq.dealValueNote}

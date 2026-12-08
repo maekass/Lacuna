@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { INDEXABLE_WORKSPACE_PAGES } from "@/lib/seo/pageCopy";
+import { absoluteUrl } from "@/lib/seo/siteUrl";
 import {
   BIOTHERANOSTICS_DOSSIER,
   BIOTHERANOSTICS_DOSSIER_PATH,
@@ -8,41 +9,39 @@ import {
 
 export const revalidate = 86_400;
 
-const PRODUCT_PATHS = [
-  "/",
-  "/deals",
-  "/research",
-  "/methods",
-  "/intelligence",
-  "/consumer",
-  "/payer-ops",
-] as const;
-
 /**
- * Public indexable routes: product workspaces plus every verified deal dossier.
- * Staging review URLs stay out of the sitemap (they are noindex).
+ * Indexable URLs only: workspace roots, every bundled verified dossier, and
+ * the Biotheranostics evidence page.
+ * Noindex prototypes, staging, API routes, and `/methods/evals` stay out.
+ * `/methods/evals` remains a public page linked from Methods. It is not a
+ * workspace root, so it is not listed here.
+ *
+ * `lastModified` is the recorded dataset publication date, or the dossier
+ * check date. It is not the clock time when this file is generated.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const dataset = getStaticVerifiedDataset();
-  const lastModified = dataset.provenance.lastUpdated;
-  const entries: MetadataRoute.Sitemap = PRODUCT_PATHS.map((path) => ({
-    url: new URL(path, SITE_ORIGIN).href,
-    lastModified,
+  const datasetUpdated = dataset.provenance.lastUpdated;
+  const entries: MetadataRoute.Sitemap = INDEXABLE_WORKSPACE_PAGES.map((
+    page,
+  ) => ({
+    url: absoluteUrl(page.path),
+    lastModified: datasetUpdated,
     changeFrequency: "weekly",
-    priority: path === "/" ? 1 : 0.8,
+    priority: page.path === "/" ? 1 : 0.8,
   }));
 
   for (const deal of dataset.acquisitions) {
     entries.push({
-      url: new URL(`/deals/${deal.id}`, SITE_ORIGIN).href,
-      lastModified,
+      url: absoluteUrl(`/deals/${deal.id}`),
+      lastModified: datasetUpdated,
       changeFrequency: "monthly",
       priority: 0.7,
     });
   }
 
   entries.push({
-    url: new URL(BIOTHERANOSTICS_DOSSIER_PATH, SITE_ORIGIN).href,
+    url: absoluteUrl(BIOTHERANOSTICS_DOSSIER_PATH),
     lastModified: BIOTHERANOSTICS_DOSSIER.checkedAt,
     changeFrequency: "monthly",
     priority: 0.7,

@@ -96,9 +96,9 @@ export function formatTierCoverageDefinition(
   options: { metricsUnavailable?: boolean } = {},
 ): string {
   const unavailable = options.metricsUnavailable
-    ? " (Tier 2 counts unavailable without Postgres)"
+    ? " (review-queue counts are unavailable in this deployment, which is not zero)"
     : "";
   return `${
     formatTierCoverageLabel(counts)
-  } — Tier 1 lives in dataset.verified.json; Tier 2 staging rows remain in Postgres until a reviewer promotes them${unavailable}.`;
+  } — Tier 1 is the curated file. Tier 2 rows stay in the review queue until a reviewer promotes them${unavailable}.`;
 }

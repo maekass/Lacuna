@@ -1,12 +1,16 @@
 import Link from "next/link";
+import BiotheranosticsClaimSections from "@/components/BiotheranosticsClaimSections";
 import {
   BIOTHERANOSTICS_CLAIMS,
   BIOTHERANOSTICS_DEAL_ID,
   BIOTHERANOSTICS_DOSSIER,
   BIOTHERANOSTICS_DOSSIER_EXPORT,
   BIOTHERANOSTICS_SOURCES,
-  biotheranosticsSource,
 } from "@/lib/research/biotheranosticsDossier";
+import {
+  biotheranosticsClaimTimings,
+  DOSSIER_SECTION_TITLES,
+} from "@/lib/research/biotheranosticsTemporal";
 
 const linkClass =
   "text-lacuna-plum underline decoration-lacuna-lavender underline-offset-4 hover:decoration-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-4";
@@ -14,6 +18,7 @@ const linkClass =
 /** Readable in initial HTML; evidence and limits never depend on hydration. */
 export default function BiotheranosticsDossier() {
   const dossier = BIOTHERANOSTICS_DOSSIER;
+  const timings = biotheranosticsClaimTimings();
   return (
     <article className="mx-auto max-w-4xl space-y-10 text-lacuna-blue">
       <nav aria-label="Breadcrumb" className="text-sm">
@@ -26,7 +31,7 @@ export default function BiotheranosticsDossier() {
         <p className="mb-3 text-sm font-medium text-lacuna-plum">
           Research · cited public sources
         </p>
-        <h1 className="text-3xl font-bold leading-tight text-lacuna-plum sm:text-4xl">
+        <h1 className="lacuna-gradient-text text-3xl font-bold leading-tight sm:text-4xl">
           {dossier.title}
         </h1>
         <p className="mt-4 text-sm">
@@ -71,9 +76,18 @@ export default function BiotheranosticsDossier() {
             const claim = BIOTHERANOSTICS_CLAIMS.find((item) =>
               item.id === id
             )!;
+            const timing = timings.find((item) => item.claimId === id);
             return (
               <li key={id}>
                 <a className={linkClass} href={`#${id}`}>{claim.title}</a>
+                {timing
+                  ? (
+                    <span>
+                      {" "}
+                      — {DOSSIER_SECTION_TITLES[timing.context]}
+                    </span>
+                  )
+                  : null}
               </li>
             );
           })}
@@ -89,60 +103,10 @@ export default function BiotheranosticsDossier() {
         </h2>
         <p>
           Each claim has a date, a basis, a limitation, and a location in its
-          source.
+          source. Source availability is checked against the announcement and
+          completion dates before a claim is read as contemporaneous.
         </p>
-        {BIOTHERANOSTICS_CLAIMS.map((claim) => {
-          const source = biotheranosticsSource(claim.sourceId);
-          return (
-            <section
-              key={claim.id}
-              id={claim.id}
-              aria-labelledby={`${claim.id}-title`}
-              className="scroll-mt-24 rounded-xl border border-lacuna-lavender/50 bg-white p-5 sm:p-6"
-            >
-              <p className="text-xs font-semibold uppercase tracking-wide">
-                {claim.kind}
-              </p>
-              <h3
-                id={`${claim.id}-title`}
-                className="mt-2 text-lg font-semibold text-lacuna-plum"
-              >
-                {claim.title}
-              </h3>
-              <p className="mt-3 leading-relaxed">{claim.statement}</p>
-              <dl className="mt-4 space-y-3 text-sm">
-                <div>
-                  <dt className="font-semibold">Date / period</dt>
-                  <dd>{claim.asOf}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold">Basis</dt>
-                  <dd>{claim.basis}</dd>
-                </div>
-                <div>
-                  <dt className="font-semibold">Uncertainty</dt>
-                  <dd>{claim.uncertainty}</dd>
-                </div>
-              </dl>
-              <div className="mt-5 border-t border-lacuna-lavender/40 pt-4 text-sm">
-                <a className={linkClass} href={source.url}>{source.title}</a>
-                <p className="mt-2">
-                  <span className="font-semibold">Find it:</span>{" "}
-                  {claim.locator}
-                </p>
-                <p className="mt-2 text-xs">
-                  Published / filed: {source.publishedAt ?? "not stated"}
-                  {" · "}
-                  Accessed: {source.accessedAt}
-                  {" · "}
-                  <a className={linkClass} href={`#source-${source.id}`}>
-                    Source relationship
-                  </a>
-                </p>
-              </div>
-            </section>
-          );
-        })}
+        <BiotheranosticsClaimSections />
       </section>
 
       <section aria-labelledby="open-questions" className="space-y-5">

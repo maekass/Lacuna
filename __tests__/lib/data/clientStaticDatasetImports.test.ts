@@ -97,9 +97,16 @@ describe("client components do not import the static verified dataset", () => {
       "utf8",
     );
 
-    expect(hubPage).toMatch(/getVerifiedDataset/);
+    const snapshot = readFileSync(
+      path.join(SRC_ROOT, "lib/data/requestDatasetSnapshot.ts"),
+      "utf8",
+    );
+    expect(hubPage).toMatch(/getRequestDatasetSnapshot/);
     expect(hubPage).not.toMatch(/getStaticVerifiedDataset/);
-    expect(methodsPage).toMatch(/getVerifiedDataset/);
+    expect(methodsPage).toMatch(/getRequestDatasetSnapshot/);
+    expect(methodsPage).not.toMatch(/getStaticVerifiedDataset/);
+    expect(snapshot).toMatch(/getVerifiedDataset/);
+    expect(snapshot).not.toMatch(/getStaticVerifiedDataset/);
     expect(footnote).toMatch(/changelog:/);
     expect(footnote).not.toMatch(/staticDataset/);
     expect(insight).toMatch(/patientEmpowermentInsightTypes/);

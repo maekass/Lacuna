@@ -10,6 +10,10 @@ import {
   computeHeadlineStats,
   type HeadlineStats,
 } from "./computeHeadlineStats";
+import {
+  buildPublicDatasetCensus,
+  type PublicDatasetCensus,
+} from "./publicDatasetCensus";
 
 export const DATASET_SUMMARY_MODEL = "computeHeadlineStats/v1" as const;
 
@@ -28,6 +32,7 @@ export interface DatasetSummary {
   };
   headline: HeadlineStats;
   disclosure: DisclosureStats;
+  census: PublicDatasetCensus;
   pipelines: DatasetPipelineStatus;
 }
 
@@ -54,6 +59,7 @@ export function buildDatasetSummary(
     },
     headline: computeHeadlineStats(dataset),
     disclosure: computeDisclosureStats(dataset),
+    census: buildPublicDatasetCensus(dataset),
     pipelines,
   };
 }

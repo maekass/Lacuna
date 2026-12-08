@@ -1,24 +1,22 @@
 import type { MetadataRoute } from "next";
-import { SITE_ORIGIN } from "@/lib/seo/siteUrl";
+import { absoluteUrl, SITE_ORIGIN } from "@/lib/seo/siteUrl";
 
 export const revalidate = 86_400;
 
 /**
- * Allow product pages; keep staging review and API routes out of the crawl.
+ * Fetch public HTML, including noindex prototypes and staging dossiers, so
+ * those robots tags can be read. A disallow would hide the tag. `/api/` is
+ * not an HTML document, so it stays out of the crawl. Sitemap omission is
+ * not a noindex.
  */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: [
-        "/deals/staging",
-        "/deals/staging/",
-        "/api/",
-        "/therapeutics",
-      ],
+      disallow: ["/api/"],
     },
-    sitemap: new URL("/sitemap.xml", SITE_ORIGIN).href,
+    sitemap: absoluteUrl("/sitemap.xml"),
     host: SITE_ORIGIN,
   };
 }

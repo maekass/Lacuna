@@ -1,4 +1,4 @@
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import { buildCatalystWatchlistView } from "@/lib/intel/catalystWatchlistView";
 
 function CatalystTable({

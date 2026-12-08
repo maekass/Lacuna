@@ -1,5 +1,5 @@
 import DataQualityVisibility from "@/components/DataQualityVisibility";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import type { DatasetPipelineStatus } from "@/lib/data/buildDatasetSummary";
 import { listMeasurementArtifactStatuses } from "@/lib/data/measurementArtifactStatus";
 import { buildPipelineHealthView } from "@/lib/data/pipelineHealth";
@@ -70,7 +70,7 @@ export default function DataPipelineStatus({
                   : "border-slate-200 bg-slate-100 text-slate-600"
               }`}
             >
-              {health.secIngestConfigured ? "Configured" : "Not configured"}
+              {health.secIngestConfigured ? "Connected" : "Not connected"}
             </span>
           </div>
           <div className="flex items-center justify-between rounded-lg bg-lacuna-lavender/5 p-3">
@@ -123,16 +123,9 @@ export default function DataPipelineStatus({
         <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
           <p className="text-xs text-slate-600">
             Dataset version{" "}
-            {health.datasetVersion}. Grades and coverage come from{" "}
-            <code className="text-[11px]">
-              computed-data-quality-scores.json
-            </code>{" "}
-            and{" "}
-            <code className="text-[11px]">provenance-baseline.json</code>,
-            hash-verified on every push. SEC ingest uses live{" "}
-            <code className="text-[11px]">loadSummaryPipelines</code> when{" "}
-            <code className="text-[11px]">LACUNA_DATA_MODE=db</code>
-            .
+            {health.datasetVersion}. Grades come from the committed curated
+            file. When filing ingest is not connected, this panel does not show
+            a live SEC feed and does not treat that as a healthy ingest.
           </p>
         </div>
       </Card>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import AssayReadinessCard from "@/components/AssayReadinessCard";
 import EvidenceLadder from "@/components/EvidenceLadder";
 import EnrichmentDiffPanel from "@/components/EnrichmentDiffPanel";
 import PromotionChecklist from "@/components/PromotionChecklist";
@@ -9,6 +10,7 @@ import PromotionForm from "@/components/PromotionForm";
 import PromotionPreviewDiffPanel from "@/components/PromotionPreviewDiff";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
 import MotionSection from "@/components/ui/MotionSection";
+import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 import type { ReviewerPromotionFields } from "@/lib/ingestion/buildPromotionDraft";
 import {
   labelPromotionMissingField,
@@ -51,7 +53,10 @@ function initialReviewerFields(
 
 function formatDealValue(millions: number | null): string {
   if (millions === null) return "Undisclosed";
-  return `$${millions.toLocaleString()}M`;
+  return withBasisLabel(
+    `$${millions.toLocaleString()}M`,
+    BASIS_NOT_RECORDED,
+  );
 }
 
 export default function StagingDealDetailPage(
@@ -352,7 +357,7 @@ export default function StagingDealDetailPage(
       <MotionSection>
         <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-lacuna-plum">
+            <h1 className="lacuna-gradient-text text-2xl font-bold">
               {deal.targetName ?? "Unknown target"}
               <span className="mx-2 text-lacuna-blue/60">←</span>
               {deal.acquirerName ?? "Unknown acquirer"}
@@ -384,6 +389,9 @@ export default function StagingDealDetailPage(
         <div className="space-y-4">
           <h2 className="text-lg font-semibold text-lacuna-plum">Evidence</h2>
           {ladder ? <EvidenceLadder ladder={ladder} /> : null}
+          <AssayReadinessCard
+            companyIdentifier={deal.targetName ?? ""}
+          />
           {preview?.missingFields.length
             ? (
               <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">

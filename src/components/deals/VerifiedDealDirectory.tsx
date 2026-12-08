@@ -1,0 +1,93 @@
+import Link from "next/link";
+import type { VerifiedDealLink } from "@/lib/deals/verifiedDealLinks";
+
+interface VerifiedDealDirectoryProps {
+  links: readonly VerifiedDealLink[];
+  heading: string;
+  summary: string;
+  id?: string;
+  moreHref?: string;
+  moreLabel?: string;
+}
+
+/** Server-rendered table of verified dossier links. Charts stay separate. */
+export default function VerifiedDealDirectory({
+  links,
+  heading,
+  summary,
+  id = "verified-transactions",
+  moreHref,
+  moreLabel,
+}: VerifiedDealDirectoryProps) {
+  return (
+    <section id={id} className="mb-10">
+      <h2 className="text-xl font-semibold text-lacuna-plum">{heading}</h2>
+      <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
+        {summary}
+      </p>
+      {links.length === 0
+        ? (
+          <p className="mt-3 text-sm text-lacuna-blue/80">
+            No verified transactions are in this workspace.
+          </p>
+        )
+        : (
+          <div className="mt-4 overflow-x-auto rounded-xl border border-lacuna-lavender/40 bg-white/90">
+            <table className="w-full min-w-[36rem] text-left text-sm">
+              <caption className="sr-only">{heading}</caption>
+              <thead className="border-b border-lacuna-lavender/40 text-[11px] uppercase tracking-wide text-lacuna-plum/70">
+                <tr>
+                  <th scope="col" className="px-4 py-2 font-semibold">
+                    Transaction
+                  </th>
+                  <th scope="col" className="px-4 py-2 font-semibold">
+                    Announced
+                  </th>
+                  <th scope="col" className="px-4 py-2 font-semibold">
+                    Status
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {links.map((link) => (
+                  <tr
+                    key={link.id}
+                    className="border-b border-lacuna-lavender/20 last:border-0"
+                  >
+                    <td className="px-4 py-2">
+                      <Link
+                        href={link.href}
+                        className="font-medium text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
+                      >
+                        {link.title}
+                      </Link>
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-2 text-lacuna-blue">
+                      <time dateTime={link.announcedDate}>
+                        {link.announcedLabel}
+                      </time>
+                    </td>
+                    <td className="px-4 py-2 text-lacuna-blue">
+                      {link.status}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      {moreHref && moreLabel
+        ? (
+          <p className="mt-3 text-sm">
+            <Link
+              href={moreHref}
+              className="font-medium text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
+            >
+              {moreLabel}
+            </Link>
+          </p>
+        )
+        : null}
+    </section>
+  );
+}

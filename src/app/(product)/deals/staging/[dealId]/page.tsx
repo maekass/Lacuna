@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
 import StagingDealDetailPage from "@/app/sections/StagingDealDetailPage";
+import { noindexPageMetadata } from "@/lib/seo/publicMetadata";
 
 export const dynamic = "force-dynamic";
 
@@ -7,12 +7,11 @@ interface PageProps {
   params: Promise<{ dealId: string }>;
 }
 
-export const metadata: Metadata = {
-  title: "Staging deal dossier · Lacuna",
+export const metadata = noindexPageMetadata({
+  title: "Staging deal dossier",
   description:
     "Candidate M&A row awaiting human review — not verified until promoted with attested sources.",
-  robots: { index: false, follow: false },
-};
+});
 
 export default async function Page({ params }: PageProps) {
   const { dealId } = await params;

@@ -39,6 +39,8 @@ export interface HeadlineStats {
   estimand: LiveDisclosedStats["womensHealth"]["estimand"];
   estimandNote: string;
   coverageRate: number;
+  /** Lacuna deals announced inside the reference frame (2000–2024). */
+  coverageNumerator: number;
   coverageDenominator: number;
   coverageReferenceName: string;
   uniqueSourceCitations: number;
@@ -61,13 +63,13 @@ export const HEADLINE_STAT_MODELS = {
     module: HEADLINE_STATS_MODULE,
     exportName: "computeHeadlineStats",
     definition:
-      "companiesInNetwork = companies.length in dataset.verified.json (via computeDisclosureStats).",
+      "companiesInNetwork = companies.length on the population passed to computeHeadlineStats. The hub passes the active workspace, not the full curated file.",
   },
   verifiedDeals: {
     module: HEADLINE_STATS_MODULE,
     exportName: "computeHeadlineStats",
     definition:
-      "verifiedDeals = acquisitions.length in dataset.verified.json (via computeDisclosureStats).",
+      "verifiedDeals = acquisitions.length on the population passed to computeHeadlineStats. The hub passes the active workspace, not the full curated file.",
   },
   womensHealthDisclosedValue: {
     module: "src/lib/data/lacunaDataset.ts",
@@ -143,6 +145,7 @@ export function computeHeadlineStats(input: HeadlineStatsInput): HeadlineStats {
     estimand: live.womensHealth.estimand,
     estimandNote: live.womensHealth.estimandNote,
     coverageRate: live.womensHealth.coverage.rate,
+    coverageNumerator: live.womensHealth.coverage.numerator,
     coverageDenominator: live.womensHealth.coverage.denominator,
     coverageReferenceName: live.womensHealth.coverage.referenceName,
     uniqueSourceCitations: countUniqueSourceCitations(
@@ -161,28 +164,42 @@ export function computeHeadlineStatsFromDataset(
   return computeHeadlineStats(dataset);
 }
 
-/** Stat tiles for HubPage / StatTile. */
+export interface HeadlineTileOptions {
+  /**
+   * Workspace name when `stats` were computed on a subset. Omitted tiles
+   * describe whatever population the caller passed, without a scope label.
+   */
+  readonly populationLabel?: string;
+}
+
+function tileLabel(base: string, populationLabel?: string): string {
+  return populationLabel ? `${base} · ${populationLabel}` : base;
+}
+
+/** Stat tiles for HubPage / StatTile. Values come from `stats`, not copy. */
 export function headlineStatsToTiles(
   stats: HeadlineStats,
+  options: HeadlineTileOptions = {},
 ): HeadlineStatTile[] {
+  const population = options.populationLabel;
   return [
     {
-      label: "Companies in our network",
+      label: tileLabel("Companies in our network", population),
       value: stats.companiesInNetwork.toString(),
       model: HEADLINE_STAT_MODELS.companiesInNetwork,
     },
     {
-      label: "Verified deals",
+      label: tileLabel("Verified deals", population),
       value: stats.verifiedDeals.toString(),
       model: HEADLINE_STAT_MODELS.verifiedDeals,
     },
     {
-      label: "WH disclosed value (completed)",
+      label: tileLabel("WH disclosed value (completed)", population),
       value: stats.disclosedValueBillionsLabelWh,
       model: HEADLINE_STAT_MODELS.womensHealthDisclosedValue,
     },
     {
-      label: "Public sources cited",
+      label: tileLabel("Public sources cited", population),
       value: stats.uniqueSourceCitations.toString(),
       model: HEADLINE_STAT_MODELS.uniqueSourceCitations,
     },

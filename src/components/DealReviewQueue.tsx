@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
+import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
+import { REVIEW_QUEUE_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 import type {
   PendingDealRecord,
   PendingDealStatus,
@@ -33,7 +35,10 @@ function confidenceClass(confidence: string): string {
 
 function formatDealValue(millions: number | null): string {
   if (millions === null) return "Undisclosed";
-  return `$${millions.toLocaleString()}M`;
+  return withBasisLabel(
+    `$${millions.toLocaleString()}M`,
+    BASIS_NOT_RECORDED,
+  );
 }
 
 function PendingDealCard({
@@ -180,10 +185,7 @@ export default function DealReviewQueue({
           setReviewableTotal(0);
           const unauthorized = response.status === 401;
           setNeedsAuth(unauthorized);
-          setError(
-            unauthorized ? null : body.error ??
-              "Pending queue unavailable (DATABASE_URL or ingest not configured).",
-          );
+          setError(unauthorized ? null : REVIEW_QUEUE_PUBLIC_UNAVAILABLE);
           return;
         }
         setNeedsAuth(false);

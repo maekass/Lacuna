@@ -15,8 +15,228 @@
     "reason": "The tabIndex value enables keyboard focus on an interactive table row; it is an accessibility attribute, not a displayed metric."
   },
   {
+    "key": "src/components/research/EvidenceAskPanel.tsx::EvidenceAskPanel::1000",
+    "category": "ui-control",
+    "reason": "Question field character limit. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/EvidenceAskPanel.tsx::EvidenceAskPanel::4",
+    "category": "ui-control",
+    "reason": "Question field row count. It is a form control, not a displayed metric."
+  },
+  {
     "key": "src/components/PitchBrief.tsx::formatDealDate::new Intl.DateTimeFormat(\"en-US\", { timeZone: \"UTC\", year: \"numeric\", month: \"short\", ...(day !== undefined ? { day: \"numeric\" as const } : {}), }).format(stamp)",
     "category": "date",
     "reason": "Formats an ISO calendar date as a date label; the resulting string is not a numeric metric."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0",
+    "category": "ui-control",
+    "reason": "Stage-cost input lower bound on the analyst sandbox form. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0.1",
+    "category": "ui-control",
+    "reason": "Stage-input step on the analyst sandbox form. It is a control increment, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0.1#2",
+    "category": "ui-control",
+    "reason": "Second stage-input step on the analyst sandbox form. It is a control increment, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::0#2",
+    "category": "ui-control",
+    "reason": "Stage-rate input lower bound on the analyst sandbox form. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::1",
+    "category": "ui-control",
+    "reason": "Stage-duration input lower bound on the analyst sandbox form. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::1#2",
+    "category": "ui-control",
+    "reason": "Stage-duration input step on the analyst sandbox form. It is a control increment, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::100",
+    "category": "ui-control",
+    "reason": "Stage-rate input upper bound on the analyst sandbox form. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::1000000",
+    "category": "ui-control",
+    "reason": "Stage-cost input upper bound on the analyst sandbox form. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvFields.tsx::RnpvFields::15",
+    "category": "ui-control",
+    "reason": "Stage-duration input upper bound on the analyst sandbox form. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvInputs.tsx::BoundNumberField::field.max",
+    "category": "ui-control",
+    "reason": "HTML max attribute for a hypothetical rNPV assumption input. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvInputs.tsx::BoundNumberField::field.min",
+    "category": "ui-control",
+    "reason": "HTML min attribute for a hypothetical rNPV assumption input. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvInputs.tsx::BoundNumberField::field.step",
+    "category": "ui-control",
+    "reason": "HTML step attribute for a hypothetical rNPV assumption input. It is a control increment, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvInputs.tsx::StageInput::max",
+    "category": "ui-control",
+    "reason": "HTML max attribute for a remaining-stage sandbox input. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvInputs.tsx::StageInput::min",
+    "category": "ui-control",
+    "reason": "HTML min attribute for a remaining-stage sandbox input. It is a control limit, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvInputs.tsx::StageInput::step",
+    "category": "ui-control",
+    "reason": "HTML step attribute for a remaining-stage sandbox input. It is a control increment, not a verified dataset figure."
+  },
+  {
+    "key": "src/components/rnpv/RnpvResults.tsx::percent::(value * 100).toFixed(digits)",
+    "category": "ui-count",
+    "reason": "Formats a user-entered or simulated rNPV sandbox share as a percent. It is not a verified-dataset statistic and must not use Metric."
+  },
+  {
+    "key": "src/components/rnpv/RnpvResults.tsx::usd::new Intl.NumberFormat(\"en-US\", { minimumFractionDigits: 2, maximumFractionDigits: 2, }).format(value)",
+    "category": "ui-count",
+    "reason": "Formats a hypothetical rNPV sandbox amount. It is not a verified-dataset statistic and must not use Metric."
+  },
+  {
+    "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::CodingReviewDemo::count",
+    "category": "ui-count",
+    "reason": "Number of recorded cases matching each route filter button in the current run, model and arm. It counts cards on the page; it is not a dataset statistic."
+  },
+  {
+    "key": "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx::DisagreeForm::3",
+    "category": "ui-control",
+    "reason": "Reviewer note field row count. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/app/(product)/deals/[id]/opengraph-image.tsx::Image::formatDealDate(acq.announcedDate)",
+    "category": "date",
+    "reason": "Formats the recorded announcement date on the deal social card. The result is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.08",
+    "category": "ui-control",
+    "reason": "Framer Motion entrance delay for the after-market section. It is animation timing, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::3",
+    "category": "ui-control",
+    "reason": "Name-field minimum length. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/MarketContextLookup.tsx::MarketContextLookup::80",
+    "category": "ui-control",
+    "reason": "Name-field maximum length. It is a form control, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::pillar.placement",
+    "category": "ui-count",
+    "reason": "Descriptive 1–4 HEART continuum mark for the selected public case. It is a diligence placement, not a verified outcome, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/HeartPillarRubric.tsx::HeartPillarRubric::step.placement",
+    "category": "ui-count",
+    "reason": "Continuum legend numeral beside the placement label. It names a rubric step, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::dossierCount",
+    "category": "ui-count",
+    "reason": "Count of dossiers that carry a curated assay note in this catalog. It is an index of records on the page, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/AssayReadinessSummary.tsx::AssayReadinessSummary::groups.length",
+    "category": "ui-count",
+    "reason": "Count of companies with a curated assay note in this catalog. It is an index of records on the page, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/app/sections/ResearchPage.tsx::ResearchPage::0.02",
+    "category": "ui-control",
+    "reason": "Entrance delay for the SBIR/STTR section. It is an animation setting, not a displayed metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(SBIR_STTR_SNAPSHOT_AS_OF)",
+    "category": "date",
+    "reason": "Formats the December 8, 2026 SEED snapshot date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(omnibusNext)",
+    "category": "date",
+    "reason": "Formats the next PA-27-100 standard receipt date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.postedOn)",
+    "category": "date",
+    "reason": "Formats a parent-notice posting date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(notice.lastResponseOn)",
+    "category": "date",
+    "reason": "Formats a Grants.gov final response date. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatSnapshotDate(nextReceipt)",
+    "category": "date",
+    "reason": "Formats the next SEED standard receipt for one notice. The string is a calendar label, not a numeric metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBIR_STTR_SPECIFIC_OPPORTUNITIES.count",
+    "category": "ui-count",
+    "reason": "Count of topic-specific SBIR/STTR notices on the SEED snapshot. It indexes that page, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseI)",
+    "category": "citation",
+    "reason": "PA-27-100 normal Phase I total-cost limit, or the published words SBA guideline. A cited application ceiling, not a Lacuna company total, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap(row.phaseII)",
+    "category": "citation",
+    "reason": "PA-27-100 normal Phase II total-cost limit, or the published words SBA guideline. A cited application ceiling, not a Lacuna company total, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })",
+    "category": "citation",
+    "reason": "SEED basics Phase I SBA guideline of $335,937. A cited program cap, not a verified-dataset figure, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.phaseIIUsd })",
+    "category": "citation",
+    "reason": "SEED basics Phase II SBA guideline of $2,239,578. A cited program cap, not a verified-dataset figure, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.crpUsd })",
+    "category": "citation",
+    "reason": "SEED basics Commercialization Readiness Pilot limit of $4,479,156. A cited program cap, not a verified-dataset figure, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::formatAwardCap({ kind: \"usd\", usd: SBA_BUDGET_GUIDELINES.setAsideMoreThanUsd, })",
+    "category": "citation",
+    "reason": "SEED statement that NIH sets aside more than $1.4 billion for the small-business programs. A cited program figure, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sbirShareOfRAndDPercent",
+    "category": "citation",
+    "reason": "Published SBIR share of the NIH R&D budget, 3.2 percent. A cited program figure, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
+    "category": "citation",
+    "reason": "Published STTR share of the NIH R&D budget, 0.45 percent. A cited program figure, not a verified-dataset statistic, and must not use Metric."
   }
 ]

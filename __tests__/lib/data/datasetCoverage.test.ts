@@ -44,6 +44,12 @@ describe("datasetCoverage", () => {
         verifiedDealCount: 58,
         stagingCandidateCount: null,
       }, { metricsUnavailable: true }),
-    ).toContain("unavailable without Postgres");
+    ).toContain("unavailable in this deployment");
+    expect(
+      formatTierCoverageDefinition({
+        verifiedDealCount: 58,
+        stagingCandidateCount: null,
+      }, { metricsUnavailable: true }),
+    ).not.toMatch(/Postgres|DATABASE_URL/);
   });
 });
