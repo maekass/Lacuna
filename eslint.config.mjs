@@ -88,6 +88,12 @@ const eslintConfig = defineConfig([
                 "HEART placements are a descriptive research rubric and must not " +
                 "feed scores, valuations, or models.",
             },
+            {
+              name: "@/lib/research/sbirSttrNotices",
+              message:
+                "SBIR/STTR notices are a cited application calendar and must not " +
+                "feed scores, valuations, company funding totals, or models.",
+            },
           ],
           patterns: [
             {
@@ -99,6 +105,11 @@ const eslintConfig = defineConfig([
               group: ["**/heartDiligence"],
               message:
                 "HEART placements are descriptive research context, not a model input.",
+            },
+            {
+              group: ["**/sbirSttrNotices"],
+              message:
+                "SBIR/STTR notices are application context, not a valuation or funding total.",
             },
           ],
         },
@@ -142,6 +153,11 @@ const eslintConfig = defineConfig([
               message:
                 "HEART placements are descriptive diligence context, not health-economic parameters.",
             },
+            {
+              name: "@/lib/research/sbirSttrNotices",
+              message:
+                "SBIR/STTR award caps are application limits, not health-economic parameters.",
+            },
           ],
           patterns: [
             {
@@ -151,6 +167,7 @@ const eslintConfig = defineConfig([
                 "**/rnpvSimulator",
                 "**/rnpvBenchmarks",
                 "**/heartDiligence",
+                "**/sbirSttrNotices",
               ],
               message:
                 "Health-economic infrastructure does not infer effects from deals, valuations, rNPV, or HEART placements.",
