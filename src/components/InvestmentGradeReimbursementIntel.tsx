@@ -3,10 +3,10 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import Card from "@/components/ui/SurfaceCard";
 import AssayReadinessDealFilter, {
   type AssayDealFilterValue,
 } from "@/components/AssayReadinessDealFilter";
-import Card from "@/components/ui/Card";
 import Metric from "@/components/Metric";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
 import { filterDealsByAssayStage } from "@/lib/assayReadiness";

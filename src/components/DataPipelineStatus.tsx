@@ -1,5 +1,5 @@
 import DataQualityVisibility from "@/components/DataQualityVisibility";
-import Card from "@/components/ui/Card";
+import Card from "@/components/ui/SurfaceCard";
 import type { DatasetPipelineStatus } from "@/lib/data/buildDatasetSummary";
 import { listMeasurementArtifactStatuses } from "@/lib/data/measurementArtifactStatus";
 import { buildPipelineHealthView } from "@/lib/data/pipelineHealth";
