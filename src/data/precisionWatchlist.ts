@@ -73,7 +73,7 @@ export const PRECISION_WATCHLIST: readonly WatchlistCandidate[] = [
       "The NPV, prevalence, tissue-insufficiency, and ultrasound-miss figures are statements in this note. They are not endpoints computed from the verified deal file.",
       "The Big Idea Challenge citation has no sourceUrl. This module does not re-fetch the announcement.",
       "PinkDx is not an acquirer name in the verified file, so it is not a Deals link.",
-      "$0 VC disclosed means this note does not record a venture round. It does not prove that no round exists.",
+      "$0 VC disclosed means this note does not record a venture round. It does not prove absence of a round.",
     ],
   },
   {
@@ -142,7 +142,7 @@ export const PRECISION_WATCHLIST: readonly WatchlistCandidate[] = [
       "The CoMotion citation has no sourceUrl. This module does not re-fetch the disclosure.",
       "Mercy BioAnalytics is not an exact verified acquirer name. The verified file has a separate company row named Mercy Bio. This note does not merge those strings.",
       "AOA Dx is a company row in the verified file, not an acquirer. This note does not open a Deals filter for that name.",
-      "$0 VC disclosed means this note does not record a venture round. It does not prove that no round exists.",
+      "$0 VC disclosed means this note does not record a venture round. It does not prove absence of a round.",
     ],
   },
   {
