@@ -151,14 +151,18 @@ that an artifact has not changed after evaluation.
 
 ## Completion-proxy v3 promotion
 
-`completion-proxy-v3` uses a separate, simpler rule for the sklearn challenger
-(HistGradientBoosting) in `lacuna_ct/completion_production.py`: the challenger
-becomes the served champion only if the paired bootstrap 95% CI for the ROC AUC
-delta is above zero **and** it passes the conjunction export gate. Otherwise the
-calibrated logistic baseline stays. Both models are Platt-calibrated on a
-stratified 20% slice of the training cohort; the temporal test cohort is never
-used for fitting or calibration. The first run kept the baseline (ΔAUC −0.055
-[−0.093, −0.018]). The production blockers listed above still apply.
+`completion-proxy-v3` promotes the sklearn challenger (HistGradientBoosting) in
+`lacuna_ct/completion_production.py` only if the paired bootstrap 95% CI for the
+ROC AUC delta is above zero **and** the challenger passes `decision-gate-v1`
+(the four checks in the next section). The accuracy-versus-majority clause is
+still computed, at one operating threshold chosen by Youden's J on the
+calibration split and then frozen for the test set, and stored as
+`legacy_accuracy_gate`. It is not the promotion gate. The v2 browser export
+still uses accuracy at 0.5. Both models are Platt-calibrated on a stratified 20%
+slice of the training cohort; the temporal test cohort is never used for
+fitting, calibration, or threshold selection. The first committed run used
+accuracy at 0.5 and kept the baseline (ΔAUC −0.055 [−0.093, −0.018]; accuracy
+equal to the majority). The production blockers listed above still apply.
 
 ## Completion decision gate (pre-registered)
 

@@ -56,8 +56,17 @@ and `evaluation.json`.
   HistGB 0.656 [0.614, 0.698], Brier 0.105, ECE 0.015; base-rate Brier 0.110.
   Paired ΔAUC (HistGB − logistic) −0.055 [−0.093, −0.018] → **logistic stays
   champion**.
-- **Export gate:** fails on accuracy (0.874 = majority 0.874), so predictions
-  carry `export_gate_passed: false` and the UI keeps percentages withheld.
+- **Export gate (committed artifact):** fails on accuracy at 0.5 (0.874 =
+  majority 0.874), so predictions carry `export_gate_passed: false` and the UI
+  keeps percentages withheld.
+- **Trainer rule for a new production run:** the accuracy clause uses one
+  operating threshold chosen by Youden's J on the calibration split and then
+  frozen for the test set. Promotion uses pre-registered `decision-gate-v1` (AUC
+  CI lower > 0.55, Brier below the base rate, ECE ≤ 0.05, lift at 10% CI lower >
+  1). The accuracy result is kept as `legacy_accuracy_gate`. The v2 browser
+  export still uses accuracy at 0.5. Passing the gate does not by itself promote
+  the gradient booster; the paired AUC-delta CI lower bound must also be above
+  zero.
 - **Leakage:** with `enrollment_log10` (the v2 recipe) the same split scores AUC
   0.913; enrollment alone scores 0.877. 99.4% of WITHDRAWN rows have
   enrollment 0.
