@@ -22,30 +22,38 @@ npm run ml:ct:aact:link -- /Users/maekaess/Downloads/yxlj5iw6pf7dmp2ht1pcg368mx0
 
 Creates symlinks under `ml/clinical_trials/data/aact/` (gitignored).
 
-## Load → export → train
+## Load → export
 
 ```bash
 docker compose up -d
-npm run ml:ct:aact:load          # pg_restore into database `aact`
-pip install psycopg2-binary      # one-time, for export script
-npm run ml:ct:aact:export        # → ml/clinical_trials/data/cached_training.json
-npm run ml:ct:train              # honest metrics on live CT.gov data
+npm run ml:ct:aact:load
+pip install -r ml/clinical_trials/requirements.txt
+npm run ml:ct:aact:export -- --limit 2000 --min-labeled 1
+npm run ml:ct:aact:export -- --terminal-only --interventional-only --min-studies 500000
+npm run ml:ct:aact:validate
 ```
 
 `AACT_DATABASE_URL` defaults to
-`postgresql://lacuna:lacuna@localhost:5432/aact`.
+`postgresql://lacuna:lacuna@localhost:5432/aact`. The export writes
+`ml/clinical_trials/data/aact_training.json` plus its provenance sidecar and
+validation report. It refuses protected snapshot names (`cached_training.json`,
+`training_seed.json`) and any path under `src/data/ml` or
+`services/python-api/model_registry`.
 
-## Key AACT tables (from data dictionary)
+`npm run ml:ct:train` still trains from the ClinicalTrials.gov API cache.
+`npm run ml:ct:train:production` accepts `source="aact_postgres"` and writes
+version `3.0.0-logreg`, so point `--registry` and `--archive` at scratch
+directories.
 
-| Schema                    | Tables used by export                                |
-| ------------------------- | ---------------------------------------------------- |
-| `ctgov.studies`           | `nct_id`, `brief_title`, `start_date`, `has_results` |
-| `ctgov.conditions`        | condition names (WH labeling)                        |
-| `ctgov.sponsors`          | lead sponsor                                         |
-| `ctgov.interventions`     | intervention names                                   |
-| `ctgov.designs`           | phase, study_type                                    |
-| `ctgov.overall_statuses`  | COMPLETED / TERMINATED / …                           |
-| `ctgov.calculated_values` | enrollment                                           |
+## Key AACT tables (from the public data dictionary)
+
+| Schema                    | Columns the export uses                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------------- |
+| `ctgov.studies`           | `nct_id`, `brief_title`, `phase`, `overall_status`, `enrollment`, `study_type`, `start_date` |
+| `ctgov.sponsors`          | `nct_id`, `name`, `lead_or_collaborator`                                                     |
+| `ctgov.conditions`        | `nct_id`, `name`                                                                             |
+| `ctgov.interventions`     | `nct_id`, `name`                                                                             |
+| `ctgov.calculated_values` | `nct_id`, `were_results_reported`                                                            |
 
 See [AACT documentation](https://aact.ctti-clinicaltrials.org/documentation) for
 full schema.

@@ -53,5 +53,5 @@ docker run --rm \
   2>&1 | tail -40
 
 echo ""
-echo "AACT loaded. Export training JSON:"
-echo "  AACT_DATABASE_URL=postgresql://${PGUSER}:${PGPASS}@localhost:5432/aact npm run ml:ct:aact:export"
+echo "AACT loaded. Smoke-test the export (does not train):"
+echo "  AACT_DATABASE_URL=postgresql://${PGUSER}:${PGPASS}@localhost:5432/aact npm run ml:ct:aact:export -- --limit 2000 --min-labeled 1"

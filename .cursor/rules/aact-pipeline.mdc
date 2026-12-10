@@ -1,0 +1,68 @@
+---
+description: AACT extraction + validation pipeline — context, invariants, and what must not change
+globs: ml/clinical_trials/lacuna_ct/aact_*.py,ml/clinical_trials/scripts/export_from_aact.py,ml/clinical_trials/tests/test_aact_*.py,ml/clinical_trials/tests/aact_fakes.py,ml/clinical_trials/data/aact/**
+alwaysApply: false
+---
+
+# AACT pipeline — context and invariants
+
+AACT is CTTI's Postgres copy of ClinicalTrials.gov. This pipeline replaces the
+23-keyword, page-capped API sample with an export of every study, for the
+completion-proxy trainer. It is offline ML tooling under `ml/`; it never runs in
+the Next.js app and nothing in `src/` may import from it.
+
+Read `docs/AACT_PIPELINE_HANDOFF.md` before changing anything here.
+
+## Module map
+
+| Module | Job | May import |
+| ------ | --- | ---------- |
+| `aact_errors.py` | `AactError` hierarchy with exit codes | nothing |
+| `aact_db.py` | driver loading, `ConnectionLike` / `CursorLike`, `redact_dsn` | errors |
+| `aact_schema.py` | `REQUIRED_COLUMNS`, `inspect_schema`, `require_schema` | db, errors |
+| `aact_extract.py` | SQL builder, normalisers, `row_to_record` | schema, errors, constants, labels |
+| `aact_validate.py` | `validate_records` → `ValidationReport` | extract, constants, labels |
+| `aact_pipeline.py` | orchestration, logging, writes | all of the above |
+| `scripts/export_from_aact.py` | argparse + exit codes only | pipeline |
+
+Only `aact_db.py` touches psycopg2. Only `aact_pipeline.py` writes files.
+
+## Invariants
+
+1. **Fail closed.** Order is connect → schema check → extract → validate → write
+   → re-verify. No snapshot is written unless every `error` check passes. The
+   validation report is always written.
+2. **Read-only database.** `set_session(readonly=True)` before the first query.
+   No DDL, no DML, no temp tables.
+3. **One place for schema knowledge.** A column used in `build_export_sql` must
+   be in `REQUIRED_COLUMNS` with its kind. Change both, plus tests, together.
+4. **Parameterised SQL.** Values go through `%s`. The schema name is the only
+   interpolated token and must pass `validate_identifier`.
+5. **API-v2 vocabulary out.** Status, phase and study type are normalised to the
+   enums `labels.py` and `PHASE_TO_NUM` expect. Never emit raw AACT strings.
+6. **Protected files.** Never write `cached_training.json`,
+   `training_seed.json`, `src/data/ml/**`, or
+   `services/python-api/model_registry/**` from this pipeline.
+7. **Provenance.** Every snapshot gets a `write_cache_metadata` sidecar with
+   `source="aact_postgres"` and is re-read through `verify_cache_metadata`.
+8. **No invented data.** Missing values stay missing (`None`, `""`, `"Unknown"`).
+   Do not impute start years, phases, sponsors or enrollment.
+
+## Known limits — say them, do not hide them
+
+- AACT is a current snapshot, not point-in-time history. It does not provide the
+  v4 decision tool's record-history features.
+- `label_wh` here is a keyword match on condition names. Do not retrain
+  `wh-relevance-v1` from an AACT snapshot.
+- `enrollment` and `has_results` are exported for parity and the leakage audit.
+  They stay in `completion_features.EXCLUDED_FIELDS`.
+- The production trainer accepts `clinicaltrials_gov_api_v2` and `aact_postgres`.
+  `synthetic_seed` stays refused. An AACT train still uses version
+  `3.0.0-logreg`, so write it to a scratch registry.
+
+## Do not
+
+- Loosen a validation threshold, gate, or split rule to make a run pass.
+- Commit any exported data, model artifact, DSN, or AACT credential.
+- Add `LIKE '%term%'` condition filters back into the export query.
+- Report model metrics from a `--limit` run (it returns the oldest NCT ids).

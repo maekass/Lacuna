@@ -31,22 +31,15 @@ AACT (`ctgov`) is ~51 tables joined on `nct_id`. Relevant tables:
 | `reported_events`                                        | Results            | SAE / AE / mortality summaries                                                                                                                 |
 | `drop_withdrawals` / `milestones`                        | Results            | attrition vs started                                                                                                                           |
 
-### Enrollment location (current export is stale)
+### Enrollment location
 
-`export_from_aact.py` reads `cv.enrollment` from `ctgov.calculated_values`. The
-live dictionary describes **`studies`** as the home of "planned or actual
-enrollment" and describes **`calculated_values`** as derived fields such as
-`number_of_facilities` and `actual_duration`. Before writing SQL, confirm the
-snapshot's `data_dictionary` (xlsx in the AACT dump) for that day's column list.
-Prefer:
-
-```sql
-COALESCE(s.enrollment, cv.number_of_facilities) -- do not invent enrollment
-```
-
-If the loaded snapshot still has `calculated_values.enrollment`, keep a
-compatibility `COALESCE(s.enrollment, cv.enrollment, 0)` and record which column
-was non-null. Do not silently treat facility count as enrollment.
+The AACT export reads `studies.enrollment` and
+`calculated_values.were_results_reported`. It does not read
+`calculated_values.enrollment` or treat facility count as enrollment. Missing
+enrollment stays `0` only through `COALESCE(studies.enrollment, 0)` so a null
+count does not drop the row; it is not an imputed facility count. Confirm the
+loaded snapshot's data dictionary if a schema check (exit code 4) names a column
+this export expects.
 
 ## Labels to add (none of these ship until a decisive test passes)
 

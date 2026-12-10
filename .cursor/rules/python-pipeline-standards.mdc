@@ -1,0 +1,67 @@
+---
+description: Python standards for Lacuna ML pipeline code — type safety, error handling, logging, tests
+globs: ml/clinical_trials/lacuna_ct/aact_*.py,ml/clinical_trials/scripts/export_from_aact.py,ml/clinical_trials/tests/test_aact_*.py,ml/clinical_trials/tests/aact_fakes.py
+alwaysApply: false
+---
+
+# Python pipeline standards
+
+Applies to new and changed code in the files matched above. Do not reformat or
+refactor older `lacuna_ct` modules to match unless asked.
+
+## Type safety
+
+- `from __future__ import annotations` at the top of every module.
+- Annotate every parameter and return, including `-> None` and test methods.
+- No bare `Any` for data the pipeline owns. `Any` is allowed only for raw driver
+  rows and JSON payloads.
+- Database access goes through the `ConnectionLike` / `CursorLike` protocols, so
+  fakes type-check without psycopg2.
+- Configuration and results are frozen dataclasses (`PipelineConfig`,
+  `ExtractFilters`, `ValidationThresholds`, `SchemaReport`, `ValidationReport`).
+  Validate in `__post_init__`; do not pass loose dicts between modules.
+- Closed vocabularies use `Literal` (`Severity`, `ColumnKind`).
+- `Optional` values are handled explicitly; no truthiness checks on integers
+  that can legitimately be `0`.
+- `# type: ignore` needs an error code and is acceptable only in tests.
+
+## Error handling
+
+- Raise an `AactError` subclass for every anticipated failure. Pick the class by
+  cause: config, connection, schema, extraction, validation, output.
+- Chain with `raise ... from exc`. Never swallow an exception.
+- No bare `except:` and no `except Exception:`. Catch the narrowest type; driver
+  errors are caught through the injected `db_errors` tuple.
+- Messages name the object that failed (table.column, NCT id, check name, path)
+  and never contain a DSN, password, or raw driver message that could echo one.
+- Library code never calls `sys.exit` or `print`. Only the CLI maps
+  `AactError.exit_code` to a process status and prints the final JSON summary.
+- Clean up on failure: close cursors and connections in `finally` / `closing`,
+  remove temp files, and leave any previous snapshot untouched.
+- A new failure mode gets a test that asserts the error type and that nothing
+  was written.
+
+## Logging
+
+- `logging.getLogger("lacuna_ct.aact")`; handlers are configured only in the CLI.
+- Event-style messages with `key=value` fields and lazy `%s` formatting:
+  `aact.schema.ok schema=%s studies=%s`.
+- INFO for stage boundaries and progress, WARNING for non-blocking checks, ERROR
+  for blocking checks and failures.
+- Log targets through `redact_dsn`. Never log row contents at INFO.
+
+## Tests
+
+- `unittest.TestCase` only. `npm run ml:ct:test` runs `unittest discover`, so
+  pytest-style functions and fixtures are silently skipped.
+- No network and no real database. Use `tests/aact_fakes.py`.
+- Each validation check has a passing and a failing case. Each `AactError`
+  subclass is raised by at least one test.
+- Tests use `tempfile.TemporaryDirectory`; they never write under
+  `ml/clinical_trials/data/`.
+- Run before handing back: `npm run ml:ct:test`.
+
+## Security
+
+- Credentials come from `AACT_DATABASE_URL` or `--dsn`, never from source.
+- SQL values are parameterised (AGENTS.md: "parameterized queries").

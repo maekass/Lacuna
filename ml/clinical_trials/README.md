@@ -48,6 +48,19 @@ Refuses synthetic snapshots. Non-champion artifacts go to the gitignored
 `ml/clinical_trials/output/completion-proxy-v3/`. See the
 [model card](../../services/python-api/model_registry/completion/MODEL_CARD.md).
 
+### AACT full-registry export
+
+```bash
+npm run ml:ct:aact:load
+npm run ml:ct:aact:export -- --limit 2000 --min-labeled 1
+npm run ml:ct:aact:validate
+```
+
+Writes gitignored `data/aact_training.json` with provenance and a validation
+report. `npm run ml:ct:train:production` accepts `source="aact_postgres"` and
+still writes version `3.0.0-logreg` into whatever registry you pass. See
+[AACT_PIPELINE_HANDOFF.md](../../docs/AACT_PIPELINE_HANDOFF.md).
+
 ### Completion decision tool
 
 `npm run ml:ct:decision:fetch` then `npm run ml:ct:decision` evaluates v3 vs the
