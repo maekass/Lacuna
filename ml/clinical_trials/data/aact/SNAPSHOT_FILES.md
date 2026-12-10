@@ -36,7 +36,9 @@ npm run ml:ct:aact:validate
 `AACT_DATABASE_URL` defaults to
 `postgresql://lacuna:lacuna@localhost:5432/aact`. The export writes
 `ml/clinical_trials/data/aact_training.json` plus its provenance sidecar and
-validation report. It refuses to overwrite `cached_training.json`.
+validation report. It refuses protected snapshot names (`cached_training.json`,
+`training_seed.json`) and any path under `src/data/ml` or
+`services/python-api/model_registry`.
 
 `npm run ml:ct:train` still trains from the ClinicalTrials.gov API cache.
 `npm run ml:ct:train:production` accepts `source="aact_postgres"` and writes

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from typing import Any, Literal, Sequence
 
+from lacuna_ct.aact_errors import AactConfigError
 from lacuna_ct.aact_extract import ExtractFilters
 from lacuna_ct.constants import PHASE_TO_NUM
 from lacuna_ct.fetch_training_data import TrialRecord
@@ -56,6 +57,10 @@ class ValidationThresholds:
     min_known_sponsor_fraction: float = 0.95
     min_start_year: int = 1900
     max_future_years: int = 10
+
+    def __post_init__(self) -> None:
+        if self.min_records < 0 or self.min_labeled < 0:
+            raise AactConfigError("min_records and min_labeled must be >= 0")
 
 
 @dataclass(frozen=True)

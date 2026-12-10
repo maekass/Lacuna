@@ -51,7 +51,36 @@ _DRIVER = _load_driver()
 #: Driver exceptions the pipeline converts to ``AactError``. Empty when psycopg2 is absent.
 DB_ERRORS: tuple[type[Exception], ...] = (_DRIVER.Error,) if _DRIVER is not None else ()
 
-_PASSWORD_KV = re.compile(r"(password\s*=\s*)('[^']*'|\S+)", re.IGNORECASE)
+_PASSWORD_KEY = re.compile(r"password\s*=\s*", re.IGNORECASE)
+
+
+def _password_value_length(value: str) -> int:
+    """Length of a libpq password token, including a quoted value with backslash escapes."""
+    if value.startswith("'"):
+        index = 1
+        while index < len(value):
+            if value[index] == "\\" and index + 1 < len(value):
+                index += 2
+                continue
+            if value[index] == "'":
+                return index + 1
+            index += 1
+        return len(value)
+    end = 0
+    while end < len(value) and not value[end].isspace():
+        end += 1
+    return end
+
+
+def _redact_keyword_passwords(dsn: str) -> str:
+    pieces: list[str] = []
+    cursor = 0
+    for match in _PASSWORD_KEY.finditer(dsn):
+        pieces.append(dsn[cursor : match.end()])
+        pieces.append("***")
+        cursor = match.end() + _password_value_length(dsn[match.end() :])
+    pieces.append(dsn[cursor:])
+    return "".join(pieces)
 
 
 def redact_dsn(dsn: str) -> str:
@@ -63,7 +92,7 @@ def redact_dsn(dsn: str) -> str:
         except ValueError:
             return "<unparseable dsn>"
         return f"{parts.scheme}://{parts.hostname or '?'}{port}{parts.path}"
-    return _PASSWORD_KV.sub(r"\1***", dsn)
+    return _redact_keyword_passwords(dsn)
 
 
 def default_connect(dsn: str) -> ConnectionLike:

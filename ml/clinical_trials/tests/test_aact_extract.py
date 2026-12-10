@@ -81,7 +81,7 @@ class SqlBuilderTest(unittest.TestCase):
         self.assertNotIn("LIMIT", sql)
         self.assertNotIn("LIKE", sql)
         self.assertNotIn("%s", sql)
-        self.assertIn("FROM ctgov.studies st", sql)
+        self.assertIn('FROM "ctgov".studies st', sql)
         self.assertIn("ORDER BY st.nct_id", sql)
 
     def test_filters_and_limit_are_parameterised(self) -> None:
@@ -91,7 +91,7 @@ class SqlBuilderTest(unittest.TestCase):
         self.assertEqual(
             params, (["COMPLETED", "TERMINATED", "WITHDRAWN", "SUSPENDED"], "INTERVENTIONAL", 50)
         )
-        self.assertIn("FROM aact.studies st", sql)
+        self.assertIn('FROM "aact".studies st', sql)
 
     def test_bad_schema_and_limit_are_rejected(self) -> None:
         with self.assertRaises(AactConfigError):

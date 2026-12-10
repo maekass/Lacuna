@@ -6,6 +6,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 from typing import Any
 
 from aact_fakes import FakeConnection, FakeDbError, full_columns, make_row, make_rows
@@ -132,8 +133,12 @@ class FailClosedTest(PipelineTestCase):
             self.run_with(connection)
         self.assertIn("studies.overall_status", str(caught.exception))
         self.assertTrue(connection.closed)
-        self.assertFalse(any("FROM ctgov.studies st" in q for q, _ in connection.executed))
+        self.assertFalse(any('FROM "ctgov".studies st' in q for q, _ in connection.executed))
         self.assert_nothing_written()
+        report = json.loads(validation_report_path(self.out).read_text(encoding="utf-8"))
+        self.assertFalse(report["schema_check"]["ok"])
+        self.assertIsNone(report["validation"])
+        self.assertIn("studies.overall_status", report["error"])
 
     def test_partial_load_is_a_schema_failure(self) -> None:
         with self.assertRaises(AactSchemaError):
@@ -166,10 +171,15 @@ class FailClosedTest(PipelineTestCase):
         self.assert_nothing_written()
 
     def test_driver_error_is_wrapped_and_connection_closed(self) -> None:
-        connection = FakeConnection(fail_on="FROM ctgov.studies st")
+        connection = FakeConnection(fail_on='FROM "ctgov".studies st')
         with self.assertRaises(AactExtractionError) as caught:
             self.run_with(connection)
         self.assertIsInstance(caught.exception.__cause__, FakeDbError)
+        self.assertIn("FakeDbError", str(caught.exception))
+        self.assertNotIn("simulated driver failure", str(caught.exception))
+        report = json.loads(validation_report_path(self.out).read_text(encoding="utf-8"))
+        self.assertEqual(report["error"], "FakeDbError")
+        self.assertIsNone(report["validation"])
         self.assertTrue(connection.closed)
         self.assert_nothing_written()
 
@@ -189,6 +199,14 @@ class FailClosedTest(PipelineTestCase):
         bad_configs = [
             self.config(out_path=self.out.with_name("cached_training.json")),
             self.config(out_path=self.out.with_name("training_seed.json")),
+            self.config(out_path=self.out.parent / "src" / "data" / "ml" / "snapshot.json"),
+            self.config(
+                out_path=self.out.parent
+                / "services"
+                / "python-api"
+                / "model_registry"
+                / "model.json"
+            ),
             self.config(out_path=self.out.with_suffix(".csv")),
             self.config(dsn="  "),
             self.config(batch_size=0),
@@ -204,6 +222,37 @@ class FailClosedTest(PipelineTestCase):
         with self.assertLogs("lacuna_ct.aact", level="ERROR"), self.assertRaises(AactValidationError):
             self.run_with(FakeConnection(rows=[make_row(i) for i in range(1, 151)]))
         self.assertEqual(self.out.read_bytes(), before)
+
+    def test_publish_failure_restores_the_previous_pair(self) -> None:
+        from lacuna_ct.fetch_training_data import verify_cache_metadata as real_verify
+
+        self.run_with(FakeConnection())
+        snapshot = self.out.read_bytes()
+        sidecar = cache_metadata_path(self.out)
+        metadata = sidecar.read_bytes()
+
+        def fail_final(records: Any, path: Path) -> Any:
+            if path == self.out:
+                raise ValueError("forced provenance failure")
+            return real_verify(records, path)
+
+        with mock.patch("lacuna_ct.aact_pipeline.verify_cache_metadata", side_effect=fail_final):
+            with self.assertRaises(AactOutputError) as caught:
+                self.run_with(FakeConnection())
+        self.assertIn("provenance", str(caught.exception))
+        self.assertEqual(self.out.read_bytes(), snapshot)
+        self.assertEqual(sidecar.read_bytes(), metadata)
+        self.assertFalse(self.out.with_name(self.out.name + ".tmp").exists())
+        self.assertFalse(self.out.with_name(self.out.name + ".bak").exists())
+        self.assertFalse(sidecar.with_name(sidecar.name + ".bak").exists())
+
+    def test_metadata_failure_on_first_run_leaves_no_snapshot(self) -> None:
+        with mock.patch(
+            "lacuna_ct.aact_pipeline.write_cache_metadata", side_effect=OSError("disk full")
+        ), self.assertRaises(AactOutputError):
+            self.run_with(FakeConnection())
+        self.assert_nothing_written()
+        self.assertFalse(self.out.with_name(self.out.name + ".tmp").exists())
 
 
 class ValidateSnapshotTest(PipelineTestCase):

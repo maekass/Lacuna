@@ -87,8 +87,8 @@ def configure_logging(level: str, log_file: Path | None) -> None:
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     configure_logging(args.log_level, args.log_file)
-    thresholds = replace(ValidationThresholds(), min_labeled=args.min_labeled)
     try:
+        thresholds = replace(ValidationThresholds(), min_labeled=args.min_labeled)
         if args.validate_only:
             validation = validate_snapshot(
                 args.out, thresholds=thresholds, fail_on_warnings=args.fail_on_warnings

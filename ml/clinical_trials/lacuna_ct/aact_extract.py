@@ -12,7 +12,7 @@ from dataclasses import dataclass
 from typing import Any, Iterable, Iterator, Sequence
 
 from lacuna_ct.aact_errors import AactConfigError, AactExtractionError
-from lacuna_ct.aact_schema import DEFAULT_SCHEMA, validate_identifier
+from lacuna_ct.aact_schema import DEFAULT_SCHEMA, quote_identifier
 from lacuna_ct.constants import WH_CONDITION_QUERIES, WH_KEYWORDS
 from lacuna_ct.fetch_training_data import TrialRecord, _sponsor_class
 from lacuna_ct.labels import label_completed, label_terminated
@@ -108,7 +108,7 @@ def build_export_sql(
     *, schema: str = DEFAULT_SCHEMA, filters: ExtractFilters | None = None
 ) -> tuple[str, tuple[Any, ...]]:
     """Return ``(sql, params)``. One row per study; child tables are pre-aggregated."""
-    s = validate_identifier(schema)
+    s = quote_identifier(schema)
     active = filters or ExtractFilters()
     where: list[str] = ["st.nct_id IS NOT NULL"]
     params: list[Any] = []

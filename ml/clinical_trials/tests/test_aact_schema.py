@@ -7,7 +7,7 @@ import unittest
 from aact_fakes import FakeConnection, full_columns
 
 from lacuna_ct.aact_errors import AactConfigError, AactSchemaError
-from lacuna_ct.aact_schema import inspect_schema, require_schema, validate_identifier
+from lacuna_ct.aact_schema import inspect_schema, quote_identifier, require_schema, validate_identifier
 
 
 def _inspect(**kwargs: object) -> object:
@@ -86,6 +86,13 @@ class InspectSchemaTest(unittest.TestCase):
     def test_negative_minimum_rejected(self) -> None:
         with self.assertRaises(AactConfigError):
             _inspect(min_studies=-1)
+
+    def test_count_query_preserves_schema_case(self) -> None:
+        connection = FakeConnection()
+        inspect_schema(connection.cursor(), "CtGov")
+        count_query = connection.executed[-1][0]
+        self.assertIn(f"FROM {quote_identifier('CtGov')}.studies", count_query)
+        self.assertNotIn("FROM CtGov.studies", count_query)
 
     def test_schema_query_is_parameterised(self) -> None:
         connection = FakeConnection()

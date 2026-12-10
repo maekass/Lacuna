@@ -8,6 +8,7 @@ from typing import Any
 
 from aact_fakes import make_row, make_rows
 
+from lacuna_ct.aact_errors import AactConfigError
 from lacuna_ct.aact_extract import ExtractFilters, row_to_record
 from lacuna_ct.aact_validate import (
     ValidationReport,
@@ -84,6 +85,10 @@ class ValidateRecordsTest(unittest.TestCase):
         records = _records()
         records[0] = replace(records[0], enrollment=-1)
         self.assertEqual(_failed(_validate(records))["enrollment_non_negative"], "error")
+
+    def test_negative_min_labeled_is_rejected(self) -> None:
+        with self.assertRaises(AactConfigError):
+            ValidationThresholds(min_labeled=-1)
 
     def test_too_few_labeled_rows_block(self) -> None:
         report = _validate(_records(40))

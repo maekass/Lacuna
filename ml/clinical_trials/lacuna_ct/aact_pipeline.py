@@ -21,6 +21,7 @@ from lacuna_ct.aact_errors import (
     AactConfigError,
     AactExtractionError,
     AactOutputError,
+    AactSchemaError,
     AactValidationError,
 )
 from lacuna_ct.aact_extract import (
@@ -34,6 +35,7 @@ from lacuna_ct.aact_schema import DEFAULT_SCHEMA, SchemaReport, inspect_schema, 
 from lacuna_ct.aact_validate import ValidationReport, ValidationThresholds, validate_records
 from lacuna_ct.fetch_training_data import (
     TrialRecord,
+    cache_metadata_path,
     load_cache_metadata,
     load_cached_records,
     save_records,
@@ -48,6 +50,12 @@ CURSOR_NAME = "lacuna_aact_export"
 
 #: Snapshots owned by other pipelines. The AACT export must never replace them.
 PROTECTED_OUTPUT_NAMES: frozenset[str] = frozenset({"cached_training.json", "training_seed.json"})
+
+#: Trees this export must never write into, whatever the file name.
+_PROTECTED_DIRECTORY_PARTS: tuple[tuple[str, ...], ...] = (
+    ("src", "data", "ml"),
+    ("services", "python-api", "model_registry"),
+)
 
 Connector = Callable[[str], ConnectionLike]
 
@@ -80,12 +88,24 @@ def validation_report_path(snapshot_path: Path) -> Path:
     return snapshot_path.with_name(f"{snapshot_path.stem}.validation.json")
 
 
+def _output_is_protected(path: Path) -> bool:
+    if path.name in PROTECTED_OUTPUT_NAMES:
+        return True
+    parts = path.resolve().parts
+    for marker in _PROTECTED_DIRECTORY_PARTS:
+        width = len(marker)
+        for index in range(len(parts) - width + 1):
+            if tuple(parts[index : index + width]) == marker:
+                return True
+    return False
+
+
 def _check_config(config: PipelineConfig) -> None:
     if not config.dsn.strip():
         raise AactConfigError("A database DSN is required (--dsn or AACT_DATABASE_URL).")
-    if config.out_path.name in PROTECTED_OUTPUT_NAMES:
+    if _output_is_protected(config.out_path):
         raise AactConfigError(
-            f"Refusing to write the AACT export to protected snapshot {config.out_path.name}."
+            f"Refusing to write the AACT export to protected path {config.out_path}."
         )
     if config.out_path.suffix != ".json":
         raise AactConfigError("Output path must end in .json")
@@ -142,6 +162,33 @@ def _write_report(
     )
 
 
+def _write_failure_report(
+    config: PipelineConfig,
+    *,
+    target: str,
+    schema: SchemaReport | None,
+    error: str,
+) -> None:
+    """Replace any previous report so a failed run cannot look like the last success."""
+    try:
+        _write_json(
+            validation_report_path(config.out_path),
+            {
+                "schema": REPORT_SCHEMA,
+                "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+                "source": AACT_SOURCE,
+                "target": target,
+                "filters": config.filters.to_dict(),
+                "schema_check": schema.to_dict() if schema is not None else None,
+                "extract_stats": None,
+                "validation": None,
+                "error": error,
+            },
+        )
+    except AactOutputError as exc:
+        LOGGER.error("aact.report.failed message=%s", exc)
+
+
 def _enforce(validation: ValidationReport, *, fail_on_warnings: bool, report_path: Path) -> None:
     for check in validation.warnings:
         LOGGER.warning(
@@ -166,17 +213,48 @@ def _enforce(validation: ValidationReport, *, fail_on_warnings: bool, report_pat
         )
 
 
+def _discard(path: Path | None) -> None:
+    if path is not None and path.exists():
+        path.unlink()
+
+
 def _write_snapshot(
     records: list[TrialRecord], config: PipelineConfig, stats: ExtractStats
 ) -> Path:
+    """Stage the snapshot and sidecar, verify them, then publish both together.
+
+    A failure after the previous pair has been moved aside puts that pair back.
+    The previous snapshot is never left next to a missing or stale sidecar.
+    """
     out = config.out_path
     temporary = out.with_name(out.name + ".tmp")
+    metadata_path = cache_metadata_path(out)
+    snapshot_backup = out.with_name(out.name + ".bak")
+    metadata_backup = metadata_path.with_name(metadata_path.name + ".bak")
+    had_snapshot = out.is_file()
+    had_metadata = metadata_path.is_file()
+    staged_meta: Path | None = None
+    moved_snapshot = False
+    moved_metadata = False
+    published_snapshot = False
+    published_metadata = False
+    published = False
+
+    def rollback() -> None:
+        if published_metadata:
+            _discard(metadata_path)
+        if published_snapshot:
+            _discard(out)
+        if moved_snapshot and snapshot_backup.exists():
+            os.replace(snapshot_backup, out)
+        if moved_metadata and metadata_backup.exists():
+            os.replace(metadata_backup, metadata_path)
+
     try:
         save_records(records, temporary)
-        os.replace(temporary, out)
-        metadata_path = write_cache_metadata(
+        staged_meta = write_cache_metadata(
             records,
-            out,
+            temporary,
             source=AACT_SOURCE,
             details={
                 "schema": config.schema,
@@ -188,15 +266,39 @@ def _write_snapshot(
                 ),
             },
         )
-    except OSError as exc:
-        raise AactOutputError(f"Could not write snapshot {out}: {exc}") from exc
-    finally:
-        if temporary.exists():
-            temporary.unlink()
-    try:
+        payload = json.loads(staged_meta.read_text(encoding="utf-8"))
+        payload["snapshot_file"] = out.name
+        staged_meta.write_text(
+            json.dumps(payload, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+        )
+        verify_cache_metadata(load_cached_records(temporary), temporary)
+        if had_snapshot:
+            os.replace(out, snapshot_backup)
+            moved_snapshot = True
+        if had_metadata:
+            os.replace(metadata_path, metadata_backup)
+            moved_metadata = True
+        os.replace(temporary, out)
+        published_snapshot = True
+        os.replace(staged_meta, metadata_path)
+        published_metadata = True
         verify_cache_metadata(load_cached_records(out), out)
-    except (ValueError, FileNotFoundError) as exc:
-        raise AactOutputError(f"Snapshot failed its own provenance check: {exc}") from exc
+        published = True
+    except (OSError, ValueError) as exc:
+        rollback()
+        if isinstance(exc, ValueError):
+            raise AactOutputError(f"Snapshot failed its own provenance check: {exc}") from exc
+        raise AactOutputError(f"Could not write snapshot {out}: {exc}") from exc
+    except Exception:
+        rollback()
+        raise
+    finally:
+        _discard(temporary)
+        if staged_meta is not None and staged_meta != metadata_path:
+            _discard(staged_meta)
+        if published:
+            _discard(snapshot_backup)
+            _discard(metadata_backup)
     return metadata_path
 
 
@@ -219,11 +321,14 @@ def run_pipeline(
     )
 
     connection = connect(config.dsn)
+    schema_report: SchemaReport | None = None
     try:
         try:
             connection.set_session(readonly=True)
             with closing(connection.cursor()) as cursor:
-                schema_report = inspect_schema(cursor, config.schema, min_studies=config.min_studies)
+                schema_report = inspect_schema(
+                    cursor, config.schema, min_studies=config.min_studies
+                )
             require_schema(schema_report)
             LOGGER.info(
                 "aact.schema.ok schema=%s studies=%s",
@@ -231,9 +336,18 @@ def run_pipeline(
                 schema_report.studies_row_count,
             )
             records, stats = _extract(connection, config)
+        except AactSchemaError as exc:
+            _write_failure_report(config, target=target, schema=schema_report, error=str(exc))
+            raise
+        except AactExtractionError as exc:
+            _write_failure_report(config, target=target, schema=schema_report, error=str(exc))
+            raise
         except db_errors as exc:
+            _write_failure_report(
+                config, target=target, schema=schema_report, error=type(exc).__name__
+            )
             raise AactExtractionError(
-                f"Database error during AACT export: {type(exc).__name__}: {exc}"
+                f"Database error during AACT export ({type(exc).__name__})"
             ) from exc
     finally:
         connection.close()

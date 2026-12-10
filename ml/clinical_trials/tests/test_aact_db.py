@@ -26,6 +26,14 @@ class RedactDsnTest(unittest.TestCase):
         self.assertIn("password=***", redacted)
         self.assertIn("dbname=aact", redacted)
 
+    def test_escaped_quote_in_keyword_password_is_masked(self) -> None:
+        redacted = aact_db.redact_dsn(r"host=localhost password='top\'secret suffix' dbname=aact")
+        self.assertNotIn("secret", redacted)
+        self.assertNotIn("top", redacted)
+        self.assertIn("password=***", redacted)
+        self.assertIn("dbname=aact", redacted)
+        self.assertIn("host=localhost", redacted)
+
     def test_unparseable_url_is_not_echoed(self) -> None:
         self.assertEqual(aact_db.redact_dsn("postgresql://u:p@host:notaport/aact"), "<unparseable dsn>")
 

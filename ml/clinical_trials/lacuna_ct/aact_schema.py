@@ -45,10 +45,15 @@ _IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
 
 
 def validate_identifier(name: str) -> str:
-    """Return ``name`` if it is a plain SQL identifier; it is interpolated into SQL."""
+    """Return ``name`` if it is a plain SQL identifier."""
     if not _IDENTIFIER.match(name):
         raise AactConfigError(f"Invalid schema name: {name!r}")
     return name
+
+
+def quote_identifier(name: str) -> str:
+    """Quote a validated identifier so Postgres keeps its case."""
+    return '"' + validate_identifier(name) + '"'
 
 
 @dataclass(frozen=True)
@@ -121,7 +126,7 @@ def inspect_schema(
 
     studies_row_count: int | None = None
     if "nct_id" in present.get("studies", {}):
-        cursor.execute(f"SELECT COUNT(*) FROM {name}.studies")
+        cursor.execute(f"SELECT COUNT(*) FROM {quote_identifier(name)}.studies")
         row = cursor.fetchone()
         studies_row_count = int(row[0]) if row is not None else 0
 

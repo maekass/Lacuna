@@ -114,6 +114,11 @@ class CliTest(unittest.TestCase):
                 with mock.patch.object(self.cli, "run_pipeline", side_effect=error("x")):
                     self.assertEqual(self.invoke()[0], code)
 
+    def test_negative_min_labeled_is_a_config_error(self) -> None:
+        code, stdout = self.invoke("--min-labeled", "-1")
+        self.assertEqual(code, 2)
+        self.assertEqual(stdout, "")
+
     def test_validate_only_round_trip(self) -> None:
         self.assertEqual(self.export_with_fake()[0], 0)
         code, stdout = self.invoke("--validate-only")
