@@ -12,11 +12,14 @@ from lacuna_ct.completion_production import (
     ALLOWED_SNAPSHOT_SOURCES,
     BASELINE_VERSION,
     CHALLENGER_VERSION,
+    attach_decision_gate,
     calibration_split,
+    evaluate,
     labeled_records,
     promotion_decision,
     run,
     temporal_split,
+    youden_threshold,
 )
 from lacuna_ct.drift import (
     PSI_ALERT,
@@ -182,6 +185,54 @@ class SplitAndPromotionTests(unittest.TestCase):
             )
         self.assertIn("synthetic_seed", str(caught.exception))
         self.assertNotIn("synthetic_seed", ALLOWED_SNAPSHOT_SOURCES)
+
+    def test_youden_threshold_is_inside_the_observed_scores(self) -> None:
+        y = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+        probabilities = np.array([0.62, 0.66, 0.70, 0.74, 0.88, 0.90, 0.93, 0.97])
+        threshold = youden_threshold(y, probabilities)
+        self.assertGreaterEqual(threshold, 0.62)
+        self.assertLessEqual(threshold, 0.97)
+        self.assertNotAlmostEqual(threshold, 0.5)
+
+    def test_youden_tie_keeps_the_cutoff_closest_to_half(self) -> None:
+        # Equal maximum J at 0.90, 0.70, 0.51, and 0.40. Dropping collinear
+        # ROC points leaves 0.40; the tie-break must keep 0.51.
+        y = np.array([1, 1, 0, 1, 0, 1, 0, 0])
+        probabilities = np.array([0.90, 0.70, 0.70, 0.51, 0.51, 0.40, 0.40, 0.20])
+        self.assertAlmostEqual(youden_threshold(y, probabilities), 0.51)
+
+    def test_youden_threshold_returns_half_without_two_classes(self) -> None:
+        self.assertEqual(youden_threshold(np.array([1, 1, 1]), np.array([0.2, 0.8, 0.9])), 0.5)
+        self.assertEqual(youden_threshold(np.array([]), np.array([])), 0.5)
+
+    def test_evaluate_accuracy_uses_the_frozen_threshold(self) -> None:
+        y = np.array([0, 0, 1, 1, 1, 1])
+        probabilities = np.array([0.2, 0.4, 0.6, 0.7, 0.8, 0.9])
+        at_frozen = evaluate(y, probabilities, n_boot=20, threshold=0.55)
+        self.assertEqual(at_frozen["threshold"], 0.55)
+        self.assertEqual(at_frozen["accuracy"], 1.0)
+        at_low = evaluate(y, probabilities, n_boot=20, threshold=0.15)
+        self.assertAlmostEqual(at_low["accuracy"], 4 / 6)
+        self.assertNotEqual(at_frozen["accuracy"], at_low["accuracy"])
+
+    def test_decision_gate_replaces_the_accuracy_gate(self) -> None:
+        rng = np.random.default_rng(0)
+        y = np.array([0] * 40 + [1] * 60)
+        probabilities = np.clip(0.35 + y * 0.45 + rng.normal(0, 0.04, 100), 0.01, 0.99)
+        ids = [f"NCT{i:08d}" for i in range(100)]
+        raw = evaluate(y, probabilities, n_boot=40, threshold=0.5)
+        scored = attach_decision_gate(raw, y, probabilities, ids, n_boot=40)
+        self.assertEqual(scored["legacy_accuracy_gate"], raw["export_gate"])
+        self.assertEqual(scored["export_gate"]["gate_version"], "decision-gate-v1")
+        self.assertEqual(
+            set(scored["export_gate"]["checks"]),
+            {"auc_ci_lower", "brier_vs_base_rate", "calibration_ece", "lift_at_primary_k_ci_lower"},
+        )
+        self.assertNotIn("accuracy", scored["export_gate"]["checks"])
+
+    def test_promotion_names_the_decision_gate(self) -> None:
+        decision = promotion_decision(self._metrics(True), self._metrics(True), self._paired(0.01))
+        self.assertIn("decision-gate-v1", decision["rule"])
 
     def test_aact_postgres_passes_the_source_allowlist(self) -> None:
         with self.assertRaises(Exception) as caught:

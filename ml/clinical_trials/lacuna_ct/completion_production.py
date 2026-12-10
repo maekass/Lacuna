@@ -12,12 +12,15 @@ governance controls already in ``benchmark_stats``:
   challenger, both scored on the same untouched holdout rows;
 * majority-class and base-rate reference predictors;
 * paired bootstrap 95% CIs on the challenger-minus-baseline deltas;
-* the existing conjunction export gate (``train.passes_export_gate``);
+* an accuracy clause at one operating threshold chosen on the calibration
+  split (Youden's J) and frozen before the test set is scored;
+* promotion on the pre-registered decision gate (``decision-gate-v1``),
+  which replaces accuracy-versus-majority;
 * a label-leakage audit, including the v2 recipe as a *leaky reference*.
 
 The champion is the challenger only if the paired AUC-delta CI lower bound is
-above zero **and** the challenger passes the export gate. Otherwise the
-baseline stays champion.
+above zero **and** the challenger passes ``decision-gate-v1``. Otherwise the
+baseline stays champion. The v2 browser export still uses accuracy at 0.5.
 """
 
 from __future__ import annotations
@@ -42,7 +45,7 @@ from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.frozen import FrozenEstimator
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import roc_auc_score
+from sklearn.metrics import roc_auc_score, roc_curve
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
@@ -55,6 +58,7 @@ from lacuna_ct.benchmark_stats import (
     paired_bootstrap_comparison,
     probability_metrics,
 )
+from lacuna_ct.decision_metrics import decision_gate, decision_metrics, load_preregistration
 from lacuna_ct.drift import build_reference_profile
 from lacuna_ct.fetch_training_data import TrialRecord
 from lacuna_ct.train import bootstrap_auc_ci, passes_export_gate
@@ -67,6 +71,8 @@ SPLIT_SEED = 42
 HOLDOUT_QUANTILE = 0.75  # same rule as train.py / tensorflow_benchmark.py
 CALIBRATION_FRACTION = 0.20
 CALIBRATION_METHOD = "sigmoid"  # Platt scaling, pre-declared for both models
+# Operating point for the accuracy clause. Fit on the calibration split only.
+OPERATING_THRESHOLD_RULE = "youden_j_maximized_on_calibration_split"
 SVD_COMPONENTS = 100
 DISCLAIMER = (
     "Operational-status proxy only: estimates the probability that a "
@@ -260,8 +266,47 @@ def _logloss(y: np.ndarray, p: np.ndarray) -> float:
     return float(-np.mean(y * np.log(q) + (1 - y) * np.log(1 - q)))
 
 
-def evaluate(y: np.ndarray, p: np.ndarray, *, n_boot: int) -> dict[str, Any]:
-    metrics = probability_metrics(y, p)
+def youden_threshold(y: np.ndarray, probabilities: np.ndarray) -> float:
+    """Threshold maximizing Youden's J (TPR - FPR) on the rows it is given.
+
+    Callers pass the calibration split only. Every finite score is a candidate;
+    tied Youden scores keep the threshold closest to 0.5, then the lower one.
+    A single-class or empty split returns 0.5.
+    """
+    labels = np.asarray(y, dtype=int)
+    scores = np.asarray(probabilities, dtype=float)
+    if labels.size == 0 or np.unique(labels).size < 2:
+        return 0.5
+    # Keep collinear ROC points. Dropping them preserves the best J but can
+    # remove the tied cutoff closest to 0.5.
+    _fpr, _tpr, thresholds = roc_curve(labels, scores, drop_intermediate=False)
+    keep = np.isfinite(thresholds) & (thresholds <= float(np.max(scores)))
+    if not np.any(keep):
+        return 0.5
+    fpr = _fpr[keep]
+    tpr = _tpr[keep]
+    thresholds = thresholds[keep]
+    youden = tpr - fpr
+    best = float(np.max(youden))
+    tied = np.flatnonzero(np.abs(youden - best) <= 1e-12)
+    distances = np.abs(thresholds[tied] - 0.5)
+    closest = tied[distances <= float(np.min(distances)) + 1e-12]
+    return float(np.min(thresholds[closest]))
+
+
+def evaluate(
+    y: np.ndarray,
+    p: np.ndarray,
+    *,
+    n_boot: int,
+    threshold: float = 0.5,
+) -> dict[str, Any]:
+    """Score a holdout. ``threshold`` is frozen before this call.
+
+    The default 0.5 keeps the v2 accuracy clause for callers that have no
+    calibration-split threshold. AUC, Brier, and ECE do not use it.
+    """
+    metrics = probability_metrics(y, p, threshold=threshold)
     lo, hi = bootstrap_auc_ci(y, np.asarray(p, dtype=float), n=n_boot)
     metrics["roc_auc_ci_lower"] = lo
     metrics["roc_auc_ci_upper"] = hi
@@ -271,6 +316,54 @@ def evaluate(y: np.ndarray, p: np.ndarray, *, n_boot: int) -> dict[str, Any]:
     gate_ok, gate_reason = passes_export_gate(metrics)
     metrics["export_gate"] = {"passes": bool(gate_ok), "reason": gate_reason}
     return metrics
+
+
+def attach_decision_gate(
+    metrics: dict[str, Any],
+    y: np.ndarray,
+    probabilities: np.ndarray,
+    ids: list[str],
+    *,
+    n_boot: int,
+) -> dict[str, Any]:
+    """Use ``decision-gate-v1`` as the export gate.
+
+    The accuracy-versus-majority result stays on ``legacy_accuracy_gate``.
+    Thresholds and k come from the pre-registration file, not from this sample.
+    """
+    prereg = load_preregistration()
+    decision = decision_metrics(
+        y,
+        probabilities,
+        ids,
+        k_fractions=prereg["decision"]["k_fractions"],
+        n_boot=n_boot,
+        seed=int(prereg["decision"]["bootstrap"]["seed"]),
+    )
+    out = dict(metrics)
+    out["legacy_accuracy_gate"] = out["export_gate"]
+    out["decision"] = decision
+    out["export_gate"] = decision_gate(out, decision, prereg)
+    return out
+
+
+def score_holdout(
+    y: np.ndarray,
+    probabilities: np.ndarray,
+    ids: list[str],
+    threshold: float,
+    *,
+    n_boot: int,
+) -> dict[str, Any]:
+    """Accuracy at a frozen threshold, then the decision gate on the same scores."""
+    metrics = evaluate(y, probabilities, n_boot=n_boot, threshold=threshold)
+    metrics["operating_threshold"] = {
+        "value": float(threshold),
+        "rule": OPERATING_THRESHOLD_RULE,
+        "tie_break": "closest_to_0.5_then_lower",
+        "selected_on": "calibration_split",
+    }
+    return attach_decision_gate(metrics, y, probabilities, ids, n_boot=n_boot)
 
 
 def reference_predictors(y_train: np.ndarray, y_test: np.ndarray) -> dict[str, Any]:
@@ -468,7 +561,7 @@ def promotion_decision(
         reasons.append(f"challenger fails export gate: {challenger['export_gate']['reason']}")
     return {
         "rule": "challenger is champion iff paired ROC AUC delta CI lower > 0 AND "
-        "challenger passes the conjunction export gate; otherwise baseline stays",
+        "challenger passes decision-gate-v1; otherwise baseline stays",
         "challenger_beats_baseline_by_paired_ci": beats_by_ci,
         "challenger_passes_export_gate": challenger_gate,
         "baseline_passes_export_gate": bool(baseline["export_gate"]["passes"]),
@@ -500,14 +593,19 @@ def run(
     train_idx, test_idx, split = temporal_split(labeled)
     fit_idx, cal_idx = calibration_split(train_idx, labels)
     y_test = labels[test_idx]
+    y_cal = labels[cal_idx]
+    test_ids = [labeled[int(i)].nct_id for i in test_idx]
 
     baseline_model = fit_calibrated(build_logistic(), X, labels, fit_idx, cal_idx)
     challenger_model = fit_calibrated(build_hgb(), X, labels, fit_idx, cal_idx)
+    # One threshold per model, from calibration labels only, then frozen.
+    t_base = youden_threshold(y_cal, baseline_model.predict_proba(X[cal_idx])[:, 1])
+    t_chal = youden_threshold(y_cal, challenger_model.predict_proba(X[cal_idx])[:, 1])
     p_base = baseline_model.predict_proba(X[test_idx])[:, 1]
     p_chal = challenger_model.predict_proba(X[test_idx])[:, 1]
 
-    m_base = evaluate(y_test, p_base, n_boot=n_boot)
-    m_chal = evaluate(y_test, p_chal, n_boot=n_boot)
+    m_base = score_holdout(y_test, p_base, test_ids, t_base, n_boot=n_boot)
+    m_chal = score_holdout(y_test, p_chal, test_ids, t_chal, n_boot=n_boot)
     paired = paired_bootstrap_comparison(y_test, p_base, p_chal, n_resamples=n_boot)
     paired["direction"] = {
         "roc_auc_delta": "positive_favors_challenger",
