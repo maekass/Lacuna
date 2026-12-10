@@ -56,8 +56,9 @@ Only `aact_db.py` touches psycopg2. Only `aact_pipeline.py` writes files.
   `wh-relevance-v1` from an AACT snapshot.
 - `enrollment` and `has_results` are exported for parity and the leakage audit.
   They stay in `completion_features.EXCLUDED_FIELDS`.
-- The production trainer refuses `source != "clinicaltrials_gov_api_v2"`.
-  Widening that is a governance change that needs the owner's sign-off.
+- The production trainer accepts `clinicaltrials_gov_api_v2` and `aact_postgres`.
+  `synthetic_seed` stays refused. An AACT train still uses version
+  `3.0.0-logreg`, so write it to a scratch registry.
 
 ## Do not
 

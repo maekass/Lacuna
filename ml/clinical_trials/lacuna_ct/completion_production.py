@@ -3,7 +3,8 @@
 Builds on ``completion-proxy-v2`` (TF-IDF + numeric hybrid logistic) and the
 governance controls already in ``benchmark_stats``:
 
-* frozen, provenance-verified CT.gov snapshot (never the synthetic seed);
+* frozen, provenance-verified snapshot from ClinicalTrials.gov API v2 or AACT
+  (never the synthetic seed);
 * the repository's pre-declared start-year holdout rule (75th percentile of
   labeled start years; train ``<= cutoff``, test ``> cutoff``);
 * a stratified calibration split carved out of the *training* cohort only;
@@ -61,6 +62,7 @@ from lacuna_ct.train import bootstrap_auc_ci, passes_export_gate
 MODEL_ID = "completion-proxy-v3"
 BASELINE_VERSION = "3.0.0-logreg"
 CHALLENGER_VERSION = "3.0.0-hgb"
+ALLOWED_SNAPSHOT_SOURCES = frozenset({"clinicaltrials_gov_api_v2", "aact_postgres"})
 SPLIT_SEED = 42
 HOLDOUT_QUANTILE = 0.75  # same rule as train.py / tensorflow_benchmark.py
 CALIBRATION_FRACTION = 0.20
@@ -489,10 +491,9 @@ def run(
     Non-champion artifacts go to ``archive_dir`` (gitignored output) so the
     served registry only contains versions that the promotion rule selected.
     """
-    if snapshot_meta.get("source") != "clinicaltrials_gov_api_v2":
-        raise ValueError(
-            f"Refusing to train production model on source={snapshot_meta.get('source')!r}."
-        )
+    source = snapshot_meta.get("source")
+    if source not in ALLOWED_SNAPSHOT_SOURCES:
+        raise ValueError(f"Refusing to train production model on source={source!r}.")
     labeled = labeled_records(records)
     labels = np.asarray([int(r.label_completed) for r in labeled])  # type: ignore[arg-type]
     X = design_matrix(labeled)

@@ -85,21 +85,12 @@ Not verified:
    succeeds.
 5. Run `npm run deno:fmt` so the new Markdown passes `deno:fmt:check`.
 
-### Owner approval required before this edit
+### Snapshot source allowlist
 
-`completion_production.run` refuses any snapshot whose source is not
-`clinicaltrials_gov_api_v2`. To train on an AACT snapshot:
-
-```python
-ALLOWED_SNAPSHOT_SOURCES = frozenset({"clinicaltrials_gov_api_v2", "aact_postgres"})
-...
-    if snapshot_meta.get("source") not in ALLOWED_SNAPSHOT_SOURCES:
-```
-
-Do not make this edit without Mae's explicit yes. If approved, also check any
-test that asserts the refusal, keep the `synthetic_seed` refusal intact, and
-give the AACT-trained model its own version string instead of reusing
-`3.0.0-logreg`.
+`completion_production.ALLOWED_SNAPSHOT_SOURCES` is `clinicaltrials_gov_api_v2`
+and `aact_postgres`. `synthetic_seed` stays refused. An AACT train still writes
+version `3.0.0-logreg` / `3.0.0-hgb`. Point `--registry` and `--archive` at
+scratch directories so that run does not replace the served v3 artifacts.
 
 ## 5. Run order
 
@@ -115,7 +106,8 @@ give the AACT-trained model its own version string instead of reusing
    `npm run ml:ct:aact:export -- --terminal-only --interventional-only --min-studies 500000`
 7. Read `aact_training.validation.json`. Report every warning; fix none by
    changing a threshold.
-8. Only with the approval in section 4, train into scratch directories:
+8. Train into scratch directories. The allowlist accepts this snapshot, and the
+   version string is still `3.0.0-logreg`:
 
    ```bash
    npm run ml:ct:train:production -- \

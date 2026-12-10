@@ -33,9 +33,10 @@ Outputs (gitignored), next to each other under `ml/clinical_trials/data/`:
 - `aact_training.meta.json` (`source` is `aact_postgres`)
 - `aact_training.validation.json`
 
-The production trainer still refuses any snapshot whose source is not
-`clinicaltrials_gov_api_v2`. Training on this export needs the owner's approval
-to widen that allowlist, and it must use a new model version. See
+`completion_production.run` accepts `aact_postgres` and
+`clinicaltrials_gov_api_v2`. `synthetic_seed` stays refused. An AACT train still
+writes version `3.0.0-logreg`, so pass scratch `--registry` and `--archive`
+directories. See
 [AACT_PIPELINE_HANDOFF.md](../../../../docs/AACT_PIPELINE_HANDOFF.md).
 
 ## Live API fallback (Tier 1)

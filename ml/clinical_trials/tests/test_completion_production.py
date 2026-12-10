@@ -9,6 +9,7 @@ import numpy as np
 
 from lacuna_ct import completion_features as cf
 from lacuna_ct.completion_production import (
+    ALLOWED_SNAPSHOT_SOURCES,
     BASELINE_VERSION,
     CHALLENGER_VERSION,
     calibration_split,
@@ -172,8 +173,25 @@ class SplitAndPromotionTests(unittest.TestCase):
         self.assertTrue(d["reasons_challenger_not_promoted"])
 
     def test_refuses_synthetic_snapshot(self) -> None:
-        with self.assertRaises(ValueError):
-            run([], snapshot_meta={"source": "synthetic_seed"}, registry_dir=Path("/nonexistent"), archive_dir=Path("/nonexistent"))
+        with self.assertRaises(ValueError) as caught:
+            run(
+                [],
+                snapshot_meta={"source": "synthetic_seed"},
+                registry_dir=Path("/nonexistent"),
+                archive_dir=Path("/nonexistent"),
+            )
+        self.assertIn("synthetic_seed", str(caught.exception))
+        self.assertNotIn("synthetic_seed", ALLOWED_SNAPSHOT_SOURCES)
+
+    def test_aact_postgres_passes_the_source_allowlist(self) -> None:
+        with self.assertRaises(Exception) as caught:
+            run(
+                [],
+                snapshot_meta={"source": "aact_postgres"},
+                registry_dir=Path("/nonexistent"),
+                archive_dir=Path("/nonexistent"),
+            )
+        self.assertNotIn("Refusing to train production model", str(caught.exception))
 
 
 class DriftScriptTests(unittest.TestCase):

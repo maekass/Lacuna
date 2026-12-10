@@ -38,9 +38,10 @@ npm run ml:ct:aact:validate
 `ml/clinical_trials/data/aact_training.json` plus its provenance sidecar and
 validation report. It refuses to overwrite `cached_training.json`.
 
-`npm run ml:ct:train` still trains from the ClinicalTrials.gov API cache. The
-production trainer refuses `source="aact_postgres"` until that allowlist is
-widened on purpose.
+`npm run ml:ct:train` still trains from the ClinicalTrials.gov API cache.
+`npm run ml:ct:train:production` accepts `source="aact_postgres"` and writes
+version `3.0.0-logreg`, so point `--registry` and `--archive` at scratch
+directories.
 
 ## Key AACT tables (from the public data dictionary)
 

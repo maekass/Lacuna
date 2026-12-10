@@ -57,7 +57,8 @@ npm run ml:ct:aact:validate
 ```
 
 Writes gitignored `data/aact_training.json` with provenance and a validation
-report. The production trainer still refuses `source="aact_postgres"`. See
+report. `npm run ml:ct:train:production` accepts `source="aact_postgres"` and
+still writes version `3.0.0-logreg` into whatever registry you pass. See
 [AACT_PIPELINE_HANDOFF.md](../../docs/AACT_PIPELINE_HANDOFF.md).
 
 ### Completion decision tool

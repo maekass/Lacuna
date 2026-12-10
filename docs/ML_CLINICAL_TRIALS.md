@@ -239,9 +239,9 @@ Exit codes: 0 ok, 2 config, 3 connection, 4 schema, 5 extraction, 6 validation,
 7 output. Read every warning in `aact_training.validation.json`. Do not loosen a
 threshold to make a run pass.
 
-`completion_production.run` still refuses a snapshot whose `source` is not
-`clinicaltrials_gov_api_v2`. Training on `aact_postgres` needs the owner's
-approval, a new model version string, and scratch registry/archive directories.
+`completion_production.run` accepts `clinicaltrials_gov_api_v2` and
+`aact_postgres`. `synthetic_seed` stays refused. An AACT train still writes
+version `3.0.0-logreg`, so pass scratch registry and archive directories.
 Details and stop conditions:
 [AACT_PIPELINE_HANDOFF.md](./AACT_PIPELINE_HANDOFF.md).
 
@@ -249,7 +249,7 @@ Details and stop conditions:
 
 - AACT full-cohort verification against a loaded CTTI snapshot, then a governed
   training run (`ml/clinical_trials/data/aact/README.md`). The export pipeline
-  is in the tree; the production trainer still refuses `aact_postgres`.
+  is in the tree, and the production trainer accepts `aact_postgres`.
 - Phase transition modeling with results-section outcome labels
 - Sponsor ↔ Lacuna company entity linking
 - Decide whether any TensorFlow result merits a reproducible promotion gate;
