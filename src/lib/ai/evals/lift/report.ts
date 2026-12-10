@@ -3,7 +3,10 @@
  * thresholds and a baseline, and render Markdown.
  */
 import { corpusSnapshotHash } from "@/lib/ai/rag/corpus";
-import type { EvidencePassage } from "@/lib/ai/rag/contracts";
+import type {
+  EvidencePassage,
+  RetrievalAlgorithm,
+} from "@/lib/ai/rag/contracts";
 import { retrieveEvidence } from "@/lib/ai/rag/retrieve";
 import {
   type BootstrapOptions,
@@ -54,7 +57,7 @@ function cellKey(arm: LiftArm, version: LiftPromptVersion): string {
 export function retrievalRecall(
   evalSet: LiftEvalSet,
   corpus: readonly EvidencePassage[],
-  options: BootstrapOptions = {},
+  options: BootstrapOptions & { algorithm?: RetrievalAlgorithm } = {},
 ): LiftReport["retrievalRecallAtK"] {
   const hits = evalSet.items.map((item) => {
     if (item.type !== "answerable") return null;
@@ -63,6 +66,7 @@ export function retrievalRecall(
       query: item.question,
       scope: { asOfDate: LIFT_AS_OF_DATE, lane: "research_draft" },
       topK: LIFT_TOP_K,
+      algorithm: options.algorithm ?? "lexical-v1",
     });
     return retrievalHit(item, retrieval.retrievedPassageIds) ? 1 : 0;
   });

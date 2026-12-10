@@ -117,45 +117,15 @@ Founder Patterns: Statistical correlation
 
 ---
 
-## MCP (Model Context Protocol) Architecture
+## MCP (Model Context Protocol)
 
-### What is MCP?
+The product does not expose ClinicalTrials.gov, openFDA, or reimbursement data
+as MCP servers. Those sources stay behind the existing TypeScript adapters and
+the verified dataset.
 
-MCP provides structured data access for AI systems without direct LLM
-integration.
-
-### Our MCP Connectors
-
-#### 1. ClinicalTrials MCP
-
-```typescript
-// Data: Trial phases, enrollment, results
-// Output: Structured trial profiles
-// No LLM processing - direct API → JSON
-```
-
-#### 2. openFDA MCP
-
-```typescript
-// Data: FDA clearances, device classes
-// Output: Regulatory status
-// No LLM processing - direct API → JSON
-```
-
-#### 3. Reimbursement MCP
-
-```typescript
-// Data: CPT codes, RVU values
-// Output: Insurance coverage scores
-// No LLM processing - cached JSON → scoring algorithm
-```
-
-### MCP Benefits
-
-- **Standardized outputs** for any downstream system
-- **Deterministic transformations**
-- **Cacheable results**
-- **Version controlled**
+The one in-repo server is `npm run mcp:sec`. It wraps `parseItem201`,
+`classifyDeal`, and `runSecIngest`. Deal sync defaults to dry run and does not
+write `dataset.verified.json`. See [SEC_INGESTION.md](./SEC_INGESTION.md).
 
 ---
 
@@ -169,8 +139,8 @@ integration.
          │
          ▼
 ┌─────────────────┐
-│  MCP Connectors │
-│  (TypeScript)   │
+│  TS adapters    │
+│  (not MCP)      │
 └────────┬────────┘
          │
          ▼
