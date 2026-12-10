@@ -194,6 +194,13 @@ class SplitAndPromotionTests(unittest.TestCase):
         self.assertLessEqual(threshold, 0.97)
         self.assertNotAlmostEqual(threshold, 0.5)
 
+    def test_youden_tie_keeps_the_cutoff_closest_to_half(self) -> None:
+        # Equal maximum J at 0.90, 0.70, 0.51, and 0.40. Dropping collinear
+        # ROC points leaves 0.40; the tie-break must keep 0.51.
+        y = np.array([1, 1, 0, 1, 0, 1, 0, 0])
+        probabilities = np.array([0.90, 0.70, 0.70, 0.51, 0.51, 0.40, 0.40, 0.20])
+        self.assertAlmostEqual(youden_threshold(y, probabilities), 0.51)
+
     def test_youden_threshold_returns_half_without_two_classes(self) -> None:
         self.assertEqual(youden_threshold(np.array([1, 1, 1]), np.array([0.2, 0.8, 0.9])), 0.5)
         self.assertEqual(youden_threshold(np.array([]), np.array([])), 0.5)

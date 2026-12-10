@@ -269,20 +269,23 @@ def _logloss(y: np.ndarray, p: np.ndarray) -> float:
 def youden_threshold(y: np.ndarray, probabilities: np.ndarray) -> float:
     """Threshold maximizing Youden's J (TPR - FPR) on the rows it is given.
 
-    Callers pass the calibration split only. Ties keep the threshold closest
-    to 0.5, then the lower one. A single-class or empty split returns 0.5.
+    Callers pass the calibration split only. Every finite score is a candidate;
+    tied Youden scores keep the threshold closest to 0.5, then the lower one.
+    A single-class or empty split returns 0.5.
     """
     labels = np.asarray(y, dtype=int)
     scores = np.asarray(probabilities, dtype=float)
     if labels.size == 0 or np.unique(labels).size < 2:
         return 0.5
-    _fpr, _tpr, thresholds = roc_curve(labels, scores)
-    if thresholds.size <= 1:
+    # Keep collinear ROC points. Dropping them preserves the best J but can
+    # remove the tied cutoff closest to 0.5.
+    _fpr, _tpr, thresholds = roc_curve(labels, scores, drop_intermediate=False)
+    keep = np.isfinite(thresholds) & (thresholds <= float(np.max(scores)))
+    if not np.any(keep):
         return 0.5
-    # thresholds[0] is a sentinel above every score (no predicted positives).
-    fpr = _fpr[1:]
-    tpr = _tpr[1:]
-    thresholds = thresholds[1:]
+    fpr = _fpr[keep]
+    tpr = _tpr[keep]
+    thresholds = thresholds[keep]
     youden = tpr - fpr
     best = float(np.max(youden))
     tied = np.flatnonzero(np.abs(youden - best) <= 1e-12)
