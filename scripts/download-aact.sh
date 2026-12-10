@@ -39,9 +39,10 @@ AACT_URL="https://aact.ctti-clinicaltrials.org/static/static_db_copies/daily/${S
 if curl -sfL -u "${AACT_USERNAME}:${AACT_PASSWORD}" -o "${OUT_DIR}/aact_${STAMP}.zip" "$AACT_URL"; then
   unzip -o "${OUT_DIR}/aact_${STAMP}.zip" -d "$OUT_DIR"
   echo "Unzipped to ${OUT_DIR}"
-  echo "Load with: docker compose exec postgres pg_restore -d lacuna ${OUT_DIR}/postgres.dmp"
+  echo "Load into the dedicated aact database (not the Lacuna app database):"
+  echo "  docker compose up -d && npm run ml:ct:aact:load"
 else
   echo "Direct download failed — use the AACT web UI to download the daily snapshot."
-  echo "Place files under ${OUT_DIR}/ (gitignored) and run: npm run ml:ct:train"
+  echo "Place files under ${OUT_DIR}/ (gitignored), then: npm run ml:ct:aact:load"
   exit 1
 fi

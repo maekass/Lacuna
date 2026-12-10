@@ -151,20 +151,23 @@ metrics without the Keras model.
 
 ## Artifacts
 
-| File                                                                       | Purpose                                                |
-| -------------------------------------------------------------------------- | ------------------------------------------------------ |
-| `src/data/ml/clinical-trials/wh-relevance-v1.json`                         | WH relevance weights + vocabulary                      |
-| `src/data/ml/clinical-trials/completion-proxy-v2.json`                     | Completion proxy (when gate passes)                    |
-| `src/data/ml/clinical-trials/model-card.json`                              | Metrics, training source, version, export-gate honesty |
-| `__tests__/lib/ml/clinicalTrials/parityFixtures.json`                      | sklearn vs TS probabilities                            |
-| `services/python-api/model_registry/completion/`                           | v3 champion artifact, manifest, evaluation, model card |
-| `ml/clinical_trials/data/training_seed.json`                               | Synthetic fallback (committed)                         |
-| `ml/clinical_trials/data/cached_training.json`                             | Live ingest cache (gitignored)                         |
-| `ml/clinical_trials/data/llm_corpus.jsonl`                                 | LLM training export (gitignored)                       |
-| `ml/clinical_trials/output/.../metrics.json`                               | Governed holdout comparison + advancement gate         |
-| `ml/clinical_trials/output/.../split.json`                                 | Exact public NCT split allocations + split hash        |
-| `ml/clinical_trials/output/.../run-manifest.json`                          | Git/runtime/data/artifact provenance                   |
-| `ml/clinical_trials/output/.../completion-tensorflow-benchmark-v1-*.keras` | Canonical-seed Keras model; not shipped                |
+| File                                                                       | Purpose                                                  |
+| -------------------------------------------------------------------------- | -------------------------------------------------------- |
+| `src/data/ml/clinical-trials/wh-relevance-v1.json`                         | WH relevance weights + vocabulary                        |
+| `src/data/ml/clinical-trials/completion-proxy-v2.json`                     | Completion proxy (when gate passes)                      |
+| `src/data/ml/clinical-trials/model-card.json`                              | Metrics, training source, version, export-gate honesty   |
+| `__tests__/lib/ml/clinicalTrials/parityFixtures.json`                      | sklearn vs TS probabilities                              |
+| `services/python-api/model_registry/completion/`                           | v3 champion artifact, manifest, evaluation, model card   |
+| `ml/clinical_trials/data/training_seed.json`                               | Synthetic fallback (committed)                           |
+| `ml/clinical_trials/data/cached_training.json`                             | Live ingest cache (gitignored)                           |
+| `ml/clinical_trials/data/aact_training.json`                               | AACT export snapshot (gitignored)                        |
+| `ml/clinical_trials/data/aact_training.meta.json`                          | AACT snapshot provenance sidecar (gitignored)            |
+| `ml/clinical_trials/data/aact_training.validation.json`                    | AACT schema, extract, and validation report (gitignored) |
+| `ml/clinical_trials/data/llm_corpus.jsonl`                                 | LLM training export (gitignored)                         |
+| `ml/clinical_trials/output/.../metrics.json`                               | Governed holdout comparison + advancement gate           |
+| `ml/clinical_trials/output/.../split.json`                                 | Exact public NCT split allocations + split hash          |
+| `ml/clinical_trials/output/.../run-manifest.json`                          | Git/runtime/data/artifact provenance                     |
+| `ml/clinical_trials/output/.../completion-tensorflow-benchmark-v1-*.keras` | Canonical-seed Keras model; not shipped                  |
 
 Commit `src/data/ml/clinical-trials/*` only when retraining the existing serving
 models. TensorFlow benchmark artifacts are intentionally not committed or
@@ -215,9 +218,38 @@ For a local TensorFlow run, cite the generated `metrics.json` with its
 not cite TensorFlow benchmark performance from synthetic seed data; the runner
 refuses that path by design.
 
+## AACT export
+
+The full-registry export replaces the 23-query, page-capped ClinicalTrials.gov
+sample. It checks the loaded `ctgov` schema, streams every matching study,
+validates the rows, and writes a snapshot the production trainer can verify. It
+does not train, and it does not write `cached_training.json` or anything under
+`src/data/ml/` or `services/python-api/model_registry/`.
+
+```bash
+npm run download:aact
+docker compose up -d
+npm run ml:ct:aact:load
+npm run ml:ct:aact:export -- --limit 2000 --min-labeled 1
+npm run ml:ct:aact:export -- --terminal-only --interventional-only --min-studies 500000
+npm run ml:ct:aact:validate
+```
+
+Exit codes: 0 ok, 2 config, 3 connection, 4 schema, 5 extraction, 6 validation,
+7 output. Read every warning in `aact_training.validation.json`. Do not loosen a
+threshold to make a run pass.
+
+`completion_production.run` still refuses a snapshot whose `source` is not
+`clinicaltrials_gov_api_v2`. Training on `aact_postgres` needs the owner's
+approval, a new model version string, and scratch registry/archive directories.
+Details and stop conditions:
+[AACT_PIPELINE_HANDOFF.md](./AACT_PIPELINE_HANDOFF.md).
+
 ## Roadmap
 
-- AACT PostgreSQL bulk ingest (`ml/clinical_trials/data/aact/README.md`)
+- AACT full-cohort verification against a loaded CTTI snapshot, then a governed
+  training run (`ml/clinical_trials/data/aact/README.md`). The export pipeline
+  is in the tree; the production trainer still refuses `aact_postgres`.
 - Phase transition modeling with results-section outcome labels
 - Sponsor ↔ Lacuna company entity linking
 - Decide whether any TensorFlow result merits a reproducible promotion gate;

@@ -85,6 +85,7 @@ services/dotnet-api/**/obj/
 ml/clinical_trials/.venv/
 ml/clinical_trials/data/cached_training.json
 ml/clinical_trials/data/cached_training.meta.json
+ml/clinical_trials/data/aact_training*.json
 ml/clinical_trials/data/llm_corpus.jsonl
 ml/clinical_trials/output/
 __pycache__/

@@ -15,19 +15,28 @@ npm run download:aact
 npm run download:aact -- --pipe-only
 ```
 
-Place downloaded files here (gitignored). Then load into local Postgres:
+Place downloaded files here (gitignored). Load them into the dedicated `aact`
+database, then export a validated snapshot. This does not train a model and does
+not write `cached_training.json`.
 
 ```bash
 docker compose up -d
-npm run db:migrate
-# pg_restore per CTTI docs — filename varies by snapshot date
+npm run ml:ct:aact:load
+npm run ml:ct:aact:export -- --limit 2000 --min-labeled 1
+npm run ml:ct:aact:export -- --terminal-only --interventional-only --min-studies 500000
+npm run ml:ct:aact:validate
 ```
 
-Retrain ML models after loading:
+Outputs (gitignored), next to each other under `ml/clinical_trials/data/`:
 
-```bash
-npm run ml:ct:train
-```
+- `aact_training.json`
+- `aact_training.meta.json` (`source` is `aact_postgres`)
+- `aact_training.validation.json`
+
+The production trainer still refuses any snapshot whose source is not
+`clinicaltrials_gov_api_v2`. Training on this export needs the owner's approval
+to widen that allowlist, and it must use a new model version. See
+[AACT_PIPELINE_HANDOFF.md](../../../../docs/AACT_PIPELINE_HANDOFF.md).
 
 ## Live API fallback (Tier 1)
 
