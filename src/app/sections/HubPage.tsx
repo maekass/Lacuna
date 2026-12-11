@@ -96,47 +96,16 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
 
   return (
     <div id="top">
-      <MotionSection immediate className="mb-12">
+      <MotionSection immediate className="mb-8">
         <div className="max-w-3xl">
           <h1 className="lacuna-gradient-text mb-5 max-w-4xl text-[2rem] font-medium leading-[1.15] tracking-normal min-[400px]:text-4xl sm:text-5xl md:text-6xl">
             Where women&apos;s health financing is heading
           </h1>
           <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-lacuna-blue">
-            Track the acquisitions, investors, and clinical evidence shaping
-            women&apos;s health, built from SEC filings, ClinicalTrials.gov, and
-            company disclosures.
-          </p>
-          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
-            Lacuna is that file: disclosed deals in a medicine and biotech
+            Lacuna is a curated file of disclosed deals: a medicine and biotech
             workspace, and a separate consumer-health workspace, with the source
             on each row.
           </p>
-          <HubPrimaryCta />
-          <div className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
-            {dealsByYear
-              ? (
-                <span className="mb-2 block font-medium text-lacuna-plum">
-                  Covers{" "}
-                  <Metric
-                    label={`Dated acquisitions in the ${population}`}
-                    className="font-medium text-lacuna-plum"
-                    provenance={{
-                      kind: "assumption",
-                      value: dealsByYear.datedCount,
-                      model: {
-                        module: "src/app/sections/HubPage.tsx",
-                        exportName: "HubPage",
-                        definition:
-                          "Dated acquisitions in the active workspace: verified acquisitions whose announcedDate starts with a four-digit year. The year chart sums the same rows. The population name is activityPopulationLabel(activeScope).",
-                      },
-                    }}
-                  />
-                  {` acquisitions in the ${population}, announced ${dealsByYear.range}.`}
-                </span>
-              )
-              : null}
-            <HubDatasetNote changelog={changelog} />
-          </div>
         </div>
       </MotionSection>
 
@@ -209,6 +178,37 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
               </div>
             )
             : null}
+        </div>
+      </MotionSection>
+
+      <MotionSection delay={0.04} className="mb-12">
+        <div className="max-w-3xl">
+          <HubPrimaryCta />
+          <div className="mt-4 text-sm leading-relaxed text-lacuna-blue/80">
+            {dealsByYear
+              ? (
+                <span className="mb-2 block font-medium text-lacuna-plum">
+                  Covers{" "}
+                  <Metric
+                    label={`Dated acquisitions in the ${population}`}
+                    className="font-medium text-lacuna-plum"
+                    provenance={{
+                      kind: "assumption",
+                      value: dealsByYear.datedCount,
+                      model: {
+                        module: "src/app/sections/HubPage.tsx",
+                        exportName: "HubPage",
+                        definition:
+                          "Dated acquisitions in the active workspace: verified acquisitions whose announcedDate starts with a four-digit year. The year chart sums the same rows. The population name is activityPopulationLabel(activeScope).",
+                      },
+                    }}
+                  />
+                  {` acquisitions in the ${population}, announced ${dealsByYear.range}.`}
+                </span>
+              )
+              : null}
+            <HubDatasetNote changelog={changelog} />
+          </div>
         </div>
       </MotionSection>
 
