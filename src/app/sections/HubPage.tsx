@@ -182,7 +182,7 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
         </div>
       </MotionSection>
 
-      <MotionSection delay={0.04} className="mb-12">
+      <MotionSection className="mb-12">
         <div className="max-w-3xl">
           <HubPrimaryCta />
           <div className="mt-4 text-sm leading-relaxed text-lacuna-blue/80">
