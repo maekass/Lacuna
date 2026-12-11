@@ -68,7 +68,7 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
 
       <DealCloseTimeline view={view} />
 
-      <MotionSection className="mb-10 mt-6 overflow-hidden rounded-lg border border-border bg-border">
+      <MotionSection className="mb-10 mt-6 overflow-hidden rounded-xl border border-border bg-border">
         <div className="grid grid-cols-1 gap-px md:grid-cols-3">
           <DealEconomicsCard flush view={view} />
           <div className="bg-background p-4 sm:p-5">

@@ -23,7 +23,7 @@ export default function AssayReadinessCard(
 
   if (!record) {
     return (
-      <p className="rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950/90">
+      <p className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950/90">
         {ASSAY_RECORD_MISSING}
       </p>
     );
@@ -32,7 +32,7 @@ export default function AssayReadinessCard(
   return (
     <section
       aria-label="Assay and analytical readiness"
-      className="rounded-lg border border-border bg-card p-4 sm:p-5"
+      className="rounded-xl border border-border bg-card p-4 sm:p-5"
     >
       <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
@@ -69,7 +69,7 @@ export default function AssayReadinessCard(
           </p>
         </div>
 
-        <aside className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+        <aside className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5">
           <p className="lacuna-kicker text-[10px] text-amber-900">
             Explicit uncertainty
           </p>

@@ -11,7 +11,7 @@ export default function DealCloseTimeline({ view }: { view: DealDetailView }) {
   const { announcedLabel, closedLabel, closeDays } = view;
   return (
     <ol className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-0">
-      <li className="rounded-lg border border-border bg-white/90 px-3 py-2">
+      <li className="rounded-xl border border-border bg-white/90 px-3 py-2">
         <p className="text-[11px] font-semibold uppercase tracking-wide text-lacuna-plum/70">
           Announced
         </p>
@@ -42,7 +42,7 @@ export default function DealCloseTimeline({ view }: { view: DealDetailView }) {
               className="hidden h-px flex-1 bg-lacuna-lavender/60 sm:block"
               aria-hidden
             />
-            <li className="rounded-lg border border-border bg-white/90 px-3 py-2">
+            <li className="rounded-xl border border-border bg-white/90 px-3 py-2">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-lacuna-plum/70">
                 Closed
               </p>

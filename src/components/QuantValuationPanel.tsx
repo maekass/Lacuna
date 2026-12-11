@@ -119,7 +119,7 @@ export default function QuantValuationPanel() {
   const visibleRows = showAll ? rows : rows.slice(0, 12);
 
   return (
-    <div className="rounded-lg border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <CuratedDatasetBanner className="mb-4" />
 
       <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -139,7 +139,7 @@ export default function QuantValuationPanel() {
       </div>
 
       <div
-        className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-[13px] text-emerald-800 leading-relaxed"
+        className="mb-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[13px] text-emerald-800 leading-relaxed"
         role="note"
       >
         <strong>Empirically anchored:</strong>{" "}
@@ -166,7 +166,7 @@ export default function QuantValuationPanel() {
 
       <p
         role="note"
-        className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
+        className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
       >
         {DETERMINISTIC_COMPARISON_BOUNDARY}
       </p>

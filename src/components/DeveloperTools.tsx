@@ -109,7 +109,7 @@ function ToolCard({ tool }: { tool: ToolLink }) {
       href={tool.href}
       target={tool.href.startsWith("http") ? "_blank" : undefined}
       rel={tool.href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="block rounded-lg border border-border bg-card p-4 transition-colors hover:border-lacuna-lavender/60"
+      className="block rounded-xl border border-border bg-card p-4 transition-colors hover:border-lacuna-lavender/60"
     >
       <div className="flex items-start justify-between">
         <div>
@@ -194,7 +194,7 @@ export default function DeveloperTools() {
             {CODE_EXAMPLES.map((example, idx) => (
               <div
                 key={example.title}
-                className="bg-slate-900 rounded-lg overflow-hidden"
+                className="bg-slate-900 rounded-xl overflow-hidden"
               >
                 <div className="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700">
                   <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function DeveloperTools() {
           </motion.div>
         )}
 
-        <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+        <div className="mt-4 p-3 bg-blue-50 rounded-xl border border-blue-200">
           <p className="text-xs text-blue-800">
             <strong>Engineering Note:</strong>{" "}
             All API endpoints are versioned and follow REST conventions. The

@@ -20,7 +20,7 @@ import {
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-border bg-lacuna-pink/10 p-3">
+    <div className="rounded-xl border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum">{value}</p>
       <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
     </div>
@@ -79,7 +79,7 @@ function FunnelBar({
 function AssetRow({ view }: { view: PipelineAssetView }) {
   const reached = new Set(view.stagesReached);
   return (
-    <div className="rounded-lg border border-lacuna-lavender/25 bg-white p-3">
+    <div className="rounded-xl border border-lacuna-lavender/25 bg-white p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-lacuna-plum">

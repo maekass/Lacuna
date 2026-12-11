@@ -54,7 +54,7 @@ export function EvidenceContextCard({
   const uses = prohibitedUses?.filter((use) => use.length > 0) ?? [];
 
   return (
-    <div className="rounded-lg border border-border bg-white">
+    <div className="rounded-xl border border-border bg-white">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}

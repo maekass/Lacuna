@@ -14,8 +14,8 @@ interface FilterGroupProps {
 
 function pillClass(active: boolean): string {
   return active
-    ? "rounded-lg bg-lacuna-plum px-3 py-2 text-sm font-medium whitespace-nowrap text-primary-foreground"
-    : "rounded-lg bg-muted px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground hover:bg-secondary";
+    ? "rounded-xl bg-lacuna-plum px-3 py-2 text-sm font-medium whitespace-nowrap text-primary-foreground"
+    : "rounded-xl bg-muted px-3 py-2 text-sm font-medium whitespace-nowrap text-foreground hover:bg-secondary";
 }
 
 function FilterGroup({ label, value, options, onChange }: FilterGroupProps) {

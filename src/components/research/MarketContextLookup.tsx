@@ -54,7 +54,7 @@ export default function MarketContextLookup() {
         {MARKET_CONTEXT_CATALOG.map((entry) => (
           <li
             key={entry.id}
-            className="rounded-lg border border-border bg-card/70 p-4"
+            className="rounded-xl border border-border bg-card/70 p-4"
           >
             <p className="text-sm font-medium text-lacuna-plum">
               {entry.title}
@@ -87,7 +87,7 @@ export default function MarketContextLookup() {
             maxLength={80}
             required
             placeholder="Organon"
-            className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-lacuna-plum"
+            className="w-full rounded-xl border border-border bg-white px-3 py-2 text-sm text-lacuna-plum"
           />
         </label>
         <button
@@ -112,7 +112,7 @@ export default function MarketContextLookup() {
             {result.sources.map((source) => (
               <section
                 key={source.id}
-                className="rounded-lg border border-border bg-card/70 p-4"
+                className="rounded-xl border border-border bg-card/70 p-4"
               >
                 <h3 className="text-sm font-medium text-lacuna-plum">
                   {source.title}

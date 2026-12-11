@@ -345,7 +345,7 @@ export default function BurdenCapitalGap() {
       </p>
 
       <ModelProvenanceHint model={BURDEN_CROSSWALK_MODEL}>
-        <details className="mt-4 cursor-help rounded-lg border border-border bg-lacuna-lavender/10 px-4 py-3">
+        <details className="mt-4 cursor-help rounded-xl border border-border bg-lacuna-lavender/10 px-4 py-3">
           <summary className="cursor-pointer text-xs font-semibold text-lacuna-plum">
             Funding crosswalk ({summary.mapped} aligned · {summary.partial}{" "}
             partial · {summary.unmapped} unmapped)

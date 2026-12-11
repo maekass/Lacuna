@@ -102,7 +102,7 @@ export default function PitchBrief(
         onClick={onClose}
         className="absolute inset-0 cursor-default print:hidden"
       />
-      <div className="print:shadow-none relative z-10 w-full max-w-2xl rounded-2xl bg-white shadow-2xl print:max-w-none print:rounded-none">
+      <div className="print:shadow-none relative z-10 w-full max-w-2xl rounded-xl bg-white shadow-2xl print:max-w-none print:rounded-none">
         <div className="print:shadow-none p-6 sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4 print:hidden">
             <div>
@@ -241,7 +241,7 @@ export default function PitchBrief(
                 ? comparableExits.map((deal) => (
                   <div
                     key={deal.id}
-                    className="rounded-lg border border-lacuna-border-subtle bg-lacuna-surface-muted p-3"
+                    className="rounded-xl border border-lacuna-border-subtle bg-lacuna-surface-muted p-3"
                   >
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <div>

@@ -94,7 +94,7 @@ export default function InvestmentGradeReimbursementIntel() {
           ? (
             <div className="mt-6 space-y-4">
               <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                <div className="rounded-lg border border-border p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Companies
                   </p>
@@ -110,7 +110,7 @@ export default function InvestmentGradeReimbursementIntel() {
                     />
                   </p>
                 </div>
-                <div className="rounded-lg border border-border p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Verified deals
                   </p>
@@ -126,7 +126,7 @@ export default function InvestmentGradeReimbursementIntel() {
                     />
                   </p>
                 </div>
-                <div className="rounded-lg border border-border p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Disclosed values
                   </p>
@@ -142,7 +142,7 @@ export default function InvestmentGradeReimbursementIntel() {
                     />
                   </p>
                 </div>
-                <div className="rounded-lg border border-border p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Median deal ($M)
                   </p>
@@ -199,20 +199,20 @@ export default function InvestmentGradeReimbursementIntel() {
 
               {active.deals.length === 0
                 ? (
-                  <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm text-lacuna-blue/80">
+                  <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-lacuna-blue/80">
                     No verified acquisitions tagged to this sector in the
                     dataset.
                   </p>
                 )
                 : visibleDeals.length === 0
                 ? (
-                  <p className="rounded-lg border border-dashed border-border px-4 py-6 text-center text-sm text-lacuna-blue/80">
+                  <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-lacuna-blue/80">
                     No verified target in this sector has a curated assay note
                     at {assayFilter}.
                   </p>
                 )
                 : (
-                  <div className="overflow-x-auto rounded-lg border border-border">
+                  <div className="overflow-x-auto rounded-xl border border-border">
                     <table className="min-w-full text-sm">
                       <thead className="bg-lacuna-lavender/20 text-left text-xs uppercase text-lacuna-plum/80">
                         <tr>

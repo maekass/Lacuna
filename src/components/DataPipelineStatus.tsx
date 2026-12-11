@@ -36,19 +36,19 @@ export default function DataPipelineStatus({
         </div>
 
         <div className="grid grid-cols-2 gap-3 mb-4 sm:grid-cols-3">
-          <div className="rounded-lg border border-blue-100 bg-blue-50 p-3">
+          <div className="rounded-xl border border-blue-100 bg-blue-50 p-3">
             <div className="text-2xl font-bold text-blue-700">
               {health.dealsTotalLabel}
             </div>
             <div className="text-xs text-blue-600">Verified deals</div>
           </div>
-          <div className="rounded-lg border border-border bg-muted p-3">
+          <div className="rounded-xl border border-border bg-muted p-3">
             <div className="text-2xl font-bold text-foreground">
               {health.companiesTotalLabel}
             </div>
             <div className="text-xs text-muted-foreground">Company records</div>
           </div>
-          <div className="col-span-2 rounded-lg border border-amber-100 bg-amber-50 p-3 sm:col-span-1">
+          <div className="col-span-2 rounded-xl border border-amber-100 bg-amber-50 p-3 sm:col-span-1">
             <div className="text-sm font-semibold text-amber-900">
               {health.datasetAgeDaysLabel}
             </div>
@@ -59,7 +59,7 @@ export default function DataPipelineStatus({
         </div>
 
         <div className="space-y-2">
-          <div className="flex items-center justify-between rounded-lg bg-lacuna-lavender/5 p-3">
+          <div className="flex items-center justify-between rounded-xl bg-lacuna-lavender/5 p-3">
             <div>
               <div className="font-medium text-lacuna-plum">
                 SEC EDGAR ingest
@@ -78,7 +78,7 @@ export default function DataPipelineStatus({
               {health.secIngestConfigured ? "Connected" : "Not connected"}
             </span>
           </div>
-          <div className="flex items-center justify-between rounded-lg bg-lacuna-lavender/5 p-3">
+          <div className="flex items-center justify-between rounded-xl bg-lacuna-lavender/5 p-3">
             <div>
               <div className="font-medium text-lacuna-plum">
                 Source-quality grades
@@ -89,7 +89,7 @@ export default function DataPipelineStatus({
               </div>
             </div>
           </div>
-          <div className="flex items-center justify-between rounded-lg bg-lacuna-lavender/5 p-3">
+          <div className="flex items-center justify-between rounded-xl bg-lacuna-lavender/5 p-3">
             <div>
               <div className="font-medium text-lacuna-plum">
                 Provenance instrumentation
@@ -102,7 +102,7 @@ export default function DataPipelineStatus({
           {measurementArtifacts.map((artifact) => (
             <div
               key={artifact.id}
-              className="flex items-center justify-between gap-3 rounded-lg bg-lacuna-lavender/5 p-3"
+              className="flex items-center justify-between gap-3 rounded-xl bg-lacuna-lavender/5 p-3"
             >
               <div>
                 <div className="font-medium text-lacuna-plum">
@@ -125,7 +125,7 @@ export default function DataPipelineStatus({
           ))}
         </div>
 
-        <div className="mt-4 rounded-lg border border-border bg-muted p-3">
+        <div className="mt-4 rounded-xl border border-border bg-muted p-3">
           <p className="text-xs text-muted-foreground">
             Dataset version{" "}
             {health.datasetVersion}. Grades come from the committed curated

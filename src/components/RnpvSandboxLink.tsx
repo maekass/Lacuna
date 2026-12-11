@@ -3,7 +3,7 @@ import Link from "next/link";
 /** Entrance from the research workspace to the hypothetical rNPV sandbox. */
 export default function RnpvSandboxLink() {
   return (
-    <aside className="rounded-lg border border-border bg-card p-5">
+    <aside className="rounded-xl border border-border bg-card p-5">
       <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
         Analyst sandbox
       </p>

@@ -35,7 +35,7 @@ export default function EnrichmentDiffPanel({
     <div className="space-y-4">
       {duplicates.length > 0
         ? (
-          <div className="rounded-lg border border-amber-300 bg-amber-50 p-3">
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-3">
             <p className="text-xs font-semibold uppercase text-amber-900">
               Possible duplicates
             </p>
@@ -68,7 +68,7 @@ export default function EnrichmentDiffPanel({
 
       {changes.length > 0
         ? (
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-xl border border-border">
             <table className="min-w-full text-left text-xs">
               <thead className="bg-lacuna-lavender/10 text-lacuna-plum">
                 <tr>

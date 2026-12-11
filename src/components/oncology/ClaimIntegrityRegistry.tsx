@@ -159,7 +159,7 @@ export default function ClaimIntegrityRegistry() {
             {claims.map((claim) => (
               <li
                 key={claim.id}
-                className="rounded-lg border border-border bg-white p-4"
+                className="rounded-xl border border-border bg-white p-4"
               >
                 <div className="flex flex-wrap items-center gap-2 text-xs">
                   <span

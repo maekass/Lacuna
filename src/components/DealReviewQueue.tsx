@@ -53,7 +53,7 @@ function PendingDealCard({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="rounded-lg border border-border bg-white p-4">
+    <article className="rounded-xl border border-border bg-white p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -237,7 +237,7 @@ export default function DealReviewQueue({
   }, []);
 
   return (
-    <div className="rounded-lg border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-lg font-semibold text-lacuna-plum">
@@ -296,7 +296,7 @@ export default function DealReviewQueue({
 
       {!loading && items.length === 0 && !error && !needsAuth
         ? (
-          <p className="mt-4 rounded-lg border border-dashed border-border bg-lacuna-lavender/10 px-4 py-6 text-center text-sm text-lacuna-blue/80">
+          <p className="mt-4 rounded-xl border border-dashed border-border bg-lacuna-lavender/10 px-4 py-6 text-center text-sm text-lacuna-blue/80">
             No pending candidates. Ingest is an operator job, or the weekly cron
             (Mondays 06:00 UTC).
           </p>

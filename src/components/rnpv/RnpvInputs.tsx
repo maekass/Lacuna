@@ -5,7 +5,7 @@ import type {
 } from "@/lib/research/rnpvScenarioForm";
 
 const controlClass =
-  "w-full rounded-lg border border-lacuna-lavender/70 bg-white px-3 py-2 text-sm text-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum";
+  "w-full rounded-xl border border-lacuna-lavender/70 bg-white px-3 py-2 text-sm text-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum";
 
 export function BoundNumberField(
   { field, form, error, onField }: {

@@ -80,7 +80,7 @@ export default function AssayReadinessSummary() {
     <section
       id="assay-readiness"
       aria-label="Documented assay readiness"
-      className="mb-6 rounded-lg border border-border bg-card p-4 sm:p-5"
+      className="mb-6 rounded-xl border border-border bg-card p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-semibold text-lacuna-plum">
@@ -98,7 +98,7 @@ export default function AssayReadinessSummary() {
 
       {groups.length === 0
         ? (
-          <p className="mt-3 rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950/90">
+          <p className="mt-3 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950/90">
             {ASSAY_RECORD_MISSING}
           </p>
         )
@@ -120,7 +120,7 @@ export default function AssayReadinessSummary() {
                 ))
               )}
             </div>
-            <details className="mt-3 rounded-lg border border-border bg-lacuna-lavender/10 px-3 py-2">
+            <details className="mt-3 rounded-xl border border-border bg-lacuna-lavender/10 px-3 py-2">
               <summary className="cursor-pointer text-xs font-medium text-lacuna-plum">
                 Stage and format for {dossierCount}{" "}
                 {dossierCount === 1 ? "dossier" : "dossiers"}

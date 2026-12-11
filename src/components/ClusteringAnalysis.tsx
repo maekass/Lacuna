@@ -38,7 +38,7 @@ export default function ClusteringAnalysis() {
         </div>
       </div>
 
-      <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg">
+      <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl">
         <p className="text-xs text-amber-900 leading-relaxed">
           <strong>Small-sample caveat:</strong>{" "}
           Cluster boundaries with n &lt; 25 companies are sensitive to
@@ -52,7 +52,7 @@ export default function ClusteringAnalysis() {
         {clusters.map((cluster) => (
           <div
             key={cluster.id}
-            className={`p-4 rounded-lg border ${cluster.color}`}
+            className={`p-4 rounded-xl border ${cluster.color}`}
           >
             <h4 className="font-semibold text-lacuna-text-primary mb-2">
               {cluster.name}

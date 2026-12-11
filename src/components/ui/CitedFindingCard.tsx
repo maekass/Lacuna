@@ -35,7 +35,7 @@ export default function CitedFindingCard({
   footer,
 }: CitedFindingCardProps) {
   return (
-    <div className="rounded-lg border border-lacuna-lavender/35 bg-lacuna-lavender/10 px-4 py-3 text-xs text-lacuna-blue">
+    <div className="rounded-xl border border-lacuna-lavender/35 bg-lacuna-lavender/10 px-4 py-3 text-xs text-lacuna-blue">
       {title || badge
         ? (
           <div className="flex flex-wrap items-center gap-2">

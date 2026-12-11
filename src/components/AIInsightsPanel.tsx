@@ -192,7 +192,7 @@ export default function AIInsightsPanel({
   if (configured === null) {
     return (
       <div
-        className={`bg-lacuna-surface-muted border border-lacuna-border rounded-lg p-4 ${className}`}
+        className={`bg-lacuna-surface-muted border border-lacuna-border rounded-xl p-4 ${className}`}
       >
         <div className="flex items-center gap-2 text-sm text-lacuna-text-muted">
           <Loader2 className="w-4 h-4 animate-spin" />
@@ -205,7 +205,7 @@ export default function AIInsightsPanel({
   if (!configured) {
     return (
       <div
-        className={`bg-amber-50 border border-amber-200 rounded-lg p-4 ${className}`}
+        className={`bg-amber-50 border border-amber-200 rounded-xl p-4 ${className}`}
       >
         <div className="flex items-start gap-3">
           <AlertCircle className="w-5 h-5 text-amber-600 mt-0.5" />
@@ -259,7 +259,7 @@ export default function AIInsightsPanel({
         return (
           <div
             key={type}
-            className={`bg-white border rounded-lg overflow-hidden transition-all ${
+            className={`bg-white border rounded-xl overflow-hidden transition-all ${
               isExpanded
                 ? "border-lacuna-lavender shadow-md"
                 : "border-lacuna-border hover:border-border"

@@ -6,9 +6,9 @@ export function ResearchStatTile({
   label: string;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-lacuna-pink/10 p-3">
+    <div className="rounded-xl border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum tabular-nums">{value}</p>
-      <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
+      <p className="lacuna-kicker mt-1 text-lacuna-blue">{label}</p>
     </div>
   );
 }

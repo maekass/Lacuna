@@ -52,7 +52,7 @@ export default function CommercializationReadiness() {
         </div>
         <div className="p-6 space-y-4">
           <ResearchIntegrityNote />
-          <div className="rounded-lg border border-border bg-lacuna-lavender/10 p-3">
+          <div className="rounded-xl border border-border bg-lacuna-lavender/10 p-3">
             <p className="text-[11px] font-medium uppercase tracking-wide text-lacuna-text-secondary">
               Sector context
             </p>
@@ -109,7 +109,7 @@ export default function CommercializationReadiness() {
               return (
                 <div
                   key={company.id}
-                  className="flex items-start justify-between rounded-lg border border-border p-3 hover:bg-muted"
+                  className="flex items-start justify-between rounded-xl border border-border p-3 hover:bg-muted"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -144,7 +144,7 @@ export default function CommercializationReadiness() {
           </div>
 
           {items.length > 0 && (
-            <div className="mt-4 rounded-lg border border-border bg-muted p-3">
+            <div className="mt-4 rounded-xl border border-border bg-muted p-3">
               <p className="text-sm font-medium text-foreground">
                 Your watchlist: {items.length} companies
               </p>

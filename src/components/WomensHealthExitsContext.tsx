@@ -24,7 +24,7 @@ import {
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-border bg-lacuna-pink/10 p-3">
+    <div className="rounded-xl border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum">{value}</p>
       <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
     </div>
@@ -62,7 +62,7 @@ export default function WomensHealthExitsContext() {
       </ModelProvenanceHint>
 
       <div
-        className="mb-4 rounded-lg border border-border bg-lacuna-surface-muted/50 px-4 py-3 text-xs leading-relaxed text-lacuna-blue"
+        className="mb-4 rounded-xl border border-border bg-lacuna-surface-muted/50 px-4 py-3 text-xs leading-relaxed text-lacuna-blue"
         role="note"
       >
         <p className="font-medium text-lacuna-plum">Source universe</p>

@@ -97,14 +97,14 @@ export default function GapAnalystPanel({
             if (e.key === "Enter") void ask();
           }}
           placeholder={placeholder}
-          className="flex-1 rounded-lg border border-border bg-white px-3 py-2 text-sm text-lacuna-plum placeholder:text-lacuna-blue/40"
+          className="flex-1 rounded-xl border border-border bg-white px-3 py-2 text-sm text-lacuna-plum placeholder:text-lacuna-blue/40"
           maxLength={500}
         />
         <button
           type="button"
           onClick={() => void ask()}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-lacuna-plum px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-lacuna-plum px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Ask
@@ -116,7 +116,7 @@ export default function GapAnalystPanel({
         </p>
       )}
       {answer && (
-        <div className="mt-3 rounded-lg border border-border bg-white p-3">
+        <div className="mt-3 rounded-xl border border-border bg-white p-3">
           <p className="text-sm leading-relaxed text-lacuna-blue">{answer}</p>
           <LlmQualityBadge quality={quality} modelId={modelId} />
           {showDeterministicNote && !modelId && !quality && (

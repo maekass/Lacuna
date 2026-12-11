@@ -36,7 +36,7 @@ export default function ReviewConsole({
   );
 
   return (
-    <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
       <PipelineStatusStrip queueDetail refreshToken={refreshToken} />
 
       <div className="mt-4 flex flex-wrap gap-2">

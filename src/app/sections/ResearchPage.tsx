@@ -64,7 +64,7 @@ export default function ResearchPage({
       </MotionSection>
 
       <BiotheranosticsDossierLink />
-      <ul className="mb-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+      <ul className="mb-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
         <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
           <Link
             className="font-semibold text-lacuna-plum underline"

@@ -19,7 +19,7 @@ export default function ChartTooltip({
     <div
       role="tooltip"
       className={cn(
-        "pointer-events-none z-10 rounded-lg border border-lacuna-border-subtle bg-lacuna-surface-inverse px-3 py-2 text-xs text-lacuna-text-inverse shadow-xl",
+        "pointer-events-none z-10 rounded-xl border border-lacuna-border-subtle bg-lacuna-surface-inverse px-3 py-2 text-xs text-lacuna-text-inverse shadow-xl",
         className,
       )}
       style={style}

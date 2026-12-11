@@ -30,7 +30,7 @@ export default function DataQualitySection() {
         </p>
       </div>
 
-      <div className="mb-6 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mb-6 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         <div className="bg-background p-4">
           <p className="text-xs uppercase tracking-wide text-rose-800">
             Company record-quality score
@@ -79,7 +79,7 @@ export default function DataQualitySection() {
 
       <QualityTrend />
 
-      <div className="overflow-hidden rounded-lg border border-border bg-background">
+      <div className="overflow-hidden rounded-xl border border-border bg-background">
         <div className="p-4 sm:p-5">
           <h3 className="text-sm font-semibold uppercase tracking-wide text-lacuna-blue">
             A–F composite record-quality grades

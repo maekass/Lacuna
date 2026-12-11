@@ -42,7 +42,7 @@ export default function PromotionForm({
   };
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-white p-4">
+    <div className="space-y-4 rounded-xl border border-border bg-white p-4">
       <div>
         <h3 className="text-sm font-semibold text-lacuna-plum">
           Promotion fields

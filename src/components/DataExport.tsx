@@ -245,19 +245,19 @@ export default function DataExport() {
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className="bg-muted rounded-lg p-3 border border-border">
+          <div className="bg-muted rounded-xl p-3 border border-border">
             <div className="text-2xl font-bold text-foreground">
               {verifiedCompanies.length}
             </div>
             <div className="text-xs text-muted-foreground">Companies</div>
           </div>
-          <div className="bg-muted rounded-lg p-3 border border-border">
+          <div className="bg-muted rounded-xl p-3 border border-border">
             <div className="text-2xl font-bold text-foreground">
               {verifiedAcquisitions.length}
             </div>
             <div className="text-xs text-muted-foreground">Acquisitions</div>
           </div>
-          <div className="bg-muted rounded-lg p-3 border border-border">
+          <div className="bg-muted rounded-xl p-3 border border-border">
             <div className="text-2xl font-bold text-foreground">
               {verifiedAcquirers.length}
             </div>
@@ -271,7 +271,7 @@ export default function DataExport() {
             <motion.button
               key={option.format}
               onClick={() => setSelectedFormat(option.format)}
-              className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-all text-left ${
+              className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${
                 selectedFormat === option.format
                   ? "border-lacuna-plum bg-lacuna-lavender/10"
                   : "border-border hover:border-border"
@@ -307,7 +307,7 @@ export default function DataExport() {
         <button
           onClick={handleExport}
           disabled={isExporting}
-          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-lacuna-plum text-primary-foreground rounded-lg font-medium hover:bg-lacuna-plum/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-lacuna-plum text-primary-foreground rounded-xl font-medium hover:bg-lacuna-plum/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <DownloadIcon />
           {isExporting
@@ -320,7 +320,7 @@ export default function DataExport() {
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-4 p-3 bg-emerald-50 rounded-lg border border-emerald-200"
+            className="mt-4 p-3 bg-emerald-50 rounded-xl border border-emerald-200"
           >
             <p className="text-sm text-emerald-800">
               <strong>Last export:</strong> {lastExport.format} ·{" "}
@@ -331,7 +331,7 @@ export default function DataExport() {
         )}
 
         {/* Schema Info */}
-        <div className="mt-4 p-3 bg-muted rounded-lg border border-border">
+        <div className="mt-4 p-3 bg-muted rounded-xl border border-border">
           <p className="text-xs text-muted-foreground">
             <strong>Dataset Schema:</strong>{" "}
             Companies (id, name, sector, stage, description, funding),

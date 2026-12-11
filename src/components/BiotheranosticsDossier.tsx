@@ -58,7 +58,7 @@ export default function BiotheranosticsDossier() {
 
       <section
         aria-labelledby="research-question"
-        className="rounded-2xl border border-border bg-lacuna-lavender/10 p-5 sm:p-7"
+        className="rounded-xl border border-border bg-lacuna-lavender/10 p-5 sm:p-7"
       >
         <h2
           id="research-question"

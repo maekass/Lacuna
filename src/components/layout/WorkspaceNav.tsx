@@ -42,7 +42,7 @@ export default function WorkspaceNav() {
             <span aria-hidden="true" className="text-xs">⌄</span>
           </summary>
 
-          <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,24rem)] rounded-2xl border border-border bg-white/95 p-2 shadow-xl backdrop-blur-md">
+          <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,24rem)] rounded-xl border border-border bg-white/95 p-2 shadow-xl backdrop-blur-md">
             <div className="px-3 py-2">
               <p className="lacuna-kicker text-[10px] text-lacuna-blue/70">
                 Choose a research path

@@ -199,7 +199,7 @@ export default function WhiteSpaceAnalysis({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] }}
-      className="rounded-2xl border border-lacuna-border bg-white/80 backdrop-blur-sm shadow-[0_1px_3px_rgba(93,78,109,0.06),0_8px_24px_rgba(93,78,109,0.04)]"
+      className="rounded-xl border border-lacuna-border bg-white/80 backdrop-blur-sm"
     >
       <div className="px-6 pt-5 pb-4">
         <CuratedDatasetBanner className="mb-4" />
@@ -224,7 +224,7 @@ export default function WhiteSpaceAnalysis({
           </div>
 
           {/* segmented control */}
-          <div className="flex rounded-lg bg-lacuna-surface-subtle p-0.5 text-[11px] font-medium">
+          <div className="flex rounded-xl bg-lacuna-surface-subtle p-0.5 text-[11px] font-medium">
             {(["all", "whitespace"] as const).map((v) => (
               <button
                 key={v}
@@ -626,7 +626,7 @@ export default function WhiteSpaceAnalysis({
                   onHoverEnd={handleLeave}
                   whileHover={{ y: -1 }}
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  className="group cursor-default rounded-lg border border-lacuna-border/40 bg-lacuna-surface-muted/50 px-3 py-2.5 transition-colors duration-200 hover:border-lacuna-border"
+                  className="group cursor-default rounded-xl border border-lacuna-border/40 bg-lacuna-surface-muted/50 px-3 py-2.5 transition-colors duration-200 hover:border-lacuna-border"
                 >
                   <p className="text-[13px] font-medium text-lacuna-text-primary leading-tight">
                     {p.sector}
@@ -641,7 +641,7 @@ export default function WhiteSpaceAnalysis({
             </div>
           )
           : (
-            <div className="rounded-lg border border-lacuna-border/30 bg-lacuna-surface-muted/50 p-3 text-xs text-lacuna-text-muted">
+            <div className="rounded-xl border border-lacuna-border/30 bg-lacuna-surface-muted/50 p-3 text-xs text-lacuna-text-muted">
               No sector currently screens as white space.
             </div>
           )}

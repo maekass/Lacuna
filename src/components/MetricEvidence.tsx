@@ -289,7 +289,7 @@ function WithheldEvidence(
           {provenance.estimate.minRequired}
         </p>
       </section>
-      <section className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
+      <section className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900">
         <h4 className="font-semibold">Why this number is withheld</h4>
         <p className="mt-1">{provenance.estimate.message}</p>
       </section>
@@ -324,7 +324,7 @@ function SummaryEvidence({ summary }: { readonly summary: LineageSummary }) {
           Estimator: {summary.estimator} · n={summary.n}
         </p>
       </section>
-      <section className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-amber-900">
+      <section className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900">
         <h4 className="font-semibold">Why this number is withheld</h4>
         <p className="mt-1">
           {summary.suppression ?? "Insufficient disclosed data"}

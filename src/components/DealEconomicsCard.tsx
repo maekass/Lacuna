@@ -46,7 +46,7 @@ export default function DealEconomicsCard({
     <div
       className={flush
         ? "h-full bg-background p-4 sm:p-5"
-        : "rounded-lg border border-border bg-card p-4 sm:p-5"}
+        : "rounded-xl border border-border bg-card p-4 sm:p-5"}
     >
       <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
         Consideration

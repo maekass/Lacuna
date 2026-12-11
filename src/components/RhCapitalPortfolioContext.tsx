@@ -12,7 +12,7 @@ import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-border bg-lacuna-pink/10 p-3">
+    <div className="rounded-xl border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum">{value}</p>
       <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
     </div>

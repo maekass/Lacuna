@@ -275,7 +275,7 @@ export default function StagingDealDetailPage(
 
   if (!deal) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
         {error ?? "Staging candidate not found."}
         <Link
           href="/deals#review"
@@ -394,7 +394,7 @@ export default function StagingDealDetailPage(
           />
           {preview?.missingFields.length
             ? (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
                 <p className="text-xs font-semibold uppercase text-amber-900">
                   Promotion blockers
                 </p>

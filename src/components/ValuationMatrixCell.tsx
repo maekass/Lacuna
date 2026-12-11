@@ -68,7 +68,7 @@ export default function ValuationMatrixCell({
     : undefined;
   const evidence = interval
     ? (
-      <section className="rounded-lg bg-lacuna-surface-muted p-3 text-xs">
+      <section className="rounded-xl bg-lacuna-surface-muted p-3 text-xs">
         <h4 className="font-semibold">Confidence and power</h4>
         <p className="mt-1">
           95% BCa CI: ${Math.round(interval.lower)}M–${Math.round(

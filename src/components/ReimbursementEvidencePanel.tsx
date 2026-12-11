@@ -40,7 +40,7 @@ export default function ReimbursementEvidencePanel() {
     <Card>
       <p
         role="status"
-        className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
+        className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
       >
         <strong>Investigation target — not decision-grade.</strong>{" "}
         Phase 1 seeds a source-traceable question. No payment, RVU, or
@@ -56,11 +56,11 @@ export default function ReimbursementEvidencePanel() {
       </p>
 
       <dl className="mt-4 grid grid-cols-2 gap-3 text-sm md:grid-cols-4">
-        <div className="rounded-lg border border-border p-3">
+        <div className="rounded-xl border border-border p-3">
           <dt className="text-xs uppercase text-lacuna-blue/70">Status</dt>
           <dd className="font-medium text-lacuna-plum">{issue?.status}</dd>
         </div>
-        <div className="rounded-lg border border-border p-3">
+        <div className="rounded-xl border border-border p-3">
           <dt className="text-xs uppercase text-lacuna-blue/70">
             Publishable
           </dt>
@@ -68,7 +68,7 @@ export default function ReimbursementEvidencePanel() {
             {publishable ? "yes" : "no"}
           </dd>
         </div>
-        <div className="rounded-lg border border-border p-3">
+        <div className="rounded-xl border border-border p-3">
           <dt className="text-xs uppercase text-lacuna-blue/70">Sources</dt>
           <dd className="font-medium text-lacuna-plum">
             <Metric
@@ -84,7 +84,7 @@ export default function ReimbursementEvidencePanel() {
             />
           </dd>
         </div>
-        <div className="rounded-lg border border-border p-3">
+        <div className="rounded-xl border border-border p-3">
           <dt className="text-xs uppercase text-lacuna-blue/70">Rate rows</dt>
           <dd className="font-medium text-lacuna-plum">
             <Metric
@@ -106,7 +106,7 @@ export default function ReimbursementEvidencePanel() {
         {hops.map((hop) => (
           <li
             key={hop.id}
-            className="rounded-lg border border-border p-3"
+            className="rounded-xl border border-border p-3"
           >
             <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-plum/80">
               {HOP_LABELS[hop.kind]} · {hop.status}

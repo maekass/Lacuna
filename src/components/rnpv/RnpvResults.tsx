@@ -72,7 +72,7 @@ export default function RnpvResults(
       {deterministic
         ? (
           <div
-            className="space-y-3 rounded-lg border border-border bg-card p-4"
+            className="space-y-3 rounded-xl border border-border bg-card p-4"
             aria-live="polite"
           >
             <h2 className="text-lg font-semibold text-lacuna-plum">
@@ -124,7 +124,7 @@ export default function RnpvResults(
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
-          className="touch-target-inline rounded-lg bg-lacuna-plum px-4 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+          className="touch-target-inline rounded-xl bg-lacuna-plum px-4 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
           disabled={running}
           aria-busy={running}
           onClick={onRun}
@@ -135,7 +135,7 @@ export default function RnpvResults(
           ? (
             <button
               type="button"
-              className="touch-target-inline rounded-lg border border-lacuna-plum px-4 py-2 text-sm font-semibold text-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+              className="touch-target-inline rounded-xl border border-lacuna-plum px-4 py-2 text-sm font-semibold text-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
               onClick={onCancel}
             >
               Cancel simulation
@@ -144,7 +144,7 @@ export default function RnpvResults(
           : null}
         <button
           type="button"
-          className="touch-target-inline rounded-lg border border-lacuna-lavender px-4 py-2 text-sm font-semibold text-lacuna-plum disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+          className="touch-target-inline rounded-xl border border-lacuna-lavender px-4 py-2 text-sm font-semibold text-lacuna-plum disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
           disabled={running}
           onClick={onExport}
         >
@@ -169,7 +169,7 @@ export default function RnpvResults(
       {summary
         ? (
           <div
-            className="space-y-3 rounded-lg border border-border bg-card p-4"
+            className="space-y-3 rounded-xl border border-border bg-card p-4"
             aria-live="polite"
           >
             <h2 className="text-lg font-semibold text-lacuna-plum">

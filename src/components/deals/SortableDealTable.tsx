@@ -73,7 +73,7 @@ export default function SortableDealTable<T extends ComparableDealSummary>({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Filter these rows"
-                className="w-full max-w-xs rounded-lg border border-border bg-white/80 px-3 py-1.5 text-sm text-lacuna-plum placeholder:text-lacuna-blue/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-lacuna-lavender"
+                className="w-full max-w-xs rounded-xl border border-border bg-white/80 px-3 py-1.5 text-sm text-lacuna-plum placeholder:text-lacuna-blue/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-lacuna-lavender"
               />
             </label>
             {visible.length === 0
@@ -88,7 +88,7 @@ export default function SortableDealTable<T extends ComparableDealSummary>({
                 </div>
               )
               : (
-                <div className="mt-3 overflow-x-auto rounded-lg border border-border">
+                <div className="mt-3 overflow-x-auto rounded-xl border border-border">
                   <table className="min-w-full text-sm">
                     <thead className="bg-lacuna-lavender/20 text-left text-xs uppercase tracking-wide text-lacuna-plum/80">
                       <tr>

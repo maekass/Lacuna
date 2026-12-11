@@ -182,7 +182,7 @@ export default function SystemHealthDashboard(
           <button
             onClick={runAllChecks}
             disabled={isRunning}
-            className="px-3 py-1.5 text-sm font-medium bg-lacuna-lavender/25 text-lacuna-plum rounded-lg hover:bg-lacuna-lavender/40 disabled:opacity-50 transition-colors"
+            className="px-3 py-1.5 text-sm font-medium bg-lacuna-lavender/25 text-lacuna-plum rounded-xl hover:bg-lacuna-lavender/40 disabled:opacity-50 transition-colors"
           >
             {isRunning ? "Checking..." : "Refresh"}
           </button>
@@ -190,23 +190,23 @@ export default function SystemHealthDashboard(
 
         {/* Stats Overview */}
         <div className="grid grid-cols-4 gap-3 mb-4">
-          <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-100">
+          <div className="bg-emerald-50 rounded-xl p-3 border border-emerald-100">
             <div className="text-2xl font-bold text-emerald-700">
               {stats.healthy}
             </div>
             <div className="text-xs text-emerald-600">Healthy</div>
           </div>
-          <div className="bg-amber-50 rounded-lg p-3 border border-amber-100">
+          <div className="bg-amber-50 rounded-xl p-3 border border-amber-100">
             <div className="text-2xl font-bold text-amber-700">
               {stats.degraded}
             </div>
             <div className="text-xs text-amber-600">Degraded</div>
           </div>
-          <div className="bg-red-50 rounded-lg p-3 border border-red-100">
+          <div className="bg-red-50 rounded-xl p-3 border border-red-100">
             <div className="text-2xl font-bold text-red-700">{stats.down}</div>
             <div className="text-xs text-red-600">Down</div>
           </div>
-          <div className="bg-muted rounded-lg p-3 border border-border">
+          <div className="bg-muted rounded-xl p-3 border border-border">
             <div className="text-2xl font-bold text-foreground">
               {stats.avgLatency > 0 ? `${Math.round(stats.avgLatency)}ms` : "-"}
             </div>
@@ -266,7 +266,7 @@ export default function SystemHealthDashboard(
           </table>
         </div>
 
-        <div className="mt-4 p-3 bg-muted rounded-lg border border-border">
+        <div className="mt-4 p-3 bg-muted rounded-xl border border-border">
           <p className="text-xs text-muted-foreground">
             <strong>Developer Note:</strong>{" "}
             Health checks run automatically every 60 seconds. ClinicalTrials.gov

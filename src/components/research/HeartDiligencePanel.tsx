@@ -29,8 +29,7 @@ interface HeartDiligencePanelProps {
   workspace: "research" | "payer-ops";
 }
 
-const LABEL =
-  "font-label text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
 
 /**
  * Case toggle, HEART continuum, and Lifecycle Capital instrument map.
@@ -60,7 +59,7 @@ export default function HeartDiligencePanel({
 
   return (
     <div className="grid gap-8" data-heart-case={caseStudy.id}>
-      <div className="rounded-lg border border-border bg-muted px-4 py-3">
+      <div className="rounded-xl border border-border bg-muted px-4 py-3">
         <p className={LABEL}>{HEART_RUBRIC_LABEL}</p>
         <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">
           {HEART_NON_FORECAST}{" "}
@@ -80,7 +79,7 @@ export default function HeartDiligencePanel({
             <label
               key={item.id}
               className={cn(
-                "block min-h-11 cursor-pointer rounded-2xl border p-4 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2",
+                "block min-h-11 cursor-pointer rounded-xl border p-4 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2",
                 checked
                   ? "border-lacuna-plum bg-lacuna-plum text-primary-foreground focus-within:outline-white"
                   : "border-border bg-white text-lacuna-plum focus-within:outline-lacuna-plum",

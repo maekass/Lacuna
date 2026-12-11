@@ -184,7 +184,7 @@ function FocusAreaCard({
 }) {
   return (
     <article
-      className={`rounded-lg border p-5 flex flex-col gap-3 transition-colors ${
+      className={`rounded-xl border p-5 flex flex-col gap-3 transition-colors ${
         active
           ? "border-lacuna-plum/50 ring-1 ring-lacuna-plum/20 bg-white"
           : "border-lacuna-border bg-white"
@@ -418,7 +418,7 @@ export default function HealthEquityDashboard({
         </span>
       </div>
 
-      <div className="mt-5 rounded-lg border border-sky-100 bg-sky-50/80 px-4 py-3 text-sm text-lacuna-text-primary">
+      <div className="mt-5 rounded-xl border border-sky-100 bg-sky-50/80 px-4 py-3 text-sm text-lacuna-text-primary">
         <p className="font-medium text-lacuna-text-primary">
           What you can do here
         </p>
@@ -441,7 +441,7 @@ export default function HealthEquityDashboard({
           <select
             value={focusFilter}
             onChange={(e) => setFocusFilter(e.target.value)}
-            className="rounded-lg border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
           >
             <option value="all">All focus areas</option>
             {HEALTH_EQUITY_FOCUS_AREAS.map((area) => (
@@ -457,7 +457,7 @@ export default function HealthEquityDashboard({
           <select
             value={sectorFilter}
             onChange={(e) => setSectorFilter(e.target.value)}
-            className="rounded-lg border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
           >
             <option value="all">All related sectors</option>
             {sectorOptions.map((sector) => (
@@ -476,7 +476,7 @@ export default function HealthEquityDashboard({
               setHighlightCompanyId(e.target.value);
               setCompanyQuery("");
             }}
-            className="rounded-lg border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
           >
             <option value="">All companies</option>
             {companyOptions.map((c) => (
@@ -497,7 +497,7 @@ export default function HealthEquityDashboard({
               setHighlightCompanyId("");
             }}
             placeholder="e.g. Maven, Bloomi"
-            className="rounded-lg border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
           />
         </label>
 
@@ -515,14 +515,14 @@ export default function HealthEquityDashboard({
           <button
             type="button"
             onClick={() => downloadOverlapCsv(filteredAreas)}
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
+            className="inline-flex items-center justify-center rounded-xl border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
           >
             Export overlap CSV
           </button>
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-border bg-lacuna-surface-muted px-3 py-2 text-xs font-medium text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
+            className="inline-flex items-center justify-center rounded-xl border border-lacuna-border bg-lacuna-surface-muted px-3 py-2 text-xs font-medium text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
           >
             Reset filters
           </button>
@@ -539,13 +539,13 @@ export default function HealthEquityDashboard({
       </p>
 
       <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="rounded-lg bg-lacuna-surface-muted border border-lacuna-border p-3">
+        <div className="rounded-xl bg-lacuna-surface-muted border border-lacuna-border p-3">
           <p className="text-2xl font-bold text-lacuna-text-primary">
             {portfolioStats.areaCount}
           </p>
           <p className="text-xs text-lacuna-text-muted mt-1">Focus areas</p>
         </div>
-        <div className="rounded-lg bg-lacuna-surface-muted border border-lacuna-border p-3">
+        <div className="rounded-xl bg-lacuna-surface-muted border border-lacuna-border p-3">
           <p className="text-2xl font-bold text-lacuna-text-primary">
             {portfolioStats.companiesInScope}
           </p>
@@ -553,7 +553,7 @@ export default function HealthEquityDashboard({
             Sample cos. in related sectors
           </p>
         </div>
-        <div className="rounded-lg bg-lacuna-surface-muted border border-lacuna-border p-3">
+        <div className="rounded-xl bg-lacuna-surface-muted border border-lacuna-border p-3">
           <p className="text-2xl font-bold text-lacuna-text-primary">
             {portfolioStats.dealsInScope}
           </p>
@@ -561,7 +561,7 @@ export default function HealthEquityDashboard({
             Verified deals (those targets)
           </p>
         </div>
-        <div className="rounded-lg bg-lacuna-surface-muted border border-lacuna-border p-3">
+        <div className="rounded-xl bg-lacuna-surface-muted border border-lacuna-border p-3">
           <p className="text-2xl font-bold text-lacuna-text-primary">
             {portfolioStats.areasWithPortfolio}
           </p>
@@ -589,7 +589,7 @@ export default function HealthEquityDashboard({
             ))
           )
           : (
-            <div className="md:col-span-2 rounded-lg border border-dashed border-lacuna-border p-8 text-center text-sm text-lacuna-text-muted">
+            <div className="md:col-span-2 rounded-xl border border-dashed border-lacuna-border p-8 text-center text-sm text-lacuna-text-muted">
               No focus areas match the current filters.{" "}
               <button
                 type="button"
@@ -602,7 +602,7 @@ export default function HealthEquityDashboard({
           )}
       </div>
 
-      <div className="mt-6 rounded-lg border border-lacuna-border overflow-x-auto">
+      <div className="mt-6 rounded-xl border border-lacuna-border overflow-x-auto">
         <table className="w-full text-xs min-w-[640px]">
           <thead className="bg-lacuna-surface-muted text-lacuna-text-muted">
             <tr>
@@ -645,19 +645,19 @@ export default function HealthEquityDashboard({
         <div className="flex flex-wrap gap-2">
           <a
             href="/research#patient-empowerment"
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
+            className="inline-flex items-center justify-center rounded-xl border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
           >
             Patient empowerment (HLTH 2022)
           </a>
           <a
             href="#impact-assessment"
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
+            className="inline-flex items-center justify-center rounded-xl border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
           >
             Impact Assessment (OAIS)
           </a>
           <a
             href="/api/export/deals.csv"
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
+            className="inline-flex items-center justify-center rounded-xl border border-lacuna-border bg-white px-3 py-2 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
           >
             Download deals CSV
           </a>

@@ -27,7 +27,7 @@ export default function SiteFooter() {
       <div className="flex flex-col gap-8">
         {mobileAppUrl
           ? (
-            <div className="rounded-2xl border border-border bg-white/70 p-5 sm:p-6">
+            <div className="rounded-xl border border-border bg-white/70 p-5 sm:p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
                 <div className="flex-1">
                   <h2 className="text-sm font-semibold tracking-tight text-lacuna-plum">
@@ -46,7 +46,7 @@ export default function SiteFooter() {
                     Open Lacuna
                   </a>
                 </div>
-                <div className="shrink-0 self-start rounded-lg border border-border bg-card p-2.5 shadow-[0_2px_10px_-4px_rgba(93,78,109,0.25)] sm:self-center">
+                <div className="shrink-0 self-start rounded-xl border border-border bg-card p-2.5 sm:self-center">
                   <QRCodeSVG
                     value={mobileAppUrl}
                     size={112}

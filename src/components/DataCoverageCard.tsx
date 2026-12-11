@@ -69,7 +69,7 @@ export default function DataCoverageCard() {
   ]);
 
   return (
-    <div className="rounded-lg border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -88,7 +88,7 @@ export default function DataCoverageCard() {
       </div>
       <SampleBoundaryNote className="mt-4" />
 
-      <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
+      <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border md:grid-cols-4">
         <CoverageStatBox
           value={verifiedCompanies.length}
           label="Companies"
@@ -125,7 +125,7 @@ export default function DataCoverageCard() {
         <p className="text-xs font-medium text-lacuna-text-secondary mb-2">
           Effective n by module
         </p>
-        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           <EffectiveNBadge
             title="Network analysis"
             badge={effectiveN.network}
@@ -150,7 +150,7 @@ export default function DataCoverageCard() {
           <p className="text-xs font-medium text-lacuna-text-secondary mb-2">
             Deals by sector (target)
           </p>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-xl border border-border">
             <table className="w-full text-xs">
               <thead className="bg-lacuna-pink/10 text-lacuna-blue">
                 <tr>
@@ -196,7 +196,7 @@ export default function DataCoverageCard() {
           <p className="text-xs font-medium text-lacuna-text-secondary mb-2">
             Deals by announcement year
           </p>
-          <div className="overflow-x-auto rounded-lg border border-border">
+          <div className="overflow-x-auto rounded-xl border border-border">
             <table className="w-full text-xs">
               <thead className="bg-lacuna-pink/10 text-lacuna-blue">
                 <tr>
@@ -247,13 +247,13 @@ export default function DataCoverageCard() {
         <div className="flex flex-wrap gap-2">
           <a
             href="/api/export/deals.csv"
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
+            className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
           >
             Download deals CSV
           </a>
           <a
             href="/api/dataset/verified"
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
+            className="inline-flex items-center justify-center rounded-xl border border-border bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
           >
             Dataset JSON
           </a>

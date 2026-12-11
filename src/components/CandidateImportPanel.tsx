@@ -73,7 +73,7 @@ export default function CandidateImportPanel({
   );
 
   return (
-    <div className="rounded-lg border border-border bg-card p-6">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h3 className="text-lg font-semibold text-lacuna-plum">
         Press / manual CSV import
       </h3>
@@ -114,7 +114,7 @@ export default function CandidateImportPanel({
         onChange={(e) => setCsv(e.target.value)}
         placeholder="Paste CSV rows (header row optional)…"
         rows={5}
-        className="mt-3 w-full rounded-lg border border-border px-3 py-2 font-mono text-xs text-lacuna-plum"
+        className="mt-3 w-full rounded-xl border border-border px-3 py-2 font-mono text-xs text-lacuna-plum"
       />
 
       {error

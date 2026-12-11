@@ -110,7 +110,7 @@ export function HubPrimaryCta() {
     <div className="mt-6">
       <Link
         href={`/deals/${FEATURED_DEAL_ID}`}
-        className="inline-flex items-center rounded-lg bg-lacuna-plum px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-lacuna-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+        className="inline-flex items-center rounded-xl bg-lacuna-plum px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-lacuna-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
       >
         {label}
       </Link>

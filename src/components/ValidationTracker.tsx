@@ -60,7 +60,7 @@ export default function ValidationTracker() {
 
   if (validationRows.length === 0) {
     return (
-      <div className="bg-white border border-lacuna-border rounded-lg p-6 text-sm text-lacuna-text-secondary">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6 text-sm text-lacuna-text-secondary">
         <CuratedDatasetBanner className="mb-4" />
         No verified acquisitions in the current dataset.
       </div>
@@ -83,7 +83,7 @@ export default function ValidationTracker() {
         </p>
       </div>
 
-      <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-900">
+      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
         Pre-acquisition OAIS scores, scaling multipliers, and post-close patient
         volumes are <strong>not</strong>{" "}
         in the verified dataset. This view shows only disclosed deal facts
@@ -91,7 +91,7 @@ export default function ValidationTracker() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <div className="bg-lacuna-surface-muted p-4 rounded-lg text-center">
+        <div className="bg-lacuna-surface-muted p-4 rounded-xl text-center">
           <div className="text-2xl font-light text-lacuna-plum">
             {filteredData.length}
           </div>
@@ -99,7 +99,7 @@ export default function ValidationTracker() {
             Verified acquisitions
           </div>
         </div>
-        <div className="bg-lacuna-surface-muted p-4 rounded-lg text-center">
+        <div className="bg-lacuna-surface-muted p-4 rounded-xl text-center">
           <div className="text-2xl font-light text-lacuna-blue">
             {disclosureRate.toFixed(0)}%
           </div>
@@ -107,7 +107,7 @@ export default function ValidationTracker() {
             Deal value disclosed
           </div>
         </div>
-        <div className="bg-lacuna-surface-muted p-4 rounded-lg text-center">
+        <div className="bg-lacuna-surface-muted p-4 rounded-xl text-center">
           <div className="text-2xl font-light text-lacuna-pink">
             0
           </div>
@@ -133,7 +133,7 @@ export default function ValidationTracker() {
         ))}
       </div>
 
-      <div className="bg-white border border-lacuna-border rounded-lg overflow-hidden">
+      <div className="bg-white border border-lacuna-border rounded-xl overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-lacuna-surface-muted">
             <tr className="text-xs text-lacuna-text-muted uppercase">
@@ -176,7 +176,7 @@ export default function ValidationTracker() {
         {filteredData.map((v) => (
           <div
             key={`detail-${v.company}-${v.acquisitionDate}`}
-            className="bg-white border border-lacuna-border rounded-lg p-6"
+            className="bg-white border border-lacuna-border rounded-xl p-6"
           >
             <h4 className="font-medium text-lg">
               {v.company} → {v.acquirer}

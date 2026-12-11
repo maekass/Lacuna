@@ -65,7 +65,7 @@ export default function DataProvenanceBanner() {
     } · updated ${dataProvenance.lastUpdated || "update date not recorded"}`;
 
   return (
-    <div className="rounded-lg border border-border bg-card/60 backdrop-blur-sm overflow-hidden">
+    <div className="rounded-xl border border-border bg-card/60 backdrop-blur-sm overflow-hidden">
       {/* Collapsed bar */}
       <button
         onClick={() => setExpanded(!expanded)}
@@ -127,7 +127,7 @@ export default function DataProvenanceBanner() {
                 {DATA_SOURCES.map((src) => (
                   <div
                     key={src.name}
-                    className="rounded-lg bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
+                    className="rounded-xl bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
                   >
                     <div className="flex items-center gap-2">
                       {src.url
@@ -167,7 +167,7 @@ export default function DataProvenanceBanner() {
                 {COMPLIANCE_ITEMS.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-lg bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
+                    className="rounded-xl bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
                   >
                     <p className="text-xs font-medium text-lacuna-plum">
                       {item.title}
@@ -179,7 +179,7 @@ export default function DataProvenanceBanner() {
                 ))}
               </div>
 
-              <div className="mt-3 rounded-lg bg-amber-50/60 border border-amber-200/50 px-3 py-2">
+              <div className="mt-3 rounded-xl bg-amber-50/60 border border-amber-200/50 px-3 py-2">
                 <p className="text-[11px] text-amber-800">
                   <span className="font-medium">Disclaimer:</span>{" "}
                   This platform is an open-source educational tool. Nothing

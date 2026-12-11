@@ -47,7 +47,7 @@ export default function VerifiedDealDirectory({
           <div
             className={embedded
               ? "mt-4 overflow-x-auto"
-              : "mt-4 overflow-x-auto rounded-lg border border-border bg-card"}
+              : "mt-4 overflow-x-auto rounded-xl border border-border bg-card"}
           >
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">{heading}</caption>

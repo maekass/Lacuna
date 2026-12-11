@@ -261,7 +261,7 @@ export default function BurdenCapitalGapValuation() {
           <select
             value={areaKey}
             onChange={(e) => setAreaKey(e.target.value)}
-            className="mb-4 w-full rounded-lg border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
+            className="mb-4 w-full rounded-xl border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
           >
             {Object.entries(BURDEN_AREAS).map(([k, a]) => (
               <option key={k} value={k}>
@@ -312,7 +312,7 @@ export default function BurdenCapitalGapValuation() {
           <select
             value={evidence}
             onChange={(e) => setEvidence(e.target.value as ClinicalEvidence)}
-            className="mb-4 w-full rounded-lg border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
+            className="mb-4 w-full rounded-xl border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
           >
             {EVIDENCE_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -345,7 +345,7 @@ export default function BurdenCapitalGapValuation() {
               <button
                 key={label}
                 onClick={() => setter(!val)}
-                className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-xs transition-colors ${
+                className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                   val
                     ? "border-lacuna-plum/30 bg-lacuna-plum/8 text-lacuna-plum"
                     : "border-lacuna-pink/30 bg-lacuna-pink/5 text-lacuna-blue/70 hover:bg-lacuna-pink/10"
@@ -534,7 +534,7 @@ export default function BurdenCapitalGapValuation() {
                 </div>
 
                 {/* Stage anchor */}
-                <div className="mb-4 rounded-lg bg-lacuna-pink/8 px-3 py-2 text-xs text-lacuna-blue">
+                <div className="mb-4 rounded-xl bg-lacuna-pink/8 px-3 py-2 text-xs text-lacuna-blue">
                   Stage comparable (median total funding):{" "}
                   {formatValuation(result.stageComparableM)}. Gap scores below
                   stay descriptive and are not applied as a premium.
@@ -570,7 +570,7 @@ export default function BurdenCapitalGapValuation() {
 
                 {/* WHO Cost-Effectiveness */}
                 {result.whocea.category !== "Insufficient data" && (
-                  <div className="mt-3 rounded-lg border border-border bg-lacuna-lavender/10 p-3">
+                  <div className="mt-3 rounded-xl border border-border bg-lacuna-lavender/10 p-3">
                     <p className="text-[11px] font-semibold text-lacuna-plum mb-1 uppercase tracking-wide">
                       WHO Cost-Effectiveness (illustrative)
                     </p>

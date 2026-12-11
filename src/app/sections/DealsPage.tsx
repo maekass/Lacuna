@@ -92,7 +92,7 @@ export default function DealsPage(
         </p>
       </header>
 
-      <div className="mb-8 overflow-hidden rounded-lg border border-border bg-background">
+      <div className="mb-8 overflow-hidden rounded-xl border border-border bg-background">
         <DatasetScopeBanner
           embedded
           scope="med_biotech"
@@ -171,7 +171,7 @@ export default function DealsPage(
         <ValuationMatrix />
       </MotionSection>
 
-      <details className="mb-16 overflow-hidden rounded-2xl border border-lacuna-border bg-white/80">
+      <details className="mb-16 overflow-hidden rounded-xl border border-lacuna-border bg-white/80">
         <summary className="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-lacuna-plum sm:px-6 sm:py-5">
           <span className="inline-flex items-center gap-2">
             Advanced deal analysis

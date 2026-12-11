@@ -191,7 +191,7 @@ export default function NetworkAnalysisHonest() {
           className="space-y-4"
         >
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -212,7 +212,7 @@ export default function NetworkAnalysisHonest() {
               </div>
             </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -233,7 +233,7 @@ export default function NetworkAnalysisHonest() {
               </div>
             </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -254,7 +254,7 @@ export default function NetworkAnalysisHonest() {
               </div>
             </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -277,7 +277,7 @@ export default function NetworkAnalysisHonest() {
           </div>
 
           {/* Degree Distribution */}
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -360,7 +360,7 @@ export default function NetworkAnalysisHonest() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -375,7 +375,7 @@ export default function NetworkAnalysisHonest() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               {/* Gini Coefficient */}
-              <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-lg border border-purple-200">
+              <div className="bg-gradient-to-br from-purple-50 to-pink-50 p-4 rounded-xl border border-purple-200">
                 <h5
                   className="text-sm uppercase tracking-wider text-purple-700 mb-2"
                   style={labelFont}
@@ -400,7 +400,7 @@ export default function NetworkAnalysisHonest() {
               </div>
 
               {/* HHI */}
-              <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-4 rounded-lg border border-blue-200">
+              <div className="bg-gradient-to-br from-blue-50 to-cyan-50 p-4 rounded-xl border border-blue-200">
                 <h5
                   className="text-sm uppercase tracking-wider text-blue-700 mb-2"
                   style={labelFont}
@@ -427,7 +427,7 @@ export default function NetworkAnalysisHonest() {
             </div>
 
             {/* Top-K Concentration */}
-            <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+            <div className="bg-lacuna-surface-muted p-4 rounded-xl">
               <h5
                 className="text-sm font-medium mb-3"
                 style={labelFont}
@@ -513,7 +513,7 @@ export default function NetworkAnalysisHonest() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -522,7 +522,7 @@ export default function NetworkAnalysisHonest() {
             </h4>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -539,7 +539,7 @@ export default function NetworkAnalysisHonest() {
                   Total Events
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -557,7 +557,7 @@ export default function NetworkAnalysisHonest() {
                   Year Span
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -574,7 +574,7 @@ export default function NetworkAnalysisHonest() {
                   Median/Year
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-lg font-light"
                   style={{
@@ -633,7 +633,7 @@ export default function NetworkAnalysisHonest() {
             </div>
 
             {/* Trend Assessment */}
-            <div className="mt-8 bg-lacuna-surface-muted p-4 rounded-lg">
+            <div className="mt-8 bg-lacuna-surface-muted p-4 rounded-xl">
               <h5
                 className="text-sm font-medium mb-3"
                 style={labelFont}
@@ -696,7 +696,7 @@ export default function NetworkAnalysisHonest() {
           </div>
 
           {/* Honest Interpretation */}
-          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
             <h4
               className="font-medium mb-3"
               style={{
@@ -729,7 +729,7 @@ export default function NetworkAnalysisHonest() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -742,7 +742,7 @@ export default function NetworkAnalysisHonest() {
             </p>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -759,7 +759,7 @@ export default function NetworkAnalysisHonest() {
                   Communities Found
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -776,7 +776,7 @@ export default function NetworkAnalysisHonest() {
                   Modularity (Q)
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className={`text-2xl font-light ${
                     stats.communities.stability.score > 0.85
@@ -796,7 +796,7 @@ export default function NetworkAnalysisHonest() {
                   Stability
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-lg font-light"
                   style={{
@@ -854,7 +854,7 @@ export default function NetworkAnalysisHonest() {
             </div>
 
             {/* Qualitative Descriptions */}
-            <div className="mt-4 bg-lacuna-surface-muted p-4 rounded-lg">
+            <div className="mt-4 bg-lacuna-surface-muted p-4 rounded-xl">
               <h5
                 className="text-sm font-medium mb-3"
                 style={labelFont}
@@ -896,7 +896,7 @@ export default function NetworkAnalysisHonest() {
           </div>
 
           {/* Honest Interpretation */}
-          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
             <h4
               className="font-medium mb-3"
               style={{
@@ -946,7 +946,7 @@ export default function NetworkAnalysisHonest() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -960,7 +960,7 @@ export default function NetworkAnalysisHonest() {
 
             {/* Stability Overview */}
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -977,7 +977,7 @@ export default function NetworkAnalysisHonest() {
                   Target Sample Size
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -996,7 +996,7 @@ export default function NetworkAnalysisHonest() {
                   High Reliability Findings
                 </div>
               </div>
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                 <div
                   className="text-2xl font-light"
                   style={{
@@ -1077,7 +1077,7 @@ export default function NetworkAnalysisHonest() {
                 {stats.stability.findingReliability.map((f, i) => (
                   <div
                     key={i}
-                    className="flex items-center justify-between p-3 bg-lacuna-surface-muted rounded-lg"
+                    className="flex items-center justify-between p-3 bg-lacuna-surface-muted rounded-xl"
                   >
                     <div className="flex-1">
                       <div className="font-medium text-sm">{f.finding}</div>
@@ -1130,7 +1130,7 @@ export default function NetworkAnalysisHonest() {
           </div>
 
           {/* Honest Interpretation */}
-          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
             <h4
               className="font-medium mb-3"
               style={{
@@ -1166,7 +1166,7 @@ export default function NetworkAnalysisHonest() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -1182,7 +1182,7 @@ export default function NetworkAnalysisHonest() {
 
             <div className="space-y-4">
               {/* Gini Comparison */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <div className="flex justify-between items-baseline mb-2">
                   <h5 className="font-medium">Gini Coefficient</h5>
                   <span
@@ -1219,7 +1219,7 @@ export default function NetworkAnalysisHonest() {
               </div>
 
               {/* HHI Comparison */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <div className="flex justify-between items-baseline mb-2">
                   <h5 className="font-medium">Herfindahl Index</h5>
                   <span
@@ -1256,7 +1256,7 @@ export default function NetworkAnalysisHonest() {
               </div>
 
               {/* Top 3 */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <div className="flex justify-between items-baseline mb-2">
                   <h5 className="font-medium">Top-3 Concentration</h5>
                   <span
@@ -1313,7 +1313,7 @@ export default function NetworkAnalysisHonest() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-red-50 border border-red-200 rounded-lg p-6">
+          <div className="bg-red-50 border border-red-200 rounded-xl p-6">
             <h4
               className="font-medium text-red-800 mb-4"
               style={labelFontUppercase}
@@ -1354,7 +1354,7 @@ export default function NetworkAnalysisHonest() {
             </ul>
           </div>
 
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -1381,7 +1381,7 @@ export default function NetworkAnalysisHonest() {
             </div>
           </div>
 
-          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
             <h4
               className="font-medium mb-3"
               style={{

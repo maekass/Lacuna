@@ -215,7 +215,7 @@ export default function PayerOpsPage({
 
   return (
     <div>
-      <header className="mb-10 overflow-hidden rounded-lg border border-border bg-card p-6 sm:p-8">
+      <header className="mb-10 overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8">
         <p className="lacuna-eyebrow text-xs font-semibold text-lacuna-blue">
           Portfolio project · healthcare payer administration
         </p>
@@ -288,7 +288,7 @@ export default function PayerOpsPage({
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="animate-pulse rounded-2xl bg-lacuna-lavender/10 h-40"
+                  className="animate-pulse rounded-xl bg-lacuna-lavender/10 h-40"
                 />
               ))}
             </div>
@@ -305,7 +305,7 @@ export default function PayerOpsPage({
                 return (
                   <div
                     key={s.painPoint}
-                    className="rounded-2xl border border-lacuna-lavender/35 bg-white p-5"
+                    className="rounded-xl border border-lacuna-lavender/35 bg-white p-5"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
@@ -440,7 +440,7 @@ export default function PayerOpsPage({
             return (
               <div
                 key={pp.title}
-                className="rounded-2xl border border-lacuna-lavender/35 bg-white p-5"
+                className="rounded-xl border border-lacuna-lavender/35 bg-white p-5"
               >
                 <Icon className="h-6 w-6 text-lacuna-blue" />
                 {pp.source
@@ -468,7 +468,7 @@ export default function PayerOpsPage({
           description="A lightweight business-case model using hypothetical plan inputs. Swap in real enrollment, denial, and cost-per-touch data to generate a grounded estimate."
           descriptionClassName={SECTION_DESC}
         />
-        <div className="rounded-3xl border border-white/10 bg-lacuna-plum p-6">
+        <div className="rounded-xl border border-white/10 bg-lacuna-plum p-6">
           <div className="relative after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-10 after:w-10 after:bg-gradient-to-l after:from-lacuna-plum after:to-transparent after:content-[''] sm:after:hidden">
             <div
               className="hide-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto"
@@ -533,7 +533,7 @@ export default function PayerOpsPage({
                         updateCustomSegment({
                           lives: formatLivesCount(Number(e.target.value)),
                         })}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
+                      className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
                     />
                   </label>
                   <label className="flex flex-col gap-1 text-xs text-white/60">
@@ -546,7 +546,7 @@ export default function PayerOpsPage({
                         updateCustomSegment({
                           auths: Number(e.target.value),
                         })}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
+                      className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
                     />
                   </label>
                   <label className="flex flex-col gap-1 text-xs text-white/60">
@@ -559,7 +559,7 @@ export default function PayerOpsPage({
                         updateCustomSegment({
                           claims: Number(e.target.value),
                         })}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
+                      className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
                     />
                   </label>
                   <label className="flex flex-col gap-1 text-xs text-white/60">
@@ -574,7 +574,7 @@ export default function PayerOpsPage({
                         updateCustomSegment({
                           denialRate: Number(e.target.value),
                         })}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
+                      className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
                     />
                   </label>
                   <label className="flex flex-col gap-1 text-xs text-white/60">
@@ -589,7 +589,7 @@ export default function PayerOpsPage({
                         updateCustomSegment({
                           avoidableRate: Number(e.target.value),
                         })}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
+                      className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
                     />
                   </label>
                   <label className="flex flex-col gap-1 text-xs text-white/60">
@@ -603,7 +603,7 @@ export default function PayerOpsPage({
                         updateCustomSegment({
                           adminCost: Number(e.target.value),
                         })}
-                      className="rounded-lg border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
+                      className="rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-sm text-white"
                     />
                   </label>
                 </div>
@@ -741,7 +741,7 @@ export default function PayerOpsPage({
             {triageQueues.map((queue) => (
               <div
                 key={queue.name}
-                className="rounded-2xl border border-lacuna-lavender/35 bg-white p-4"
+                className="rounded-xl border border-lacuna-lavender/35 bg-white p-4"
               >
                 <div className="font-semibold text-lacuna-plum">
                   {queue.name}
@@ -766,7 +766,7 @@ export default function PayerOpsPage({
               </div>
             ))}
           </div>
-          <div className="hidden rounded-3xl border border-border bg-white lg:block">
+          <div className="hidden rounded-xl border border-border bg-white lg:block">
             <div className="grid grid-cols-12 gap-3 border-b border-border bg-lacuna-lavender/10 p-4 text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
               <span className="col-span-4">Queue</span>
               <span className="col-span-2">Volume</span>
@@ -800,7 +800,7 @@ export default function PayerOpsPage({
                   <div className="mt-1 text-xs text-lacuna-blue">
                     {queue.automation}% ready
                   </div>
-                  <div className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-48 rounded-lg bg-lacuna-plum px-3 py-2 text-xs text-primary-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
+                  <div className="pointer-events-none absolute bottom-full left-0 z-10 mb-1 w-48 rounded-xl bg-lacuna-plum px-3 py-2 text-xs text-primary-foreground opacity-0 shadow-lg transition-opacity group-hover:opacity-100">
                     {queue.action}
                   </div>
                 </div>
@@ -824,7 +824,7 @@ export default function PayerOpsPage({
           {operatingModel.map((item, index) => (
             <div
               key={item.title}
-              className="flex gap-4 rounded-2xl border border-lacuna-lavender/35 bg-white p-5"
+              className="flex gap-4 rounded-xl border border-lacuna-lavender/35 bg-white p-5"
             >
               <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lacuna-pink/30 font-bold text-lacuna-plum">
                 {index + 1}
@@ -904,7 +904,7 @@ function SegmentComparisonTable({
   return (
     <div className="relative mt-6 after:pointer-events-none after:absolute after:inset-y-0 after:right-0 after:z-10 after:w-10 after:bg-gradient-to-l after:from-lacuna-plum after:to-transparent after:content-[''] sm:after:hidden">
       <div className="hide-scrollbar overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
-        <div className="min-w-[560px] overflow-hidden rounded-2xl border border-white/10">
+        <div className="min-w-[560px] overflow-hidden rounded-xl border border-white/10">
           <div className="grid grid-cols-5 gap-3 border-b border-white/10 bg-white/10 p-4 text-xs font-semibold uppercase tracking-wide text-white/70">
             <span>Segment</span>
             <span>Covered lives</span>
@@ -991,7 +991,7 @@ function Metric({
   const inner = theme === "dark"
     ? (
       <div
-        className={`rounded-2xl bg-white/10 p-5 ${model ? "cursor-help" : ""}`}
+        className={`rounded-xl bg-white/10 p-5 ${model ? "cursor-help" : ""}`}
       >
         <div className="text-sm font-semibold text-white/60">{label}</div>
         <div
@@ -1004,7 +1004,7 @@ function Metric({
     )
     : (
       <div
-        className={`rounded-2xl bg-lacuna-surface-subtle p-5 ${
+        className={`rounded-xl bg-lacuna-surface-subtle p-5 ${
           model ? "cursor-help" : ""
         }`}
       >
@@ -1031,7 +1031,7 @@ function Capability(
   },
 ) {
   return (
-    <div className="rounded-2xl border border-lacuna-lavender/35 bg-white p-5">
+    <div className="rounded-xl border border-lacuna-lavender/35 bg-white p-5">
       <Icon className="h-6 w-6 text-lacuna-blue" />
       <h3 className="mt-4 text-lg font-bold text-lacuna-plum">{title}</h3>
       <p className="mt-2 leading-relaxed text-lacuna-blue">{text}</p>

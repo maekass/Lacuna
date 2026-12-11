@@ -22,7 +22,7 @@ export default function DealReadingGuide({ guide }: DealReadingGuideProps) {
     return (
       <section
         aria-label="How to read this record"
-        className="mb-8 rounded-lg border border-border bg-card p-4 sm:p-5"
+        className="mb-8 rounded-xl border border-border bg-card p-4 sm:p-5"
       >
         <h2 className="text-sm font-semibold text-lacuna-plum">
           How to read this record
@@ -52,7 +52,7 @@ export default function DealReadingGuide({ guide }: DealReadingGuideProps) {
   return (
     <section
       aria-label="How to read this record"
-      className="mb-10 rounded-lg border border-border bg-card p-4 sm:p-5"
+      className="mb-10 rounded-xl border border-border bg-card p-4 sm:p-5"
     >
       <h2 className="text-lg font-semibold text-lacuna-plum">
         How to read this record

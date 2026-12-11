@@ -130,7 +130,7 @@ export default function GenderInferenceQuality({
 
       {/* Top-line Quality Metrics */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="bg-white border border-lacuna-border p-4 rounded-lg text-center">
+        <div className="bg-white border border-lacuna-border p-4 rounded-xl text-center">
           <div
             className="text-3xl font-light"
             style={{
@@ -148,7 +148,7 @@ export default function GenderInferenceQuality({
           </div>
         </div>
 
-        <div className="bg-white border border-lacuna-border p-4 rounded-lg text-center">
+        <div className="bg-white border border-lacuna-border p-4 rounded-xl text-center">
           <div
             className="text-3xl font-light"
             style={{
@@ -166,7 +166,7 @@ export default function GenderInferenceQuality({
           </div>
         </div>
 
-        <div className="bg-white border border-lacuna-border p-4 rounded-lg text-center">
+        <div className="bg-white border border-lacuna-border p-4 rounded-xl text-center">
           <div
             className="text-3xl font-light"
             style={{
@@ -184,7 +184,7 @@ export default function GenderInferenceQuality({
           </div>
         </div>
 
-        <div className="bg-white border border-lacuna-border p-4 rounded-lg text-center">
+        <div className="bg-white border border-lacuna-border p-4 rounded-xl text-center">
           <div
             className="text-3xl font-light"
             style={{
@@ -218,7 +218,7 @@ export default function GenderInferenceQuality({
       </div>
 
       {/* Distribution Bar Chart */}
-      <div className="bg-white border border-lacuna-border rounded-lg p-6">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6">
         <h4
           className="font-medium mb-4"
           style={displayFont}
@@ -280,7 +280,7 @@ export default function GenderInferenceQuality({
       </div>
 
       {/* Confidence Tiers */}
-      <div className="bg-white border border-lacuna-border rounded-lg p-6">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6">
         <h4
           className="font-medium mb-4"
           style={displayFont}
@@ -289,7 +289,7 @@ export default function GenderInferenceQuality({
         </h4>
 
         <div className="grid grid-cols-3 gap-4">
-          <div className="bg-green-50 p-4 rounded-lg border border-green-200 text-center">
+          <div className="bg-green-50 p-4 rounded-xl border border-green-200 text-center">
             <div
               className="text-2xl font-light"
               style={{
@@ -308,7 +308,7 @@ export default function GenderInferenceQuality({
             <div className="text-xs text-lacuna-text-muted mt-1">≥85%</div>
           </div>
 
-          <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200 text-center">
+          <div className="bg-yellow-50 p-4 rounded-xl border border-yellow-200 text-center">
             <div
               className="text-2xl font-light"
               style={{
@@ -327,7 +327,7 @@ export default function GenderInferenceQuality({
             <div className="text-xs text-lacuna-text-muted mt-1">65-85%</div>
           </div>
 
-          <div className="bg-red-50 p-4 rounded-lg border border-red-200 text-center">
+          <div className="bg-red-50 p-4 rounded-xl border border-red-200 text-center">
             <div
               className="text-2xl font-light"
               style={{
@@ -349,7 +349,7 @@ export default function GenderInferenceQuality({
       </div>
 
       {/* Source Attribution Filter */}
-      <div className="bg-white border border-lacuna-border rounded-lg p-6">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6">
         <h4
           className="font-medium mb-4"
           style={displayFont}
@@ -438,7 +438,7 @@ export default function GenderInferenceQuality({
       </div>
 
       {/* Calibration by Origin Toggle */}
-      <div className="bg-lacuna-surface-muted rounded-lg">
+      <div className="bg-lacuna-surface-muted rounded-xl">
         <button
           onClick={() => setShowCalibration(!showCalibration)}
           className="w-full px-6 py-4 flex items-center justify-between text-left"
@@ -522,7 +522,7 @@ export default function GenderInferenceQuality({
       </div>
 
       {/* Methodology Footer */}
-      <div className="bg-lacuna-surface-inverse text-white p-4 rounded-lg text-sm">
+      <div className="bg-lacuna-surface-inverse text-white p-4 rounded-xl text-sm">
         <h4
           className="font-medium mb-2"
           style={labelFontUppercase}

@@ -135,7 +135,7 @@ export default function ReviewAccessGate({
     }
     return (
       <div
-        className={`flex flex-wrap items-center justify-between gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 ${className}`}
+        className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2 ${className}`}
       >
         <p className="text-xs text-emerald-950">
           Signed in as <span className="font-medium">{actor.label}</span>
@@ -155,7 +155,7 @@ export default function ReviewAccessGate({
 
   return (
     <div
-      className={`rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 ${className}`}
+      className={`rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 ${className}`}
     >
       <p className="text-sm font-medium text-amber-950">
         {readOnly

@@ -92,7 +92,7 @@ export default function KeyboardShortcuts() {
               exit={{ scale: 0.93, opacity: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-2xl border border-border bg-white p-6 shadow-2xl"
+              className="w-full max-w-sm rounded-xl border border-border bg-white p-6 shadow-2xl"
             >
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-base font-semibold text-lacuna-plum">
@@ -101,7 +101,7 @@ export default function KeyboardShortcuts() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-lg p-1 text-lacuna-blue hover:bg-lacuna-pink/10 transition-colors"
+                  className="rounded-xl p-1 text-lacuna-blue hover:bg-lacuna-pink/10 transition-colors"
                   aria-label="Close shortcuts panel"
                 >
                   <X className="h-4 w-4" />

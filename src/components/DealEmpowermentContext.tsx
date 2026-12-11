@@ -19,7 +19,7 @@ export default function DealEmpowermentContext({
 }) {
   if (!context.hasDirectMatch) {
     return (
-      <div className="rounded-lg border border-dashed border-border bg-lacuna-surface-muted/40 px-4 py-3 text-xs text-lacuna-blue">
+      <div className="rounded-xl border border-dashed border-border bg-lacuna-surface-muted/40 px-4 py-3 text-xs text-lacuna-blue">
         <p className="font-medium text-lacuna-plum">
           Patient empowerment baseline (HLTH 2022)
         </p>
