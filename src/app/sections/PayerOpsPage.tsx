@@ -11,6 +11,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useMemo, useRef, useState } from "react";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
+import PayerRecordTools from "@/components/twenty-first/PayerRecordTools";
 import { DiscreteSourceNote } from "@/components/DiscreteSources";
 import { ModelProvenanceHint } from "@/components/ui/ModelProvenanceHint";
 import { LacunaTooltip } from "@/components/ui/Tooltip";
@@ -215,6 +216,7 @@ export default function PayerOpsPage({
 
   return (
     <div>
+      <PayerRecordTools />
       <header className="mb-10 overflow-hidden rounded-3xl border border-lacuna-lavender/40 bg-white/80 p-6 shadow-sm sm:p-8">
         <p className="lacuna-eyebrow text-xs font-semibold text-lacuna-blue">
           Portfolio project · healthcare payer administration

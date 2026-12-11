@@ -9,6 +9,7 @@ import PromotionChecklist from "@/components/PromotionChecklist";
 import PromotionForm from "@/components/PromotionForm";
 import PromotionPreviewDiffPanel from "@/components/PromotionPreviewDiff";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
+import StagingRecordTools from "@/components/twenty-first/StagingRecordTools";
 import MotionSection from "@/components/ui/MotionSection";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 import type { ReviewerPromotionFields } from "@/lib/ingestion/buildPromotionDraft";
@@ -332,6 +333,7 @@ export default function StagingDealDetailPage(
   return (
     <div className="space-y-6 sm:space-y-8">
       <ReviewAccessGate onUnlocked={() => setAuthRetry((n) => n + 1)} />
+      <StagingRecordTools />
 
       <div className="rounded-xl border-2 border-amber-300 bg-amber-50 px-4 py-3">
         <p className="text-xs font-bold uppercase tracking-wide text-amber-900">

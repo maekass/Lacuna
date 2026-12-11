@@ -8,6 +8,7 @@ import {
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import DatasetCoverageFootnote from "@/components/DatasetCoverageFootnote";
+import MethodsRecordTools from "@/components/twenty-first/MethodsRecordTools";
 import WorkspacePopulationNote from "@/components/WorkspacePopulationNote";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import type { ReactNode } from "react";
@@ -33,6 +34,7 @@ export default function MethodsPage(
           Record-quality grades, observed sector composition, and announcement
           timing from the verified public-source dataset.
         </p>
+        <MethodsRecordTools />
         <DatasetCoverageFootnote
           changelog={changelog}
           className="mt-3 rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/15 px-3 py-2 text-xs text-lacuna-blue"

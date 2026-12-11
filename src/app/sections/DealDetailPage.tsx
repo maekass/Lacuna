@@ -12,6 +12,11 @@ import AssayReadinessCard from "@/components/AssayReadinessCard";
 import EvidenceLadder from "@/components/EvidenceLadder";
 import MotionSection from "@/components/ui/MotionSection";
 import type { DealDetailView } from "@/lib/deals";
+import DealRecordTools from "@/components/twenty-first/DealRecordTools";
+import {
+  considerationCaption,
+  missingConsiderationText,
+} from "@/lib/deals/dealDossierCopy";
 import Link from "next/link";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
 import { BIOTHERANOSTICS_DEAL_ID } from "@/lib/research/biotheranosticsDossier";
@@ -57,6 +62,33 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           {acq.targetName}
         </span>
       </nav>
+
+      <DealRecordTools
+        slice={{
+          targetName: deal.target.name,
+          acquirerName: deal.acquirer.name,
+          sector: deal.target.sector,
+          dealType: acq.dealType,
+          announcedLabel: view.announcedLabel,
+          closedLabel: view.closedLabel,
+          source: acq.source,
+          amountLabel: considerationCaption(
+            typeof acq.dealValue === "number",
+            acq.dealValueNote,
+          ),
+          valueText: typeof acq.dealValue === "number"
+            ? `$${acq.dealValue.toLocaleString("en-US")}M`
+            : missingConsiderationText(acq.dealValueNote),
+          comparableCount: comparables.length,
+          acquirerDealCount: acquirerDeals.length,
+          datasetUpdated: view.datasetUpdated,
+          otherDeals: acquirerDeals.map((row) => ({
+            href: `/deals/${row.id}`,
+            title: `${row.targetName} — ${row.acquirerName}`,
+            announcedLabel: row.announcedLabel,
+          })),
+        }}
+      />
 
       <DealDossierLead view={view} />
 

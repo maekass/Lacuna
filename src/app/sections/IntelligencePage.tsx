@@ -18,6 +18,7 @@ import {
 import PrecisionWatchlist, {
   PrecisionWatchlistFallback,
 } from "@/components/watchlist/PrecisionWatchlist";
+import IntelligenceRecordTools from "@/components/twenty-first/IntelligenceRecordTools";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { sectionsForPath } from "@/lib/navigation/workspaces";
@@ -60,6 +61,8 @@ export default function IntelligencePage(
           peers, or dual-source badges.
         </p>
       </header>
+
+      <IntelligenceRecordTools />
 
       <IntelligenceViewState>
         {(view) => (

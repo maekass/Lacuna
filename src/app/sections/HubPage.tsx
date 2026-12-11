@@ -10,6 +10,7 @@ import {
   HubSectorActivity,
 } from "@/components/hub/HubCredibility";
 import MotionSection from "@/components/ui/MotionSection";
+import HubRecordTools from "@/components/twenty-first/HubRecordTools";
 import StatTile from "@/components/ui/StatTile";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
@@ -199,6 +200,8 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
           </MotionSection>
         )
         : null}
+
+      <HubRecordTools />
 
       <MotionSection delay={0.07} className="mb-12">
         <h2 className="mb-4 text-2xl font-semibold text-lacuna-plum">
