@@ -41,7 +41,7 @@ export function HubDatasetNote(
 }
 
 /** Sector count for the rows on this page, labeled with that population. */
-export function HubSectorActivity() {
+export function HubSectorActivity({ plain = false }: { plain?: boolean }) {
   const {
     verifiedAcquisitions,
     verifiedCompanies,
@@ -65,7 +65,23 @@ export function HubSectorActivity() {
     verifiedCompanies,
   ]);
 
-  if (sectorActivity === null) return null;
+  if (sectorActivity === null) {
+    if (!plain) return null;
+    return (
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        Sector concentration appears when the file has a last-updated year and a
+        leading sector.
+      </p>
+    );
+  }
+
+  if (plain) {
+    return (
+      <p className="text-sm leading-relaxed text-lacuna-blue">
+        {sectorActivity}
+      </p>
+    );
+  }
 
   return (
     <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/20 p-4">

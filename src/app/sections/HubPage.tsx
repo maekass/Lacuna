@@ -1,14 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { type ReactNode, useMemo } from "react";
-import { Compass, Microscope, ShieldCheck, TrendingUp } from "lucide-react";
 import Metric from "@/components/Metric";
+import DatasetUpdateStrip from "@/components/hub/DatasetUpdateStrip";
 import {
   HubDatasetNote,
   HubPrimaryCta,
   HubSectorActivity,
 } from "@/components/hub/HubCredibility";
+import HubQuickActions from "@/components/hub/HubQuickActions";
 import MotionSection from "@/components/ui/MotionSection";
 import StatsCardsWithLinks, {
   type StatsCardLinkItem,
@@ -49,33 +49,6 @@ function hubStatLink(
   return HUB_STAT_LINKS[base] ??
     { href: "/methods", linkLabel: "View methods" };
 }
-
-const RESEARCH_PATHS = [
-  {
-    verb: "Explore",
-    href: "/deals",
-    line: "Companies, sectors, and acquisitions.",
-    icon: Compass,
-  },
-  {
-    verb: "Investigate",
-    href: "/research",
-    line: "Clinical evidence and research.",
-    icon: Microscope,
-  },
-  {
-    verb: "Analyze",
-    href: "/intelligence",
-    line: "Market intelligence and payer operations.",
-    icon: TrendingUp,
-  },
-  {
-    verb: "Validate",
-    href: "/methods",
-    line: "Sources, methodology, and data quality.",
-    icon: ShieldCheck,
-  },
-] as const;
 
 const MAX_BAR_PX = 96;
 
@@ -133,6 +106,11 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
             women&apos;s health, built from SEC filings, ClinicalTrials.gov, and
             company disclosures.
           </p>
+          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
+            Lacuna is that file: disclosed deals in a medicine and biotech
+            workspace, and a separate consumer-health workspace, with the source
+            on each row.
+          </p>
           <HubPrimaryCta />
           <div className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
             {dealsByYear
@@ -163,111 +141,88 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
       </MotionSection>
 
       <MotionSection immediate className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold text-lacuna-plum">
-          The market at a glance
+        <h2 className="mb-1 text-2xl font-semibold text-lacuna-plum">
+          This file
         </h2>
-        <StatsCardsWithLinks
-          className="mb-4 lg:grid-cols-4"
-          items={headlineStats.map((stat) => ({
-            name: stat.label,
-            value: stat.value,
-            model: stat.model,
-            ...hubStatLink(stat.label),
-          }))}
-        />
-        {dealsByYear
-          ? (
-            <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-white/70 p-5">
+        <p className="mb-4 max-w-2xl text-sm text-lacuna-blue">
+          Counts from the{" "}
+          {population}. The year chart and the newest transactions are those
+          same rows.
+        </p>
+        <div className="overflow-hidden rounded-lg border border-border bg-background">
+          <StatsCardsWithLinks
+            layout="joined"
+            items={headlineStats.map((stat) => ({
+              name: stat.label,
+              value: stat.value,
+              model: stat.model,
+              ...hubStatLink(stat.label),
+            }))}
+          />
+          <div className="grid grid-cols-1 gap-px border-t border-border bg-border lg:grid-cols-3">
+            {dealsByYear
+              ? (
+                <div className="bg-background p-5 lg:col-span-2">
+                  <h3 className="text-sm font-medium text-lacuna-plum">
+                    Verified acquisitions by year announced
+                  </h3>
+                  <p className="mt-1 text-xs text-lacuna-blue/75">
+                    {`${population}, announced ${dealsByYear.range}, n = `}
+                    {dealsByYear.datedCount} dated deals.
+                  </p>
+                  <ol className="mt-4 flex items-end gap-2 overflow-x-auto pb-1">
+                    {dealsByYear.rows.map((row) => (
+                      <li
+                        key={row.year}
+                        className="flex min-w-[2rem] flex-1 flex-col items-center gap-1"
+                      >
+                        <span className="text-xs font-medium text-lacuna-plum">
+                          {row.count}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="w-full rounded-t bg-lacuna-plum/80"
+                          style={{ height: `${row.barPx}px` }}
+                        />
+                        <span className="text-[11px] text-lacuna-blue/75">
+                          {row.year}
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              )
+              : null}
+            <div className="bg-background p-5">
               <h3 className="text-sm font-medium text-lacuna-plum">
-                Verified acquisitions by year announced
+                Leading sector
               </h3>
-              <p className="mt-1 text-xs text-lacuna-blue/75">
-                {`${population}, announced ${dealsByYear.range}, n = `}
-                {dealsByYear.datedCount} dated deals.
-              </p>
-              <ol className="mt-4 flex items-end gap-2 overflow-x-auto pb-1">
-                {dealsByYear.rows.map((row) => (
-                  <li
-                    key={row.year}
-                    className="flex min-w-[2rem] flex-1 flex-col items-center gap-1"
-                  >
-                    <span className="text-xs font-medium text-lacuna-plum">
-                      {row.count}
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="w-full rounded-t bg-lacuna-plum/80"
-                      style={{ height: `${row.barPx}px` }}
-                    />
-                    <span className="text-[11px] text-lacuna-blue/75">
-                      {row.year}
-                    </span>
-                  </li>
-                ))}
-              </ol>
+              <div className="mt-2">
+                <HubSectorActivity plain />
+              </div>
             </div>
-          )
-          : null}
-        <HubSectorActivity />
-        <Link
-          href="/deals#analytics"
-          className="inline-flex items-center gap-1 text-sm font-medium text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
-        >
-          Open the full deals dashboard
-        </Link>
+          </div>
+          {dealDirectory
+            ? (
+              <div className="border-t border-border bg-background p-5">
+                {dealDirectory}
+              </div>
+            )
+            : null}
+        </div>
       </MotionSection>
 
       {changelog.hasNewDeals
         ? (
           <MotionSection delay={0.05} className="mb-10">
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
-              Dataset changelog: {changelog.label}
-            </div>
+            <DatasetUpdateStrip label={changelog.label} />
           </MotionSection>
         )
         : null}
 
       <MotionSection delay={0.07} className="mb-12">
-        <h2 className="mb-4 text-2xl font-semibold text-lacuna-plum">
-          Choose a path
-        </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-          {RESEARCH_PATHS.map((path) => (
-            <Link
-              key={path.verb}
-              href={path.href}
-              className="group rounded-xl border border-lacuna-lavender/40 bg-white/85 p-5 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender sm:p-6"
-            >
-              <path.icon
-                aria-hidden="true"
-                className="mb-3 h-5 w-5 text-lacuna-plum/70"
-              />
-              <h3 className="font-elegant text-2xl font-normal tracking-normal text-lacuna-plum group-hover:text-lacuna-blue">
-                {path.verb}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-lacuna-blue">
-                {path.line}
-              </p>
-            </Link>
-          ))}
-        </div>
-        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
-          <Link
-            href="/consumer"
-            className="text-lacuna-blue underline underline-offset-2 hover:text-lacuna-plum"
-          >
-            Consumer health deals
-          </Link>
-          <Link
-            href="/payer-ops"
-            className="text-lacuna-blue underline underline-offset-2 hover:text-lacuna-plum"
-          >
-            Payer operations
-          </Link>
-        </div>
+        <HubQuickActions />
       </MotionSection>
-
-      {dealDirectory}
     </div>
   );
 }

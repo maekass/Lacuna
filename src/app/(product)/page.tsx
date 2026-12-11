@@ -25,6 +25,7 @@ export default async function Page() {
           links={recentDeals}
           moreHref="/deals#verified-transactions"
           moreLabel="All verified transactions"
+          embedded
         />
       }
     />
