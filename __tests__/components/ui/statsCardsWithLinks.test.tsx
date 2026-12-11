@@ -14,8 +14,9 @@ describe("StatsCardsWithLinks", () => {
         }]}
       />,
     );
-    expect(html).toContain("Verified deals");
-    expect(html).toContain("61");
+    expect(html).toMatch(/<dt[^>]*>Verified deals<\/dt>/);
+    expect(html).toMatch(/<dd[^>]*>61<\/dd>/);
+    expect(html.startsWith("<div")).toBe(true);
     expect(html).toContain('href="/deals"');
     expect(html).toContain("View deals");
     expect(html).not.toContain("$34.1K");

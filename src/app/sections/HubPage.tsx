@@ -29,7 +29,7 @@ const HUB_STAT_LINKS: Record<
   Pick<StatsCardLinkItem, "href" | "linkLabel">
 > = {
   "Companies in our network": {
-    href: "/intelligence",
+    href: "/deals#network",
     linkLabel: "View network",
   },
   "Verified deals": { href: "/deals", linkLabel: "View deals" },
@@ -37,7 +37,9 @@ const HUB_STAT_LINKS: Record<
     href: "/methods",
     linkLabel: "View methods",
   },
-  "Public sources cited": { href: "/methods", linkLabel: "View sources" },
+  // The count is distinct company and deal citation strings. Methods
+  // explains that count. The data-quality table is payer-ops benchmarks.
+  "Public sources cited": { href: "/methods", linkLabel: "View methods" },
 };
 
 function hubStatLink(

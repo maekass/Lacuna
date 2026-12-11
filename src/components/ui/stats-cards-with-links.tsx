@@ -38,7 +38,7 @@ export default function StatsCardsWithLinks({
   className,
 }: StatsCardsWithLinksProps) {
   return (
-    <dl
+    <div
       className={cn(
         "grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
         className,
@@ -48,26 +48,28 @@ export default function StatsCardsWithLinks({
         const card = (
           <Card key={item.name} className="gap-0 p-0">
             <CardContent className="p-6">
-              <dd className="flex items-start justify-between gap-2">
-                <span className="text-sm text-muted-foreground">
-                  {item.name}
-                </span>
-                {item.change
-                  ? (
-                    <span
-                      className={cn(
-                        "text-sm font-medium",
-                        changeClass(item.changeType),
-                      )}
-                    >
-                      {item.change}
-                    </span>
-                  )
-                  : null}
-              </dd>
-              <dd className="mt-1 text-3xl font-semibold text-foreground">
-                {item.value}
-              </dd>
+              <dl>
+                <div className="flex items-start justify-between gap-2">
+                  <dt className="text-sm text-muted-foreground">
+                    {item.name}
+                  </dt>
+                  {item.change
+                    ? (
+                      <dd
+                        className={cn(
+                          "text-sm font-medium",
+                          changeClass(item.changeType),
+                        )}
+                      >
+                        {item.change}
+                      </dd>
+                    )
+                    : null}
+                </div>
+                <dd className="mt-1 text-3xl font-semibold text-foreground">
+                  {item.value}
+                </dd>
+              </dl>
             </CardContent>
             <CardFooter className="justify-end border-border p-0">
               <Link
@@ -87,6 +89,6 @@ export default function StatsCardsWithLinks({
           </ModelProvenanceHint>
         );
       })}
-    </dl>
+    </div>
   );
 }
