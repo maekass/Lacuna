@@ -9,6 +9,8 @@ interface DatasetScopeBannerProps {
   scope: DatasetScope;
   companyCount: number;
   dealCount: number;
+  /** Parent panel owns the border. */
+  embedded?: boolean;
 }
 
 /** Explains which dataset scope a workspace uses and links to the sibling track. */
@@ -16,6 +18,7 @@ export default function DatasetScopeBanner({
   scope,
   companyCount,
   dealCount,
+  embedded = false,
 }: DatasetScopeBannerProps) {
   const { census } = useVerifiedDataset();
   const isConsumer = scope === "consumer_health";
@@ -26,7 +29,9 @@ export default function DatasetScopeBanner({
 
   return (
     <div
-      className="rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-4 py-3 text-sm text-lacuna-blue"
+      className={embedded
+        ? "bg-background px-4 py-3 text-sm text-lacuna-blue"
+        : "rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-4 py-3 text-sm text-lacuna-blue"}
       role="note"
     >
       <p>

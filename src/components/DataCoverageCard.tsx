@@ -88,7 +88,7 @@ export default function DataCoverageCard() {
       </div>
       <SampleBoundaryNote className="mt-4" />
 
-      <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border md:grid-cols-4">
         <CoverageStatBox
           value={verifiedCompanies.length}
           label="Companies"
@@ -125,7 +125,7 @@ export default function DataCoverageCard() {
         <p className="text-xs font-medium text-lacuna-text-secondary mb-2">
           Effective n by module
         </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           <EffectiveNBadge
             title="Network analysis"
             badge={effectiveN.network}

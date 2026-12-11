@@ -8,7 +8,6 @@ import {
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import DatasetCoverageFootnote from "@/components/DatasetCoverageFootnote";
-import MethodsRecordTools from "@/components/twenty-first/MethodsRecordTools";
 import WorkspacePopulationNote from "@/components/WorkspacePopulationNote";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import type { ReactNode } from "react";
@@ -34,38 +33,44 @@ export default function MethodsPage(
           Record-quality grades, observed sector composition, and announcement
           timing from the verified public-source dataset.
         </p>
-        <MethodsRecordTools />
-        <DatasetCoverageFootnote
-          changelog={changelog}
-          className="mt-3 rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/15 px-3 py-2 text-xs text-lacuna-blue"
-        />
-        <WorkspacePopulationNote />
-        <p className="mt-2 text-xs text-lacuna-blue/80">
-          This page does not publish causal effects, Bayesian posteriors, or
-          sensitivity bounds. Disclosed-value headlines use the{" "}
-          <code className="text-[11px]">disclosed_only_observed_sum</code>{" "}
-          estimand from <code className="text-[11px]">lacunaDataset</code>
-          ; see{" "}
-          <a
-            href="https://github.com/maekass/Lacuna/blob/main/docs/LIMITATIONS.md"
-            className="underline underline-offset-2"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LIMITATIONS.md
-          </a>
-          .
-        </p>
-        <p className="mt-3 text-xs text-lacuna-blue/80">
-          <Link
-            href="/methods/evals"
-            className="font-medium text-lacuna-plum underline underline-offset-2"
-          >
-            Model output checks
-          </Link>{" "}
-          score answers by meaning and judge bands. They are separate from these
-          dataset grades.
-        </p>
+        <div className="mt-4 overflow-hidden rounded-lg border border-border bg-background">
+          <div className="px-4 py-3">
+            <DatasetCoverageFootnote
+              changelog={changelog}
+              className="text-xs text-lacuna-blue"
+            />
+          </div>
+          <div className="border-t border-border px-4 py-3">
+            <WorkspacePopulationNote />
+          </div>
+          <p className="border-t border-border px-4 py-3 text-xs text-lacuna-blue/80">
+            This page does not publish causal effects, Bayesian posteriors, or
+            sensitivity bounds. Disclosed-value headlines use the{" "}
+            <code className="text-[11px]">disclosed_only_observed_sum</code>
+            {" "}
+            estimand from <code className="text-[11px]">lacunaDataset</code>
+            ; see{" "}
+            <a
+              href="https://github.com/maekass/Lacuna/blob/main/docs/LIMITATIONS.md"
+              className="underline underline-offset-2"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LIMITATIONS.md
+            </a>
+            .
+          </p>
+          <p className="border-t border-border px-4 py-3 text-xs text-lacuna-blue/80">
+            <Link
+              href="/methods/evals"
+              className="font-medium text-lacuna-plum underline underline-offset-2"
+            >
+              Model output checks
+            </Link>{" "}
+            score answers by meaning and judge bands. They are separate from
+            these dataset grades.
+          </p>
+        </div>
       </header>
 
       {dataQuality}

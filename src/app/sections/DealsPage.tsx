@@ -24,7 +24,6 @@ import ReviewConsole from "@/components/ReviewConsole";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
-import DealsRecordTools from "@/components/twenty-first/DealsRecordTools";
 import { COMPANY_YEAR_PANEL_LIMIT } from "@/lib/data/foundingYearPolicy";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { useDashboardData } from "@/lib/data/useDashboardData";
@@ -93,19 +92,19 @@ export default function DealsPage(
         </p>
       </header>
 
-      <BiotheranosticsDossierLink />
-
-      {dealDirectory}
-
-      <DealsRecordTools />
-
-      <MotionSection className="mb-8">
+      <div className="mb-8 overflow-hidden rounded-lg border border-border bg-background">
         <DatasetScopeBanner
+          embedded
           scope="med_biotech"
           companyCount={verifiedCompanies.length}
           dealCount={verifiedAcquisitions.length}
         />
-      </MotionSection>
+        <div className="border-t border-border">
+          <BiotheranosticsDossierLink embedded />
+        </div>
+      </div>
+
+      {dealDirectory}
 
       <MotionSection id="data-coverage" immediate className={SECTION}>
         <DataCoverageCard />

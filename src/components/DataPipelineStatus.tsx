@@ -11,15 +11,20 @@ import { buildPipelineHealthView } from "@/lib/data/pipelineHealth";
  */
 export default function DataPipelineStatus({
   pipelines,
+  flush = false,
 }: {
   pipelines?: DatasetPipelineStatus;
+  /** Parent panel owns the border. */
+  flush?: boolean;
 }) {
   const health = buildPipelineHealthView(new Date(), { pipelines });
   const measurementArtifacts = listMeasurementArtifactStatuses();
 
   return (
     <div className="space-y-4">
-      <Card>
+      <Card
+        className={flush ? "h-full rounded-none border-0 shadow-none" : ""}
+      >
         <div className="mb-4">
           <h3 className="text-lg font-semibold text-lacuna-plum">
             Data Pipeline Status

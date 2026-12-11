@@ -147,7 +147,9 @@ function StatusBadge({ status }: { status: HealthCheck["status"] }) {
   );
 }
 
-export default function SystemHealthDashboard() {
+export default function SystemHealthDashboard(
+  { flush = false }: { flush?: boolean },
+) {
   const { checks, isRunning, runAllChecks } = useHealthChecks();
 
   const stats = useMemo(() => {
@@ -165,7 +167,9 @@ export default function SystemHealthDashboard() {
 
   return (
     <div className="space-y-4">
-      <Card>
+      <Card
+        className={flush ? "h-full rounded-none border-0 shadow-none" : ""}
+      >
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="text-lg font-semibold text-lacuna-plum">

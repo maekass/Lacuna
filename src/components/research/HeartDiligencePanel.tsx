@@ -9,6 +9,7 @@ import { CitedSourceFooter } from "@/components/research/CitedSourceFooter";
 import ResearchIntegrityNote from "@/components/research/ResearchIntegrityNote";
 import HeartInstrumentMap from "@/components/research/HeartInstrumentMap";
 import HeartPillarRubric from "@/components/research/HeartPillarRubric";
+import CitedFindingCard from "@/components/ui/CitedFindingCard";
 import {
   HEART_CASES,
   HEART_FRAMEWORK_CITATION_IDS,
@@ -167,26 +168,17 @@ export default function HeartDiligencePanel({
         <h3 className="text-xl text-lacuna-plum" id="heart-unit-economics">
           Disclosed unit economics
         </h3>
-        <p className="mt-1 text-sm text-lacuna-blue">
-          Figures appear only when a cited page states them. Blank economics
-          stay blank.
-        </p>
-        <dl className="mt-3 grid gap-3 sm:grid-cols-2">
-          {caseStudy.unitFacts.map((fact) => (
-            <div
-              key={fact.id}
-              className="rounded-2xl border border-lacuna-plum/20 bg-white p-3"
-            >
-              <dt className={LABEL}>{fact.label}</dt>
-              <dd className="mt-1 text-sm text-lacuna-blue">
-                <span className="mb-1 block font-semibold text-lacuna-plum">
-                  {heartDisclosureLabel(fact.disclosure)}
-                </span>
-                {fact.statement}
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mt-3">
+          <CitedFindingCard
+            note="Figures appear only when a cited page states them. Blank economics stay blank."
+            rows={caseStudy.unitFacts.map((fact) => ({
+              id: fact.id,
+              label: fact.label,
+              source: heartDisclosureLabel(fact.disclosure),
+              detail: fact.statement,
+            }))}
+          />
+        </div>
       </section>
 
       <HeartPillarRubric

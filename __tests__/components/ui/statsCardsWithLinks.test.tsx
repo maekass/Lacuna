@@ -38,4 +38,24 @@ describe("StatsCardsWithLinks", () => {
     );
     expect(html).toContain("+2");
   });
+
+  it("joins cells into one strip without a sample series", () => {
+    const html = renderToStaticMarkup(
+      <StatsCardsWithLinks
+        layout="joined"
+        items={[{
+          name: "Verified deals",
+          value: "61",
+          href: "/deals",
+          linkLabel: "View deals",
+        }]}
+      />,
+    );
+    expect(html).toContain("gap-px");
+    expect(html).toContain("rounded-none");
+    expect(html).toContain("61");
+    expect(html).not.toContain("$284,920");
+    expect(html).not.toContain("Active users");
+    expect(html).not.toContain("+6.1%");
+  });
 });

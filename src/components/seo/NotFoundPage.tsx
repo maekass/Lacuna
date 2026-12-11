@@ -1,5 +1,4 @@
 import Link from "next/link";
-import MissingRecordTools from "@/components/twenty-first/MissingRecordTools";
 
 /** Shared copy for an unknown address. Both not-found routes use this. */
 export default function NotFoundPage() {
@@ -19,7 +18,6 @@ export default function NotFoundPage() {
           Back to the research workspace
         </Link>
       </p>
-      <MissingRecordTools />
     </div>
   );
 }

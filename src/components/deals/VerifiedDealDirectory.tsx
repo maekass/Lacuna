@@ -10,6 +10,8 @@ interface VerifiedDealDirectoryProps {
   moreLabel?: string;
   /** Replaces the default empty sentence. The census is not involved. */
   emptyMessage?: string;
+  /** Sit inside a parent panel. The parent owns the outer border. */
+  embedded?: boolean;
 }
 
 /** Server-rendered table of verified dossier links. Charts stay separate. */
@@ -21,10 +23,17 @@ export default function VerifiedDealDirectory({
   moreHref,
   moreLabel,
   emptyMessage = "No verified transactions are in this workspace.",
+  embedded = false,
 }: VerifiedDealDirectoryProps) {
   return (
-    <section id={id} className="mb-10">
-      <h2 className="text-xl font-semibold text-lacuna-plum">{heading}</h2>
+    <section id={id} className={embedded ? undefined : "mb-10"}>
+      <h2
+        className={embedded
+          ? "text-base font-medium text-lacuna-plum"
+          : "text-xl font-semibold text-lacuna-plum"}
+      >
+        {heading}
+      </h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
         {summary}
       </p>
@@ -35,7 +44,11 @@ export default function VerifiedDealDirectory({
           </p>
         )
         : (
-          <div className="mt-4 overflow-x-auto rounded-xl border border-lacuna-lavender/40 bg-white/90">
+          <div
+            className={embedded
+              ? "mt-4 overflow-x-auto"
+              : "mt-4 overflow-x-auto rounded-xl border border-lacuna-lavender/40 bg-white/90"}
+          >
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">{heading}</caption>
               <thead className="border-b border-lacuna-lavender/40 text-[11px] uppercase tracking-wide text-lacuna-plum/70">

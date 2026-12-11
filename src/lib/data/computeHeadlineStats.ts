@@ -50,7 +50,10 @@ export interface HeadlineStats {
 }
 
 export interface HeadlineStatTile {
+  /** Full name, including the workspace when one was passed. */
   label: string;
+  /** Scan label. The workspace stays on `label` and in the section sentence. */
+  shortLabel: string;
   value: string;
   model: ModelProvenance;
 }
@@ -185,21 +188,25 @@ export function headlineStatsToTiles(
   return [
     {
       label: tileLabel("Companies in our network", population),
+      shortLabel: "Companies",
       value: stats.companiesInNetwork.toString(),
       model: HEADLINE_STAT_MODELS.companiesInNetwork,
     },
     {
       label: tileLabel("Verified deals", population),
+      shortLabel: "Deals",
       value: stats.verifiedDeals.toString(),
       model: HEADLINE_STAT_MODELS.verifiedDeals,
     },
     {
       label: tileLabel("WH disclosed value (completed)", population),
+      shortLabel: "Disclosed value",
       value: stats.disclosedValueBillionsLabelWh,
       model: HEADLINE_STAT_MODELS.womensHealthDisclosedValue,
     },
     {
       label: tileLabel("Public sources cited", population),
+      shortLabel: "Sources",
       value: stats.uniqueSourceCitations.toString(),
       model: HEADLINE_STAT_MODELS.uniqueSourceCitations,
     },

@@ -10,7 +10,6 @@ import DataQualityVisibility from "@/components/DataQualityVisibility";
 import DatasetScopeBanner from "@/components/DatasetScopeBanner";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
-import ConsumerRecordTools from "@/components/twenty-first/ConsumerRecordTools";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { BASIS_NOT_RECORDED } from "@/lib/data/valueBasisLabel";
 import { useDashboardData } from "@/lib/data/useDashboardData";
@@ -51,39 +50,37 @@ export default function ConsumerHealthPage() {
         </p>
       </header>
 
-      <ConsumerRecordTools />
-
-      <MotionSection className="mb-10">
-        <DatasetScopeBanner
-          scope="consumer_health"
-          companyCount={verifiedCompanies.length}
-          dealCount={verifiedAcquisitions.length}
-        />
+      <MotionSection delay={0.03} className="mb-10">
+        <div className="overflow-hidden rounded-lg border border-border bg-background">
+          <DatasetScopeBanner
+            embedded
+            scope="consumer_health"
+            companyCount={verifiedCompanies.length}
+            dealCount={verifiedAcquisitions.length}
+          />
+          {featuredDeal
+            ? (
+              <div className="border-t border-border px-4 py-3 text-sm text-lacuna-blue">
+                <span className="font-medium text-lacuna-plum">
+                  Featured deal:
+                </span>{" "}
+                {featuredDeal.acquisition.acquirerName} →{" "}
+                {featuredDeal.acquisition.targetName}
+                {featuredDeal.acquisition.dealValue
+                  ? ` · $${featuredDeal.acquisition.dealValue}M disclosed · ${BASIS_NOT_RECORDED}`
+                  : ""}
+                {" · "}
+                <Link
+                  href={`/deals/${featuredDeal.acquisition.id}`}
+                  className="font-medium text-lacuna-plum underline-offset-2 hover:underline"
+                >
+                  Deal detail
+                </Link>
+              </div>
+            )
+            : null}
+        </div>
       </MotionSection>
-
-      {featuredDeal
-        ? (
-          <MotionSection delay={0.03} className="mb-8">
-            <div className="rounded-xl border border-lacuna-lavender/30 bg-white/80 p-4 text-sm text-lacuna-blue">
-              <span className="font-medium text-lacuna-plum">
-                Featured deal:
-              </span>{" "}
-              {featuredDeal.acquisition.acquirerName} →{" "}
-              {featuredDeal.acquisition.targetName}
-              {featuredDeal.acquisition.dealValue
-                ? ` · $${featuredDeal.acquisition.dealValue}M disclosed · ${BASIS_NOT_RECORDED}`
-                : ""}
-              {" · "}
-              <Link
-                href={`/deals/${featuredDeal.acquisition.id}`}
-                className="font-medium text-lacuna-plum underline-offset-2 hover:underline"
-              >
-                Deal detail
-              </Link>
-            </div>
-          </MotionSection>
-        )
-        : null}
 
       <MotionSection id="coverage" immediate className={SECTION}>
         <DataCoverageCard />

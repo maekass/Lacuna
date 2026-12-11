@@ -9,6 +9,8 @@ import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
 
 export interface StatsCardLinkItem {
   name: string;
+  /** Full definition, available on hover. The visible name stays short. */
+  detail?: string;
   value: string;
   href: string;
   linkLabel?: string;
@@ -21,6 +23,11 @@ export interface StatsCardLinkItem {
 interface StatsCardsWithLinksProps {
   items: readonly StatsCardLinkItem[];
   className?: string;
+  /**
+   * `joined` is one bordered strip: flush cells, no shadow.
+   * `cards` keeps separate panels.
+   */
+  layout?: "cards" | "joined";
 }
 
 function changeClass(changeType: StatsCardLinkItem["changeType"]): string {
@@ -36,21 +43,35 @@ function changeClass(changeType: StatsCardLinkItem["changeType"]): string {
 export default function StatsCardsWithLinks({
   items,
   className,
+  layout = "cards",
 }: StatsCardsWithLinksProps) {
+  const joined = layout === "joined";
   return (
     <div
       className={cn(
-        "grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
+        joined
+          ? "grid w-full grid-cols-1 gap-px bg-border sm:grid-cols-2 lg:grid-cols-4"
+          : "grid w-full grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3",
         className,
       )}
     >
       {items.map((item) => {
         const card = (
-          <Card key={item.name} className="gap-0 p-0">
+          <Card
+            key={item.name}
+            className={cn(
+              "gap-0 p-0",
+              joined &&
+                "h-full rounded-none border-0 bg-background shadow-none",
+            )}
+          >
             <CardContent className="p-6">
               <dl>
                 <div className="flex items-start justify-between gap-2">
-                  <dt className="text-sm text-muted-foreground">
+                  <dt
+                    className="text-sm text-muted-foreground"
+                    title={item.detail}
+                  >
                     {item.name}
                   </dt>
                   {item.change

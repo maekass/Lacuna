@@ -2,9 +2,15 @@ import Link from "next/link";
 import { BIOTHERANOSTICS_DOSSIER_PATH } from "@/lib/research/biotheranosticsDossier";
 
 /** A visible, crawlable entrance to the first focused research dossier. */
-export default function BiotheranosticsDossierLink() {
+export default function BiotheranosticsDossierLink(
+  { embedded = false }: { embedded?: boolean },
+) {
   return (
-    <aside className="mb-8 rounded-xl border border-lacuna-lavender/50 bg-white p-5">
+    <aside
+      className={embedded
+        ? "bg-background px-4 py-4"
+        : "mb-8 rounded-xl border border-lacuna-lavender/50 bg-white p-5"}
+    >
       <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
         Follow one case
       </p>
