@@ -1,6 +1,6 @@
 /**
  * SEC ingestion pipeline — scan, classify, sync.
- * Exported for CLI, Vercel cron, and future MCP server tools.
+ * Exported for CLI, Vercel cron, and the SEC MCP tools.
  */
 
 import { readFileSync } from "node:fs";
