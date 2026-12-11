@@ -171,7 +171,7 @@ export default function DealsPage(
         <ValuationMatrix />
       </MotionSection>
 
-      <details className="mb-16 overflow-hidden rounded-2xl border border-lacuna-border bg-white/80 shadow-sm">
+      <details className="mb-16 overflow-hidden rounded-2xl border border-lacuna-border bg-white/80">
         <summary className="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-lacuna-plum sm:px-6 sm:py-5">
           <span className="inline-flex items-center gap-2">
             Advanced deal analysis

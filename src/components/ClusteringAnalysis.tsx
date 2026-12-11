@@ -19,7 +19,7 @@ export default function ClusteringAnalysis() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-xl shadow-sm border border-lacuna-border p-6"
+      className="bg-white rounded-xl border border-lacuna-border p-6"
     >
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-center justify-between mb-4">

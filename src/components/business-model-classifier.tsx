@@ -322,7 +322,7 @@ export const BusinessModelClassifier: React.FC<BusinessModelClassifierProps> = (
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-          <div className="bg-white rounded-lg p-3 shadow-sm">
+          <div className="bg-white rounded-lg p-3">
             <div className="text-2xl font-bold text-purple-600">
               {classification.estimatedReimbursementPct}%
             </div>
@@ -331,14 +331,14 @@ export const BusinessModelClassifier: React.FC<BusinessModelClassifierProps> = (
             </div>
           </div>
 
-          <div className="bg-white rounded-lg p-3 shadow-sm">
+          <div className="bg-white rounded-lg p-3">
             <div className="text-2xl font-bold text-purple-600">
               {classification.reimbursementStatus.codeCount}
             </div>
             <div className="text-xs text-lacuna-text-secondary">CPT Codes</div>
           </div>
 
-          <div className="bg-white rounded-lg p-3 shadow-sm">
+          <div className="bg-white rounded-lg p-3">
             <div className="text-2xl font-bold text-purple-600">
               {formatMultiple(classification.valuationImpact.adjustedMultiple)}
             </div>
@@ -347,7 +347,7 @@ export const BusinessModelClassifier: React.FC<BusinessModelClassifierProps> = (
             </div>
           </div>
 
-          <div className="bg-white rounded-lg p-3 shadow-sm">
+          <div className="bg-white rounded-lg p-3">
             <div className="text-2xl font-bold text-purple-600">
               {formatCurrency(classification.valuationImpact.impliedValuation)}
             </div>

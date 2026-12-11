@@ -34,7 +34,7 @@ export default function PromotionChecklist({
   };
 
   return (
-    <div className="rounded-lg border border-lacuna-lavender/50 bg-white p-4">
+    <div className="rounded-lg border border-border bg-white p-4">
       <div className="mb-3 flex items-center justify-between gap-2">
         <p className="text-sm font-semibold text-lacuna-plum">
           Promotion checklist

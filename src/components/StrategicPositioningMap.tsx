@@ -173,7 +173,7 @@ export default function StrategicPositioningMap(
             onClick={() => setShowForegroundPillars((value) => !value)}
             className={`rounded-xl border px-4 py-2 text-sm font-medium transition-colors ${
               showForegroundPillars
-                ? "border-lacuna-lavender/40 bg-lacuna-pink/10 text-lacuna-plum"
+                ? "border-border bg-lacuna-pink/10 text-lacuna-plum"
                 : "border-lacuna-border bg-white text-lacuna-text-secondary hover:text-lacuna-plum"
             }`}
           >
@@ -183,7 +183,7 @@ export default function StrategicPositioningMap(
 
         <div className="relative">
           {showForegroundPillars && (
-            <div className="absolute right-3 top-3 z-10 rounded-lg border border-lacuna-lavender/40 bg-white/95 p-3 shadow-lg">
+            <div className="absolute right-3 top-3 z-10 rounded-lg border border-border bg-white/95 p-3 shadow-lg">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-lacuna-plum">
                 Foreground Pillars
               </div>
@@ -563,7 +563,7 @@ export default function StrategicPositioningMap(
             <ul className="space-y-2 text-sm text-lacuna-text-primary">
               {pillarPatterns.map((pattern, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="text-[#5D4E6D] mt-0.5">→</span>
+                  <span className="text-primary mt-0.5">→</span>
                   <span>{pattern}</span>
                 </li>
               ))}

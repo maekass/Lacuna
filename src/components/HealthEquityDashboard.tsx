@@ -400,7 +400,7 @@ export default function HealthEquityDashboard({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-border p-6">
+    <div className="bg-white rounded-xl border border-lacuna-border p-6">
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-start justify-between gap-4">
         <div>

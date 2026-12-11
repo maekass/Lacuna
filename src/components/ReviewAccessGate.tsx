@@ -171,7 +171,7 @@ export default function ReviewAccessGate({
         ? (
           <Link
             href="/api/deals/review/github"
-            className="mt-3 inline-flex min-h-9 items-center rounded-md bg-lacuna-plum px-4 text-xs font-medium text-white hover:bg-lacuna-plum/90"
+            className="mt-3 inline-flex min-h-9 items-center rounded-md bg-lacuna-plum px-4 text-xs font-medium text-primary-foreground hover:bg-lacuna-plum/90"
           >
             Sign in with GitHub
           </Link>

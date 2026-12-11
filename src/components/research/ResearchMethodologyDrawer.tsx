@@ -17,7 +17,7 @@ export function ResearchMethodologyDrawer({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-2 rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/10"
+        className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/10"
         aria-expanded={open}
       >
         <span
@@ -30,7 +30,7 @@ export function ResearchMethodologyDrawer({
       </button>
       {open
         ? (
-          <div className="mt-2 rounded-lg border border-lacuna-lavender/30 bg-lacuna-surface-muted/50 px-4 py-3 text-xs leading-relaxed text-lacuna-blue">
+          <div className="mt-2 rounded-lg border border-border bg-lacuna-surface-muted/50 px-4 py-3 text-xs leading-relaxed text-lacuna-blue">
             {children}
           </div>
         )

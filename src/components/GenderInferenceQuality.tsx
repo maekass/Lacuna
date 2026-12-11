@@ -362,7 +362,7 @@ export default function GenderInferenceQuality({
             onClick={() => setSelectedSource(null)}
             className={`px-3 py-1 rounded text-xs transition-colors ${
               selectedSource === null
-                ? "bg-[#5D4E6D] text-white"
+                ? "bg-primary text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
             }`}
             style={labelFont}
@@ -375,7 +375,7 @@ export default function GenderInferenceQuality({
               onClick={() => setSelectedSource(source)}
               className={`px-3 py-1 rounded text-xs transition-colors ${
                 selectedSource === source
-                  ? "bg-[#5D4E6D] text-white"
+                  ? "bg-primary text-primary-foreground"
                   : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
               }`}
               style={labelFont}

@@ -244,7 +244,7 @@ export default function BurdenCapitalGap() {
   return (
     <div
       ref={containerRef}
-      className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm"
+      className="rounded-xl border border-lacuna-pink/30 bg-white p-5"
     >
       <ModelProvenanceHint model={BURDEN_CAPITAL_GAP_MODEL}>
         <div className="mb-4 max-w-3xl cursor-help">
@@ -345,7 +345,7 @@ export default function BurdenCapitalGap() {
       </p>
 
       <ModelProvenanceHint model={BURDEN_CROSSWALK_MODEL}>
-        <details className="mt-4 cursor-help rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/10 px-4 py-3">
+        <details className="mt-4 cursor-help rounded-lg border border-border bg-lacuna-lavender/10 px-4 py-3">
           <summary className="cursor-pointer text-xs font-semibold text-lacuna-plum">
             Funding crosswalk ({summary.mapped} aligned · {summary.partial}{" "}
             partial · {summary.unmapped} unmapped)
@@ -361,7 +361,7 @@ export default function BurdenCapitalGap() {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[640px] text-left text-[11px] text-lacuna-blue/80">
               <thead>
-                <tr className="border-b border-lacuna-lavender/30 text-lacuna-plum">
+                <tr className="border-b border-border text-lacuna-plum">
                   <th className="py-1.5 pr-3 font-medium">WEF area</th>
                   <th className="py-1.5 pr-3 font-medium">Crosswalk area</th>
                   <th className="py-1.5 pr-3 font-medium">WEF capital</th>

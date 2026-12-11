@@ -54,7 +54,7 @@ export default function TherapeuticAreaCoveragePanel({
   const { companies, methodology, generatedAt, therapeuticArea } = manifest;
 
   return (
-    <details className="mt-4 rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/10 px-4 py-3">
+    <details className="mt-4 rounded-lg border border-border bg-lacuna-lavender/10 px-4 py-3">
       <summary className="cursor-pointer text-xs font-semibold text-lacuna-plum">
         {therapeuticArea} ecosystem coverage ({stats.includedCount}{" "}
         for-profit cos. w/ funding status · {stats.verifiedOverlap}{" "}

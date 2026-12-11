@@ -68,21 +68,21 @@ export default function DealDetailActions({
       <button
         type="button"
         onClick={() => void copyLink()}
-        className="min-h-10 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 sm:w-auto sm:py-1.5"
+        className="min-h-10 w-full rounded-md border border-border px-3 py-2.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 sm:w-auto sm:py-1.5"
       >
         {copyLabel(linkStatus, "Copy link")}
       </button>
       <button
         type="button"
         onClick={() => void copyBrief()}
-        className="min-h-10 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 sm:w-auto sm:py-1.5"
+        className="min-h-10 w-full rounded-md border border-border px-3 py-2.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 sm:w-auto sm:py-1.5"
       >
         {copyLabel(briefStatus, "Copy brief")}
       </button>
       <button
         type="button"
         onClick={downloadBrief}
-        className="min-h-10 w-full rounded-md bg-lacuna-plum px-3 py-2.5 text-xs font-medium text-white hover:bg-lacuna-blue sm:w-auto sm:py-1.5"
+        className="min-h-10 w-full rounded-md bg-lacuna-plum px-3 py-2.5 text-xs font-medium text-primary-foreground hover:bg-lacuna-blue sm:w-auto sm:py-1.5"
       >
         Download brief
       </button>

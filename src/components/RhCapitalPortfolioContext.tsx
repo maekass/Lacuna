@@ -12,7 +12,7 @@ import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-pink/10 p-3">
+    <div className="rounded-lg border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum">{value}</p>
       <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
     </div>
@@ -29,7 +29,7 @@ export default function RhCapitalPortfolioContext() {
   const summary = computeRhCapitalPortfolioSummary();
 
   return (
-    <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
       <ModelProvenanceHint model={RH_CAPITAL_MODEL}>
         <div className="mb-4 max-w-3xl cursor-help">
           <h3 className="text-sm font-semibold text-lacuna-plum">
@@ -66,7 +66,7 @@ export default function RhCapitalPortfolioContext() {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full min-w-[640px] text-left text-xs text-lacuna-blue">
           <thead>
-            <tr className="border-b border-lacuna-lavender/30 text-lacuna-text-secondary">
+            <tr className="border-b border-border text-lacuna-text-secondary">
               <th className="py-2 pr-3 font-medium">Company</th>
               <th className="py-2 pr-3 font-medium">Focus</th>
               <th className="py-2 pr-3 font-medium">Funding</th>

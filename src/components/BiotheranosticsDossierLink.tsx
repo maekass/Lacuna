@@ -9,7 +9,7 @@ export default function BiotheranosticsDossierLink(
     <aside
       className={embedded
         ? "bg-background px-4 py-4"
-        : "mb-8 rounded-xl border border-lacuna-lavender/50 bg-white p-5"}
+        : "mb-8 rounded-lg border border-border bg-card p-5"}
     >
       <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
         Follow one case

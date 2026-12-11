@@ -101,7 +101,7 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 function RowDetails({ row }: { row: PinnedRowView }) {
   return (
-    <details className="rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-2">
+    <details className="rounded-lg border border-border bg-white px-3 py-2">
       <summary className="cursor-pointer text-sm font-medium text-lacuna-plum">
         {row.title}
         <span className="ml-2 break-all font-mono text-xs text-lacuna-blue/80">
@@ -219,7 +219,7 @@ function DisagreeForm(
           type="button"
           onClick={download}
           disabled={!ready}
-          className="rounded-lg bg-lacuna-plum px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-lg bg-lacuna-plum px-3 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
         >
           Download test-case candidate (JSON)
         </button>
@@ -377,7 +377,7 @@ function RecordCard(
             )
             : null}
 
-          <div className="mt-4 rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/10 p-3">
+          <div className="mt-4 rounded-lg border border-border bg-lacuna-lavender/10 p-3">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
               Why it was routed this way
             </h4>
@@ -461,7 +461,7 @@ export default function CodingReviewDemo({ demo }: { demo: ReviewerDemo }) {
 
   return (
     <div>
-      <header className="mb-8 overflow-hidden rounded-3xl border border-lacuna-lavender/40 bg-white/80 p-6 shadow-sm sm:p-8">
+      <header className="mb-8 overflow-hidden rounded-lg border border-border bg-card p-6 sm:p-8">
         <p className="lacuna-eyebrow text-xs font-semibold text-lacuna-blue">
           Payer operations · coding judgment check
         </p>
@@ -585,7 +585,7 @@ export default function CodingReviewDemo({ demo }: { demo: ReviewerDemo }) {
                 onClick={() => setFilter(id)}
                 className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
                   active
-                    ? "border-lacuna-plum bg-lacuna-plum text-white"
+                    ? "border-lacuna-plum bg-lacuna-plum text-primary-foreground"
                     : "border-lacuna-lavender/60 bg-white text-lacuna-plum"
                 }`}
               >

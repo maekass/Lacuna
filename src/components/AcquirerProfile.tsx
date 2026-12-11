@@ -65,10 +65,10 @@ export default function AcquirerProfile(
     <motion.div
       initial={{ x: 380 }}
       animate={{ x: 0 }}
-      className="fixed right-0 top-0 z-[100] h-screen w-[380px] border-l border-lacuna-lavender/40 bg-white shadow-2xl"
+      className="fixed right-0 top-0 z-[100] h-screen w-[380px] border-l border-border bg-white shadow-2xl"
     >
       <div className="flex h-full flex-col">
-        <div className="border-b border-lacuna-lavender/40 px-6 py-5">
+        <div className="border-b border-border px-6 py-5">
           <div className="mb-3 flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-lacuna-blue/70">
@@ -155,7 +155,7 @@ export default function AcquirerProfile(
                 ? deals.map((deal) => (
                   <div
                     key={deal.id}
-                    className="rounded-xl border border-lacuna-lavender/30 bg-white p-4"
+                    className="rounded-lg border border-border bg-card p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>

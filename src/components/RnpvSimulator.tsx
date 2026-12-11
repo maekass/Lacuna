@@ -277,7 +277,7 @@ export default function RnpvSimulator() {
           )
           : null}
       </fieldset>
-      <details className="rounded-xl border border-lacuna-lavender/50 bg-white p-4 text-sm text-lacuna-blue">
+      <details className="rounded-lg border border-border bg-card p-4 text-sm text-lacuna-blue">
         <summary className="cursor-pointer font-medium text-lacuna-plum">
           Method and limitations
         </summary>

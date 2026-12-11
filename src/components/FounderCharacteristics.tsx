@@ -252,7 +252,7 @@ export default function FounderCharacteristics(
             onClick={() => setView(v)}
             className={`px-4 py-2 rounded text-sm transition-colors ${
               view === v
-                ? "bg-[#5D4E6D] text-white"
+                ? "bg-primary text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
             }`}
             style={labelFont}

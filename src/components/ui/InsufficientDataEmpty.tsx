@@ -26,7 +26,7 @@ export default function InsufficientDataEmpty({
           <button
             type="button"
             onClick={onAction}
-            className="mt-3 rounded-full border border-lacuna-lavender/50 px-3 py-1 text-xs font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
+            className="mt-3 rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
           >
             {actionLabel}
           </button>

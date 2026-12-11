@@ -204,7 +204,7 @@ export default function FairnessAuditV2() {
               onClick={() => setActiveTab(tab.id as ActiveTab)}
               className={`px-4 py-3 text-sm border-b-2 transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "border-[#5D4E6D] text-[#5D4E6D] font-medium"
+                  ? "border-primary text-primary font-medium"
                   : "border-transparent text-lacuna-text-muted hover:text-lacuna-text-primary"
               }`}
               style={{

@@ -47,7 +47,7 @@ export default function DataQualityWeakestTable({
     <div className="overflow-x-auto">
       <table className="min-w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-lacuna-lavender/40 text-xs uppercase tracking-wide text-lacuna-blue/70">
+          <tr className="border-b border-border text-xs uppercase tracking-wide text-lacuna-blue/70">
             {([
               ["name", "Company"],
               ["sector", "Sector"],

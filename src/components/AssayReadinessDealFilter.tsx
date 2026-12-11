@@ -34,7 +34,7 @@ export default function AssayReadinessDealFilter({
           const next = event.target.value;
           if (isAssayDealFilter(next)) onChange(next);
         }}
-        className="rounded-lg border border-lacuna-lavender/50 bg-white px-3 py-2 text-sm text-lacuna-plum"
+        className="rounded-lg border border-border bg-white px-3 py-2 text-sm text-lacuna-plum"
       >
         <option value="all">All deals in this sector</option>
         {stages.map((stage) => (

@@ -245,23 +245,23 @@ export default function DataExport() {
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-3 mb-4">
-          <div className="bg-slate-50 rounded-lg p-3 border border-slate-200">
-            <div className="text-2xl font-bold text-slate-700">
+          <div className="bg-muted rounded-lg p-3 border border-border">
+            <div className="text-2xl font-bold text-foreground">
               {verifiedCompanies.length}
             </div>
-            <div className="text-xs text-slate-600">Companies</div>
+            <div className="text-xs text-muted-foreground">Companies</div>
           </div>
-          <div className="bg-slate-50 rounded-lg p-3 border border-slate-200">
-            <div className="text-2xl font-bold text-slate-700">
+          <div className="bg-muted rounded-lg p-3 border border-border">
+            <div className="text-2xl font-bold text-foreground">
               {verifiedAcquisitions.length}
             </div>
-            <div className="text-xs text-slate-600">Acquisitions</div>
+            <div className="text-xs text-muted-foreground">Acquisitions</div>
           </div>
-          <div className="bg-slate-50 rounded-lg p-3 border border-slate-200">
-            <div className="text-2xl font-bold text-slate-700">
+          <div className="bg-muted rounded-lg p-3 border border-border">
+            <div className="text-2xl font-bold text-foreground">
               {verifiedAcquirers.length}
             </div>
-            <div className="text-xs text-slate-600">Acquirers</div>
+            <div className="text-xs text-muted-foreground">Acquirers</div>
           </div>
         </div>
 
@@ -274,7 +274,7 @@ export default function DataExport() {
               className={`w-full flex items-center gap-3 p-3 rounded-lg border transition-all text-left ${
                 selectedFormat === option.format
                   ? "border-lacuna-plum bg-lacuna-lavender/10"
-                  : "border-slate-200 hover:border-lacuna-lavender/50"
+                  : "border-border hover:border-border"
               }`}
               whileHover={{ scale: 1.005 }}
               whileTap={{ scale: 0.995 }}
@@ -282,8 +282,8 @@ export default function DataExport() {
               <div
                 className={`p-2 rounded-lg ${
                   selectedFormat === option.format
-                    ? "bg-lacuna-plum text-white"
-                    : "bg-slate-100 text-slate-600"
+                    ? "bg-lacuna-plum text-primary-foreground"
+                    : "bg-muted text-muted-foreground"
                 }`}
               >
                 {option.icon}
@@ -307,7 +307,7 @@ export default function DataExport() {
         <button
           onClick={handleExport}
           disabled={isExporting}
-          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-lacuna-plum text-white rounded-lg font-medium hover:bg-lacuna-plum/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+          className="w-full flex items-center justify-center gap-2 px-4 py-3 bg-lacuna-plum text-primary-foreground rounded-lg font-medium hover:bg-lacuna-plum/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
         >
           <DownloadIcon />
           {isExporting
@@ -331,8 +331,8 @@ export default function DataExport() {
         )}
 
         {/* Schema Info */}
-        <div className="mt-4 p-3 bg-slate-50 rounded-lg border border-slate-200">
-          <p className="text-xs text-slate-600">
+        <div className="mt-4 p-3 bg-muted rounded-lg border border-border">
+          <p className="text-xs text-muted-foreground">
             <strong>Dataset Schema:</strong>{" "}
             Companies (id, name, sector, stage, description, funding),
             Acquisitions (id, target, acquirer, value, announcedDate,

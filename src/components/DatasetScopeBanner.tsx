@@ -31,7 +31,7 @@ export default function DatasetScopeBanner({
     <div
       className={embedded
         ? "bg-background px-4 py-3 text-sm text-lacuna-blue"
-        : "rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-4 py-3 text-sm text-lacuna-blue"}
+        : "rounded-xl border border-border bg-lacuna-lavender/10 px-4 py-3 text-sm text-lacuna-blue"}
       role="note"
     >
       <p>

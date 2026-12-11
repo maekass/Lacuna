@@ -42,7 +42,7 @@ export default function PromotionForm({
   };
 
   return (
-    <div className="space-y-4 rounded-lg border border-lacuna-lavender/50 bg-white p-4">
+    <div className="space-y-4 rounded-lg border border-border bg-white p-4">
       <div>
         <h3 className="text-sm font-semibold text-lacuna-plum">
           Promotion fields
@@ -63,7 +63,7 @@ export default function PromotionForm({
           value={value.secondarySourceUrl ?? ""}
           onChange={(e) => update({ secondarySourceUrl: e.target.value })}
           placeholder="https://… press or trade corroboration"
-          className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
         />
       </div>
 
@@ -76,7 +76,7 @@ export default function PromotionForm({
           value={value.strategicRationale ?? ""}
           onChange={(e) => update({ strategicRationale: e.target.value })}
           placeholder="One sentence from primary source language"
-          className="mt-1 min-h-[4.5rem] w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+          className="mt-1 min-h-[4.5rem] w-full rounded-md border border-border px-3 py-2 text-sm"
         />
         <p className="mt-1 text-[11px] leading-relaxed text-lacuna-blue/70">
           Curated copy that lands in verified JSON. Do not replace with an LLM
@@ -93,7 +93,7 @@ export default function PromotionForm({
                 id="companySector"
                 value={value.companySector ?? ""}
                 onChange={(e) => update({ companySector: e.target.value })}
-                className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
               >
                 <option value="">Select sector…</option>
                 {VERIFIED_COMPANY_SECTORS.map((sector) => (
@@ -109,7 +109,7 @@ export default function PromotionForm({
                 value={value.companyHq ?? ""}
                 onChange={(e) => update({ companyHq: e.target.value })}
                 placeholder="City, region/country"
-                className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -126,7 +126,7 @@ export default function PromotionForm({
                       ? Number(e.target.value)
                       : null,
                   })}
-                className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
               />
             </div>
             <FoundingYearPromotionFields value={value} onChange={update} />
@@ -138,7 +138,7 @@ export default function PromotionForm({
                 value={value.companyStage ?? ""}
                 onChange={(e) => update({ companyStage: e.target.value })}
                 placeholder="Acquired"
-                className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
               />
             </div>
             {!hasFilingExcerpt
@@ -153,7 +153,7 @@ export default function PromotionForm({
                     value={value.companyDescription ?? ""}
                     onChange={(e) =>
                       update({ companyDescription: e.target.value })}
-                    className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                    className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
                   />
                 </div>
               )
@@ -178,7 +178,7 @@ export default function PromotionForm({
                 value={value.acquirerSector ?? ""}
                 onChange={(e) => update({ acquirerSector: e.target.value })}
                 placeholder="Healthcare"
-                className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
               />
             </div>
             <div>
@@ -189,7 +189,7 @@ export default function PromotionForm({
                 value={value.acquirerHq ?? ""}
                 onChange={(e) => update({ acquirerHq: e.target.value })}
                 placeholder="City, region/country"
-                className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+                className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
               />
             </div>
           </div>

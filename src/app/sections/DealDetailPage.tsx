@@ -68,105 +68,106 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
 
       <DealCloseTimeline view={view} />
 
-      <MotionSection className="mb-10 mt-6 grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
-        <DealEconomicsCard view={view} />
-        <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
-            Target
-          </h2>
-          <p className="mt-2 font-semibold text-lacuna-plum">
-            {deal.target.name}
-          </p>
-          <p className="text-sm text-lacuna-blue">
-            {deal.target.sector}
-            {evidenceLabel ? ` · ${evidenceLabel}` : ""}
-          </p>
-          <p className="mt-1 text-xs text-lacuna-blue/80">
-            {[
-              deal.target.hq ? `HQ ${deal.target.hq}` : null,
-              foundedLabel,
-            ].filter(Boolean).join(" · ")}
-          </p>
-          {view.targetLastKnownValuation
-            ? (
-              <DealTargetLastKnownValuation
-                companyId={deal.target.id}
-                valuation={view.targetLastKnownValuation}
-              />
-            )
-            : null}
-          {deal.target.description
-            ? (
-              <p className="mt-2 text-sm leading-relaxed text-lacuna-blue">
-                {deal.target.description}
-              </p>
-            )
-            : null}
-          {deal.target.sources && deal.target.sources.length > 0
-            ? (
-              <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[11px] text-lacuna-blue/70">
-                {deal.target.sources.slice(0, 3).map((source) => (
-                  <li key={source} className="min-w-0">
-                    {(source.startsWith("http://") ||
-                        source.startsWith("https://"))
-                      ? (
-                        <a
-                          href={source}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex max-w-full items-center gap-1 truncate text-lacuna-blue hover:text-lacuna-plum hover:underline"
-                          title={source}
-                        >
-                          <span className="truncate">
-                            {sourceLabel(source)}
-                          </span>
-                          <span aria-hidden="true">↗</span>
-                        </a>
-                      )
-                      : <span>{source}</span>}
-                  </li>
-                ))}
-              </ul>
-            )
-            : null}
-        </div>
-        <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5">
-          <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
-            Acquirer
-          </h2>
-          <p className="mt-2 font-semibold text-lacuna-plum">
-            {deal.acquirer.name}
-            {deal.acquirer.ticker ? ` (${deal.acquirer.ticker})` : ""}
-          </p>
-          <p className="text-sm text-lacuna-blue">{deal.acquirer.sector}</p>
-          <p className="mt-1 text-xs text-lacuna-blue/80">
-            HQ {deal.acquirer.hq}
-          </p>
-          {deal.acquirer.description
-            ? (
-              <p className="mt-2 text-sm leading-relaxed text-lacuna-blue">
-                {deal.acquirer.description}
-              </p>
-            )
-            : null}
-        </div>
-      </MotionSection>
-
-      {acq.strategicRationale
-        ? (
-          <MotionSection delay={0.05} className="mb-10">
-            <h2 className="text-lg font-semibold text-lacuna-plum">
-              Why this buyer
+      <MotionSection className="mb-10 mt-6 overflow-hidden rounded-lg border border-border bg-border">
+        <div className="grid grid-cols-1 gap-px md:grid-cols-3">
+          <DealEconomicsCard flush view={view} />
+          <div className="bg-background p-4 sm:p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
+              Target
             </h2>
-            <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-lacuna-blue/70">
-              Curated copy from the verified dataset — not an 8-K LLM summary
+            <p className="mt-2 font-semibold text-lacuna-plum">
+              {deal.target.name}
             </p>
-            <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
-              {acq.strategicRationale}
+            <p className="text-sm text-lacuna-blue">
+              {deal.target.sector}
+              {evidenceLabel ? ` · ${evidenceLabel}` : ""}
             </p>
-          </MotionSection>
-        )
-        : null}
+            <p className="mt-1 text-xs text-lacuna-blue/80">
+              {[
+                deal.target.hq ? `HQ ${deal.target.hq}` : null,
+                foundedLabel,
+              ].filter(Boolean).join(" · ")}
+            </p>
+            {view.targetLastKnownValuation
+              ? (
+                <DealTargetLastKnownValuation
+                  companyId={deal.target.id}
+                  valuation={view.targetLastKnownValuation}
+                />
+              )
+              : null}
+            {deal.target.description
+              ? (
+                <p className="mt-2 text-sm leading-relaxed text-lacuna-blue">
+                  {deal.target.description}
+                </p>
+              )
+              : null}
+            {deal.target.sources && deal.target.sources.length > 0
+              ? (
+                <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[11px] text-lacuna-blue/70">
+                  {deal.target.sources.slice(0, 3).map((source) => (
+                    <li key={source} className="min-w-0">
+                      {(source.startsWith("http://") ||
+                          source.startsWith("https://"))
+                        ? (
+                          <a
+                            href={source}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex max-w-full items-center gap-1 truncate text-lacuna-blue hover:text-lacuna-plum hover:underline"
+                            title={source}
+                          >
+                            <span className="truncate">
+                              {sourceLabel(source)}
+                            </span>
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )
+                        : <span>{source}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )
+              : null}
+          </div>
+          <div className="bg-background p-4 sm:p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
+              Acquirer
+            </h2>
+            <p className="mt-2 font-semibold text-lacuna-plum">
+              {deal.acquirer.name}
+              {deal.acquirer.ticker ? ` (${deal.acquirer.ticker})` : ""}
+            </p>
+            <p className="text-sm text-lacuna-blue">{deal.acquirer.sector}</p>
+            <p className="mt-1 text-xs text-lacuna-blue/80">
+              HQ {deal.acquirer.hq}
+            </p>
+            {deal.acquirer.description
+              ? (
+                <p className="mt-2 text-sm leading-relaxed text-lacuna-blue">
+                  {deal.acquirer.description}
+                </p>
+              )
+              : null}
+          </div>
+        </div>
+        {acq.strategicRationale
+          ? (
+            <div className="border-t border-border bg-background p-4 sm:p-5">
+              <h2 className="text-lg font-semibold text-lacuna-plum">
+                Why this buyer
+              </h2>
+              <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-lacuna-blue/70">
+                Curated copy from the verified dataset — not an 8-K LLM summary
+              </p>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
+                {acq.strategicRationale}
+              </p>
+            </div>
+          )
+          : null}
+      </MotionSection>
 
       <DealKeyedRegulatoryCitations citations={view.regulatoryCitations} />
 
@@ -206,13 +207,13 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
             href={`/deals?highlight=${
               encodeURIComponent(deal.target.id)
             }#network`}
-            className="rounded-full border border-lacuna-lavender/50 px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
+            className="rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
           >
             Verified deals network
           </Link>
           <Link
             href="/methods#data-quality"
-            className="rounded-full border border-lacuna-lavender/50 px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
+            className="rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
           >
             Methods &amp; limitations
           </Link>

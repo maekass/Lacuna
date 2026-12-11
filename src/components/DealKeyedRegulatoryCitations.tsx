@@ -24,7 +24,7 @@ export default function DealKeyedRegulatoryCitations({
         {citations.map((row) => (
           <li
             key={`${row.codeKind}-${row.code}`}
-            className="rounded-lg border border-lacuna-lavender/40 bg-white/90 px-3 py-2 text-sm"
+            className="rounded-lg border border-border bg-white/90 px-3 py-2 text-sm"
           >
             <a
               href={row.citationUrl}

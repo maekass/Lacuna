@@ -262,7 +262,7 @@ export default function AIInsightsPanel({
             className={`bg-white border rounded-lg overflow-hidden transition-all ${
               isExpanded
                 ? "border-lacuna-lavender shadow-md"
-                : "border-lacuna-border hover:border-lacuna-lavender/50"
+                : "border-lacuna-border hover:border-border"
             }`}
           >
             <button

@@ -60,7 +60,7 @@ export default function HeartDiligencePanel({
 
   return (
     <div className="grid gap-8" data-heart-case={caseStudy.id}>
-      <div className="rounded-2xl border border-lacuna-plum/30 bg-[#f7f6f8] px-4 py-3">
+      <div className="rounded-lg border border-border bg-muted px-4 py-3">
         <p className={LABEL}>{HEART_RUBRIC_LABEL}</p>
         <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">
           {HEART_NON_FORECAST}{" "}
@@ -82,8 +82,8 @@ export default function HeartDiligencePanel({
               className={cn(
                 "block min-h-11 cursor-pointer rounded-2xl border p-4 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2",
                 checked
-                  ? "border-lacuna-plum bg-lacuna-plum text-white focus-within:outline-white"
-                  : "border-lacuna-lavender/50 bg-white text-lacuna-plum focus-within:outline-lacuna-plum",
+                  ? "border-lacuna-plum bg-lacuna-plum text-primary-foreground focus-within:outline-white"
+                  : "border-border bg-white text-lacuna-plum focus-within:outline-lacuna-plum",
               )}
             >
               <input
@@ -150,7 +150,7 @@ export default function HeartDiligencePanel({
                   className={cn(
                     "min-h-11 rounded-full border px-3 py-2 text-sm",
                     selected
-                      ? "border-lacuna-plum bg-lacuna-plum text-white"
+                      ? "border-lacuna-plum bg-lacuna-plum text-primary-foreground"
                       : "border-lacuna-plum/40 bg-white text-lacuna-plum",
                   )}
                   type="button"

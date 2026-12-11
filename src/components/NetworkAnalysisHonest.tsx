@@ -168,7 +168,7 @@ export default function NetworkAnalysisHonest() {
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`px-4 py-3 text-sm border-b-2 transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "border-[#5D4E6D] text-[#5D4E6D] font-medium"
+                  ? "border-primary text-primary font-medium"
                   : "border-transparent text-lacuna-text-muted hover:text-lacuna-text-primary"
               }`}
               style={{
@@ -336,7 +336,7 @@ export default function NetworkAnalysisHonest() {
                         className="flex-1 flex flex-col items-center group"
                       >
                         <div
-                          className="w-full bg-[#5D4E6D] rounded-t hover:bg-[#7D6E8D] transition-colors"
+                          className="w-full bg-primary rounded-t hover:bg-primary/80 transition-colors"
                           style={{ height: `${height}%` }}
                           title={`${count} nodes with degree ${degree}`}
                         />
@@ -488,7 +488,7 @@ export default function NetworkAnalysisHonest() {
                       <div className="w-32 text-sm font-medium">{a.label}</div>
                       <div className="flex-1 h-6 bg-lacuna-surface-subtle rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#5D4E6D] flex items-center justify-end pr-2 text-xs text-white"
+                          className="h-full bg-primary flex items-center justify-end pr-2 text-xs text-white"
                           style={{
                             width: `${(deals / maxDeals) * 100}%`,
                             minWidth: deals > 0 ? "30px" : "0",
@@ -838,7 +838,7 @@ export default function NetworkAnalysisHonest() {
                       <div className="w-24 text-sm">Community {i + 1}</div>
                       <div className="flex-1 h-5 bg-lacuna-surface-subtle rounded-full overflow-hidden">
                         <div
-                          className="h-full bg-[#5D4E6D] flex items-center justify-end pr-2 text-xs text-white"
+                          className="h-full bg-primary flex items-center justify-end pr-2 text-xs text-white"
                           style={{
                             width: `${(size / maxSize) * 100}%`,
                             minWidth: "30px",
@@ -863,7 +863,7 @@ export default function NetworkAnalysisHonest() {
               </h5>
               <ul className="space-y-2 text-sm text-lacuna-text-primary">
                 {stats.communities.qualitativeDescription.map((desc, i) => (
-                  <li key={i} className="border-l-2 border-[#5D4E6D] pl-3">
+                  <li key={i} className="border-l-2 border-primary pl-3">
                     {desc}
                   </li>
                 ))}

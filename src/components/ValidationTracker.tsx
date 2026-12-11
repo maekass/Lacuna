@@ -124,7 +124,7 @@ export default function ValidationTracker() {
             onClick={() => setSelectedYear(year)}
             className={`px-4 py-2 rounded-lg text-sm transition-colors ${
               selectedYear === year
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-lavender/20"
             }`}
           >

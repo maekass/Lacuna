@@ -60,7 +60,7 @@ export default function EnrichmentDiffPanel({
 
       {skipped && skipReason
         ? (
-          <p className="rounded-md border border-lacuna-lavender/40 bg-white px-3 py-2 text-sm text-lacuna-blue">
+          <p className="rounded-md border border-border bg-white px-3 py-2 text-sm text-lacuna-blue">
             {skipReason}
           </p>
         )
@@ -68,7 +68,7 @@ export default function EnrichmentDiffPanel({
 
       {changes.length > 0
         ? (
-          <div className="overflow-x-auto rounded-lg border border-lacuna-lavender/40">
+          <div className="overflow-x-auto rounded-lg border border-border">
             <table className="min-w-full text-left text-xs">
               <thead className="bg-lacuna-lavender/10 text-lacuna-plum">
                 <tr>

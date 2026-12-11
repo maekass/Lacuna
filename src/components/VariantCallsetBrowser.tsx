@@ -185,7 +185,7 @@ export default function VariantCallsetBrowser() {
   }, [state.selectedId, state.geneFilter, state.status]);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 p-4 sm:p-6">
+    <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
       <CuratedDatasetBanner className="mb-4" />
       <h3 className="text-lg font-semibold text-lacuna-plum mb-1">
         Disease-linked genetic markers
@@ -214,7 +214,7 @@ export default function VariantCallsetBrowser() {
               type="button"
               className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
                 state.selectedPanelId === panel.id
-                  ? "bg-lacuna-plum text-white border-lacuna-plum"
+                  ? "bg-lacuna-plum text-primary-foreground border-lacuna-plum"
                   : "bg-white text-lacuna-plum border-lacuna-lavender/60 hover:bg-lacuna-pink/20"
               }`}
               onClick={() =>
@@ -236,7 +236,7 @@ export default function VariantCallsetBrowser() {
             <label className="flex-1 text-sm text-lacuna-blue">
               Callset
               <select
-                className="mt-1 w-full rounded-lg border border-lacuna-lavender/50 px-3 py-2 text-lacuna-plum"
+                className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-lacuna-plum"
                 value={state.selectedId}
                 onChange={(e) =>
                   dispatch({ type: "SELECT", callsetId: e.target.value })}
@@ -251,7 +251,7 @@ export default function VariantCallsetBrowser() {
             <label className="sm:w-48 text-sm text-lacuna-blue">
               Gene filter
               <input
-                className="mt-1 w-full rounded-lg border border-lacuna-lavender/50 px-3 py-2 text-lacuna-plum"
+                className="mt-1 w-full rounded-lg border border-border px-3 py-2 text-lacuna-plum"
                 placeholder="e.g. BRCA1, HBB"
                 value={state.geneFilter}
                 onChange={(e) =>

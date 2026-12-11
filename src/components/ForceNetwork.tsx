@@ -543,7 +543,7 @@ export default function ForceNetwork(
             className={`relative inline-flex items-center gap-2 rounded-lg sm:rounded-xl border px-3 py-2 sm:px-4 sm:py-2.5 text-xs sm:text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 ${
               enabledPortfolios[portfolio.key]
                 ? `border-transparent shadow-lg text-white`
-                : `border-lacuna-lavender/40 bg-white text-lacuna-blue hover:border-lacuna-lavender/60 hover:shadow-md`
+                : `border-border bg-white text-lacuna-blue hover:border-lacuna-lavender/60 hover:shadow-md`
             } ${isTransitioning === portfolio.key ? "animate-pulse" : ""}`}
             style={{
               backgroundColor: enabledPortfolios[portfolio.key]
@@ -602,11 +602,11 @@ export default function ForceNetwork(
             onChange={(event) => setSearchQuery(event.target.value)}
             placeholder="Search companies…"
             aria-label="Search companies"
-            className="mb-3 w-full rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-2 text-sm text-lacuna-plum placeholder:text-lacuna-blue/50 focus:outline-none focus:ring-2 focus:ring-lacuna-lavender/40"
+            className="mb-3 w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-lacuna-plum placeholder:text-lacuna-blue/50 focus:outline-none focus:ring-2 focus:ring-lacuna-lavender/40"
           />
           {nodes.length === 0
             ? (
-              <div className="flex h-64 sm:h-96 items-center justify-center rounded-lg sm:rounded-xl border-2 border-dashed border-lacuna-lavender/40 bg-gradient-to-br from-lacuna-pink/10 to-lacuna-lavender/15">
+              <div className="flex h-64 sm:h-96 items-center justify-center rounded-lg sm:rounded-xl border-2 border-dashed border-border bg-gradient-to-br from-lacuna-pink/10 to-lacuna-lavender/15">
                 <div className="text-center">
                   <div className="mb-4 flex justify-center">
                     <div className="h-12 w-12 rounded-full bg-lacuna-lavender/20 flex items-center justify-center">
@@ -629,7 +629,7 @@ export default function ForceNetwork(
                 height={height}
                 role="img"
                 aria-label={graphLabel}
-                className="w-full rounded-lg sm:rounded-xl border border-lacuna-lavender/40 bg-gradient-to-br from-lacuna-pink/10 to-lacuna-lavender/15"
+                className="w-full rounded-lg sm:rounded-xl border border-border bg-gradient-to-br from-lacuna-pink/10 to-lacuna-lavender/15"
                 style={{ maxHeight: "80vh" }}
               />
             )}
@@ -774,7 +774,7 @@ export default function ForceNetwork(
         </div>
 
         <aside
-          className="max-h-[480px] overflow-y-auto rounded-xl border border-lacuna-lavender/40 bg-white p-3 shadow-sm"
+          className="max-h-[480px] overflow-y-auto rounded-lg border border-border bg-card p-3"
           aria-label="Network nodes list"
         >
           <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-lacuna-blue/70">

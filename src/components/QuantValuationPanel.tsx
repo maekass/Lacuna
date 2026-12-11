@@ -119,7 +119,7 @@ export default function QuantValuationPanel() {
   const visibleRows = showAll ? rows : rows.slice(0, 12);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 p-6">
+    <div className="rounded-lg border border-border bg-card p-6">
       <CuratedDatasetBanner className="mb-4" />
 
       <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
@@ -174,7 +174,7 @@ export default function QuantValuationPanel() {
       <div className="overflow-x-auto">
         <table className="w-full text-sm min-w-[780px]">
           <thead>
-            <tr className="text-left text-xs text-lacuna-blue/70 border-b border-lacuna-lavender/40">
+            <tr className="text-left text-xs text-lacuna-blue/70 border-b border-border">
               <th className="py-2 pr-3 font-medium">Company</th>
               <th className="py-2 px-3 font-medium">Sector</th>
               <th className="py-2 px-3 font-medium">Stage (proxy)</th>

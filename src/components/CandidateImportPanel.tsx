@@ -73,7 +73,7 @@ export default function CandidateImportPanel({
   );
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white p-6 shadow-sm">
+    <div className="rounded-lg border border-border bg-card p-6">
       <h3 className="text-lg font-semibold text-lacuna-plum">
         Press / manual CSV import
       </h3>
@@ -90,7 +90,7 @@ export default function CandidateImportPanel({
       />
 
       <div className="mt-4 flex flex-wrap gap-3">
-        <label className="cursor-pointer rounded-md border border-lacuna-lavender/50 px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20">
+        <label className="cursor-pointer rounded-md border border-border px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20">
           Choose CSV file
           <input
             type="file"
@@ -103,7 +103,7 @@ export default function CandidateImportPanel({
           type="button"
           onClick={() => void handleImport()}
           disabled={busy || !csv.trim() || needsAuth}
-          className="rounded-md bg-lacuna-plum px-3 py-1.5 text-xs font-medium text-white hover:bg-lacuna-plum/90 disabled:opacity-50"
+          className="rounded-md bg-lacuna-plum px-3 py-1.5 text-xs font-medium text-primary-foreground hover:bg-lacuna-plum/90 disabled:opacity-50"
         >
           {busy ? "Importing…" : "Import to staging"}
         </button>
@@ -114,7 +114,7 @@ export default function CandidateImportPanel({
         onChange={(e) => setCsv(e.target.value)}
         placeholder="Paste CSV rows (header row optional)…"
         rows={5}
-        className="mt-3 w-full rounded-lg border border-lacuna-lavender/40 px-3 py-2 font-mono text-xs text-lacuna-plum"
+        className="mt-3 w-full rounded-lg border border-border px-3 py-2 font-mono text-xs text-lacuna-plum"
       />
 
       {error

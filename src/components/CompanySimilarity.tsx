@@ -194,7 +194,7 @@ export default function CompanySimilarity() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-xl shadow-sm border border-lacuna-border p-6"
+      className="bg-white rounded-xl border border-lacuna-border p-6"
     >
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-center justify-between mb-4">
@@ -222,7 +222,7 @@ export default function CompanySimilarity() {
           onClick={() => setMode("single")}
           className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
             mode === "single"
-              ? "bg-lacuna-plum text-white"
+              ? "bg-lacuna-plum text-primary-foreground"
               : "bg-lacuna-surface-subtle text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
           }`}
         >
@@ -235,7 +235,7 @@ export default function CompanySimilarity() {
             onClick={() => setMode(portfolio.key)}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               mode === portfolio.key
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
             }`}
           >

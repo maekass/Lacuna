@@ -85,7 +85,7 @@ export default function EvidenceLadder(
       </ol>
 
       {ladder.limitations.length > 0 && (
-        <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-pink/5 p-3">
+        <div className="rounded-lg border border-border bg-lacuna-pink/5 p-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-plum">
             Limitations
           </p>

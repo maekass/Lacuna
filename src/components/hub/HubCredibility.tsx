@@ -84,7 +84,7 @@ export function HubSectorActivity({ plain = false }: { plain?: boolean }) {
   }
 
   return (
-    <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/20 p-4">
+    <div className="mb-4 rounded-xl border border-border bg-lacuna-lavender/20 p-4">
       <p className="text-sm leading-relaxed text-lacuna-blue">
         {sectorActivity}
       </p>
@@ -110,7 +110,7 @@ export function HubPrimaryCta() {
     <div className="mt-6">
       <Link
         href={`/deals/${FEATURED_DEAL_ID}`}
-        className="inline-flex items-center rounded-lg bg-lacuna-plum px-4 py-2.5 text-sm font-medium text-white hover:bg-lacuna-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+        className="inline-flex items-center rounded-lg bg-lacuna-plum px-4 py-2.5 text-sm font-medium text-primary-foreground hover:bg-lacuna-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
       >
         {label}
       </Link>

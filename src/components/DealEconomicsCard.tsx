@@ -33,10 +33,21 @@ function roundingGridLabel(gridM: number): string {
 }
 
 /** Price and premium for a deal dossier (one grid cell). */
-export default function DealEconomicsCard({ view }: { view: DealDetailView }) {
+export default function DealEconomicsCard({
+  view,
+  flush = false,
+}: {
+  view: DealDetailView;
+  /** Parent panel owns the border. */
+  flush?: boolean;
+}) {
   const acq = view.deal.acquisition;
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5">
+    <div
+      className={flush
+        ? "h-full bg-background p-4 sm:p-5"
+        : "rounded-lg border border-border bg-card p-4 sm:p-5"}
+    >
       <h2 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
         Consideration
       </h2>

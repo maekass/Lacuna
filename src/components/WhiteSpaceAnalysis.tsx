@@ -626,7 +626,7 @@ export default function WhiteSpaceAnalysis({
                   onHoverEnd={handleLeave}
                   whileHover={{ y: -1 }}
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                  className="group rounded-lg border border-lacuna-border/40 bg-lacuna-surface-muted/50 px-3 py-2.5 cursor-default hover:border-lacuna-border hover:shadow-sm transition-[border-color,box-shadow] duration-200"
+                  className="group cursor-default rounded-lg border border-lacuna-border/40 bg-lacuna-surface-muted/50 px-3 py-2.5 transition-colors duration-200 hover:border-lacuna-border"
                 >
                   <p className="text-[13px] font-medium text-lacuna-text-primary leading-tight">
                     {p.sector}

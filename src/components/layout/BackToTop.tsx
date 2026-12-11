@@ -18,7 +18,7 @@ export default function BackToTop() {
   return (
     <a
       href="#main-content"
-      className="fixed bottom-6 right-6 z-40 touch-target rounded-full bg-lacuna-plum px-4 py-2 text-sm font-medium text-white shadow-lg transition-opacity hover:bg-lacuna-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender"
+      className="fixed bottom-6 right-6 z-40 touch-target rounded-full bg-lacuna-plum px-4 py-2 text-sm font-medium text-primary-foreground shadow-lg transition-opacity hover:bg-lacuna-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-lavender"
     >
       Back to top
     </a>

@@ -139,7 +139,7 @@ export default function CompetitiveAnalysisDashboard() {
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`px-4 py-3 text-sm border-b-2 transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "border-[#5D4E6D] text-[#5D4E6D] font-medium"
+                  ? "border-primary text-primary font-medium"
                   : "border-transparent text-lacuna-text-muted hover:text-lacuna-text-primary"
               }`}
               style={{
@@ -169,7 +169,7 @@ export default function CompetitiveAnalysisDashboard() {
                 onClick={() => setSelectedAcquirer(p.acquirerId)}
                 className={`px-3 py-1 rounded text-sm transition-colors ${
                   selectedAcquirer === p.acquirerId
-                    ? "bg-[#5D4E6D] text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
                 }`}
                 style={labelFont}
@@ -345,7 +345,7 @@ export default function CompetitiveAnalysisDashboard() {
                 onClick={() => setSelectedAcquirer(v.acquirerId)}
                 className={`px-3 py-1 rounded text-sm transition-colors ${
                   selectedAcquirer === v.acquirerId
-                    ? "bg-[#5D4E6D] text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
                 }`}
                 style={labelFont}
@@ -447,7 +447,7 @@ export default function CompetitiveAnalysisDashboard() {
                     {selectedVelocity.events.map((e, i) => (
                       <div
                         key={i}
-                        className="text-sm text-lacuna-text-primary border-l-2 border-[#B8A9C9] pl-3 py-1"
+                        className="text-sm text-lacuna-text-primary border-l-2 border-accent pl-3 py-1"
                       >
                         <span className="text-xs text-lacuna-text-muted">
                           {e.year}

@@ -22,7 +22,7 @@ function CoverageDetails(
   { groups }: { groups: readonly AssayCoverageGroup[] },
 ) {
   return (
-    <div className="mt-3 space-y-3 border-t border-lacuna-lavender/30 pt-3">
+    <div className="mt-3 space-y-3 border-t border-border pt-3">
       {groups.map((group) => (
         <article key={group.record.companySlugOrName}>
           <h4 className="text-sm font-medium text-lacuna-plum">
@@ -80,13 +80,13 @@ export default function AssayReadinessSummary() {
     <section
       id="assay-readiness"
       aria-label="Documented assay readiness"
-      className="mb-6 rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5"
+      className="mb-6 rounded-lg border border-border bg-card p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="text-sm font-semibold text-lacuna-plum">
           Documented assay readiness
         </h3>
-        <span className="rounded-full border border-lacuna-lavender/50 bg-lacuna-lavender/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-lacuna-plum">
+        <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-lacuna-plum">
           {groups.length} {groups.length === 1 ? "company" : "companies"}
         </span>
       </div>
@@ -110,7 +110,7 @@ export default function AssayReadinessSummary() {
                   <Link
                     key={dossier.dealId}
                     href={`/deals/${dossier.dealId}`}
-                    className="inline-flex max-w-full items-center rounded-full border border-lacuna-lavender/50 px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
+                    className="inline-flex max-w-full items-center rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
                   >
                     {pillLabel(
                       group.record.companySlugOrName,
@@ -120,7 +120,7 @@ export default function AssayReadinessSummary() {
                 ))
               )}
             </div>
-            <details className="mt-3 rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/10 px-3 py-2">
+            <details className="mt-3 rounded-lg border border-border bg-lacuna-lavender/10 px-3 py-2">
               <summary className="cursor-pointer text-xs font-medium text-lacuna-plum">
                 Stage and format for {dossierCount}{" "}
                 {dossierCount === 1 ? "dossier" : "dossiers"}

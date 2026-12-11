@@ -79,7 +79,7 @@ export default function FundingEventsPanel({
   }, []);
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-6 shadow-sm">
+    <div className="rounded-lg border border-border bg-card p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-lg font-semibold text-lacuna-plum">
@@ -103,7 +103,7 @@ export default function FundingEventsPanel({
           type="button"
           onClick={handleRefresh}
           disabled={loading}
-          className="shrink-0 rounded-md border border-lacuna-lavender/50 px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 disabled:opacity-50"
+          className="shrink-0 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 disabled:opacity-50"
         >
           Refresh
         </button>
@@ -131,7 +131,7 @@ export default function FundingEventsPanel({
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[32rem] text-left text-xs">
               <thead>
-                <tr className="border-b border-lacuna-lavender/30 text-lacuna-blue/70">
+                <tr className="border-b border-border text-lacuna-blue/70">
                   <th className="py-2 pr-3 font-medium">Issuer</th>
                   <th className="py-2 pr-3 font-medium">Filed</th>
                   <th className="py-2 pr-3 font-medium">Offering</th>

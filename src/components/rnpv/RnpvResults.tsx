@@ -72,7 +72,7 @@ export default function RnpvResults(
       {deterministic
         ? (
           <div
-            className="space-y-3 rounded-xl border border-lacuna-lavender/50 bg-white p-4"
+            className="space-y-3 rounded-lg border border-border bg-card p-4"
             aria-live="polite"
           >
             <h2 className="text-lg font-semibold text-lacuna-plum">
@@ -124,7 +124,7 @@ export default function RnpvResults(
       <div className="flex flex-col gap-3 sm:flex-row">
         <button
           type="button"
-          className="touch-target-inline rounded-lg bg-lacuna-plum px-4 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+          className="touch-target-inline rounded-lg bg-lacuna-plum px-4 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
           disabled={running}
           aria-busy={running}
           onClick={onRun}
@@ -169,7 +169,7 @@ export default function RnpvResults(
       {summary
         ? (
           <div
-            className="space-y-3 rounded-xl border border-lacuna-lavender/50 bg-white p-4"
+            className="space-y-3 rounded-lg border border-border bg-card p-4"
             aria-live="polite"
           >
             <h2 className="text-lg font-semibold text-lacuna-plum">
@@ -221,7 +221,7 @@ export default function RnpvResults(
 
 function ResultItem({ term, detail }: { term: string; detail: string }) {
   return (
-    <div className="border-b border-lacuna-lavender/30 pb-2">
+    <div className="border-b border-border pb-2">
       <dt className="text-lacuna-blue">{term}</dt>
       <dd className="font-medium text-lacuna-plum">{detail}</dd>
     </div>

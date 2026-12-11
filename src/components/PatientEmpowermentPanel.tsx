@@ -39,7 +39,7 @@ const SUGGESTED_QUESTIONS = [
 
 function PrerequisiteCard({ row }: { row: PrerequisiteGapRow }) {
   return (
-    <div className="rounded-lg border border-lacuna-lavender/30 bg-white p-3">
+    <div className="rounded-lg border border-border bg-white p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="text-sm font-semibold text-lacuna-plum">{row.label}</p>
         <span className="text-xs font-semibold text-lacuna-plum tabular-nums">
@@ -214,7 +214,7 @@ export default function PatientEmpowermentPanel({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
         <ModelProvenanceHint model={PATIENT_EMPOWERMENT_MODEL}>
           <div className="mb-2 max-w-3xl cursor-help">
             <h3 className="text-sm font-semibold text-lacuna-plum">

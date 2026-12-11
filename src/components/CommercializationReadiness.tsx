@@ -52,7 +52,7 @@ export default function CommercializationReadiness() {
         </div>
         <div className="p-6 space-y-4">
           <ResearchIntegrityNote />
-          <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/10 p-3">
+          <div className="rounded-lg border border-border bg-lacuna-lavender/10 p-3">
             <p className="text-[11px] font-medium uppercase tracking-wide text-lacuna-text-secondary">
               Sector context
             </p>
@@ -85,7 +85,7 @@ export default function CommercializationReadiness() {
               className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                 maternalOnly
                   ? "bg-lacuna-lavender/20 text-lacuna-blue"
-                  : "bg-lacuna-plum text-white"
+                  : "bg-lacuna-plum text-primary-foreground"
               }`}
             >
               All catalog companies
@@ -95,7 +95,7 @@ export default function CommercializationReadiness() {
               onClick={() => setMaternalOnly(true)}
               className={`rounded-full px-2.5 py-1 text-xs font-medium ${
                 maternalOnly
-                  ? "bg-lacuna-plum text-white"
+                  ? "bg-lacuna-plum text-primary-foreground"
                   : "bg-lacuna-lavender/20 text-lacuna-blue"
               }`}
             >
@@ -109,11 +109,11 @@ export default function CommercializationReadiness() {
               return (
                 <div
                   key={company.id}
-                  className="flex items-start justify-between rounded-lg border border-slate-100 p-3 hover:bg-slate-50"
+                  className="flex items-start justify-between rounded-lg border border-border p-3 hover:bg-muted"
                 >
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <h4 className="font-medium text-slate-800">
+                      <h4 className="font-medium text-foreground">
                         {company.name}
                       </h4>
                       {isMaternalHealth(company) && (
@@ -129,7 +129,7 @@ export default function CommercializationReadiness() {
                   <button
                     type="button"
                     onClick={() => toggleWatchlist(company)}
-                    className="ml-2 shrink-0 p-2 rounded hover:bg-slate-100"
+                    className="ml-2 shrink-0 p-2 rounded hover:bg-muted"
                     aria-label={inWatchlist
                       ? "Remove from watchlist"
                       : "Add to watchlist"}
@@ -144,8 +144,8 @@ export default function CommercializationReadiness() {
           </div>
 
           {items.length > 0 && (
-            <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <p className="text-sm font-medium text-slate-700">
+            <div className="mt-4 rounded-lg border border-border bg-muted p-3">
+              <p className="text-sm font-medium text-foreground">
                 Your watchlist: {items.length} companies
               </p>
             </div>

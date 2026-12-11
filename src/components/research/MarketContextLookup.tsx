@@ -54,7 +54,7 @@ export default function MarketContextLookup() {
         {MARKET_CONTEXT_CATALOG.map((entry) => (
           <li
             key={entry.id}
-            className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4"
+            className="rounded-lg border border-border bg-card/70 p-4"
           >
             <p className="text-sm font-medium text-lacuna-plum">
               {entry.title}
@@ -87,13 +87,13 @@ export default function MarketContextLookup() {
             maxLength={80}
             required
             placeholder="Organon"
-            className="w-full rounded-lg border border-lacuna-lavender/50 bg-white px-3 py-2 text-sm text-lacuna-plum"
+            className="w-full rounded-lg border border-border bg-white px-3 py-2 text-sm text-lacuna-plum"
           />
         </label>
         <button
           type="submit"
           disabled={status === "loading"}
-          className="self-end rounded-full border border-lacuna-lavender/50 px-4 py-2 text-sm font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 disabled:opacity-60"
+          className="self-end rounded-full border border-border px-4 py-2 text-sm font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 disabled:opacity-60"
         >
           {status === "loading" ? "Looking up…" : "Look up public records"}
         </button>
@@ -112,7 +112,7 @@ export default function MarketContextLookup() {
             {result.sources.map((source) => (
               <section
                 key={source.id}
-                className="rounded-xl border border-lacuna-lavender/40 bg-white/70 p-4"
+                className="rounded-lg border border-border bg-card/70 p-4"
               >
                 <h3 className="text-sm font-medium text-lacuna-plum">
                   {source.title}
@@ -140,7 +140,7 @@ export default function MarketContextLookup() {
                       {source.rows.map((item, index) => (
                         <li
                           key={`${source.id}-${index}`}
-                          className="grid gap-1 border-t border-lacuna-lavender/30 pt-2 text-xs text-lacuna-blue"
+                          className="grid gap-1 border-t border-border pt-2 text-xs text-lacuna-blue"
                         >
                           {item.cells.map((entry) => (
                             <p key={entry.label}>

@@ -24,7 +24,7 @@ import {
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-pink/10 p-3">
+    <div className="rounded-lg border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum">{value}</p>
       <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
     </div>
@@ -43,7 +43,7 @@ export default function WomensHealthExitsContext() {
   const headline = WOMENS_HEALTH_EXITS_HEADLINE;
 
   return (
-    <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
       <ModelProvenanceHint model={WOMENS_HEALTH_EXITS_MODEL}>
         <div className="mb-4 max-w-3xl cursor-help">
           <h3 className="text-sm font-semibold text-lacuna-plum">
@@ -62,7 +62,7 @@ export default function WomensHealthExitsContext() {
       </ModelProvenanceHint>
 
       <div
-        className="mb-4 rounded-lg border border-lacuna-lavender/30 bg-lacuna-surface-muted/50 px-4 py-3 text-xs leading-relaxed text-lacuna-blue"
+        className="mb-4 rounded-lg border border-border bg-lacuna-surface-muted/50 px-4 py-3 text-xs leading-relaxed text-lacuna-blue"
         role="note"
       >
         <p className="font-medium text-lacuna-plum">Source universe</p>
@@ -145,7 +145,7 @@ export default function WomensHealthExitsContext() {
             {AOA_EXIT_SECTORS.map((s) => (
               <li
                 key={s.id}
-                className="flex items-start justify-between gap-3 rounded-md border border-lacuna-lavender/30 px-3 py-2"
+                className="flex items-start justify-between gap-3 rounded-md border border-border px-3 py-2"
               >
                 <span className="text-lacuna-plum">{s.label}</span>
                 <span className="shrink-0 font-semibold text-lacuna-plum">
@@ -208,7 +208,7 @@ export default function WomensHealthExitsContext() {
         {headline.recentFiveYearShareNote}
       </p>
 
-      <div className="mt-4 border-t border-lacuna-lavender/30 pt-3">
+      <div className="mt-4 border-t border-border pt-3">
         <p className="text-[11px] font-medium text-lacuna-text-secondary mb-1">
           Sources
         </p>

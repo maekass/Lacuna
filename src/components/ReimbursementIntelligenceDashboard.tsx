@@ -137,25 +137,25 @@ export default function ReimbursementIntelligenceDashboard() {
           animate={{ opacity: 1, y: 0 }}
           className="grid grid-cols-2 md:grid-cols-4 gap-4"
         >
-          <div className="bg-white rounded-lg p-4 shadow-sm border border-lacuna-lavender/20">
+          <div className="bg-white rounded-lg p-4 border border-lacuna-lavender/20">
             <div className="text-2xl font-bold text-lacuna-plum">
               {stats.totalCompanies}
             </div>
             <div className="text-xs text-lacuna-blue">Companies Analyzed</div>
           </div>
-          <div className="bg-green-50 rounded-lg p-4 shadow-sm border border-green-200">
+          <div className="bg-green-50 rounded-lg p-4 border border-green-200">
             <div className="text-2xl font-bold text-green-700">
               {stats.insuranceDriven}
             </div>
             <div className="text-xs text-green-700">Insurance-Driven</div>
           </div>
-          <div className="bg-blue-50 rounded-lg p-4 shadow-sm border border-blue-200">
+          <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
             <div className="text-2xl font-bold text-blue-700">
               {stats.hybrid}
             </div>
             <div className="text-xs text-blue-700">Hybrid Models</div>
           </div>
-          <div className="bg-orange-50 rounded-lg p-4 shadow-sm border border-orange-200">
+          <div className="bg-orange-50 rounded-lg p-4 border border-orange-200">
             <div className="text-2xl font-bold text-orange-700">
               {stats.consumerOnly}
             </div>
@@ -200,7 +200,7 @@ export default function ReimbursementIntelligenceDashboard() {
           onClick={() => setSelectedSector("all")}
           className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
             selectedSector === "all"
-              ? "bg-lacuna-plum text-white"
+              ? "bg-lacuna-plum text-primary-foreground"
               : "bg-lacuna-lavender/25 text-lacuna-plum hover:bg-lacuna-lavender/40"
           }`}
         >
@@ -212,7 +212,7 @@ export default function ReimbursementIntelligenceDashboard() {
             onClick={() => setSelectedSector(sector)}
             className={`px-3 py-1 rounded-full text-sm font-medium transition-colors ${
               selectedSector === sector
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-lavender/25 text-lacuna-plum hover:bg-lacuna-lavender/40"
             }`}
           >

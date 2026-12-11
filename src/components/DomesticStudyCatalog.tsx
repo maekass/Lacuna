@@ -79,7 +79,7 @@ export default function DomesticStudyCatalog() {
   );
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 p-4 sm:p-6">
+    <div className="rounded-lg border border-border bg-card p-4 sm:p-6">
       <CuratedDatasetBanner className="mb-4" />
       <h3 className="text-lg font-semibold text-lacuna-plum mb-1">
         Domestic research sample universe
@@ -98,7 +98,7 @@ export default function DomesticStudyCatalog() {
             onClick={() => setFilter(f.id)}
             className={`rounded-full px-3 py-1 text-xs font-medium border transition-colors ${
               filter === f.id
-                ? "bg-lacuna-plum text-white border-lacuna-plum"
+                ? "bg-lacuna-plum text-primary-foreground border-lacuna-plum"
                 : "bg-white text-lacuna-plum border-lacuna-lavender/60 hover:bg-lacuna-pink/20"
             }`}
           >
@@ -109,13 +109,13 @@ export default function DomesticStudyCatalog() {
 
       {stats && (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
-          <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+          <div className="rounded-lg bg-lacuna-pink/10 border border-border p-3">
             <p className="text-2xl font-bold text-lacuna-plum">
               {stats.totalStudies}
             </p>
             <p className="text-xs text-lacuna-blue mt-1">Cataloged studies</p>
           </div>
-          <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+          <div className="rounded-lg bg-lacuna-pink/10 border border-border p-3">
             <p className="text-2xl font-bold text-lacuna-plum">
               {formatSampleSize(stats.totalSampleSize)}
             </p>
@@ -123,13 +123,13 @@ export default function DomesticStudyCatalog() {
               Combined sample size
             </p>
           </div>
-          <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+          <div className="rounded-lg bg-lacuna-pink/10 border border-border p-3">
             <p className="text-2xl font-bold text-lacuna-plum">
               {formatSampleSize(stats.byInstitution.nih.sampleSize)}
             </p>
             <p className="text-xs text-lacuna-blue mt-1">NIH participants</p>
           </div>
-          <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+          <div className="rounded-lg bg-lacuna-pink/10 border border-border p-3">
             <p className="text-2xl font-bold text-lacuna-plum">
               {formatSampleSize(
                 stats.byInstitution.harvard.sampleSize +

@@ -44,7 +44,7 @@ export default function CitedFindingCard({
               : null}
             {badge
               ? (
-                <span className="rounded-full border border-lacuna-lavender/40 bg-white px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
+                <span className="rounded-full border border-border bg-white px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
                   {badge}
                 </span>
               )

@@ -65,7 +65,7 @@ export default function DataProvenanceBanner() {
     } · updated ${dataProvenance.lastUpdated || "update date not recorded"}`;
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/30 bg-white/60 backdrop-blur-sm overflow-hidden">
+    <div className="rounded-lg border border-border bg-card/60 backdrop-blur-sm overflow-hidden">
       {/* Collapsed bar */}
       <button
         onClick={() => setExpanded(!expanded)}

@@ -76,7 +76,7 @@ export function getMarketPosition(
 
 function getFitClasses(tone: PortfolioFitTone) {
   if (tone === "portfolio") {
-    return "bg-lacuna-pink/10 text-lacuna-plum border-lacuna-lavender/40";
+    return "bg-lacuna-pink/10 text-lacuna-plum border-border";
   }
   if (tone === "sector") {
     return "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -117,7 +117,7 @@ export default function PitchBrief(
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-xl border border-lacuna-lavender/40 px-3 py-2 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-pink/10"
+                className="rounded-xl border border-border px-3 py-2 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-pink/10"
               >
                 Print / Save PDF
               </button>

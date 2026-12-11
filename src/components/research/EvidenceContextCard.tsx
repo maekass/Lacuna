@@ -54,7 +54,7 @@ export function EvidenceContextCard({
   const uses = prohibitedUses?.filter((use) => use.length > 0) ?? [];
 
   return (
-    <div className="rounded-lg border border-lacuna-lavender/40 bg-white">
+    <div className="rounded-lg border border-border bg-white">
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
@@ -78,7 +78,7 @@ export function EvidenceContextCard({
         ? (
           <div
             id={panelId}
-            className="space-y-3 border-t border-lacuna-lavender/30 px-3 py-3 text-xs leading-relaxed text-lacuna-blue"
+            className="space-y-3 border-t border-border px-3 py-3 text-xs leading-relaxed text-lacuna-blue"
           >
             <div className="space-y-1">
               <ContextField label="Source" value={source} />

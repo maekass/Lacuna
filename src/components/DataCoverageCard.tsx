@@ -69,7 +69,7 @@ export default function DataCoverageCard() {
   ]);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 p-6">
+    <div className="rounded-lg border border-border bg-card p-6">
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-start justify-between gap-4">
         <div>
@@ -150,7 +150,7 @@ export default function DataCoverageCard() {
           <p className="text-xs font-medium text-lacuna-text-secondary mb-2">
             Deals by sector (target)
           </p>
-          <div className="overflow-x-auto rounded-lg border border-lacuna-lavender/40">
+          <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full text-xs">
               <thead className="bg-lacuna-pink/10 text-lacuna-blue">
                 <tr>
@@ -164,7 +164,7 @@ export default function DataCoverageCard() {
                 {sectorsWithDeals.map((row) => (
                   <tr
                     key={row.sector}
-                    className="border-t border-lacuna-lavender/30"
+                    className="border-t border-border"
                   >
                     <td className="p-2 text-lacuna-plum">{row.sector}</td>
                     <td className="p-2 text-right text-lacuna-text-secondary">
@@ -196,7 +196,7 @@ export default function DataCoverageCard() {
           <p className="text-xs font-medium text-lacuna-text-secondary mb-2">
             Deals by announcement year
           </p>
-          <div className="overflow-x-auto rounded-lg border border-lacuna-lavender/40">
+          <div className="overflow-x-auto rounded-lg border border-border">
             <table className="w-full text-xs">
               <thead className="bg-lacuna-pink/10 text-lacuna-blue">
                 <tr>
@@ -209,7 +209,7 @@ export default function DataCoverageCard() {
                 {yearCounts.map((row) => (
                   <tr
                     key={row.year}
-                    className="border-t border-lacuna-lavender/30"
+                    className="border-t border-border"
                   >
                     <td className="p-2 text-lacuna-plum">{row.year}</td>
                     <td className="p-2 text-right text-lacuna-text-secondary">
@@ -247,13 +247,13 @@ export default function DataCoverageCard() {
         <div className="flex flex-wrap gap-2">
           <a
             href="/api/export/deals.csv"
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
           >
             Download deals CSV
           </a>
           <a
             href="/api/dataset/verified"
-            className="inline-flex items-center justify-center rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-white px-3 py-2 text-xs font-medium text-lacuna-plum hover:bg-lacuna-pink/10"
           >
             Dataset JSON
           </a>

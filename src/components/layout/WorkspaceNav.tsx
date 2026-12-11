@@ -30,7 +30,7 @@ export default function WorkspaceNav() {
         </Link>
 
         <details className="relative group">
-          <summary className="touch-target-inline flex cursor-pointer list-none items-center gap-1 rounded-full border border-lacuna-lavender/50 bg-white/70 px-3 py-1.5 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20 [&::-webkit-details-marker]:hidden">
+          <summary className="touch-target-inline flex cursor-pointer list-none items-center gap-1 rounded-full border border-border bg-white/70 px-3 py-1.5 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20 [&::-webkit-details-marker]:hidden">
             <span>Workspaces</span>
             {activeWorkspace
               ? (
@@ -42,7 +42,7 @@ export default function WorkspaceNav() {
             <span aria-hidden="true" className="text-xs">⌄</span>
           </summary>
 
-          <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,24rem)] rounded-2xl border border-lacuna-lavender/50 bg-white/95 p-2 shadow-xl backdrop-blur-md">
+          <div className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,24rem)] rounded-2xl border border-border bg-white/95 p-2 shadow-xl backdrop-blur-md">
             <div className="px-3 py-2">
               <p className="lacuna-kicker text-[10px] text-lacuna-blue/70">
                 Choose a research path
@@ -94,7 +94,7 @@ export default function WorkspaceNav() {
           href="https://github.com/maekass/Lacuna"
           target="_blank"
           rel="noopener noreferrer"
-          className="touch-target-inline ml-auto rounded-full border border-lacuna-lavender/50 px-3 py-1.5 text-xs font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
+          className="touch-target-inline ml-auto rounded-full border border-border px-3 py-1.5 text-xs font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
         >
           GitHub
         </a>

@@ -25,7 +25,7 @@ function DiffSection({
     : "bg-gray-100 text-gray-700";
 
   return (
-    <div className="rounded-lg border border-lacuna-lavender/40 p-3">
+    <div className="rounded-lg border border-border p-3">
       <div className="flex flex-wrap items-center gap-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-plum">
           {title}
@@ -57,7 +57,7 @@ export default function PromotionPreviewDiffPanel({
   fieldLabels,
 }: PromotionPreviewDiffProps) {
   return (
-    <div className="space-y-3 rounded-lg border border-lacuna-lavender/50 bg-lacuna-lavender/5 p-4">
+    <div className="space-y-3 rounded-lg border border-border bg-lacuna-lavender/5 p-4">
       <div className="flex items-center justify-between gap-2">
         <h3 className="text-sm font-semibold text-lacuna-plum">
           Verified JSON preview

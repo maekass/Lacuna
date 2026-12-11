@@ -42,11 +42,11 @@ export default function DataPipelineStatus({
             </div>
             <div className="text-xs text-blue-600">Verified deals</div>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <div className="text-2xl font-bold text-slate-700">
+          <div className="rounded-lg border border-border bg-muted p-3">
+            <div className="text-2xl font-bold text-foreground">
               {health.companiesTotalLabel}
             </div>
-            <div className="text-xs text-slate-600">Company records</div>
+            <div className="text-xs text-muted-foreground">Company records</div>
           </div>
           <div className="col-span-2 rounded-lg border border-amber-100 bg-amber-50 p-3 sm:col-span-1">
             <div className="text-sm font-semibold text-amber-900">
@@ -72,7 +72,7 @@ export default function DataPipelineStatus({
               className={`rounded border px-2 py-1 text-xs font-medium ${
                 health.secIngestConfigured
                   ? "border-emerald-200 bg-emerald-100 text-emerald-800"
-                  : "border-slate-200 bg-slate-100 text-slate-600"
+                  : "border-border bg-muted text-muted-foreground"
               }`}
             >
               {health.secIngestConfigured ? "Connected" : "Not connected"}
@@ -125,8 +125,8 @@ export default function DataPipelineStatus({
           ))}
         </div>
 
-        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <p className="text-xs text-slate-600">
+        <div className="mt-4 rounded-lg border border-border bg-muted p-3">
+          <p className="text-xs text-muted-foreground">
             Dataset version{" "}
             {health.datasetVersion}. Grades come from the committed curated
             file. When filing ingest is not connected, this panel does not show

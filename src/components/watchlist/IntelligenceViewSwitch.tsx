@@ -36,8 +36,8 @@ export function IntelligenceViewState(
 
 function pill(active: boolean): string {
   return active
-    ? "rounded-lg bg-lacuna-plum px-3 py-2 text-left text-sm font-medium text-white"
-    : "rounded-lg bg-slate-100 px-3 py-2 text-left text-sm font-medium text-slate-700 hover:bg-slate-200";
+    ? "rounded-lg bg-lacuna-plum px-3 py-2 text-left text-sm font-medium text-primary-foreground"
+    : "rounded-lg bg-muted px-3 py-2 text-left text-sm font-medium text-foreground hover:bg-secondary";
 }
 
 function WatchlistLabel() {

@@ -373,7 +373,7 @@ export default function ExitPredictor() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-xl shadow-sm border border-lacuna-border p-6"
+      className="bg-white rounded-xl border border-lacuna-border p-6"
     >
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex flex-col gap-4 mb-4 lg:flex-row lg:items-start lg:justify-between">
@@ -416,7 +416,7 @@ export default function ExitPredictor() {
             <button
               type="button"
               onClick={downloadLeaderboardCsv}
-              className="px-3 py-1.5 rounded-xl border border-lacuna-lavender/40 bg-white text-sm font-medium text-lacuna-plum hover:bg-lacuna-pink/10 transition-colors"
+              className="px-3 py-1.5 rounded-lg border border-border bg-card text-sm font-medium text-lacuna-plum hover:bg-lacuna-pink/10 transition-colors"
             >
               Export CSV
             </button>
@@ -580,7 +580,7 @@ export default function ExitPredictor() {
                   <button
                     type="button"
                     onClick={() => setIsPitchBriefOpen(true)}
-                    className="mt-4 inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-white shadow-sm transition-opacity hover:opacity-90 lacuna-gradient"
+                    className="mt-4 inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold text-white transition-opacity hover:opacity-90 lacuna-gradient"
                   >
                     Generate Pitch Brief
                   </button>
@@ -595,7 +595,7 @@ export default function ExitPredictor() {
           </div>
         )
         : (
-          <div className="overflow-x-auto rounded-xl border border-lacuna-lavender/40 bg-white">
+          <div className="overflow-x-auto rounded-lg border border-border bg-card">
             <table className="min-w-full text-sm">
               <thead className="bg-lacuna-pink/10 text-lacuna-plum">
                 <tr>

@@ -237,7 +237,7 @@ export default function SurvivalCurve() {
   const totalEvents = kmResults.reduce((s, r) => s + r.nEvents, 0);
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white p-6 shadow-sm">
+    <div className="rounded-lg border border-border bg-card p-6">
       <CuratedDatasetBanner className="mb-4" />
 
       <div className="mb-4">
