@@ -70,13 +70,13 @@ export default function IntelligencePage(
             <div hidden={view === "watchlist"}>
               <nav
                 aria-label="Intelligence sections"
-                className="mb-8 flex flex-wrap gap-2"
+                className="mb-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-3"
               >
                 {subTabs.map((section) => (
                   <a
                     key={section.id}
                     href={`#${section.id}`}
-                    className="rounded-lg bg-slate-100 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200"
+                    className="bg-background px-4 py-3 text-sm font-medium text-foreground hover:bg-muted"
                   >
                     {section.label}
                   </a>
@@ -88,9 +88,11 @@ export default function IntelligencePage(
                   title="System Health & Monitoring"
                   description="Live API checks plus the measurement-layer census: quality grades, withheld metrics, vintage gaps, and display provenance."
                 />
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-                  <SystemHealthDashboard />
-                  {pipelinePanel}
+                <div className="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border lg:grid-cols-2">
+                  <div className="bg-background">
+                    <SystemHealthDashboard flush />
+                  </div>
+                  <div className="bg-background">{pipelinePanel}</div>
                 </div>
               </MotionSection>
 

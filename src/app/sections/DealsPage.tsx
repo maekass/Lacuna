@@ -92,17 +92,19 @@ export default function DealsPage(
         </p>
       </header>
 
-      <BiotheranosticsDossierLink />
-
-      {dealDirectory}
-
-      <MotionSection className="mb-8">
+      <div className="mb-8 overflow-hidden rounded-lg border border-border bg-background">
         <DatasetScopeBanner
+          embedded
           scope="med_biotech"
           companyCount={verifiedCompanies.length}
           dealCount={verifiedAcquisitions.length}
         />
-      </MotionSection>
+        <div className="border-t border-border">
+          <BiotheranosticsDossierLink embedded />
+        </div>
+      </div>
+
+      {dealDirectory}
 
       <MotionSection id="data-coverage" immediate className={SECTION}>
         <DataCoverageCard />

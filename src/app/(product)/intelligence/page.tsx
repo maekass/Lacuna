@@ -19,7 +19,7 @@ export default async function Page() {
   const { full, census } = await getRequestDatasetSnapshot();
   return (
     <IntelligencePage
-      pipelinePanel={<DataPipelineStatus pipelines={pipelines} />}
+      pipelinePanel={<DataPipelineStatus flush pipelines={pipelines} />}
       catalystWatchlist={<CatalystWatchlistSection />}
       v11AcquirerNames={full.acquirers.map((row) => row.name)}
       watchlistProvenance={watchlistProvenanceLine(

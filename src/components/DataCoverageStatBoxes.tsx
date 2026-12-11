@@ -23,16 +23,16 @@ export function EffectiveNBadge({
 }) {
   return (
     <ModelProvenanceHint model={COVERAGE_STAT_MODELS.effectiveN}>
-      <div
-        className={`cursor-help rounded-lg border p-3 ${
-          tierStyles[badge.tier]
-        }`}
-      >
+      <div className="cursor-help bg-background p-3">
         <p className="text-xs font-medium uppercase tracking-wide opacity-80">
           {title}
         </p>
         <p className="text-sm font-semibold mt-1">{badge.label}</p>
-        <p className="text-[11px] mt-1 capitalize">
+        <p
+          className={`mt-1 inline-block rounded border px-1.5 py-0.5 text-[11px] capitalize ${
+            tierStyles[badge.tier]
+          }`}
+        >
           Power: {badge.tier.replace("_", " ")}
         </p>
       </div>
@@ -50,7 +50,7 @@ export function CoverageStatBox({
   model: ModelProvenance;
 }) {
   return (
-    <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/40 p-3">
+    <div className="bg-background p-3">
       <p className="text-2xl font-bold text-lacuna-plum">
         <Metric
           label={label}
@@ -73,8 +73,8 @@ export function CoverageRateTiles({
   sectorsWithDeals: number;
 }) {
   return (
-    <div className="mt-5 grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
-      <div className="rounded-md bg-lacuna-pink/10 border border-lacuna-lavender/30 px-3 py-2">
+    <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border text-xs md:grid-cols-4">
+      <div className="bg-background px-3 py-2">
         <span className="text-lacuna-blue">Valuation coverage</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">
           <Metric
@@ -100,7 +100,7 @@ export function CoverageRateTiles({
           )
         </p>
       </div>
-      <div className="rounded-md bg-lacuna-pink/10 border border-lacuna-lavender/30 px-3 py-2">
+      <div className="bg-background px-3 py-2">
         <span className="text-lacuna-blue">Price disclosure rate</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">
           <Metric
@@ -116,11 +116,11 @@ export function CoverageRateTiles({
           {`(${stats.dealsWithValueNote} with notes)`}
         </p>
       </div>
-      <div className="rounded-md bg-lacuna-pink/10 border border-lacuna-lavender/30 px-3 py-2">
+      <div className="bg-background px-3 py-2">
         <span className="text-lacuna-blue">Deal years</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">{yearRange}</p>
       </div>
-      <div className="rounded-md bg-lacuna-pink/10 border border-lacuna-lavender/30 px-3 py-2">
+      <div className="bg-background px-3 py-2">
         <span className="text-lacuna-blue">Sectors with deals</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">
           <Metric
