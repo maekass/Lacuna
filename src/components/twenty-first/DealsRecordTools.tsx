@@ -11,34 +11,11 @@ import {
 } from "@/components/twenty-first/ui";
 import { useTwentyFirstFacts } from "@/components/twenty-first/useTwentyFirstFacts";
 import {
-  type TwentyFirstDealRow,
-  type TwentyFirstFacts,
-} from "@/lib/ui/twentyFirstFacts";
-
-type SearchCategory = "any" | "target" | "acquirer" | "sector" | "year";
-
-function matches(
-  deal: TwentyFirstDealRow,
-  query: string,
-  category: SearchCategory,
-  year: string,
-  sector: string,
-): boolean {
-  if (year !== "all" && deal.year !== year) return false;
-  if (sector !== "all" && deal.sector !== sector) return false;
-  const needle = query.trim().toLowerCase();
-  if (!needle) return true;
-  const haystack = category === "target"
-    ? deal.targetName
-    : category === "acquirer"
-    ? deal.acquirerName
-    : category === "sector"
-    ? deal.sector
-    : category === "year"
-    ? deal.year
-    : `${deal.title} ${deal.sector} ${deal.year}`;
-  return haystack.toLowerCase().includes(needle);
-}
+  dealMatches,
+  dealSuggestions,
+  type SearchCategory,
+} from "@/lib/ui/dealSearch";
+import { type TwentyFirstFacts } from "@/lib/ui/twentyFirstFacts";
 
 export function DealsRecordToolsView({ facts }: { facts: TwentyFirstFacts }) {
   const [query, setQuery] = useState("");
@@ -52,26 +29,15 @@ export function DealsRecordToolsView({ facts }: { facts: TwentyFirstFacts }) {
   const filtered = useMemo(
     () =>
       facts.deals.filter((deal) =>
-        matches(deal, query, category, year, sector)
+        dealMatches(deal, query, category, year, sector)
       ),
     [facts.deals, query, category, year, sector],
   );
   const view = pageSlice(filtered, page, 6);
-  const suggestions = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    if (!needle) return [];
-    const names = new Set<string>();
-    for (const deal of facts.deals) {
-      if (deal.acquirerName.toLowerCase().includes(needle)) {
-        names.add(deal.acquirerName);
-      }
-      if (deal.targetName.toLowerCase().includes(needle)) {
-        names.add(deal.targetName);
-      }
-      if (names.size >= 6) break;
-    }
-    return [...names];
-  }, [facts.deals, query]);
+  const suggestions = useMemo(
+    () => dealSuggestions(facts.deals, query, category, year, sector),
+    [facts.deals, query, category, year, sector],
+  );
   const years = [...facts.yearRows].sort((a, b) =>
     a.label.localeCompare(b.label)
   );

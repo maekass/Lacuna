@@ -79,6 +79,9 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           valueText: typeof acq.dealValue === "number"
             ? `$${acq.dealValue.toLocaleString("en-US")}M`
             : missingConsiderationText(acq.dealValueNote),
+          valueNote: typeof acq.dealValue === "number"
+            ? acq.dealValueNote?.trim() || null
+            : null,
           comparableCount: comparables.length,
           acquirerDealCount: acquirerDeals.length,
           datasetUpdated: view.datasetUpdated,

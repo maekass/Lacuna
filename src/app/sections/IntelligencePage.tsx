@@ -62,8 +62,6 @@ export default function IntelligencePage(
         </p>
       </header>
 
-      <IntelligenceRecordTools />
-
       <IntelligenceViewState>
         {(view) => (
           <>
@@ -71,6 +69,7 @@ export default function IntelligencePage(
               <IntelligenceViewToggle />
             </Suspense>
             <div hidden={view === "watchlist"}>
+              <IntelligenceRecordTools />
               <nav
                 aria-label="Intelligence sections"
                 className="mb-8 flex flex-wrap gap-2"

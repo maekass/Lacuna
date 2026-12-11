@@ -38,7 +38,6 @@ export function DealResultList(
               <tr
                 key={deal.id}
                 className={selectedId === deal.id ? "bg-muted" : undefined}
-                onClick={() => onSelect(deal.id)}
               >
                 <td className="py-1">
                   <Link href={deal.href} className="text-primary underline">
@@ -46,6 +45,15 @@ export function DealResultList(
                   </Link>
                 </td>
                 <td className="py-1">{deal.announcedLabel}</td>
+                <td className="py-1">
+                  <button
+                    type="button"
+                    aria-pressed={selectedId === deal.id}
+                    onClick={() => onSelect(deal.id)}
+                  >
+                    {selectedId === deal.id ? "Selected" : "Select"}
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

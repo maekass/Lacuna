@@ -16,6 +16,7 @@ export interface TwentyFirstAcquisition {
   id: string;
   targetId: string;
   targetName: string;
+  acquirerId: string;
   acquirerName: string;
   announcedDate: string;
   closedDate?: string;
@@ -55,6 +56,7 @@ export interface TwentyFirstDealRow {
   announcedDate: string;
   announcedLabel: string;
   year: string;
+  acquirerId: string;
   acquirerName: string;
   targetName: string;
   sector: string;
@@ -142,6 +144,7 @@ export function buildTwentyFirstFacts(
       announcedDate: deal.announcedDate,
       announcedLabel: formatDealDate(deal.announcedDate),
       year,
+      acquirerId: deal.acquirerId,
       acquirerName: deal.acquirerName,
       targetName: deal.targetName,
       sector: sectorByCompany.get(deal.targetId) ?? "Not recorded",
@@ -179,10 +182,15 @@ export function buildTwentyFirstFacts(
       key: company.sector,
       label: company.sector,
     }))),
-    acquirerRows: countRows(deals.map((deal) => ({
-      key: deal.acquirerName,
-      label: deal.acquirerName,
-    }))),
+    acquirerRows: countRows(deals.map((deal) => {
+      const recorded = input.acquirers.find((acquirer) =>
+        acquirer.id === deal.acquirerId
+      );
+      return {
+        key: deal.acquirerId,
+        label: recorded?.name ?? deal.acquirerName,
+      };
+    })),
     hqRows: countRows(
       input.companies.flatMap((company) =>
         company.hq?.trim()

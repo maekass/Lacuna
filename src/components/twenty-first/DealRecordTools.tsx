@@ -12,6 +12,8 @@ export interface DealRecordSlice {
   source: string;
   amountLabel: string;
   valueText: string;
+  /** Qualifier for a numeric amount. Null when the amount stands alone or is absent. */
+  valueNote: string | null;
   comparableCount: number;
   acquirerDealCount: number;
   datasetUpdated: string;
@@ -22,9 +24,19 @@ export interface DealRecordSlice {
   }[];
 }
 
+const SOURCE_URL = /https?:\/\/[^\s<>"']+/g;
+
+function sourceUrls(source: string): string[] {
+  return [...source.matchAll(SOURCE_URL)].map((match) =>
+    match[0].replace(/[.,;]+$/, "")
+  );
+}
+
 function hostLabel(source: string): string {
+  const url = sourceUrls(source)[0];
+  if (!url) return "Source text";
   try {
-    return new URL(source).hostname.replace(/^www\./, "");
+    return new URL(url).hostname.replace(/^www\./, "");
   } catch {
     return "Source text";
   }
@@ -32,8 +44,7 @@ function hostLabel(source: string): string {
 
 /** Dossier tools for one verified deal. */
 export default function DealRecordTools({ slice }: { slice: DealRecordSlice }) {
-  const sourceIsUrl = slice.source.startsWith("http://") ||
-    slice.source.startsWith("https://");
+  const sourceLinks = sourceUrls(slice.source);
   const steps = [
     `Announced ${slice.announcedLabel}`,
     slice.closedLabel
@@ -134,18 +145,41 @@ export default function DealRecordTools({ slice }: { slice: DealRecordSlice }) {
       <Tf id="table-with-dialog" label="Table With Dialog">
         <details>
           <summary className="cursor-pointer text-sm">Source record</summary>
-          {sourceIsUrl
+          {sourceLinks.length === 1 &&
+              sourceLinks[0] === slice.source.trim()
             ? (
               <a
-                href={slice.source}
+                href={sourceLinks[0]}
                 className="text-sm text-primary underline"
                 target="_blank"
                 rel="noreferrer"
               >
-                {slice.source}
+                {sourceLinks[0]}
               </a>
             )
-            : <p className="text-sm">{slice.source}</p>}
+            : (
+              <div className="text-sm">
+                <p>{slice.source}</p>
+                {sourceLinks.length > 0
+                  ? (
+                    <ul>
+                      {sourceLinks.map((href) => (
+                        <li key={href}>
+                          <a
+                            href={href}
+                            className="text-primary underline"
+                            target="_blank"
+                            rel="noreferrer"
+                          >
+                            {href}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )
+                  : null}
+              </div>
+            )}
         </details>
       </Tf>
       <Tf id="origin-table" label="Table">
@@ -161,7 +195,16 @@ export default function DealRecordTools({ slice }: { slice: DealRecordSlice }) {
             </tr>
             <tr>
               <th className="py-1 font-medium">Amount</th>
-              <td>{slice.valueText}</td>
+              <td>
+                {slice.valueText}
+                {slice.valueNote
+                  ? (
+                    <p className="text-xs text-muted-foreground">
+                      {slice.valueNote}
+                    </p>
+                  )
+                  : null}
+              </td>
             </tr>
           </tbody>
         </table>

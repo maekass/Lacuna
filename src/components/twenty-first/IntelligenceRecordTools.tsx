@@ -18,9 +18,10 @@ export function IntelligenceRecordToolsView(
   const acquirers = facts.acquirerRows.filter((row) =>
     row.label.toLowerCase().includes(query.trim().toLowerCase())
   );
+  const selectedRow = facts.acquirerRows.find((row) => row.key === selected);
   const selectedDeals = selected === null
     ? []
-    : facts.deals.filter((deal) => deal.acquirerName === selected).slice(0, 8);
+    : facts.deals.filter((deal) => deal.acquirerId === selected);
   const routes = WORKSPACE_ROUTES.filter((route) =>
     route.label.toLowerCase().includes(routeQuery.trim().toLowerCase())
   );
@@ -144,7 +145,7 @@ export function IntelligenceRecordToolsView(
               <button
                 type="button"
                 className="underline"
-                onClick={() => setSelected(row.label)}
+                onClick={() => setSelected(row.key)}
               >
                 {row.label}
               </button>
@@ -152,7 +153,9 @@ export function IntelligenceRecordToolsView(
           ))}
         </ul>
         <p className="text-xs text-muted-foreground">
-          {selected ? `Showing deals for ${selected}` : "Select an acquirer."}
+          {selectedRow
+            ? `Showing deals for ${selectedRow.label}`
+            : "Select an acquirer."}
         </p>
         <ul className="text-sm">
           {selectedDeals.map((deal) => (
