@@ -9,6 +9,8 @@ import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
 
 export interface StatsCardLinkItem {
   name: string;
+  /** Full definition, available on hover. The visible name stays short. */
+  detail?: string;
   value: string;
   href: string;
   linkLabel?: string;
@@ -66,7 +68,10 @@ export default function StatsCardsWithLinks({
             <CardContent className="p-6">
               <dl>
                 <div className="flex items-start justify-between gap-2">
-                  <dt className="text-sm text-muted-foreground">
+                  <dt
+                    className="text-sm text-muted-foreground"
+                    title={item.detail}
+                  >
                     {item.name}
                   </dt>
                   {item.change

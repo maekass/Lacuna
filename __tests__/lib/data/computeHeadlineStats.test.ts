@@ -49,6 +49,12 @@ describe("computeHeadlineStats", () => {
     const tiles = headlineStatsToTiles(stats);
     expect(tiles).toHaveLength(4);
     expect(tiles[0]?.label).toBe("Companies in our network");
+    expect(tiles.map((tile) => tile.shortLabel)).toEqual([
+      "Companies",
+      "Deals",
+      "Disclosed value",
+      "Sources",
+    ]);
     expect(tiles[1]?.value).toBe(stats.verifiedDeals.toString());
     expect(tiles[2]?.label).toBe("WH disclosed value (completed)");
     expect(tiles[3]?.label).toBe("Public sources cited");

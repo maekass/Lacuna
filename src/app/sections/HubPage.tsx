@@ -122,7 +122,8 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
           <StatsCardsWithLinks
             layout="joined"
             items={headlineStats.map((stat) => ({
-              name: stat.label,
+              name: stat.shortLabel,
+              detail: stat.label,
               value: stat.value,
               model: stat.model,
               ...hubStatLink(stat.label),
