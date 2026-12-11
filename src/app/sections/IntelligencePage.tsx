@@ -18,7 +18,6 @@ import {
 import PrecisionWatchlist, {
   PrecisionWatchlistFallback,
 } from "@/components/watchlist/PrecisionWatchlist";
-import IntelligenceRecordTools from "@/components/twenty-first/IntelligenceRecordTools";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import { sectionsForPath } from "@/lib/navigation/workspaces";
@@ -69,7 +68,6 @@ export default function IntelligencePage(
               <IntelligenceViewToggle />
             </Suspense>
             <div hidden={view === "watchlist"}>
-              <IntelligenceRecordTools />
               <nav
                 aria-label="Intelligence sections"
                 className="mb-8 flex flex-wrap gap-2"

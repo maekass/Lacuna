@@ -24,7 +24,6 @@ import ReviewConsole from "@/components/ReviewConsole";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
-import DealsRecordTools from "@/components/twenty-first/DealsRecordTools";
 import { COMPANY_YEAR_PANEL_LIMIT } from "@/lib/data/foundingYearPolicy";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { useDashboardData } from "@/lib/data/useDashboardData";
@@ -96,8 +95,6 @@ export default function DealsPage(
       <BiotheranosticsDossierLink />
 
       {dealDirectory}
-
-      <DealsRecordTools />
 
       <MotionSection className="mb-8">
         <DatasetScopeBanner
