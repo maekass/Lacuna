@@ -211,6 +211,7 @@ const scores = scoreClinicalTrial({
 | **TensorFlow completion benchmark** | **Offline Python/Keras comparator; no runtime serving**                        |
 | Therapeutics `ClinicalTrial`        | Registry normalization. Not this classifier and not an endpoint-success score. |
 | `export_llm_corpus.py`              | Data prep only — not an LLM                                                    |
+| `finetune_trial_summarizer.py`      | Scratch summary trainer. Refuses every `model_registry` path.                  |
 | Removed TF.js `ensemblePredictor`   | Untrained browser stub — remains removed                                       |
 
 ## Citation guidance
@@ -264,4 +265,8 @@ Details and stop conditions:
 - Decide whether any TensorFlow result merits a reproducible promotion gate;
   default is to keep the simpler logistic model
 - ONNX export if artifact size grows
-- Actual LLM fine-tuning on `llm_corpus.jsonl`
+- Scratch summary training on `llm_corpus.jsonl` (`npm run ml:ct:finetune`). It
+  compares a frozen holdout with a constant training-token baseline and writes
+  only under `ml/clinical_trials/output/summarizer-scratch/`. It does not copy
+  into `services/python-api/model_registry/completion`. The served completion
+  champion stays the manifest champion.

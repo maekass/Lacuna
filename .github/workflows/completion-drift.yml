@@ -1,10 +1,11 @@
 name: Completion model drift
 
-# Weekly PSI drift check for the served completion-proxy champion
-# (services/python-api/model_registry/completion). Pulls recently updated
-# ClinicalTrials.gov trials (public API, no secrets), compares feature and
-# prediction-score distributions against the committed training reference,
-# and fails when any PSI exceeds 0.20. See docs/ML_CLINICAL_TRIALS.md.
+# Weekly checks for the served completion-proxy champion
+# (services/python-api/model_registry/completion).
+# Shadow-log integrity is local and fails on a broken hash chain.
+# PSI pulls recently updated ClinicalTrials.gov trials (public API, no secrets)
+# and fails when any PSI exceeds 0.20. Liveness stays on GET /api/health.
+# See docs/ML_CLINICAL_TRIALS.md and docs/MONITORING.md.
 
 on:
   schedule:
@@ -53,6 +54,15 @@ jobs:
         run: |
           PYTHONPATH=ml/clinical_trials python -m unittest \
             ml/clinical_trials/tests/test_completion_production.py -v
+
+      - name: Shadow log integrity
+        run: |
+          PYTHONPATH=ml/clinical_trials python -m unittest \
+            ml/clinical_trials/tests/test_shadow_integrity.py \
+            ml/clinical_trials/tests/test_summarizer_finetune.py -v
+          PYTHONPATH=ml/clinical_trials python \
+            ml/clinical_trials/scripts/check_shadow_integrity.py \
+            --log ml/clinical_trials/shadow/completion_predictions.jsonl
 
       - name: PSI drift check vs training snapshot
         env:
