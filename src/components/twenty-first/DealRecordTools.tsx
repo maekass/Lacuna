@@ -123,7 +123,7 @@ export default function DealRecordTools({ slice }: { slice: DealRecordSlice }) {
         </ol>
       </Tf>
       <Tf id="facts-hero" label="Facts Hero">
-        <h2 className="text-lg font-semibold">{slice.targetName}</h2>
+        <p className="text-lg font-semibold">{slice.targetName}</p>
         <p className="text-sm text-muted-foreground">
           {`${slice.acquirerName} · ${slice.dealType}`}
         </p>
