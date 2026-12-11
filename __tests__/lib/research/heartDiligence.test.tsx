@@ -166,6 +166,11 @@ describe("heart diligence markup", () => {
     expect(mae).toContain('data-heart-case="mae"');
     expect(mae).toContain('data-heart-placement="3"');
     expect(mae).toContain("Revenue-Based Financing");
+    expect(mae).toContain("Open question for Mae");
+    expect(mae).toContain("Not opened for Mae");
+    expect(mae).toContain("The fact sheet lists revenue-based financing");
+    expect(mae).not.toContain("Comparison row");
+    expect(mae).toContain('data-heart-instrument="revenue-based"');
 
     const millie = renderToStaticMarkup(
       <HeartPillarRubric

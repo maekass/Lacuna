@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import CitedFindingCard from "@/components/ui/CitedFindingCard";
 import type { DealEmpowermentContext } from "@/lib/deals/empowermentContextForDeal";
 import { EMPOWERMENT_SOURCE_TIER_LABELS } from "@/lib/research/patientEmpowermentTaxonomy";
 
@@ -37,69 +38,39 @@ export default function DealEmpowermentContext({
   }
 
   return (
-    <div className="rounded-lg border border-lacuna-lavender/35 bg-lacuna-lavender/10 px-4 py-3 text-xs text-lacuna-blue">
-      <div className="flex flex-wrap items-center gap-2">
-        <p className="font-medium text-lacuna-plum">
-          Empowerment context — {context.targetName}
-        </p>
-        <span className="rounded-full border border-lacuna-lavender/40 bg-white px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
-          {SCOPE_LABELS[context.scopeAlignment]}
-        </span>
-      </div>
-      <p className="mt-1 text-lacuna-blue/70">{context.baselineNote}</p>
-      <ul className="mt-2 space-y-1.5">
-        {context.matchedDimensions.slice(0, 4).map((match) => (
-          <li
-            key={match.metricId}
-            className="flex justify-between gap-3 rounded border border-lacuna-lavender/25 bg-white/70 px-2 py-1"
+    <CitedFindingCard
+      title={`Empowerment context — ${context.targetName}`}
+      badge={SCOPE_LABELS[context.scopeAlignment]}
+      note={context.baselineNote}
+      rows={context.matchedDimensions.slice(0, 4).map((match) => ({
+        id: match.metricId,
+        label: match.label,
+        source: match.sourceTier
+          ? EMPOWERMENT_SOURCE_TIER_LABELS[match.sourceTier]
+          : undefined,
+        value: match.citedValue,
+        citation: "cited HLTH 2022",
+        href: match.sourceUrl,
+        hrefLabel: "Mapping source →",
+      }))}
+      footer={
+        <>
+          {context.comparableNames.length > 0
+            ? (
+              <p className="mt-2 text-lacuna-blue/70">
+                Other curated mappings on these gaps:{" "}
+                {context.comparableNames.slice(0, 4).join(", ")}
+              </p>
+            )
+            : null}
+          <Link
+            href="/research#patient-empowerment"
+            className="mt-2 inline-block font-medium text-lacuna-plum underline underline-offset-2"
           >
-            <span>
-              {match.label}
-              {match.sourceTier
-                ? (
-                  <span className="text-lacuna-blue/60">
-                    {" "}({EMPOWERMENT_SOURCE_TIER_LABELS[match.sourceTier]})
-                  </span>
-                )
-                : null}
-            </span>
-            <span className="shrink-0 text-right">
-              <span className="font-semibold text-lacuna-plum">
-                {match.citedValue}
-              </span>
-              <span className="block text-[10px] text-lacuna-blue/70">
-                cited HLTH 2022
-              </span>
-              {match.sourceUrl
-                ? (
-                  <a
-                    href={match.sourceUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-0.5 block text-[10px] font-medium text-sky-800 underline underline-offset-2"
-                  >
-                    Mapping source →
-                  </a>
-                )
-                : null}
-            </span>
-          </li>
-        ))}
-      </ul>
-      {context.comparableNames.length > 0
-        ? (
-          <p className="mt-2 text-lacuna-blue/70">
-            Other curated mappings on these gaps:{" "}
-            {context.comparableNames.slice(0, 4).join(", ")}
-          </p>
-        )
-        : null}
-      <Link
-        href="/research#patient-empowerment"
-        className="mt-2 inline-block font-medium text-lacuna-plum underline underline-offset-2"
-      >
-        Full cited gap matrix →
-      </Link>
-    </div>
+            Full cited gap matrix →
+          </Link>
+        </>
+      }
+    />
   );
 }
