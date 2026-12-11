@@ -256,6 +256,13 @@ export default function PayerOpsPage({
         <p className="mt-4 max-w-3xl text-sm leading-relaxed text-lacuna-blue">
           <a
             className="font-semibold text-lacuna-plum underline"
+            href="/payer-ops/coding-review"
+          >
+            Coding review
+          </a>{" "}
+          is the recorded claims demo.{" "}
+          <a
+            className="font-semibold text-lacuna-plum underline"
             href="#heart-diligence"
           >
             Catalytic and health-equity diligence
