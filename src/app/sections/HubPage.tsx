@@ -11,7 +11,9 @@ import {
 } from "@/components/hub/HubCredibility";
 import MotionSection from "@/components/ui/MotionSection";
 import HubRecordTools from "@/components/twenty-first/HubRecordTools";
-import StatTile from "@/components/ui/StatTile";
+import StatsCardsWithLinks, {
+  type StatsCardLinkItem,
+} from "@/components/ui/stats-cards-with-links";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
@@ -21,6 +23,32 @@ interface HubPageProps {
   changelog: DatasetChangelog;
   /** Server-rendered dossier links. Charts stay in their own sections. */
   dealDirectory?: ReactNode;
+}
+
+const HUB_STAT_LINKS: Record<
+  string,
+  Pick<StatsCardLinkItem, "href" | "linkLabel">
+> = {
+  "Companies in our network": {
+    href: "/deals#network",
+    linkLabel: "View network",
+  },
+  "Verified deals": { href: "/deals", linkLabel: "View deals" },
+  "WH disclosed value (completed)": {
+    href: "/methods",
+    linkLabel: "View methods",
+  },
+  // The count is distinct company and deal citation strings. Methods
+  // explains that count. The data-quality table is payer-ops benchmarks.
+  "Public sources cited": { href: "/methods", linkLabel: "View methods" },
+};
+
+function hubStatLink(
+  label: string,
+): Pick<StatsCardLinkItem, "href" | "linkLabel"> {
+  const base = label.split(" · ")[0] ?? label;
+  return HUB_STAT_LINKS[base] ??
+    { href: "/methods", linkLabel: "View methods" };
 }
 
 const RESEARCH_PATHS = [
@@ -139,16 +167,15 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
         <h2 className="mb-4 text-2xl font-semibold text-lacuna-plum">
           The market at a glance
         </h2>
-        <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {headlineStats.map((stat) => (
-            <StatTile
-              key={stat.label}
-              value={stat.value}
-              label={stat.label}
-              model={stat.model}
-            />
-          ))}
-        </div>
+        <StatsCardsWithLinks
+          className="mb-4 lg:grid-cols-4"
+          items={headlineStats.map((stat) => ({
+            name: stat.label,
+            value: stat.value,
+            model: stat.model,
+            ...hubStatLink(stat.label),
+          }))}
+        />
         {dealsByYear
           ? (
             <div className="mb-4 rounded-xl border border-lacuna-lavender/40 bg-white/70 p-5">
