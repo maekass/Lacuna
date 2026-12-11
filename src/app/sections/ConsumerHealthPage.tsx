@@ -10,6 +10,7 @@ import DataQualityVisibility from "@/components/DataQualityVisibility";
 import DatasetScopeBanner from "@/components/DatasetScopeBanner";
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
+import ConsumerRecordTools from "@/components/twenty-first/ConsumerRecordTools";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { BASIS_NOT_RECORDED } from "@/lib/data/valueBasisLabel";
 import { useDashboardData } from "@/lib/data/useDashboardData";
@@ -49,6 +50,8 @@ export default function ConsumerHealthPage() {
           diligence track from medicine and biotech.
         </p>
       </header>
+
+      <ConsumerRecordTools />
 
       <MotionSection className="mb-10">
         <DatasetScopeBanner

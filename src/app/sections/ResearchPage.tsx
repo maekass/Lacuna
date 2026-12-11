@@ -17,6 +17,7 @@ import WomensHealthExitsContext from "@/components/WomensHealthExitsContext";
 import RhCapitalPortfolioContext from "@/components/RhCapitalPortfolioContext";
 import SpaceWhResearchGapsPanel from "@/components/SpaceWhResearchGapsPanel";
 import MotionSection from "@/components/ui/MotionSection";
+import ResearchRecordTools from "@/components/twenty-first/ResearchRecordTools";
 import SectionHeader from "@/components/ui/SectionHeader";
 import BiotheranosticsDossierLink from "@/components/BiotheranosticsDossierLink";
 import RnpvSandboxLink from "@/components/RnpvSandboxLink";
@@ -58,6 +59,8 @@ export default function ResearchPage({
           economics, comps, or dual-source badges.
         </p>
       </header>
+
+      <ResearchRecordTools />
 
       <MotionSection id="rnpv-sandbox" className={SECTION}>
         <RnpvSandboxLink />
