@@ -65,7 +65,20 @@ FDA, NIH/ClinicalTrials.gov, OpenAlex, and SEC connectors are named and marked
 
 The default retriever is an in-process lexical index, version `1.0.0`, algorithm
 `lexical-v1`. Tie breaks use passage id. `topK` defaults to 5 and cannot
-exceed 8. No new vector database or embedding migration is included.
+exceed 8. Admissible passages are filtered before any ranker or embedding runs.
+
+`embedding-v1` ranks those passages with the hashing embedder
+(`src/lib/ai/evals/similarity.ts`). `faiss-flat-ip-v1` searches a local JSON
+index with the same neighbor order as `faiss.IndexFlatIP` on L2-normalized
+vectors (`src/lib/ai/rag/faissFlat.ts`). Build one with `npm run rag:faiss`. Set
+`LACUNA_RETRIEVER=faiss-flat-ip-v1` and `LACUNA_FAISS_INDEX` to the file. A
+missing or unreadable store falls back to `lexical-v1` and sets
+`retrievalFallback` on the response.
+
+On the frozen lift set, lexical recall@5 and embedding recall@5 are both 1.000
+(n=115). `retrieveEvidence` still defaults to `lexical-v1`. The ask route uses
+`embedding-v1` because that recall is at least as high. Set
+`LACUNA_RETRIEVER=lexical-v1` to put the ask route back on lexical search.
 
 `db/migrations/012_evidence_rag_passages.sql` adds an optional Postgres
 full-text table. `buildEvidencePassageSearch` applies the same pre-rank filters
@@ -84,8 +97,9 @@ Logs record those operational fields and passage ids. They do not record the
 question or passage body.
 
 Rollback is a code revert. Migration 012 only creates a table; it does not drop
-or rewrite existing tables. Stop calling the route to stop the feature. Leaving
-the unused table in place is safe.
+or rewrite existing tables. `LACUNA_EVIDENCE_ASK=off` makes the route return 503
+before retrieval and before the audit log, so the question is not recorded.
+Leaving the unused table in place is safe.
 
 ## Evaluation
 

@@ -33,9 +33,12 @@ export {
   retrievalRecallAtK,
 } from "./metrics";
 export { buildEvidencePassageSearch } from "./postgresSearch";
-export { retrieveEvidence } from "./retrieve";
+export { rankByEmbedding } from "./embedRank";
+export { FlatIpIndex, parseFlatIpIndex } from "./faissFlat";
+export { resolveRetrievalAlgorithm, retrieveEvidence } from "./retrieve";
 export { verifyEvidenceDraft } from "./verify";
 export {
+  evidenceAskEnabled,
   type EvidenceDraftGeneration,
   type EvidenceDraftGenerator,
   generateEvidenceDraftWithInference,

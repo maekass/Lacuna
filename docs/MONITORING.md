@@ -84,6 +84,14 @@ runs tests tagged in Datadog when `DD_API_KEY` / `DD_APP_KEY` are set; if those
 secrets are missing the job succeeds and skips the Datadog action. Ensure those
 tests target `/api/health`, not `/ready`.
 
+## Three signals
+
+| Signal               | Where                                               | Failure                                                             |
+| -------------------- | --------------------------------------------------- | ------------------------------------------------------------------- |
+| Liveness             | `GET /api/health` (`ok`, `probe: live`)             | Datadog synthetics, when keys are present. Not `/api/health/ready`. |
+| Completion drift     | `.github/workflows/completion-drift.yml`            | PSI above 0.20 against the training reference.                      |
+| Shadow-log integrity | same weekly workflow, `npm run ml:ct:shadow:verify` | Exit 1 when the hash chain breaks. No ClinicalTrials.gov fetch.     |
+
 ### UptimeRobot / Better Stack / Pingdom
 
 - Monitor type: HTTP(s)

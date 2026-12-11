@@ -13,7 +13,7 @@ into `dataset.verified.json`.
 | `src/lib/ingestion/databaseSync.ts`             | PostgreSQL upsert into `lacuna_deals`                       |
 | `src/lib/ingestion/monitoringAlerts.ts`         | Structured JSON logs (API failures, new deals)              |
 | `src/lib/ingestion/secIngestPipeline.ts`        | Orchestration (scan → classify → sync)                      |
-| `src/lib/ingestion/index.ts`                    | Public exports for CLI, cron, future MCP server             |
+| `src/lib/ingestion/index.ts`                    | Public exports for CLI, cron, and the SEC MCP tools         |
 
 Legacy keyword scan (no Item 2.01 parse): `secEdgarClient.ts` +
 `npm run sec:scan`.
@@ -140,14 +140,21 @@ scheduler: Render cron, GitHub Actions, or `npm run sec:ingest` on a VPS.
 
 ## MCP / programmatic use
 
-No in-repo MCP server yet. Import from `@/lib/ingestion`:
+`npm run mcp:sec` serves three tools over stdio (`scripts/mcp/secServer.ts`):
+
+| Tool                    | Wraps          | Write to `dataset.verified.json` |
+| ----------------------- | -------------- | -------------------------------- |
+| `sec_scan_acquisitions` | `parseItem201` | no                               |
+| `sec_classify_deal`     | `classifyDeal` | no                               |
+| `sec_sync_deals`        | `runSecIngest` | no                               |
+
+`sec_sync_deals` defaults to `dryRun: true`. A non-dry run can sync pending rows
+when `DATABASE_URL` is set. Promotion into the verified dataset stays a reviewed
+step. The same functions remain importable:
 
 ```typescript
 import { classifyDeal, parseItem201, runSecIngest } from "@/lib/ingestion";
 ```
-
-Suggested future MCP tools: `sec_scan_acquisitions`, `sec_classify_deal`,
-`sec_sync_deals`.
 
 ## Parsing limitations (honest)
 

@@ -20,6 +20,12 @@ import { passageContentBasis, sha256Text } from "./hash";
 export const RAG_CONTRACT_VERSION = "1.0.0" as const;
 export const RETRIEVER_VERSION = "1.0.0" as const;
 export const RETRIEVAL_ALGORITHM = "lexical-v1" as const;
+export const RETRIEVAL_ALGORITHMS = [
+  "lexical-v1",
+  "embedding-v1",
+  "faiss-flat-ip-v1",
+] as const;
+export type RetrievalAlgorithm = (typeof RETRIEVAL_ALGORITHMS)[number];
 
 const idSchema = z.string().trim().min(1).max(160);
 const sha256Schema = z.string().regex(/^[a-f0-9]{64}$/);
@@ -275,6 +281,8 @@ export interface EvidenceAskResponse {
   promptVersion: string;
   retrieverVersion: string;
   retrievalAlgorithm: string;
+  /** Set when a requested vector index could not be read and lexical search ran. */
+  retrievalFallback?: string;
   retrievalConfigHash: string;
   retrievalScopeHash: string;
   retrievedPassageIds: string[];

@@ -28,7 +28,11 @@ import {
   RETRIEVER_VERSION,
 } from "./contracts";
 import { corpusSnapshotHash, defaultEvidenceCorpus } from "./corpus";
-import { retrievalScopeFromRequest, retrieveEvidence } from "./retrieve";
+import {
+  resolveRetrievalAlgorithm,
+  retrievalScopeFromRequest,
+  retrieveEvidence,
+} from "./retrieve";
 import { verifyEvidenceDraft } from "./verify";
 
 const MAX_BODY_CHARS = 8_192;
@@ -115,6 +119,8 @@ function abstainBody(input: {
   latencyMs: number;
   modelId: string;
   estimatedCostUsd: number;
+  retrievalAlgorithm?: EvidenceAskResponse["retrievalAlgorithm"];
+  retrievalFallback?: string | null;
 }): EvidenceAskResponse {
   return {
     requestId: input.requestId,
@@ -139,7 +145,10 @@ function abstainBody(input: {
     modelId: input.modelId,
     promptVersion: EVIDENCE_RAG_PROMPT_VERSION,
     retrieverVersion: RETRIEVER_VERSION,
-    retrievalAlgorithm: "lexical-v1",
+    retrievalAlgorithm: input.retrievalAlgorithm ?? "lexical-v1",
+    ...(input.retrievalFallback
+      ? { retrievalFallback: input.retrievalFallback }
+      : {}),
     retrievalConfigHash: input.retrievalConfigHash,
     retrievalScopeHash: input.retrievalScopeHash,
     retrievedPassageIds: input.retrievedPassageIds,
@@ -207,11 +216,27 @@ function audit(response: EvidenceAskResponse): void {
 }
 
 /** Read-only ask. Does not approve, publish, or mutate the evidence ledger. */
+export function evidenceAskEnabled(
+  raw: string | undefined = process.env.LACUNA_EVIDENCE_ASK,
+): boolean {
+  return raw !== "off";
+}
+
 export async function runEvidenceAsk(
   input: RunEvidenceAskInput,
 ): Promise<RunEvidenceAskResult> {
   const started = Date.now();
   const requestId = input.requestId ?? randomUUID();
+  if (!evidenceAskEnabled()) {
+    return {
+      status: 503,
+      body: {
+        error:
+          "Evidence ask is off. Stop calling this route to stop the feature.",
+        requestId,
+      },
+    };
+  }
   const corpus = input.corpus ?? defaultEvidenceCorpus();
   const retrievalStarted = Date.now();
   const retrieval = retrieveEvidence({
@@ -219,6 +244,10 @@ export async function runEvidenceAsk(
     query: input.request.question,
     scope: retrievalScopeFromRequest(input.request),
     topK: input.request.topK,
+    algorithm: resolveRetrievalAlgorithm(
+      process.env.LACUNA_RETRIEVER ?? "embedding-v1",
+    ),
+    indexPath: process.env.LACUNA_FAISS_INDEX,
   });
   const retrievalLatencyMs = Date.now() - retrievalStarted;
   const considered = retrieval.passages.map(toCitation);
@@ -237,6 +266,8 @@ export async function runEvidenceAsk(
       latencyMs: Date.now() - started,
       modelId: "none",
       estimatedCostUsd: 0,
+      retrievalAlgorithm: retrieval.retrievalAlgorithm,
+      retrievalFallback: retrieval.retrievalFallback,
     });
     audit(body);
     return { status: 200, body };
@@ -258,6 +289,8 @@ export async function runEvidenceAsk(
       latencyMs: Date.now() - started,
       modelId: "none",
       estimatedCostUsd: 0,
+      retrievalAlgorithm: retrieval.retrievalAlgorithm,
+      retrievalFallback: retrieval.retrievalFallback,
     });
     audit(body);
     return { status: 503, body };
@@ -304,6 +337,8 @@ export async function runEvidenceAsk(
       latencyMs: Date.now() - started,
       modelId: "none",
       estimatedCostUsd: 0,
+      retrievalAlgorithm: retrieval.retrievalAlgorithm,
+      retrievalFallback: retrieval.retrievalFallback,
     });
     audit(body);
     return { status: 503, body };
@@ -381,6 +416,9 @@ export async function runEvidenceAsk(
     promptVersion: input.prompt?.version ?? EVIDENCE_RAG_PROMPT_VERSION,
     retrieverVersion: retrieval.retrieverVersion,
     retrievalAlgorithm: retrieval.retrievalAlgorithm,
+    ...(retrieval.retrievalFallback
+      ? { retrievalFallback: retrieval.retrievalFallback }
+      : {}),
     retrievalConfigHash: retrieval.retrievalConfigHash,
     retrievalScopeHash: retrieval.retrievalScopeHash,
     retrievedPassageIds: retrieval.retrievedPassageIds,
