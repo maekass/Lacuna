@@ -69,7 +69,7 @@ export default function StatsCardsWithLinks({
               <dl>
                 <div className="flex items-start justify-between gap-2">
                   <dt
-                    className="text-sm text-muted-foreground"
+                    className="lacuna-kicker text-muted-foreground"
                     title={item.detail}
                   >
                     {item.name}
@@ -95,7 +95,7 @@ export default function StatsCardsWithLinks({
             <CardFooter className="justify-end border-border p-0">
               <Link
                 href={item.href}
-                className="inline-flex items-center gap-1 px-6 py-3 text-sm font-medium text-primary hover:text-primary/90"
+                className="inline-flex items-center gap-1 px-6 py-3 font-label text-sm font-medium text-primary hover:text-primary/90"
               >
                 {item.linkLabel ?? "View more"}
                 <ArrowRight aria-hidden="true" />

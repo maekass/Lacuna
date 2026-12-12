@@ -25,7 +25,7 @@ export function ClaimEvidenceList({ items }: { items: ClaimEvidence[] }) {
   return (
     <ul className="mt-2 space-y-3">
       {items.map((item) => (
-        <li key={item.id} className="rounded-lg border p-3 text-sm">
+        <li key={item.id} className="rounded-xl border p-3 text-sm">
           <p className="font-medium">{item.title}</p>
           <p>{SOURCE_TYPE_LABELS[item.sourceType]}</p>
           <p>
@@ -90,7 +90,7 @@ export function ClaimEvidenceForm(props: {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-2 rounded-lg border p-4">
+    <form onSubmit={onSubmit} className="space-y-2 rounded-xl border p-4">
       <h2 className="text-lg font-semibold">Attach evidence</h2>
       <input
         required

@@ -76,7 +76,7 @@ export function getMarketPosition(
 
 function getFitClasses(tone: PortfolioFitTone) {
   if (tone === "portfolio") {
-    return "bg-lacuna-pink/10 text-lacuna-plum border-lacuna-lavender/40";
+    return "bg-lacuna-pink/10 text-lacuna-plum border-border";
   }
   if (tone === "sector") {
     return "bg-emerald-50 text-emerald-700 border-emerald-200";
@@ -102,7 +102,7 @@ export default function PitchBrief(
         onClick={onClose}
         className="absolute inset-0 cursor-default print:hidden"
       />
-      <div className="print:shadow-none relative z-10 w-full max-w-2xl rounded-2xl bg-white shadow-2xl print:max-w-none print:rounded-none">
+      <div className="print:shadow-none relative z-10 w-full max-w-2xl rounded-xl bg-white shadow-2xl print:max-w-none print:rounded-none">
         <div className="print:shadow-none p-6 sm:p-8">
           <div className="mb-6 flex items-start justify-between gap-4 print:hidden">
             <div>
@@ -117,7 +117,7 @@ export default function PitchBrief(
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="rounded-xl border border-lacuna-lavender/40 px-3 py-2 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-pink/10"
+                className="rounded-xl border border-border px-3 py-2 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-pink/10"
               >
                 Print / Save PDF
               </button>
@@ -241,7 +241,7 @@ export default function PitchBrief(
                 ? comparableExits.map((deal) => (
                   <div
                     key={deal.id}
-                    className="rounded-lg border border-lacuna-border-subtle bg-lacuna-surface-muted p-3"
+                    className="rounded-xl border border-lacuna-border-subtle bg-lacuna-surface-muted p-3"
                   >
                     <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                       <div>

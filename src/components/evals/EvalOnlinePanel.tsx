@@ -100,7 +100,7 @@ export default function EvalOnlinePanel() {
         ? (
           <>
             <dl className="mt-4 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-lacuna-lavender/30 px-3 py-2">
+              <div className="rounded-xl border border-border px-3 py-2">
                 <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
                   Traces
                 </dt>
@@ -108,7 +108,7 @@ export default function EvalOnlinePanel() {
                   {String(payload.summary.count)}
                 </dd>
               </div>
-              <div className="rounded-lg border border-lacuna-lavender/30 px-3 py-2">
+              <div className="rounded-xl border border-border px-3 py-2">
                 <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
                   Hallucination flags
                 </dt>
@@ -116,7 +116,7 @@ export default function EvalOnlinePanel() {
                   {payload.summary.hallucinationCount ?? "insufficient data"}
                 </dd>
               </div>
-              <div className="rounded-lg border border-lacuna-lavender/30 px-3 py-2">
+              <div className="rounded-xl border border-border px-3 py-2">
                 <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
                   Latency
                 </dt>
@@ -132,14 +132,14 @@ export default function EvalOnlinePanel() {
               <input
                 value={note}
                 onChange={(event) => setNote(event.target.value)}
-                className="mt-1 w-full rounded-lg border border-lacuna-lavender/40 px-3 py-2 text-sm text-lacuna-plum"
+                className="mt-1 w-full rounded-xl border border-border px-3 py-2 text-sm text-lacuna-plum"
               />
             </label>
             <ul className="mt-4 space-y-3">
               {payload.traces.map((trace) => (
                 <li
                   key={trace.id}
-                  className="rounded-lg border border-lacuna-lavender/30 px-3 py-3"
+                  className="rounded-xl border border-border px-3 py-3"
                 >
                   <p className="text-xs text-lacuna-blue/70">
                     {trace.feature} · {trace.modelId} ·{" "}
@@ -154,7 +154,7 @@ export default function EvalOnlinePanel() {
                       type="button"
                       disabled={pendingId === trace.id}
                       onClick={() => void spotCheck(trace.id, "pass")}
-                      className="rounded-full border border-lacuna-lavender/50 px-3 py-1 text-xs font-medium text-lacuna-plum"
+                      className="rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum"
                     >
                       Pass
                     </button>
@@ -162,7 +162,7 @@ export default function EvalOnlinePanel() {
                       type="button"
                       disabled={pendingId === trace.id}
                       onClick={() => void spotCheck(trace.id, "fail")}
-                      className="rounded-full border border-lacuna-lavender/50 px-3 py-1 text-xs font-medium text-lacuna-plum"
+                      className="rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum"
                     >
                       Fail
                     </button>

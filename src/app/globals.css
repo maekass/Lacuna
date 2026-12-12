@@ -266,11 +266,15 @@ body {
 
 @layer base {
   h1,
-  h2,
-  h3,
-  h4 {
+  h2 {
     font-family: var(--font-display);
     letter-spacing: -0.02em;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
   }
 
   nav,
@@ -284,13 +288,53 @@ body {
   }
 }
 
-/* Poster pairing: tracked caps under script and Didone lines. */
+/*
+ * One weight per role. These sit outside @layer so a leftover
+ * font-bold or font-light cannot turn Didone black or hairline.
+ * Page and section titles (h1, h2, and large h3/h4) are Didone.
+ * Body-scale headings stay in the reading face.
+ * Small caps are Jost.
+ */
+h1,
+h2,
+h3.text-xl,
+h3.text-2xl,
+h3.text-3xl,
+h3.text-4xl,
+h4.text-xl,
+h4.text-2xl,
+h4.text-3xl,
+h4.text-4xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+h1.uppercase.text-xs,
+h1.uppercase.text-sm,
+h2.uppercase.text-xs,
+h2.uppercase.text-sm,
+h3.uppercase.text-xs,
+h3.uppercase.text-sm,
+h4.uppercase.text-xs,
+h4.uppercase.text-sm {
+  font-family: var(--font-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+/* Poster pairing: one tracked cap, under script and Didone lines. */
 .lacuna-kicker,
 .lacuna-eyebrow {
   font-family: var(--font-label);
   font-weight: 500;
   text-transform: uppercase;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
 }
 
 .lacuna-eyebrow-wide {
@@ -298,6 +342,39 @@ body {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.22em;
+}
+
+:where(p, span, div, dt, li, dd).uppercase.text-xs,
+:where(p, span, div, dt, li, dd).uppercase.text-\[10px\],
+:where(p, span, div, dt, li, dd).uppercase.text-\[11px\] {
+  font-family: var(--font-label);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+}
+
+/*
+ * Figures share Didone at the title weight, whether the markup
+ * used to say bold, semibold, or light.
+ */
+:where(p, dd, div, span).text-xl.font-bold,
+:where(p, dd, div, span).text-xl.font-semibold,
+:where(p, dd, div, span).text-2xl.font-bold,
+:where(p, dd, div, span).text-2xl.font-semibold,
+:where(p, dd, div, span).text-3xl.font-bold,
+:where(p, dd, div, span).text-3xl.font-semibold,
+:where(p, dd, div, span).text-4xl.font-bold,
+:where(p, dd, div, span).text-2xl.font-light,
+:where(p, dd, div, span).text-3xl.font-light,
+:where(p, dd, div, span).text-4xl.font-light,
+:where(p, dd, div, span).font-display,
+button.text-xl,
+button.text-2xl,
+button.text-3xl,
+button.text-4xl {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
 }
 
 .lacuna-gradient {

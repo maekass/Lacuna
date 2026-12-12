@@ -26,7 +26,7 @@ const STAGE_ORDER: CanonicalStage[] = [
   "Acquired",
 ];
 const CHIP_ACTIVE =
-  "rounded-full px-3 py-1 text-xs font-medium bg-lacuna-plum text-white";
+  "rounded-full px-3 py-1 text-xs font-medium bg-lacuna-plum text-primary-foreground";
 const CHIP_INACTIVE =
   "rounded-full px-3 py-1 text-xs font-medium bg-lacuna-lavender/20 text-lacuna-plum";
 function hasValuation(
@@ -152,7 +152,7 @@ export default function ValuationMatrix() {
   );
 
   return (
-    <div className="rounded-xl border border-lacuna-border bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-lacuna-border bg-white p-6">
       <CuratedDatasetBanner className="mb-4" />
       <div className="mb-2 flex items-start justify-between">
         <div>

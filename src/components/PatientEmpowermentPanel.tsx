@@ -39,7 +39,7 @@ const SUGGESTED_QUESTIONS = [
 
 function PrerequisiteCard({ row }: { row: PrerequisiteGapRow }) {
   return (
-    <div className="rounded-lg border border-lacuna-lavender/30 bg-white p-3">
+    <div className="rounded-xl border border-border bg-white p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <p className="text-sm font-semibold text-lacuna-plum">{row.label}</p>
         <span className="text-xs font-semibold text-lacuna-plum tabular-nums">
@@ -214,7 +214,7 @@ export default function PatientEmpowermentPanel({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
         <ModelProvenanceHint model={PATIENT_EMPOWERMENT_MODEL}>
           <div className="mb-2 max-w-3xl cursor-help">
             <h3 className="text-sm font-semibold text-lacuna-plum">
@@ -233,7 +233,7 @@ export default function PatientEmpowermentPanel({
           </div>
         </ModelProvenanceHint>
 
-        <div className="mb-4 rounded-lg border border-amber-100 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-950">
+        <div className="mb-4 rounded-xl border border-amber-100 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-950">
           <span className="font-medium">Data freshness:</span>{" "}
           {headline.stalenessNote}
         </div>
@@ -319,14 +319,14 @@ export default function PatientEmpowermentPanel({
           <button
             type="button"
             onClick={downloadCsv}
-            className="rounded-lg border border-lacuna-border bg-white px-3 py-1.5 text-[11px] font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-1.5 text-[11px] font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
           >
             Export crosswalk CSV
           </button>
           <button
             type="button"
             onClick={() => void copyJson()}
-            className="rounded-lg border border-lacuna-border bg-white px-3 py-1.5 text-[11px] font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-1.5 text-[11px] font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
           >
             Copy summary JSON
           </button>
@@ -366,7 +366,7 @@ export default function PatientEmpowermentPanel({
           />
         </div>
 
-        <div className="mt-5 overflow-x-auto rounded-lg border border-amber-200/60 bg-amber-50/30">
+        <div className="mt-5 overflow-x-auto rounded-xl border border-amber-200/60 bg-amber-50/30">
           <p className="px-2 pt-2 text-xs font-semibold text-amber-950">
             Priority ranking (gap × thin coverage)
           </p>
@@ -388,7 +388,7 @@ export default function PatientEmpowermentPanel({
           </table>
         </div>
 
-        <div className="mt-5 overflow-x-auto rounded-lg border border-lacuna-lavender/25">
+        <div className="mt-5 overflow-x-auto rounded-xl border border-lacuna-lavender/25">
           <p className="px-2 pt-2 text-xs font-semibold text-lacuna-plum">
             Top gaps by index (portfolio detail)
           </p>
@@ -409,7 +409,7 @@ export default function PatientEmpowermentPanel({
           </table>
         </div>
 
-        <details className="mt-4 rounded-lg border border-lacuna-lavender/25 px-3 py-2">
+        <details className="mt-4 rounded-xl border border-lacuna-lavender/25 px-3 py-2">
           <summary className="cursor-pointer text-xs font-medium text-lacuna-plum">
             All {dimensions.length} dimensions
           </summary>

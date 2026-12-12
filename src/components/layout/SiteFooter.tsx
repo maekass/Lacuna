@@ -23,11 +23,11 @@ export default function SiteFooter() {
   const mobileAppUrl = getMobileAppUrl();
 
   return (
-    <footer className="mt-20 pt-8 border-t border-lacuna-lavender/40">
+    <footer className="mt-20 pt-8 border-t border-border">
       <div className="flex flex-col gap-8">
         {mobileAppUrl
           ? (
-            <div className="rounded-2xl border border-lacuna-lavender/30 bg-white/70 p-5 shadow-sm sm:p-6">
+            <div className="rounded-xl border border-border bg-white/70 p-5 sm:p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
                 <div className="flex-1">
                   <h2 className="text-sm font-semibold tracking-tight text-lacuna-plum">
@@ -46,7 +46,7 @@ export default function SiteFooter() {
                     Open Lacuna
                   </a>
                 </div>
-                <div className="shrink-0 self-start rounded-xl border border-lacuna-lavender/30 bg-white p-2.5 shadow-[0_2px_10px_-4px_rgba(93,78,109,0.25)] sm:self-center">
+                <div className="shrink-0 self-start rounded-xl border border-border bg-card p-2.5 sm:self-center">
                   <QRCodeSVG
                     value={mobileAppUrl}
                     size={112}
@@ -107,10 +107,11 @@ export default function SiteFooter() {
             BUSL 1.1 · Open source
           </p>
           <p className="mt-1">
-            Verified data from SEC EDGAR, company disclosures, and
-            ClinicalTrials.gov. An open investment-research prototype for
-            women&apos;s health M&amp;A — not investment advice and not a
-            substitute for paid deal-intelligence products.
+            Deal rows are cited to SEC filings, company disclosures, and
+            investor relations. Trial search is separate. A research file for
+            women&apos;s health M&amp;A. A missing price stays missing. Not
+            investment advice, and not a substitute for a paid deal-intelligence
+            product.
           </p>
           <H20SignatoryNote className="mt-1" />
         </div>

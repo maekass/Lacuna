@@ -276,7 +276,7 @@ export default function EvidenceMaturityDashboard() {
   }, [verifiedCompanies.length, enriched, lookups.loading, enrichFromAPIs]);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 p-4 sm:p-6">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-5">
         <div>
@@ -298,7 +298,7 @@ export default function EvidenceMaturityDashboard() {
           {!enriched && !lookups.loading && (
             <button
               onClick={() => void enrichFromAPIs()}
-              className="px-3 py-1.5 rounded-full text-xs font-medium bg-lacuna-plum text-white hover:bg-lacuna-plum/90 transition-colors"
+              className="px-3 py-1.5 rounded-full text-xs font-medium bg-lacuna-plum text-primary-foreground hover:bg-lacuna-plum/90 transition-colors"
             >
               Look up registry records
             </button>
@@ -313,7 +313,7 @@ export default function EvidenceMaturityDashboard() {
       {!lookups.loading && lookups.failures > 0 && (
         <div
           role="status"
-          className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 mb-6"
+          className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 mb-6"
         >
           <p className="text-sm text-amber-800 leading-relaxed">
             <span className="font-medium">Partial lookup.</span>{" "}
@@ -326,7 +326,7 @@ export default function EvidenceMaturityDashboard() {
       )}
 
       {recordedCount === 0 && (
-        <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/15 px-4 py-3 mb-6">
+        <div className="rounded-xl border border-border bg-lacuna-lavender/15 px-4 py-3 mb-6">
           <p className="text-sm text-lacuna-blue leading-relaxed">
             {lookups.loading
               ? "Fetching trial and FDA records. Nothing is scored while the lookup runs."
@@ -343,7 +343,7 @@ export default function EvidenceMaturityDashboard() {
             onClick={() => setSortBy(key)}
             className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
               sortBy === key
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-lavender/20 text-lacuna-blue hover:bg-lacuna-lavender/40"
             }`}
           >
@@ -359,7 +359,7 @@ export default function EvidenceMaturityDashboard() {
             <button
               key={row.id}
               onClick={() => setExpandedId(isExpanded ? null : row.id)}
-              className="w-full text-left rounded-lg border border-lacuna-lavender/30 hover:border-lacuna-lavender/60 transition-colors"
+              className="w-full text-left rounded-xl border border-border hover:border-lacuna-lavender/60 transition-colors"
             >
               <div className="flex items-center gap-3 px-3 py-2.5">
                 <div className="min-w-0 flex-1">

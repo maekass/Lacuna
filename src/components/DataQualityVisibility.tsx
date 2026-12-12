@@ -60,7 +60,7 @@ export default function DataQualityVisibility({
       </div>
 
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <div className="rounded-lg border border-emerald-100 bg-emerald-50 p-3">
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-3">
           <div className="text-2xl font-bold text-emerald-700">
             <Metric
               label="Published gated metrics"
@@ -78,7 +78,7 @@ export default function DataQualityVisibility({
             {`Published (${metrics.publishedWithFullProvenance}/${metrics.published} fully provenanced)`}
           </div>
         </div>
-        <div className="rounded-lg border border-amber-100 bg-amber-50 p-3">
+        <div className="rounded-xl border border-amber-100 bg-amber-50 p-3">
           <div className="text-2xl font-bold text-amber-800">
             <Metric
               label="Withheld metrics"
@@ -98,7 +98,7 @@ export default function DataQualityVisibility({
             {`Withheld of ${metrics.registered} (${pct(metrics.withheldRate)})`}
           </div>
         </div>
-        <div className="rounded-lg border border-orange-100 bg-orange-50 p-3">
+        <div className="rounded-xl border border-orange-100 bg-orange-50 p-3">
           <div className="text-2xl font-bold text-orange-800">
             <Metric
               label="Primary numbers missing as-of"
@@ -115,11 +115,11 @@ export default function DataQualityVisibility({
             {`Missing dedicated as-of (${vintage.missingDedicatedAsOf}/${vintage.primaryNumbers})`}
           </div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-          <div className="text-2xl font-bold text-slate-700">
+        <div className="rounded-xl border border-border bg-muted p-3">
+          <div className="text-2xl font-bold text-foreground">
             <Metric
               label="Uncovered numeric sites"
-              className="text-2xl font-bold text-slate-700"
+              className="text-2xl font-bold text-foreground"
               provenance={{
                 kind: "assumption",
                 value: displayProvenance.uncovered,
@@ -130,14 +130,14 @@ export default function DataQualityVisibility({
               }}
             />
           </div>
-          <div className="text-xs text-slate-600">
+          <div className="text-xs text-muted-foreground">
             {`Uncovered display sites of ${displayProvenance.total}`}
           </div>
         </div>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-        <div className="rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/5 p-3">
+        <div className="rounded-xl border border-border bg-lacuna-lavender/5 p-3">
           <p className="text-xs font-medium text-lacuna-blue">
             Company source quality
           </p>
@@ -158,7 +158,7 @@ export default function DataQualityVisibility({
             <GradeStrip grades={quality.companies.grades} />
           </div>
         </div>
-        <div className="rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/5 p-3">
+        <div className="rounded-xl border border-border bg-lacuna-lavender/5 p-3">
           <p className="text-xs font-medium text-lacuna-blue">
             Deal source quality
           </p>
@@ -222,11 +222,11 @@ export default function DataQualityVisibility({
       {compact
         ? null
         : (
-          <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-xs font-medium text-slate-600 mb-2">
+          <div className="mt-4 rounded-xl border border-border bg-muted p-3">
+            <p className="text-xs font-medium text-muted-foreground mb-2">
               Most uncovered numeric render files
             </p>
-            <ul className="space-y-1 text-[11px] text-slate-600">
+            <ul className="space-y-1 text-[11px] text-muted-foreground">
               {displayProvenance.topUncoveredFiles.map((row) => (
                 <li key={row.file} className="flex justify-between gap-3">
                   <span className="truncate">{row.file}</span>

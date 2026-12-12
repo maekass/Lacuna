@@ -76,8 +76,8 @@ export default function InvestmentGradeReimbursementIntel() {
               onClick={() => setPickedSector(sector)}
               className={`rounded-lg px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors ${
                 active?.sector === sector
-                  ? "bg-lacuna-plum text-white"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  ? "bg-lacuna-plum text-primary-foreground"
+                  : "bg-muted text-foreground hover:bg-secondary"
               }`}
             >
               {displaySectorLabel(sector)}
@@ -94,7 +94,7 @@ export default function InvestmentGradeReimbursementIntel() {
           ? (
             <div className="mt-6 space-y-4">
               <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
-                <div className="rounded-lg border border-lacuna-lavender/40 p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Companies
                   </p>
@@ -110,7 +110,7 @@ export default function InvestmentGradeReimbursementIntel() {
                     />
                   </p>
                 </div>
-                <div className="rounded-lg border border-lacuna-lavender/40 p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Verified deals
                   </p>
@@ -126,7 +126,7 @@ export default function InvestmentGradeReimbursementIntel() {
                     />
                   </p>
                 </div>
-                <div className="rounded-lg border border-lacuna-lavender/40 p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Disclosed values
                   </p>
@@ -142,7 +142,7 @@ export default function InvestmentGradeReimbursementIntel() {
                     />
                   </p>
                 </div>
-                <div className="rounded-lg border border-lacuna-lavender/40 p-3">
+                <div className="rounded-xl border border-border p-3">
                   <p className="text-xs uppercase text-lacuna-blue/70">
                     Median deal ($M)
                   </p>
@@ -199,20 +199,20 @@ export default function InvestmentGradeReimbursementIntel() {
 
               {active.deals.length === 0
                 ? (
-                  <p className="rounded-lg border border-dashed border-lacuna-lavender/50 px-4 py-6 text-center text-sm text-lacuna-blue/80">
+                  <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-lacuna-blue/80">
                     No verified acquisitions tagged to this sector in the
                     dataset.
                   </p>
                 )
                 : visibleDeals.length === 0
                 ? (
-                  <p className="rounded-lg border border-dashed border-lacuna-lavender/50 px-4 py-6 text-center text-sm text-lacuna-blue/80">
+                  <p className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-lacuna-blue/80">
                     No verified target in this sector has a curated assay note
                     at {assayFilter}.
                   </p>
                 )
                 : (
-                  <div className="overflow-x-auto rounded-lg border border-lacuna-lavender/40">
+                  <div className="overflow-x-auto rounded-xl border border-border">
                     <table className="min-w-full text-sm">
                       <thead className="bg-lacuna-lavender/20 text-left text-xs uppercase text-lacuna-plum/80">
                         <tr>
@@ -226,7 +226,7 @@ export default function InvestmentGradeReimbursementIntel() {
                         {visibleDeals.map((d) => (
                           <tr
                             key={d.id}
-                            className="border-t border-lacuna-lavender/30"
+                            className="border-t border-border"
                           >
                             <td className="px-3 py-2">
                               <Link

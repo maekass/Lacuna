@@ -109,7 +109,7 @@ export default function FairnessLimitations({
         <button
           onClick={() =>
             setActiveSection(activeSection === "power" ? null : "power")}
-          className={`p-4 rounded-lg border-2 text-left transition-all ${
+          className={`p-4 rounded-xl border-2 text-left transition-all ${
             activeSection === "power"
               ? "border-red-500 bg-red-50"
               : "border-red-200 bg-white hover:border-red-300"
@@ -133,7 +133,7 @@ export default function FairnessLimitations({
         <button
           onClick={() =>
             setActiveSection(activeSection === "metrics" ? null : "metrics")}
-          className={`p-4 rounded-lg border-2 text-left transition-all ${
+          className={`p-4 rounded-xl border-2 text-left transition-all ${
             activeSection === "metrics"
               ? "border-red-500 bg-red-50"
               : "border-red-200 bg-white hover:border-red-300"
@@ -159,7 +159,7 @@ export default function FairnessLimitations({
             setActiveSection(
               activeSection === "selection" ? null : "selection",
             )}
-          className={`p-4 rounded-lg border-2 text-left transition-all ${
+          className={`p-4 rounded-xl border-2 text-left transition-all ${
             activeSection === "selection"
               ? "border-red-500 bg-red-50"
               : "border-red-200 bg-white hover:border-red-300"
@@ -182,7 +182,7 @@ export default function FairnessLimitations({
         <button
           onClick={() =>
             setActiveSection(activeSection === "causal" ? null : "causal")}
-          className={`p-4 rounded-lg border-2 text-left transition-all ${
+          className={`p-4 rounded-xl border-2 text-left transition-all ${
             activeSection === "causal"
               ? "border-red-500 bg-red-50"
               : "border-red-200 bg-white hover:border-red-300"
@@ -208,7 +208,7 @@ export default function FairnessLimitations({
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -291,7 +291,7 @@ export default function FairnessLimitations({
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -309,7 +309,7 @@ export default function FairnessLimitations({
             {FAIRNESS_METRIC_INCOMPATIBILITY.map((m) => (
               <div
                 key={m.metric}
-                className="border border-lacuna-border rounded-lg p-3"
+                className="border border-lacuna-border rounded-xl p-3"
               >
                 <div className="font-medium text-sm mb-1">{m.metric}</div>
                 <div className="text-xs font-mono bg-lacuna-surface-muted p-2 rounded mb-2">
@@ -344,7 +344,7 @@ export default function FairnessLimitations({
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -353,7 +353,7 @@ export default function FairnessLimitations({
             Selection Bias in Our Dataset
           </h4>
 
-          <div className="bg-lacuna-surface-muted p-4 rounded-lg mb-4">
+          <div className="bg-lacuna-surface-muted p-4 rounded-xl mb-4">
             <h5 className="text-sm font-medium mb-2">The Hidden Population</h5>
             <div className="space-y-2 text-sm">
               <div className="flex items-center gap-3">
@@ -416,7 +416,7 @@ export default function FairnessLimitations({
         <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: 1, height: "auto" }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -426,7 +426,7 @@ export default function FairnessLimitations({
           </h4>
 
           <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+            <div className="bg-green-50 p-4 rounded-xl border border-green-200">
               <h5 className="text-sm font-medium text-green-800 mb-2">
                 ✓ We CAN claim (Descriptive)
               </h5>
@@ -448,7 +448,7 @@ export default function FairnessLimitations({
               </ul>
             </div>
 
-            <div className="bg-red-50 p-4 rounded-lg border border-red-200">
+            <div className="bg-red-50 p-4 rounded-xl border border-red-200">
               <h5 className="text-sm font-medium text-red-800 mb-2">
                 ✗ We CANNOT claim (Causal)
               </h5>
@@ -476,7 +476,7 @@ export default function FairnessLimitations({
       )}
 
       {/* Honest Summary */}
-      <div className="bg-gradient-to-br from-red-100 to-amber-100 p-6 rounded-lg border border-red-300">
+      <div className="bg-gradient-to-br from-red-100 to-amber-100 p-6 rounded-xl border border-red-300">
         <h4
           className="font-medium text-red-900 mb-3"
           style={{

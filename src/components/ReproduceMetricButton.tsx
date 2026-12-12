@@ -42,7 +42,7 @@ export default function ReproduceMetricButton({
     URL.revokeObjectURL(url);
   }, [artifact, filename]);
   return (
-    <section className="rounded-lg border border-lacuna-lavender/40 p-3">
+    <section className="rounded-xl border border-border p-3">
       <button
         type="button"
         className="font-semibold underline"

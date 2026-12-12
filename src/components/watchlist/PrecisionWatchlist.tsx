@@ -27,7 +27,7 @@ interface PrecisionWatchlistProps {
 
 function ProvenanceBanner({ provenance }: { provenance: string }) {
   return (
-    <p className="mt-3 rounded-lg border border-dashed border-border bg-muted px-3 py-2 text-sm leading-relaxed text-muted-foreground">
+    <p className="mt-3 rounded-xl border border-dashed border-border bg-muted px-3 py-2 text-sm leading-relaxed text-muted-foreground">
       {provenance}
     </p>
   );

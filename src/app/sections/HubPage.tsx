@@ -118,7 +118,7 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
           {population}. The year chart and the newest transactions are those
           same rows.
         </p>
-        <div className="overflow-hidden rounded-lg border border-border bg-background">
+        <div className="overflow-hidden rounded-xl border border-border bg-background">
           <StatsCardsWithLinks
             layout="joined"
             items={headlineStats.map((stat) => ({

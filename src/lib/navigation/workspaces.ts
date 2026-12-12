@@ -86,9 +86,10 @@ export const WORKSPACES: Workspace[] = [
     href: "/methods",
     label: "Methods",
     description:
-      "Record quality, observed sector composition, and announcement timing.",
+      "How a row enters the file, record quality, sector counts, and announcement timing.",
     tags: ["quality", "coverage", "timing"],
     sections: [
+      { id: "file-rules", label: "Entry" },
       { id: "data-quality", label: "Quality" },
       { id: "observed-patterns", label: "Sectors" },
       { id: "temporal", label: "Timeline" },

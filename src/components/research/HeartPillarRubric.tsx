@@ -13,8 +13,7 @@ interface HeartPillarRubricProps {
   payerOpsHref: string;
 }
 
-const PATH_LABEL =
-  "font-label text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-lacuna-plum";
+const PATH_LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
 
 /**
  * Four-pillar descriptive placement for the selected case.
@@ -25,7 +24,7 @@ export default function HeartPillarRubric({
   payerOpsHref,
 }: HeartPillarRubricProps) {
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-background">
+    <div className="overflow-hidden rounded-xl border border-border bg-background">
       <div className="p-4 sm:p-5">
         <p className="lacuna-eyebrow text-xs text-lacuna-plum">
           {HEART_RUBRIC_LABEL}

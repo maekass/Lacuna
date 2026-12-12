@@ -36,7 +36,7 @@ export default function OfflineScorecard({ report }: OfflineScorecardProps) {
         {(["happy", "edge", "adversarial"] as const).map((bucket) => (
           <div
             key={bucket}
-            className="rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/10 px-3 py-2"
+            className="rounded-xl border border-border bg-lacuna-lavender/10 px-3 py-2"
           >
             <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
               {bucket}

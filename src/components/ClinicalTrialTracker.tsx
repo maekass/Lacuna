@@ -161,7 +161,7 @@ export default function ClinicalTrialTracker() {
     .slice(0, 5);
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 p-4 sm:p-6">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-5">
         <div>
           <h3 className="text-lg font-semibold text-lacuna-plum">
@@ -184,7 +184,7 @@ export default function ClinicalTrialTracker() {
             onClick={() => setActiveCategory(i)}
             className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               i === activeCategory
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-lavender/20 text-lacuna-blue hover:bg-lacuna-lavender/40"
             }`}
           >
@@ -208,7 +208,7 @@ export default function ClinicalTrialTracker() {
       )}
 
       {error && !loading && (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-800">
           {error}
         </div>
       )}
@@ -218,19 +218,19 @@ export default function ClinicalTrialTracker() {
         <>
           {/* Summary row */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5">
-            <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+            <div className="rounded-xl bg-lacuna-pink/10 border border-border p-3">
               <p className="text-2xl font-bold text-lacuna-plum">
                 {total.toLocaleString()}
               </p>
               <p className="text-xs text-lacuna-blue mt-1">Total trials</p>
             </div>
-            <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+            <div className="rounded-xl bg-lacuna-pink/10 border border-border p-3">
               <p className="text-2xl font-bold text-lacuna-plum">
                 {trials.length}
               </p>
               <p className="text-xs text-lacuna-blue mt-1">Shown</p>
             </div>
-            <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+            <div className="rounded-xl bg-lacuna-pink/10 border border-border p-3">
               <p className="text-2xl font-bold text-lacuna-plum">
                 {enrollmentSummary.reportedTrials > 0
                   ? totalEnrollment.toLocaleString()
@@ -240,7 +240,7 @@ export default function ClinicalTrialTracker() {
                 {`Enrollment (${enrollmentSummary.reportedTrials} of ${trials.length} shown report)`}
               </p>
             </div>
-            <div className="rounded-lg bg-lacuna-pink/10 border border-lacuna-lavender/30 p-3">
+            <div className="rounded-xl bg-lacuna-pink/10 border border-border p-3">
               <p className="text-2xl font-bold text-lacuna-plum">
                 {Object.keys(phaseDistribution).length}
               </p>
@@ -253,7 +253,7 @@ export default function ClinicalTrialTracker() {
           {/* Phase + Status + Sponsors row */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
             {/* Phase distribution */}
-            <div className="rounded-lg border border-lacuna-border p-3">
+            <div className="rounded-xl border border-lacuna-border p-3">
               <p className="text-xs font-semibold text-lacuna-plum mb-2">
                 Phase distribution
               </p>
@@ -285,15 +285,13 @@ export default function ClinicalTrialTracker() {
             </div>
 
             {/* Status breakdown */}
-            <div className="rounded-lg border border-lacuna-border p-3">
+            <div className="rounded-xl border border-lacuna-border p-3">
               <p className="text-xs font-semibold text-lacuna-plum mb-2">
                 Status breakdown
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(statusDistribution)
-                  .sort((a, b) =>
-                    b[1] - a[1]
-                  )
+                  .sort((a, b) => b[1] - a[1])
                   .map(([status, count]) => (
                     <span
                       key={status}
@@ -308,7 +306,7 @@ export default function ClinicalTrialTracker() {
             </div>
 
             {/* Top sponsors */}
-            <div className="rounded-lg border border-lacuna-border p-3">
+            <div className="rounded-xl border border-lacuna-border p-3">
               <p className="text-xs font-semibold text-lacuna-plum mb-2">
                 Top sponsors
               </p>
@@ -340,7 +338,7 @@ export default function ClinicalTrialTracker() {
               return (
                 <div
                   key={trial.nctId}
-                  className="rounded-lg border border-lacuna-border p-3 hover:border-lacuna-lavender/60 transition-colors"
+                  className="rounded-xl border border-lacuna-border p-3 hover:border-lacuna-lavender/60 transition-colors"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-1">
                     <div className="min-w-0 flex-1">

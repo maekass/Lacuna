@@ -87,14 +87,14 @@ export default function StatTile({ value, label, model }: StatTileProps) {
 
   const tile = (
     <div
-      className={`bg-white rounded-xl shadow-sm border border-lacuna-lavender/40 px-4 py-4 sm:p-6 hover:shadow-md transition-shadow ${
+      className={`rounded-xl border border-border bg-card px-4 py-4 sm:p-6 ${
         model ? "cursor-help" : ""
       }`}
     >
       <p className="font-display text-3xl font-light tracking-tight text-lacuna-plum sm:text-4xl">
         {shown}
       </p>
-      <p className="mt-2 font-label text-xs font-medium tracking-wide text-lacuna-blue">
+      <p className="lacuna-kicker mt-2 text-lacuna-blue">
         {label}
       </p>
     </div>

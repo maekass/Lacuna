@@ -89,7 +89,7 @@ export default function ConfidenceLevelIndicator({
       </span>
 
       {showTooltip && (source || limitation) && (
-        <div className="absolute bottom-full left-0 mb-2 hidden group-hover:block z-10 w-64 p-3 bg-lacuna-surface-inverse text-white text-xs rounded-lg shadow-lg">
+        <div className="absolute bottom-full left-0 mb-2 hidden group-hover:block z-10 w-64 p-3 bg-lacuna-surface-inverse text-white text-xs rounded-xl shadow-lg">
           <p className="font-medium mb-1">{config.description}</p>
           {source && (
             <p className="text-lacuna-text-muted/80 mt-2">
@@ -152,7 +152,7 @@ export function DataPointWithConfidence({
 
   return (
     <div
-      className={`p-3 rounded-lg border ${config.borderColor} ${config.bgColor}`}
+      className={`p-3 rounded-xl border ${config.borderColor} ${config.bgColor}`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1">

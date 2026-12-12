@@ -251,7 +251,7 @@ export default function RnpvSimulator() {
           ? (
             <div
               role="alert"
-              className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+              className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
             >
               <p className="font-medium">These assumptions need attention.</p>
               <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -277,7 +277,7 @@ export default function RnpvSimulator() {
           )
           : null}
       </fieldset>
-      <details className="rounded-xl border border-lacuna-lavender/50 bg-white p-4 text-sm text-lacuna-blue">
+      <details className="rounded-xl border border-border bg-card p-4 text-sm text-lacuna-blue">
         <summary className="cursor-pointer font-medium text-lacuna-plum">
           Method and limitations
         </summary>

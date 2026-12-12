@@ -33,7 +33,7 @@ export default function TemporalValidation() {
         </p>
       </div>
 
-      <div className="bg-white border border-lacuna-lavender/40 rounded-xl p-6">
+      <div className="bg-white border border-border rounded-xl p-6">
         <div className="flex items-end gap-3 h-48">
           {dealsByYear.map((d) => (
             <div

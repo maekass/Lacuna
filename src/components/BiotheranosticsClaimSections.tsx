@@ -53,7 +53,7 @@ export default function BiotheranosticsClaimSections() {
                   key={claim.id}
                   id={claim.id}
                   aria-labelledby={`${claim.id}-title`}
-                  className="scroll-mt-24 rounded-xl border border-lacuna-lavender/50 bg-white p-5 sm:p-6"
+                  className="scroll-mt-24 rounded-xl border border-border bg-card p-5 sm:p-6"
                 >
                   <p className="text-xs font-semibold uppercase tracking-wide">
                     {claim.kind}
@@ -85,7 +85,7 @@ export default function BiotheranosticsClaimSections() {
                       <dd>{claim.uncertainty}</dd>
                     </div>
                   </dl>
-                  <div className="mt-5 border-t border-lacuna-lavender/40 pt-4 text-sm">
+                  <div className="mt-5 border-t border-border pt-4 text-sm">
                     <a className={linkClass} href={source.url}>
                       {source.title}
                     </a>

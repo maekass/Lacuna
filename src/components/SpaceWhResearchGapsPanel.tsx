@@ -20,7 +20,7 @@ import {
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
-    <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-pink/10 p-3">
+    <div className="rounded-xl border border-border bg-lacuna-pink/10 p-3">
       <p className="text-xl font-bold text-lacuna-plum">{value}</p>
       <p className="mt-1 text-xs text-lacuna-blue">{label}</p>
     </div>
@@ -79,7 +79,7 @@ function FunnelBar({
 function AssetRow({ view }: { view: PipelineAssetView }) {
   const reached = new Set(view.stagesReached);
   return (
-    <div className="rounded-lg border border-lacuna-lavender/25 bg-white p-3">
+    <div className="rounded-xl border border-lacuna-lavender/25 bg-white p-3">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-lacuna-plum">
@@ -143,7 +143,7 @@ export default function SpaceWhResearchGapsPanel({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
         <ModelProvenanceHint model={SPACE_WH_RESEARCH_MODEL}>
           <div className="mb-4 max-w-3xl cursor-help">
             <h3 className="text-sm font-semibold text-lacuna-plum">
@@ -199,7 +199,7 @@ export default function SpaceWhResearchGapsPanel({
             </h4>
             <table className="w-full min-w-[480px] text-left text-[11px]">
               <thead>
-                <tr className="border-b border-lacuna-lavender/30 text-lacuna-text-secondary">
+                <tr className="border-b border-border text-lacuna-text-secondary">
                   <th className="py-1.5 pr-2 font-medium">Area</th>
                   {PIPELINE_STAGE_ORDER.map((s) => (
                     <th key={s} className="px-1 py-1.5 text-center font-medium">

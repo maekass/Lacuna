@@ -57,10 +57,10 @@ const GAP_SIGNAL_STYLES = {
     bar: "bg-amber-400",
   },
   Limited: {
-    bg: "bg-slate-50",
-    border: "border-slate-200",
-    text: "text-slate-600",
-    badge: "bg-slate-100 text-slate-700",
+    bg: "bg-muted",
+    border: "border-border",
+    text: "text-muted-foreground",
+    badge: "bg-muted text-foreground",
     bar: "bg-slate-400",
   },
 };
@@ -230,7 +230,7 @@ export default function BurdenCapitalGapValuation() {
       <CuratedDatasetBanner />
 
       {/* Gap landscape overview */}
-      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+      <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
         <h3 className="mb-1 text-sm font-semibold text-lacuna-plum">
           Burden–Capital Opportunity Context
         </h3>
@@ -249,7 +249,7 @@ export default function BurdenCapitalGapValuation() {
       {/* Two-column: inputs + output */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         {/* ── Inputs ── */}
-        <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-lacuna-pink/30 bg-white p-5">
           <h3 className="mb-4 text-sm font-semibold text-lacuna-plum">
             Context inputs
           </h3>
@@ -261,7 +261,7 @@ export default function BurdenCapitalGapValuation() {
           <select
             value={areaKey}
             onChange={(e) => setAreaKey(e.target.value)}
-            className="mb-4 w-full rounded-lg border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
+            className="mb-4 w-full rounded-xl border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
           >
             {Object.entries(BURDEN_AREAS).map(([k, a]) => (
               <option key={k} value={k}>
@@ -281,7 +281,7 @@ export default function BurdenCapitalGapValuation() {
                 onClick={() => setStage(s)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   stage === s
-                    ? "bg-lacuna-plum text-white"
+                    ? "bg-lacuna-plum text-primary-foreground"
                     : "bg-lacuna-pink/10 text-lacuna-plum hover:bg-lacuna-pink/25"
                 }`}
               >
@@ -312,7 +312,7 @@ export default function BurdenCapitalGapValuation() {
           <select
             value={evidence}
             onChange={(e) => setEvidence(e.target.value as ClinicalEvidence)}
-            className="mb-4 w-full rounded-lg border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
+            className="mb-4 w-full rounded-xl border border-lacuna-pink/40 bg-lacuna-pink/5 px-3 py-2 text-sm text-lacuna-plum focus:outline-none focus:ring-2 focus:ring-lacuna-plum/30"
           >
             {EVIDENCE_OPTIONS.map((o) => (
               <option key={o.value} value={o.value}>
@@ -345,7 +345,7 @@ export default function BurdenCapitalGapValuation() {
               <button
                 key={label}
                 onClick={() => setter(!val)}
-                className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left text-xs transition-colors ${
+                className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
                   val
                     ? "border-lacuna-plum/30 bg-lacuna-plum/8 text-lacuna-plum"
                     : "border-lacuna-pink/30 bg-lacuna-pink/5 text-lacuna-blue/70 hover:bg-lacuna-pink/10"
@@ -354,7 +354,7 @@ export default function BurdenCapitalGapValuation() {
                 <span
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                     val
-                      ? "border-lacuna-plum bg-lacuna-plum text-white"
+                      ? "border-lacuna-plum bg-lacuna-plum text-primary-foreground"
                       : "border-lacuna-blue/30 bg-white"
                   }`}
                 >
@@ -468,7 +468,7 @@ export default function BurdenCapitalGapValuation() {
           {!valuation.error && !result && (
             <div
               role="status"
-              className="rounded-xl border border-lacuna-lavender/40 bg-lacuna-pink/5 p-5"
+              className="rounded-xl border border-border bg-lacuna-pink/5 p-5"
             >
               <h3 className="text-sm font-semibold text-lacuna-plum">
                 Insufficient disclosed data
@@ -490,7 +490,7 @@ export default function BurdenCapitalGapValuation() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.25 }}
-                className="rounded-xl border border-lacuna-pink/30 bg-white p-5 shadow-sm"
+                className="rounded-xl border border-lacuna-pink/30 bg-white p-5"
               >
                 <h3 className="mb-1 text-sm font-semibold text-lacuna-plum">
                   Dataset stage funding median
@@ -534,7 +534,7 @@ export default function BurdenCapitalGapValuation() {
                 </div>
 
                 {/* Stage anchor */}
-                <div className="mb-4 rounded-lg bg-lacuna-pink/8 px-3 py-2 text-xs text-lacuna-blue">
+                <div className="mb-4 rounded-xl bg-lacuna-pink/8 px-3 py-2 text-xs text-lacuna-blue">
                   Stage comparable (median total funding):{" "}
                   {formatValuation(result.stageComparableM)}. Gap scores below
                   stay descriptive and are not applied as a premium.
@@ -570,7 +570,7 @@ export default function BurdenCapitalGapValuation() {
 
                 {/* WHO Cost-Effectiveness */}
                 {result.whocea.category !== "Insufficient data" && (
-                  <div className="mt-3 rounded-lg border border-lacuna-lavender/30 bg-lacuna-lavender/10 p-3">
+                  <div className="mt-3 rounded-xl border border-border bg-lacuna-lavender/10 p-3">
                     <p className="text-[11px] font-semibold text-lacuna-plum mb-1 uppercase tracking-wide">
                       WHO Cost-Effectiveness (illustrative)
                     </p>

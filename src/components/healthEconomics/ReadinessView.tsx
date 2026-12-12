@@ -40,7 +40,7 @@ function SlotList({
 
 function AnalysisPanel({ report }: { report: ReadinessReport }) {
   return (
-    <section className="rounded-lg border border-lacuna-blue/20 p-4">
+    <section className="rounded-xl border border-lacuna-blue/20 p-4">
       <h3 className="text-lg font-semibold text-lacuna-text-primary">
         {ANALYSIS_LABEL[report.analysisType]}
         <span className="ml-2 text-sm font-semibold uppercase tracking-wide text-lacuna-blue">

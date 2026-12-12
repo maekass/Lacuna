@@ -51,7 +51,7 @@ export default function PatientEmpowermentInsight({
   return (
     <Link
       href="/research#patient-empowerment"
-      className={`group block rounded-xl border border-lacuna-lavender/40 bg-lacuna-lavender/15 p-4 transition-shadow hover:shadow-sm ${className}`}
+      className={`group block rounded-xl border border-border bg-lacuna-lavender/15 p-4 ${className}`}
     >
       <div className="flex items-start gap-3">
         <span className="shrink-0">
