@@ -8,6 +8,7 @@ import {
 import MotionSection from "@/components/ui/MotionSection";
 import SectionHeader from "@/components/ui/SectionHeader";
 import DatasetCoverageFootnote from "@/components/DatasetCoverageFootnote";
+import FileRules from "@/components/FileRules";
 import WorkspacePopulationNote from "@/components/WorkspacePopulationNote";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
 import type { ReactNode } from "react";
@@ -30,8 +31,8 @@ export default function MethodsPage(
           Methods workspace
         </h1>
         <p className="mt-2 max-w-2xl text-lacuna-blue">
-          Record-quality grades, observed sector composition, and announcement
-          timing from the verified public-source dataset.
+          How a row enters the verified file, then record-quality grades,
+          observed sector composition, and announcement timing.
         </p>
         <div className="mt-4 overflow-hidden rounded-xl border border-border bg-background">
           <div className="px-4 py-3">
@@ -72,6 +73,8 @@ export default function MethodsPage(
           </p>
         </div>
       </header>
+
+      <FileRules />
 
       {dataQuality}
 

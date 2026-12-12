@@ -14,7 +14,7 @@ const DATA_SOURCES = [
   {
     name: "ClinicalTrials.gov",
     url: "https://clinicaltrials.gov",
-    description: "NIH clinical trial registry (API v2)",
+    description: "NIH trial registry. Search results are not acquisition rows.",
     license: "Public domain per 42 USC §282(j) — open access",
   },
   {
@@ -45,7 +45,7 @@ const COMPLIANCE_ITEMS = [
   {
     title: "Built for diligence & research",
     detail:
-      "Lacuna is an investment-research prototype — for corp VC workflows, portfolio review, and self-hosted exploration under BSL 1.1. It is not investment advice and not a substitute for paid M&A or market-intelligence products.",
+      "Lacuna is a research file for women's-health M&A under BSL 1.1. A missing price stays missing. It is not investment advice and not a substitute for a paid deal-intelligence product.",
   },
   {
     title: "We show our work",
@@ -88,8 +88,8 @@ export default function DataProvenanceBanner() {
             Open data
           </span>
           <span className="text-xs text-lacuna-blue leading-snug">
-            Thoughtfully sourced from SEC EDGAR, ClinicalTrials.gov, and public
-            filings
+            Deal file cited to SEC filings and company disclosures. Trial search
+            is separate
             {" · "}
             {populationLine}
             {" · "}Open-source · BUSL 1.1

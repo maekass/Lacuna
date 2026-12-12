@@ -107,10 +107,11 @@ export default function SiteFooter() {
             BUSL 1.1 · Open source
           </p>
           <p className="mt-1">
-            Verified data from SEC EDGAR, company disclosures, and
-            ClinicalTrials.gov. An open investment-research prototype for
-            women&apos;s health M&amp;A — not investment advice and not a
-            substitute for paid deal-intelligence products.
+            Deal rows are cited to SEC filings, company disclosures, and
+            investor relations. Trial search is separate. A research file for
+            women&apos;s health M&amp;A. A missing price stays missing. Not
+            investment advice, and not a substitute for a paid deal-intelligence
+            product.
           </p>
           <H20SignatoryNote className="mt-1" />
         </div>

@@ -34,7 +34,14 @@ export function HubDatasetNote(
         suffix={scopeLine ? `. ${scopeLine}` : ""}
       />
       <span className="mt-2 block">
-        Public sources only. Descriptive research, not investment advice.
+        Public sources only. Descriptive research, not investment advice.{" "}
+        <Link
+          href="/methods#file-rules"
+          className="underline underline-offset-2"
+        >
+          How a row gets into the file
+        </Link>
+        .
       </span>
     </>
   );
