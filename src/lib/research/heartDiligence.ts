@@ -513,7 +513,7 @@ export const HEART_CASES: readonly HeartCaseStudy[] = [
         kind: "source",
         label: "Disclosed capital",
         detail:
-          "Business Wire, 8 Sep 2021: $1.3 million pre-seed at launch. Lacuna's RH Capital notes record a later seed with the amount undisclosed. The verified catalog lists Mae as Private (Seed), company c143.",
+          "Business Wire, 8 Sep 2021: $1.3 million pre-seed at launch. Lacuna's Foreground Capital portfolio notes record a later seed with the amount undisclosed. The verified catalog lists Mae as Private (Seed), company c143.",
       },
       {
         id: "mae-reading",
@@ -555,7 +555,7 @@ export const HEART_CASES: readonly HeartCaseStudy[] = [
     ],
     decisionTitle: "What diligence step is justified?",
     decisionBody:
-      "Reconcile the outcome figures and obtain a methods record and state fee schedules before a level-4 outcomes placement. Revenue-based financing is the published Lifecycle Capital tool for payer expansion, and catalyzing equity is the existing RH Capital relationship in the catalog. Those are the instrument questions this record opens. They are not a financing recommendation.",
+      "Reconcile the outcome figures and obtain a methods record and state fee schedules before a level-4 outcomes placement. Revenue-based financing is the published Lifecycle Capital tool for payer expansion, and catalyzing equity is the existing Foreground Capital (RH Capital Funds) relationship in the catalog. Those are the instrument questions this record opens. They are not a financing recommendation.",
     unitFacts: [
       {
         id: "mae-preseed",
@@ -568,7 +568,7 @@ export const HEART_CASES: readonly HeartCaseStudy[] = [
         label: "Later seed",
         disclosure: "not-disclosed",
         statement:
-          "RH Capital notes record a later seed. The amount is not disclosed.",
+          "Lacuna's Foreground Capital portfolio notes record a later seed. The amount is not disclosed.",
       },
       {
         id: "mae-cashflow",
@@ -591,7 +591,7 @@ export const HEART_CASES: readonly HeartCaseStudy[] = [
       "revenue-based":
         "Medicaid MCO reimbursement is described and cash-flow timing is not. Revenue-based financing is the Lifecycle Capital scaling tool for payer expansion. Fit is the question.",
       "catalyzing-equity":
-        "The $1.3 million pre-seed is disclosed and Mae is in the cited RH Capital portfolio. Later seed proceeds, valuation, and any acquirer are not disclosed. The Deals workspace lists historical transactions only.",
+        "The $1.3 million pre-seed is disclosed and Mae is in the cited RH Capital Funds portfolio, managed by Foreground Capital. Later seed proceeds, valuation, and any acquirer are not disclosed. The Deals workspace lists historical transactions only.",
     },
   },
   {
@@ -731,7 +731,7 @@ export const HEART_CASES: readonly HeartCaseStudy[] = [
       "concessionary-debt":
         "A founder statement puts first-clinic capex near $90,000 inside a launch of about $175,000. Payback and any debt terms are not disclosed. Concessionary debt or a PRI is the infrastructure question, not a recommendation.",
       "catalyzing-equity":
-        "The $12 million Series A includes Foreground Capital, the manager named on Lacuna's RH Capital portfolio notes. The verified catalog still lists Millie as private. Historical deals are not an exit path.",
+        "The $12 million Series A includes Foreground Capital, which manages RH Capital Funds I and II. The verified catalog still lists Millie as private. Historical deals are not an exit path.",
     },
   },
 ];

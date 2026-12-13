@@ -169,8 +169,8 @@ export default function ResearchPage({
 
       <MotionSection id="rh-capital-portfolio" delay={0.04} className={SECTION}>
         <SectionHeader
-          title="RH Capital portfolio"
-          description="Funds I & II (Foreground Capital): cited funding and exit notes for portfolio companies on rhcapital.vc — overlaid on the network graph as RH Capital."
+          title="Foreground Capital portfolio"
+          description="Cited funding and exit notes for the companies listed on rhcapital.vc. Shown on the network graph as Foreground."
         />
         <RhCapitalPortfolioContext />
       </MotionSection>

@@ -302,7 +302,7 @@ export default function ExitPredictor() {
         if (selectedCompany && nameSet.has(selectedCompany.name)) {
           return {
             investorName: portfolio.investorName,
-            label: `In ${portfolio.shortName} Portfolio`,
+            label: `${portfolio.shortName} portfolio company`,
             tone: "portfolio" as const,
           };
         }
@@ -315,14 +315,14 @@ export default function ExitPredictor() {
         if (selectedCompany && sectorSet.has(selectedCompany.sector)) {
           return {
             investorName: portfolio.investorName,
-            label: `${portfolio.shortName} Sector Fit ✓`,
+            label: `Sector overlap with ${portfolio.shortName}`,
             tone: "sector" as const,
           };
         }
 
         return {
           investorName: portfolio.investorName,
-          label: `No current ${portfolio.shortName} signal`,
+          label: `No overlap with ${portfolio.shortName}`,
           tone: "none" as const,
         };
       }),

@@ -209,7 +209,7 @@ export default function PitchBrief(
           <div className="mt-4 rounded-xl border border-lacuna-border bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h5 className="text-sm font-semibold text-lacuna-text-primary">
-                Investor Fit
+                Investor portfolio overlap
               </h5>
               <div className="flex flex-wrap items-center justify-end gap-2">
                 {portfolioFits.map((fit) => (

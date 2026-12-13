@@ -216,11 +216,11 @@ export default function CompanySimilarity() {
         </div>
       </div>
 
-      <div className="mb-6 flex gap-2">
+      <div className="mb-6 flex flex-wrap gap-2">
         <button
           type="button"
           onClick={() => setMode("single")}
-          className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+          className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
             mode === "single"
               ? "bg-lacuna-plum text-primary-foreground"
               : "bg-lacuna-surface-subtle text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
@@ -233,7 +233,7 @@ export default function CompanySimilarity() {
             key={portfolio.key}
             type="button"
             onClick={() => setMode(portfolio.key)}
-            className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               mode === portfolio.key
                 ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
