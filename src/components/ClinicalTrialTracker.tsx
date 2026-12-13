@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useEffect, useReducer } from "react";
 import { DOMESTIC_TRIAL_PRESETS } from "@/lib/research/institutionPresets";
@@ -365,14 +366,12 @@ export default function ClinicalTrialTracker() {
                   </div>
                   <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] text-lacuna-blue/70">
                     <span>
-                      <a
+                      <ExternalLink
                         href={`https://clinicaltrials.gov/study/${trial.nctId}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="text-lacuna-blue hover:text-lacuna-plum underline underline-offset-2"
                       >
                         {trial.nctId}
-                      </a>
+                      </ExternalLink>
                     </span>
                     {trial.enrollment !== null && (
                       <span>
@@ -399,14 +398,12 @@ export default function ClinicalTrialTracker() {
           <div className="mt-4 pt-3 border-t border-lacuna-border-subtle">
             <p className="text-[11px] text-lacuna-blue/50">
               Data sourced from{" "}
-              <a
+              <ExternalLink
                 href="https://clinicaltrials.gov"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="underline underline-offset-2"
               >
                 ClinicalTrials.gov
-              </a>{" "}
+              </ExternalLink>{" "}
               API v2. Results reflect the most recent data available. This is
               not a substitute for IQVIA i3 or other institutional trial
               intelligence platforms — trial counts may differ due to sponsor

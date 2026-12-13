@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { ModelProvenanceHint } from "@/components/ui/ModelProvenanceHint";
 import {
@@ -80,14 +81,12 @@ export default function RhCapitalPortfolioContext() {
                 className="border-b border-lacuna-lavender/15"
               >
                 <td className="py-2 pr-3">
-                  <a
+                  <ExternalLink
                     href={company.website}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="font-medium text-lacuna-plum hover:underline"
                   >
                     {company.name}
-                  </a>
+                  </ExternalLink>
                 </td>
                 <td className="py-2 pr-3">{company.focusArea}</td>
                 <td className="py-2 pr-3">
@@ -136,14 +135,12 @@ export default function RhCapitalPortfolioContext() {
       <ul className="mt-4 space-y-1 text-xs text-lacuna-blue/70">
         {RH_CAPITAL_SOURCES.map((source) => (
           <li key={source.label}>
-            <a
+            <ExternalLink
               href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:underline"
             >
               {source.label}
-            </a>
+            </ExternalLink>
             {" — "}
             {source.reference}
           </li>

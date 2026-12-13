@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import Link from "next/link";
 import {
@@ -51,14 +52,12 @@ export default function MethodsPage(
             {" "}
             estimand from <code className="text-[11px]">lacunaDataset</code>
             ; see{" "}
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/docs/LIMITATIONS.md"
               className="underline underline-offset-2"
-              target="_blank"
-              rel="noreferrer"
             >
               LIMITATIONS.md
-            </a>
+            </ExternalLink>
             .
           </p>
           <p className="border-t border-border px-4 py-3 text-xs text-lacuna-blue/80">

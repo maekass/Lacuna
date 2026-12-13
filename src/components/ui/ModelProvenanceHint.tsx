@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import type { ReactNode } from "react";
 import { LacunaTooltip } from "@/components/ui/Tooltip";
@@ -31,14 +32,12 @@ export function ModelProvenanceHint({
           <p className="leading-snug text-lacuna-text-inverse/90">
             {model.definition}
           </p>
-          <a
+          <ExternalLink
             href={modelSourceHref(model.module)}
-            target="_blank"
-            rel="noopener noreferrer"
             className="inline-block underline underline-offset-2 hover:text-white"
           >
             View source →
-          </a>
+          </ExternalLink>
         </div>
       }
     >

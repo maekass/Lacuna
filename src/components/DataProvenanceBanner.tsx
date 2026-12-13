@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useState } from "react";
 import { formatProvenancePopulation } from "@/lib/data/publicDatasetCensus";
@@ -132,14 +133,12 @@ export default function DataProvenanceBanner() {
                     <div className="flex items-center gap-2">
                       {src.url
                         ? (
-                          <a
+                          <ExternalLink
                             href={src.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="text-xs font-medium text-lacuna-plum hover:underline underline-offset-2"
                           >
                             {src.name}
-                          </a>
+                          </ExternalLink>
                         )
                         : (
                           <span className="text-xs font-medium text-lacuna-plum">
@@ -197,32 +196,26 @@ export default function DataProvenanceBanner() {
           <div className="mt-4 pt-3 border-t border-lacuna-border-subtle flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-lacuna-blue/50">
             <span>Business Source License 1.1</span>
             <span>·</span>
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:text-lacuna-plum underline underline-offset-2"
             >
               Full license text
-            </a>
+            </ExternalLink>
             <span>·</span>
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/tree/main/docs"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:text-lacuna-plum underline underline-offset-2"
             >
               Methodology documentation
-            </a>
+            </ExternalLink>
             <span>·</span>
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/docs/DATA_CURATION_CHECKLIST.md"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:text-lacuna-plum underline underline-offset-2"
             >
               Data curation checklist
-            </a>
+            </ExternalLink>
           </div>
         </div>
       )}

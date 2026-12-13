@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useEffect, useMemo, useState } from "react";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
@@ -205,14 +206,12 @@ export default function DomesticStudyCatalog() {
                       {study.nctIds.map((nctId, index) => (
                         <span key={nctId}>
                           {index > 0 ? " · " : ""}
-                          <a
+                          <ExternalLink
                             href={`https://clinicaltrials.gov/study/${nctId}`}
                             className="text-lacuna-plum underline-offset-2 hover:underline"
-                            target="_blank"
-                            rel="noreferrer"
                           >
                             {nctId}
-                          </a>
+                          </ExternalLink>
                         </span>
                       ))}
                     </p>

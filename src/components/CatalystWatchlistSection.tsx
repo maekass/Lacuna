@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import Card from "@/components/ui/SurfaceCard";
 import { buildCatalystWatchlistView } from "@/lib/intel/catalystWatchlistView";
 
@@ -40,14 +41,12 @@ function CatalystTable({
                   : null}
               </td>
               <td className="px-2 py-2">
-                <a
+                <ExternalLink
                   href={row.sourceUrl}
                   className="text-lacuna-plum underline-offset-2 hover:underline"
-                  target="_blank"
-                  rel="noreferrer"
                 >
                   {row.company}
-                </a>
+                </ExternalLink>
                 <span className="block text-[11px] text-lacuna-blue/70">
                   {row.drug}
                 </span>
@@ -83,16 +82,14 @@ function CatalystTable({
                   ? (
                     <span className="mt-1 block space-y-0.5">
                       {row.trialLinks.map((trial) => (
-                        <a
+                        <ExternalLink
                           key={trial.nctId}
                           href={trial.url}
                           className="block text-[11px] text-lacuna-plum underline-offset-2 hover:underline"
-                          target="_blank"
-                          rel="noreferrer"
                         >
                           {trial.nctId}
                           {trial.nihSponsor ? " · NIH" : ""}
-                        </a>
+                        </ExternalLink>
                       ))}
                     </span>
                   )

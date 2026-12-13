@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import DealCloseTimeline from "@/components/DealCloseTimeline";
 import DealReadingGuide from "@/components/DealReadingGuide";
 import DealComparableTables from "@/components/DealComparableTables";
@@ -48,12 +49,18 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
 
   return (
     <div className="min-w-0">
-      <nav className="mb-4 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs sm:mb-6 sm:text-sm text-lacuna-blue/80">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-4 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-lacuna-blue/80 sm:mb-6 sm:text-sm"
+      >
         <Link href="/" className="hover:text-lacuna-plum">Hub</Link>
         <span className="hidden sm:inline mx-1">/</span>
         <Link href="/deals" className="hover:text-lacuna-plum">Deals</Link>
         <span className="hidden sm:inline mx-1">/</span>
-        <span className="w-full truncate text-lacuna-plum sm:w-auto sm:max-w-[12rem] md:max-w-none">
+        <span
+          aria-current="page"
+          className="w-full truncate text-lacuna-plum sm:w-auto sm:max-w-[12rem] md:max-w-none"
+        >
           {acq.targetName}
         </span>
       </nav>
@@ -111,10 +118,8 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
                       {(source.startsWith("http://") ||
                           source.startsWith("https://"))
                         ? (
-                          <a
+                          <ExternalLink
                             href={source}
-                            target="_blank"
-                            rel="noreferrer"
                             className="inline-flex max-w-full items-center gap-1 truncate text-lacuna-blue hover:text-lacuna-plum hover:underline"
                             title={source}
                           >
@@ -122,7 +127,7 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
                               {sourceLabel(source)}
                             </span>
                             <span aria-hidden="true">↗</span>
-                          </a>
+                          </ExternalLink>
                         )
                         : <span>{source}</span>}
                     </li>

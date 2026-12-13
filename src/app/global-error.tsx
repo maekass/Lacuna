@@ -4,7 +4,7 @@ import * as Sentry from "@sentry/nextjs";
 import { useEffect } from "react";
 
 export default function GlobalError(
-  props: { error: Error & { digest?: string }; reset: () => void },
+  props: { error: Error & { digest?: string }; retry: () => void },
 ) {
   useEffect(() => {
     Sentry.captureException(props.error);
@@ -12,6 +12,9 @@ export default function GlobalError(
 
   return (
     <html lang="en">
+      <head>
+        <title>Something went wrong | Lacuna</title>
+      </head>
       <body
         style={{
           margin: 0,
@@ -25,6 +28,7 @@ export default function GlobalError(
         }}
       >
         <div
+          role="alert"
           style={{
             maxWidth: 480,
             width: "100%",
@@ -113,7 +117,7 @@ export default function GlobalError(
           <div style={{ display: "flex", gap: 10 }}>
             <button
               type="button"
-              onClick={() => props.reset()}
+              onClick={() => props.retry()}
               style={{
                 padding: "10px 18px",
                 borderRadius: 10,

@@ -1,3 +1,5 @@
+import ExternalLink from "@/components/ui/ExternalLink";
+
 const BOUNDARIES_DOC =
   "https://github.com/maekass/Lacuna/blob/main/docs/DATA_BOUNDARIES.md";
 
@@ -64,14 +66,12 @@ export default function FileRules() {
       </ul>
       <p className="mt-3 text-xs text-lacuna-blue/80">
         The full boundary list is in{" "}
-        <a
+        <ExternalLink
           href={BOUNDARIES_DOC}
           className="underline underline-offset-2"
-          target="_blank"
-          rel="noreferrer"
         >
           DATA_BOUNDARIES.md
-        </a>
+        </ExternalLink>
         .
       </p>
     </section>

@@ -1,4 +1,5 @@
 import type { VerifiedDataset } from "@/lib/data/datasetTypes";
+import { DEEP_PAGES } from "@/lib/navigation/wayfinding";
 import { WORKSPACES } from "@/lib/navigation/workspaces";
 
 /** Deal fields the command palette needs. Sector comes from the target company. */
@@ -11,7 +12,7 @@ export interface CommandDealRef {
   sector: string;
 }
 
-export type CommandGroup = "Workspace" | "Section" | "Deal";
+export type CommandGroup = "Workspace" | "Section" | "Page" | "Deal";
 
 export interface CommandItem {
   id: string;
@@ -67,6 +68,15 @@ export function buildCommandItems(
     })),
   ];
 
+  const pages: CommandItem[] = DEEP_PAGES.map((page) => ({
+    id: `page-${page.href}`,
+    group: "Page" as const,
+    label: page.label,
+    detail: page.detail,
+    href: page.href,
+    keywords: page.keywords,
+  }));
+
   const sections: CommandItem[] = WORKSPACES.flatMap((workspace) =>
     workspace.sections.map((section) => ({
       id: `section-${workspace.slug}-${section.id}`,
@@ -89,7 +99,7 @@ export function buildCommandItems(
     ),
   }));
 
-  return [...workspaces, ...sections, ...dealItems];
+  return [...workspaces, ...pages, ...sections, ...dealItems];
 }
 
 /**

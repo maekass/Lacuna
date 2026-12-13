@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import { CitedSourceFooter } from "@/components/research/CitedSourceFooter";
 import HeuristicTierBadge from "@/components/research/HeuristicTierBadge";
 import ResearchIntegrityNote from "@/components/research/ResearchIntegrityNote";
@@ -96,14 +97,12 @@ export default function SbirSttrNoticePanel() {
                 className="border-b border-lacuna-lavender/15 align-top last:border-0"
               >
                 <th scope="row" className="py-2 pr-3 font-medium">
-                  <a
+                  <ExternalLink
                     href={notice.listingUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-lacuna-plum underline underline-offset-2"
                   >
                     {notice.number}
-                  </a>
+                  </ExternalLink>
                   <span className="mt-0.5 block font-normal text-lacuna-blue">
                     {notice.activityCodes}
                     {notice.costSharingOnSynopsis
@@ -134,23 +133,19 @@ export default function SbirSttrNoticePanel() {
         ({SBIR_STTR_SPECIFIC_OPPORTUNITIES.count}{" "}
         notices). Topic-focused women’s-health work uses a parent announcement
         and names an institute.{" "}
-        <a
+        <ExternalLink
           href={SBIR_STTR_PAGE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className="text-lacuna-plum underline underline-offset-2"
         >
           SEED funding opportunities
-        </a>
+        </ExternalLink>
         {" · "}
-        <a
+        <ExternalLink
           href={SBIR_STTR_ICO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className="text-lacuna-plum underline underline-offset-2"
         >
           ICO funding considerations
-        </a>
+        </ExternalLink>
       </p>
 
       <div className="overflow-x-auto">
@@ -191,14 +186,12 @@ export default function SbirSttrNoticePanel() {
 
       <p className="text-xs leading-relaxed text-lacuna-blue">
         {PA_27_100_NORMAL_LIMITS}{" "}
-        <a
+        <ExternalLink
           href={SBIR_STTR_ICO_URL}
-          target="_blank"
-          rel="noopener noreferrer"
           className="text-lacuna-plum underline underline-offset-2"
         >
           ICO funding considerations
-        </a>{" "}
+        </ExternalLink>{" "}
         page. “SBA guideline” is the cell text on that notice. The SEED basics
         page defines the guideline as{" "}
         {formatAwardCap({ kind: "usd", usd: SBA_BUDGET_GUIDELINES.phaseIUsd })}
@@ -231,14 +224,12 @@ export default function SbirSttrNoticePanel() {
           {NICHD_TOPIC_EXAMPLES.map((topic) => <li key={topic}>{topic}</li>)}
         </ul>
         <p className="mt-2 text-xs text-lacuna-blue">
-          <a
+          <ExternalLink
             href={NICHD_SBIR_PRIORITIES_URL}
-            target="_blank"
-            rel="noopener noreferrer"
             className="text-lacuna-plum underline underline-offset-2"
           >
             NICHD considerations and priorities
-          </a>
+          </ExternalLink>
           . Examples from that page, not a complete topic list.
         </p>
       </details>

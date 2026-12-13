@@ -19,7 +19,17 @@ function NavLink(
   return (
     <a
       href={href}
-      onClick={onNavigate}
+      onClick={() => {
+        const id = href.startsWith("#") ? href.slice(1) : "";
+        const target = id ? document.getElementById(id) : null;
+        if (target) {
+          if (!target.hasAttribute("tabindex")) {
+            target.setAttribute("tabindex", "-1");
+          }
+          target.focus({ preventScroll: true });
+        }
+        onNavigate?.();
+      }}
       className={`block rounded-lg px-3 py-2 text-sm transition-colors touch-target-inline ${
         active
           ? "bg-lacuna-lavender/25 font-medium text-lacuna-plum"
@@ -91,13 +101,13 @@ export default function SectionNav({ sections }: SectionNavProps) {
       </div>
 
       <aside className="hidden lg:block">
-        <details className="sticky top-20 rounded-xl border border-border bg-lacuna-surface/90 p-2 backdrop-blur-sm">
+        <details
+          open
+          className="sticky top-20 rounded-xl border border-border bg-lacuna-surface/90 p-2 backdrop-blur-sm"
+        >
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium text-lacuna-plum [&::-webkit-details-marker]:hidden">
-            <span>
-              <span className="lacuna-kicker block text-[10px] text-lacuna-blue/70">
-                On this page
-              </span>
-              <span className="mt-0.5 block">{activeLabel}</span>
+            <span className="lacuna-kicker text-[10px] text-lacuna-blue/70">
+              On this page
             </span>
             <span aria-hidden="true" className="text-xs">⌄</span>
           </summary>

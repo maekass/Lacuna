@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import type { ReactNode } from "react";
 
 export interface CitedFindingRow {
@@ -95,14 +96,12 @@ export default function CitedFindingCard({
                     : null}
                   {row.href
                     ? (
-                      <a
+                      <ExternalLink
                         href={row.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="mt-0.5 block text-[10px] font-medium text-sky-800 underline underline-offset-2"
                       >
                         {row.hrefLabel ?? "Source →"}
-                      </a>
+                      </ExternalLink>
                     )
                     : null}
                 </span>

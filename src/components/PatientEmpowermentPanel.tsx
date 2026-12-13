@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 /**
  * Empowerment gap matrix + portfolio crosswalk + LLM analyst.
@@ -125,14 +126,12 @@ function DimensionRow({ view }: { view: GapDimensionView }) {
                   </span>
                   {c.sourceUrl
                     ? (
-                      <a
+                      <ExternalLink
                         href={c.sourceUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="ml-1 text-sky-800 underline underline-offset-2"
                       >
                         ↗
-                      </a>
+                      </ExternalLink>
                     )
                     : null}
                 </li>
@@ -262,14 +261,12 @@ export default function PatientEmpowermentPanel({
           </p>
           <p>
             See{" "}
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/docs/PATIENT_EMPOWERMENT.md"
               className="underline"
-              target="_blank"
-              rel="noopener noreferrer"
             >
               docs/PATIENT_EMPOWERMENT.md
-            </a>{" "}
+            </ExternalLink>{" "}
             and{" "}
             <code className="text-lacuna-plum">
               GET /api/research/patient-empowerment

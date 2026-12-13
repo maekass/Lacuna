@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useId, useState } from "react";
 
@@ -90,14 +91,12 @@ export function EvidenceContextCard({
               {sourceUrl
                 ? (
                   <p>
-                    <a
+                    <ExternalLink
                       href={sourceUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="font-medium text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
                     >
                       External source link
-                    </a>
+                    </ExternalLink>
                   </p>
                 )
                 : null}
