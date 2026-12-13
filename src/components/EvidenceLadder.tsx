@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { considerationCaption } from "@/lib/deals/dealDossierCopy";
 import type {
@@ -68,16 +69,14 @@ export default function EvidenceLadder(
             <p className="mt-1">{run.citation}</p>
             {run.url
               ? (
-                <a
+                <ExternalLink
                   href={run.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="mt-1 inline-block text-xs font-medium underline underline-offset-2"
                 >
                   {run.urlKind === "edgar_locator"
                     ? "SEC EDGAR filings (ticker locator)"
                     : "Open source"}
-                </a>
+                </ExternalLink>
               )
               : null}
           </li>

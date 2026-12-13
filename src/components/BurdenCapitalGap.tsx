@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as d3 from "d3";
@@ -295,14 +296,12 @@ export default function BurdenCapitalGap() {
             <p className="mt-1 border-t border-white/20 pt-1 text-[10px] opacity-90">
               {formatModelProvenanceLine(BURDEN_CAPITAL_GAP_MODEL)}
             </p>
-            <a
+            <ExternalLink
               href={modelSourceHref(BURDEN_CAPITAL_GAP_MODEL.module)}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-[10px] underline underline-offset-2"
             >
               View source →
-            </a>
+            </ExternalLink>
           </ChartTooltip>
         )}
       </div>
@@ -421,14 +420,12 @@ export default function BurdenCapitalGap() {
             <span className="font-medium text-lacuna-blue/80">[{s.label}]</span>
             {" "}
             {s.reference}{" "}
-            <a
+            <ExternalLink
               href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="text-lacuna-plum underline underline-offset-2"
             >
               Link
-            </a>
+            </ExternalLink>
           </p>
         ))}
       </div>

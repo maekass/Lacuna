@@ -30,6 +30,32 @@ describe("command palette index", () => {
     expect(section.some((item) => item.href === "/deals#network")).toBe(true);
   });
 
+  it("finds nested public pages only after a query", () => {
+    const initial = filterCommandItems(items, "");
+    expect(initial.some((item) => item.group === "Page")).toBe(false);
+
+    expect(
+      filterCommandItems(items, "rnpv").some((item) =>
+        item.href === "/research/rnpv"
+      ),
+    ).toBe(true);
+    expect(
+      filterCommandItems(items, "endometriosis").some((item) =>
+        item.href === "/therapeutics/endometriosis"
+      ),
+    ).toBe(true);
+    expect(
+      filterCommandItems(items, "coding judgment").some((item) =>
+        item.href === "/payer-ops/coding-review"
+      ),
+    ).toBe(true);
+    expect(
+      filterCommandItems(items, "model output").some((item) =>
+        item.href === "/methods/evals"
+      ),
+    ).toBe(true);
+  });
+
   it("prefers a label prefix over a keyword buried in the detail", () => {
     const match = filterCommandItems(items, "hologic");
     expect(

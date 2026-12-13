@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -97,14 +98,12 @@ function PendingDealCard({
           >
             Open dossier
           </Link>
-          <a
+          <ExternalLink
             href={deal.filingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
             className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
           >
             SEC filing
-          </a>
+          </ExternalLink>
           <button
             type="button"
             disabled={busy}
@@ -250,14 +249,12 @@ export default function DealReviewQueue({
           </p>
           <p className="mt-2 text-xs text-lacuna-blue/70">
             Guide:{" "}
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/docs/REVIEWER_PROMOTION_GUIDE.md"
-              target="_blank"
-              rel="noopener noreferrer"
               className="font-medium underline underline-offset-2"
             >
               Reviewer promotion steps (E2)
-            </a>
+            </ExternalLink>
           </p>
         </div>
         <button

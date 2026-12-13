@@ -2,14 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { CommandPaletteButton } from "@/components/layout/CommandPalette";
+import ExternalLink from "@/components/ui/ExternalLink";
 import { WORKSPACES } from "@/lib/navigation/workspaces";
 
 export default function WorkspaceNav() {
   const pathname = usePathname();
+  const menuRef = useRef<HTMLDetailsElement>(null);
   const activeWorkspace = WORKSPACES.find((ws) =>
     pathname === ws.href || pathname.startsWith(`${ws.href}/`)
   );
+
+  useEffect(() => {
+    if (menuRef.current) menuRef.current.open = false;
+  }, [pathname]);
 
   return (
     <div className="relative w-full lg:w-auto">
@@ -29,7 +36,7 @@ export default function WorkspaceNav() {
           Home
         </Link>
 
-        <details className="relative group">
+        <details ref={menuRef} className="relative group">
           <summary className="touch-target-inline flex cursor-pointer list-none items-center gap-1 rounded-full border border-border bg-white/70 px-3 py-1.5 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20 [&::-webkit-details-marker]:hidden">
             <span>Workspaces</span>
             {activeWorkspace
@@ -55,8 +62,8 @@ export default function WorkspaceNav() {
 
             <div className="grid gap-1">
               {WORKSPACES.map((ws) => {
-                const active = pathname === ws.href ||
-                  pathname.startsWith(`${ws.href}/`);
+                const exact = pathname === ws.href;
+                const active = exact || pathname.startsWith(`${ws.href}/`);
                 return (
                   <Link
                     key={ws.slug}
@@ -66,7 +73,7 @@ export default function WorkspaceNav() {
                         ? "bg-lacuna-lavender/25 text-lacuna-plum"
                         : "text-lacuna-blue hover:bg-lacuna-pink/10 hover:text-lacuna-plum"
                     }`}
-                    aria-current={active ? "page" : undefined}
+                    aria-current={exact ? "page" : undefined}
                   >
                     <span className="flex items-center justify-between gap-3">
                       <span className="font-medium">{ws.label}</span>
@@ -90,14 +97,12 @@ export default function WorkspaceNav() {
 
         <CommandPaletteButton />
 
-        <a
+        <ExternalLink
           href="https://github.com/maekass/Lacuna"
-          target="_blank"
-          rel="noopener noreferrer"
           className="touch-target-inline ml-auto rounded-full border border-border px-3 py-1.5 text-xs font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
         >
           GitHub
-        </a>
+        </ExternalLink>
       </nav>
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useEffect, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -114,14 +115,12 @@ export default function WatchlistDrawer({
             </span>{" "}
             {href
               ? (
-                <a
+                <ExternalLink
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="text-lacuna-plum underline underline-offset-2"
                 >
                   {citation.sourceCitation}
-                </a>
+                </ExternalLink>
               )
               : citation.sourceCitation}
           </p>

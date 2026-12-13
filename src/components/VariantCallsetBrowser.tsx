@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useEffect, useReducer } from "react";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
@@ -263,14 +264,12 @@ export default function VariantCallsetBrowser() {
           {state.presignedUrl && (
             <p className="text-xs text-lacuna-blue mb-3">
               Raw VCF (authorized access):{" "}
-              <a
+              <ExternalLink
                 href={state.presignedUrl}
                 className="underline text-lacuna-plum"
-                target="_blank"
-                rel="noopener noreferrer"
               >
                 presigned download
-              </a>
+              </ExternalLink>
             </p>
           )}
 

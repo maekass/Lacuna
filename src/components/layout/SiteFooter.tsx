@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import { QRCodeSVG } from "qrcode.react";
 import H20SignatoryNote from "@/components/H20SignatoryNote";
 
@@ -23,7 +24,7 @@ export default function SiteFooter() {
   const mobileAppUrl = getMobileAppUrl();
 
   return (
-    <footer className="mt-20 pt-8 border-t border-border">
+    <div className="mt-20 border-t border-border pt-8">
       <div className="flex flex-col gap-8">
         {mobileAppUrl
           ? (
@@ -37,14 +38,12 @@ export default function SiteFooter() {
                     Scan the code or open the link to browse the diligence stack
                     wherever you are.
                   </p>
-                  <a
+                  <ExternalLink
                     href={mobileAppUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="mt-3 inline-flex min-h-11 items-center text-sm font-medium text-lacuna-plum transition-colors hover:text-lacuna-blue touch-target-inline"
                   >
                     Open Lacuna
-                  </a>
+                  </ExternalLink>
                 </div>
                 <div className="shrink-0 self-start rounded-xl border border-border bg-card p-2.5 sm:self-center">
                   <QRCodeSVG
@@ -74,30 +73,24 @@ export default function SiteFooter() {
             </span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-lacuna-blue">
-            <a
+            <ExternalLink
               href="https://github.com/maekass/Lacuna"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:text-lacuna-plum transition-colors touch-target-inline"
             >
               GitHub
-            </a>
-            <a
+            </ExternalLink>
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/LICENSE"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:text-lacuna-plum transition-colors touch-target-inline"
             >
               License (BUSL 1.1)
-            </a>
-            <a
+            </ExternalLink>
+            <ExternalLink
               href="https://github.com/maekass/Lacuna/tree/main/docs"
-              target="_blank"
-              rel="noopener noreferrer"
               className="hover:text-lacuna-plum transition-colors touch-target-inline"
             >
               Methodology
-            </a>
+            </ExternalLink>
           </div>
         </div>
 
@@ -116,6 +109,6 @@ export default function SiteFooter() {
           <H20SignatoryNote className="mt-1" />
         </div>
       </div>
-    </footer>
+    </div>
   );
 }

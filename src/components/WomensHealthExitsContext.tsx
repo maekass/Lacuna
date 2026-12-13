@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { ModelProvenanceHint } from "@/components/ui/ModelProvenanceHint";
 import {
@@ -217,14 +218,12 @@ export default function WomensHealthExitsContext() {
             <li key={s.label}>
               {s.url
                 ? (
-                  <a
+                  <ExternalLink
                     href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="underline underline-offset-2 hover:text-lacuna-plum"
                   >
                     {s.label}
-                  </a>
+                  </ExternalLink>
                 )
                 : <span>{s.label}</span>}
               {" — "}

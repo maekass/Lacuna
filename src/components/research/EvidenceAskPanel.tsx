@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { type FormEvent, useState } from "react";
 import type { EvidenceAskResponse } from "@/lib/ai/rag/contracts";
@@ -257,14 +258,12 @@ function EvidenceResult({ result }: { result: EvidenceAskResponse }) {
                   </p>
                   <p>Limitations: {citation.limitations.join(" ")}</p>
                   <p>
-                    <a
+                    <ExternalLink
                       className="underline"
                       href={citation.sourceUrl}
-                      rel="noreferrer"
-                      target="_blank"
                     >
                       Source document
-                    </a>
+                    </ExternalLink>
                   </p>
                 </li>
               ))}

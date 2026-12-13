@@ -10,9 +10,11 @@ import SectionNav from "@/components/layout/SectionNav";
 import SiteFooter from "@/components/layout/SiteFooter";
 import { CommandPaletteProvider } from "@/components/layout/CommandPalette";
 import type { CommandDealRef } from "@/lib/ui/commandPalette";
+import Breadcrumbs from "@/components/layout/Breadcrumbs";
 import WorkspaceNav from "@/components/layout/WorkspaceNav";
 import KeyboardShortcuts from "@/components/KeyboardShortcuts";
 import { ProvenanceProvider } from "@/lib/provenance/ProvenanceContext";
+import { HOME_ORIENTATION } from "@/lib/navigation/wayfinding";
 import { sectionsForPath, workspaceForPath } from "@/lib/navigation/workspaces";
 
 interface AppShellProps {
@@ -28,6 +30,12 @@ export default function AppShell(
   const pathname = usePathname();
   const workspace = workspaceForPath(pathname);
   const sections = sectionsForPath(pathname);
+  const orientation = workspace ??
+    (pathname === "/" ? HOME_ORIENTATION : undefined);
+
+  function assignMain(node: HTMLElement | null) {
+    if (node) node.tabIndex = -1;
+  }
 
   return (
     <ProvenanceProvider globalBarActive>
@@ -47,6 +55,7 @@ export default function AppShell(
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <Link
                     href="/"
+                    aria-label="Lacuna home"
                     className="group flex shrink-0 items-center gap-2 sm:gap-3"
                   >
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg lacuna-gradient transition-transform group-hover:scale-105">
@@ -68,7 +77,7 @@ export default function AppShell(
               </div>
             </header>
 
-            {workspace
+            {orientation
               ? (
                 <div className="border-b border-lacuna-lavender/20 glass-layer-tint">
                   <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
@@ -78,9 +87,9 @@ export default function AppShell(
                       </span>
                       <p className="max-w-4xl text-sm leading-relaxed text-lacuna-blue/80">
                         <span className="font-medium text-lacuna-plum">
-                          {workspace.label}
+                          {orientation.label}
                         </span>{" "}
-                        — {workspace.description}
+                        — {orientation.description}
                       </p>
                     </div>
                   </div>
@@ -89,9 +98,11 @@ export default function AppShell(
               : null}
 
             <main
+              ref={assignMain}
               id="main-content"
-              className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-12"
+              className="mx-auto max-w-7xl px-4 py-6 outline-none sm:px-6 sm:py-12"
             >
+              <Breadcrumbs pathname={pathname} />
               {sections.length > 0
                 ? (
                   <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[180px_minmax(0,1fr)]">
@@ -102,7 +113,10 @@ export default function AppShell(
                 : children}
             </main>
 
-            <footer className="mx-auto max-w-7xl px-4 sm:px-6">
+            <footer
+              aria-label="Site"
+              className="mx-auto max-w-7xl px-4 sm:px-6"
+            >
               <SiteFooter />
             </footer>
 

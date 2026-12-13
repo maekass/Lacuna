@@ -92,12 +92,15 @@ export function CommandPaletteButton() {
     <button
       type="button"
       onClick={() => palette.setOpen(true)}
+      aria-label="Search Lacuna"
+      aria-keyshortcuts="Control+K Meta+K"
+      aria-haspopup="dialog"
       className="touch-target-inline inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1.5 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
     >
       <Search className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="hidden sm:inline">Search</span>
       <kbd className="hidden rounded border border-border bg-lacuna-lavender/10 px-1.5 py-0.5 font-mono text-[10px] text-lacuna-plum sm:inline">
-        ⌘K
+        Ctrl/⌘ K
       </kbd>
     </button>
   );
@@ -162,14 +165,22 @@ function CommandPaletteDialog({ items }: { items: readonly CommandItem[] }) {
               placeholder="Search workspaces and verified deals"
               className="w-full bg-transparent text-sm text-lacuna-plum placeholder:text-lacuna-blue/40 focus:outline-none"
               role="combobox"
+              aria-autocomplete="list"
               aria-expanded={open}
               aria-controls="command-palette-results"
+              autoComplete="off"
+              spellCheck={false}
               aria-activedescendant={results[selected]
                 ? `command-item-${results[selected].id}`
                 : undefined}
             />
           </label>
         </div>
+        <p className="sr-only" aria-live="polite">
+          {open
+            ? (query.trim() ? "Search results updated." : "Workspaces listed.")
+            : ""}
+        </p>
         <ul
           id="command-palette-results"
           role="listbox"

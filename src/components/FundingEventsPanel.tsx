@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
@@ -158,14 +159,12 @@ export default function FundingEventsPanel({
                       {formatUsd(event.totalAmountSold)}
                     </td>
                     <td className="py-2">
-                      <a
+                      <ExternalLink
                         href={event.filingUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         className="text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
                       >
                         SEC
-                      </a>
+                      </ExternalLink>
                     </td>
                   </tr>
                 ))}

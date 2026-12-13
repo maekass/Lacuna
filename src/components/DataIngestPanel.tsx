@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -132,14 +133,12 @@ export default function DataIngestPanel() {
               <p className="mt-1 text-xs text-lacuna-blue">
                 Batch JSON for ClinicalTrials.gov, openFDA, SEC facts, NIH,
                 PubMed, Wikidata, and more. See{" "}
-                <a
+                <ExternalLink
                   href="https://github.com/maekass/Lacuna/blob/main/docs/FREE_API_DOWNLOADS.md"
                   className="underline hover:text-lacuna-plum"
-                  target="_blank"
-                  rel="noopener noreferrer"
                 >
                   FREE_API_DOWNLOADS.md
-                </a>
+                </ExternalLink>
                 .
               </p>
               {freeApi?.latest

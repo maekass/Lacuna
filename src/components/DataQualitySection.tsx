@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import DataQualityWeakestTable from "@/components/DataQualityWeakestTable";
 import QualityTrend from "@/components/QualityTrend";
 import { buildDataQualityView } from "@/lib/data/dataQualityView";
@@ -193,14 +194,12 @@ export default function DataQualitySection() {
                     className="border-b border-lacuna-lavender/20"
                   >
                     <td className="px-2 py-2">
-                      <a
+                      <ExternalLink
                         href={row.sourceUrl}
                         className="text-lacuna-plum underline-offset-2 hover:underline"
-                        target="_blank"
-                        rel="noreferrer"
                       >
                         {row.source}
-                      </a>
+                      </ExternalLink>
                     </td>
                     <td className="px-2 py-2">{row.httpStatusLabel}</td>
                     <td className="px-2 py-2">{row.okLabel}</td>

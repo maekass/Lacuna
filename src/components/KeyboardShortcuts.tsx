@@ -1,62 +1,58 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import {
+  type KeyboardEvent as ReactKeyboardEvent,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
-
-const SHORTCUTS = [
-  { keys: ["⌘K"], label: "Search deals and workspaces" },
-  { keys: ["?"], label: "Toggle this panel" },
-  { keys: ["G", "H"], label: "Go to Hub" },
-  { keys: ["G", "D"], label: "Go to Deals" },
-  { keys: ["G", "R"], label: "Go to Research" },
-  { keys: ["G", "M"], label: "Go to Methods" },
-  { keys: ["G", "I"], label: "Go to Intelligence" },
-  { keys: ["Esc"], label: "Close panel" },
-];
-
-const NAV_MAP: Record<string, string> = {
-  h: "/",
-  d: "/deals",
-  r: "/research",
-  m: "/methods",
-  i: "/intelligence",
-};
+import {
+  isTypingTarget,
+  LETTER_SHORTCUTS,
+  SHORTCUT_ROWS,
+} from "@/lib/navigation/wayfinding";
 
 export default function KeyboardShortcuts() {
   const [open, setOpen] = useState(false);
   const [awaitingG, setAwaitingG] = useState(false);
   const router = useRouter();
+  const reduceMotion = useReducedMotion() === true;
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    let gTimer: ReturnType<typeof setTimeout>;
+    let gTimer: ReturnType<typeof setTimeout> | undefined;
 
-    function onKeyDown(e: KeyboardEvent) {
-      const tag = (e.target as HTMLElement).tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
+    function onKeyDown(event: globalThis.KeyboardEvent) {
+      if (isTypingTarget(event.target)) return;
+      if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-      if (e.key === "Escape") {
+      if (event.key === "Escape") {
         setOpen(false);
         setAwaitingG(false);
         return;
       }
 
-      if (e.key === "?") {
-        setOpen((v) => !v);
+      if (event.key === "?") {
+        setOpen((value) => !value);
+        setAwaitingG(false);
         return;
       }
 
+      if (open) return;
+
       if (awaitingG) {
-        clearTimeout(gTimer);
+        if (gTimer) clearTimeout(gTimer);
         setAwaitingG(false);
-        const dest = NAV_MAP[e.key.toLowerCase()];
+        const dest = LETTER_SHORTCUTS[event.key.toLowerCase()];
         if (dest) router.push(dest);
         return;
       }
 
-      if (e.key.toLowerCase() === "g") {
+      if (event.key.toLowerCase() === "g") {
         setAwaitingG(true);
         gTimer = setTimeout(() => setAwaitingG(false), 1500);
       }
@@ -65,43 +61,96 @@ export default function KeyboardShortcuts() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      clearTimeout(gTimer);
+      if (gTimer) clearTimeout(gTimer);
     };
-  }, [awaitingG, router]);
+  }, [awaitingG, open, router]);
+
+  useEffect(() => {
+    if (!open) return;
+    returnFocus.current = document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+    const closeButton = dialogRef.current?.querySelector("button");
+    if (closeButton instanceof HTMLElement) closeButton.focus();
+    return () => {
+      returnFocus.current?.focus();
+    };
+  }, [open]);
+
+  function trapTab(event: ReactKeyboardEvent<HTMLDivElement>) {
+    if (event.key !== "Tab" || !dialogRef.current) return;
+    const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
+      "button, a[href], input, select, textarea",
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (!first || !last) return;
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  const motionProps = reduceMotion
+    ? { initial: false as const, animate: { opacity: 1 }, exit: { opacity: 1 } }
+    : {
+      initial: { opacity: 0 },
+      animate: { opacity: 1 },
+      exit: { opacity: 0 },
+    };
 
   return (
     <>
+      <div className="sr-only" role="status" aria-live="polite">
+        {awaitingG ? "G pressed. Press a letter to navigate." : ""}
+      </div>
+
       {awaitingG && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[150] rounded-full bg-lacuna-plum/90 px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-lg">
-          G — press a key to navigate
+        <div
+          aria-hidden="true"
+          className="fixed bottom-4 left-1/2 z-[150] -translate-x-1/2 rounded-full bg-lacuna-plum/90 px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-lg"
+        >
+          G — press a letter to navigate
         </div>
       )}
 
       <AnimatePresence>
         {open && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            {...motionProps}
             className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           >
             <motion.div
-              initial={{ scale: 0.93, opacity: 0 }}
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="keyboard-shortcuts-title"
+              initial={reduceMotion ? false : { scale: 0.93, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.93, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 400, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
+              exit={reduceMotion ? { opacity: 1 } : { scale: 0.93, opacity: 0 }}
+              transition={reduceMotion
+                ? { duration: 0 }
+                : { type: "spring", stiffness: 400, damping: 30 }}
+              onClick={(event) => event.stopPropagation()}
+              onKeyDown={trapTab}
               className="w-full max-w-sm rounded-xl border border-border bg-white p-6 shadow-2xl"
             >
               <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-base font-semibold text-lacuna-plum">
+                <h2
+                  id="keyboard-shortcuts-title"
+                  className="text-base font-semibold text-lacuna-plum"
+                >
                   Keyboard shortcuts
                 </h2>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-xl p-1 text-lacuna-blue hover:bg-lacuna-pink/10 transition-colors"
+                  className="rounded-xl p-1 text-lacuna-blue transition-colors hover:bg-lacuna-pink/10"
                   aria-label="Close shortcuts panel"
                 >
                   <X className="h-4 w-4" />
@@ -109,21 +158,23 @@ export default function KeyboardShortcuts() {
               </div>
 
               <ul className="space-y-2.5">
-                {SHORTCUTS.map(({ keys, label }) => (
+                {SHORTCUT_ROWS.map((row) => (
                   <li
-                    key={label}
+                    key={row.label}
                     className="flex items-center justify-between gap-3"
                   >
-                    <span className="text-sm text-lacuna-blue">{label}</span>
-                    <div className="flex items-center gap-1 shrink-0">
-                      {keys.map((k, i) => (
-                        <span key={i} className="flex items-center gap-1">
+                    <span className="text-sm text-lacuna-blue">
+                      {row.label}
+                    </span>
+                    <div className="flex shrink-0 items-center gap-1">
+                      {row.keys.map((key, index) => (
+                        <span key={key} className="flex items-center gap-1">
                           <kbd className="rounded-md border border-border bg-lacuna-lavender/10 px-2 py-0.5 font-mono text-xs text-lacuna-plum">
-                            {k}
+                            {key}
                           </kbd>
-                          {i < keys.length - 1 && (
+                          {index < row.keys.length - 1 && (
                             <span className="text-xs text-lacuna-blue/40">
-                              then
+                              {row.join}
                             </span>
                           )}
                         </span>

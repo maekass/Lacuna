@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -343,14 +344,12 @@ export default function StagingDealDetailPage(
           analytics until promoted with attested fields.
         </p>
         <p className="mt-2 text-xs text-amber-900/80">
-          <a
+          <ExternalLink
             href="https://github.com/maekass/Lacuna/blob/main/docs/REVIEWER_PROMOTION_GUIDE.md"
-            target="_blank"
-            rel="noopener noreferrer"
             className="font-medium underline underline-offset-2"
           >
             Reviewer promotion steps (E2)
-          </a>
+          </ExternalLink>
         </p>
       </div>
 

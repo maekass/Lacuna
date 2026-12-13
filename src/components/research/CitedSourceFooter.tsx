@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 interface CitedSource {
   label: string;
   reference: string;
@@ -17,14 +18,12 @@ export function CitedSourceFooter({
       <ul className="space-y-1 text-[11px] text-lacuna-blue">
         {sources.map((s) => (
           <li key={s.label}>
-            <a
+            <ExternalLink
               href={s.url}
-              target="_blank"
-              rel="noopener noreferrer"
               className="underline underline-offset-2 hover:text-lacuna-plum"
             >
               {s.label}
-            </a>
+            </ExternalLink>
             {" — "}
             {s.reference}
           </li>

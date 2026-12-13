@@ -1,4 +1,5 @@
 "use client";
+import ExternalLink from "@/components/ui/ExternalLink";
 
 import { type FormEvent, useState } from "react";
 import {
@@ -62,14 +63,12 @@ export default function MarketContextLookup() {
             <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/80">
               {entry.caveat}
             </p>
-            <a
+            <ExternalLink
               href={entry.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
               className="mt-2 inline-block text-xs font-medium text-lacuna-plum underline underline-offset-2"
             >
               Source file
-            </a>
+            </ExternalLink>
           </li>
         ))}
       </ul>
@@ -155,14 +154,12 @@ export default function MarketContextLookup() {
                     </ul>
                   )
                   : null}
-                <a
+                <ExternalLink
                   href={source.lookupUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   className="mt-2 inline-block text-xs font-medium text-lacuna-plum underline underline-offset-2"
                 >
                   Open this lookup
-                </a>
+                </ExternalLink>
               </section>
             ))}
           </div>

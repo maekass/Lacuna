@@ -1,3 +1,4 @@
+import ExternalLink from "@/components/ui/ExternalLink";
 import MotionSection from "@/components/ui/MotionSection";
 import type { KeyedRegulatoryCitation } from "@/lib/deals";
 
@@ -26,14 +27,12 @@ export default function DealKeyedRegulatoryCitations({
             key={`${row.codeKind}-${row.code}`}
             className="rounded-xl border border-border bg-white/90 px-3 py-2 text-sm"
           >
-            <a
+            <ExternalLink
               href={row.citationUrl}
               className="font-medium text-lacuna-plum underline-offset-2 hover:underline"
-              target="_blank"
-              rel="noreferrer"
             >
               {row.code}
-            </a>
+            </ExternalLink>
             {row.label
               ? (
                 <span className="mt-0.5 block text-xs text-lacuna-blue/80">

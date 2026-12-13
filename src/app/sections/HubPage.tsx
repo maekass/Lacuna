@@ -52,6 +52,10 @@ function hubStatLink(
 
 const MAX_BAR_PX = 96;
 
+function yearBarLabel(year: number, count: number): string {
+  return `${year}: ${count}`;
+}
+
 function announcedYear(value: unknown): number | null {
   if (typeof value !== "string") return null;
   const match = /^(\d{4})/.exec(value);
@@ -140,10 +144,14 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                     {`${population}, announced ${dealsByYear.range}, n = `}
                     {dealsByYear.datedCount} dated deals.
                   </p>
-                  <ol className="mt-4 flex items-end gap-2 overflow-x-auto pb-1">
+                  <ol
+                    aria-label={`Verified acquisitions announced ${dealsByYear.range}`}
+                    className="mt-4 flex items-end gap-2 overflow-x-auto pb-1"
+                  >
                     {dealsByYear.rows.map((row) => (
                       <li
                         key={row.year}
+                        aria-label={yearBarLabel(row.year, row.count)}
                         className="flex min-w-[2rem] flex-1 flex-col items-center gap-1"
                       >
                         <span className="text-xs font-medium text-lacuna-plum">
