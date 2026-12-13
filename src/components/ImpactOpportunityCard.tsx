@@ -109,7 +109,7 @@ export default function ImpactOpportunityCard() {
       <div className="space-y-4">
         <CuratedDatasetBanner />
         <AnalysisPanelHeader title="Opportunity Research" />
-        <div className="bg-white border border-lacuna-border rounded-lg p-6 text-sm text-lacuna-text-secondary">
+        <div className="bg-white border border-lacuna-border rounded-xl p-6 text-sm text-lacuna-text-secondary">
           No verified companies available.
         </div>
       </div>
@@ -135,7 +135,7 @@ export default function ImpactOpportunityCard() {
         subtitle="OAIS composite score withheld pending outcome calibration"
       />
 
-      <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-900">
+      <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm text-amber-900">
         <strong>Research-only framework.</strong>{" "}
         Lacuna previously combined epidemiology, penetration, stage, founder and
         scaling proxies into a 0–10 OAIS score. That composite is intentionally
@@ -151,7 +151,7 @@ export default function ImpactOpportunityCard() {
             onClick={() => setSelectedCompany(index)}
             className={`px-4 py-2 rounded-lg text-sm transition-colors ${
               selectedCompany === index
-                ? "bg-[#5D4E6D] text-white"
+                ? "bg-primary text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-muted"
             }`}
             style={labelFont}
@@ -161,7 +161,7 @@ export default function ImpactOpportunityCard() {
         ))}
       </div>
 
-      <div className="bg-white border border-lacuna-border rounded-lg p-6 space-y-5">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6 space-y-5">
         <div>
           <h4 className="font-medium text-lg" style={displayFont}>
             {company.name}
@@ -172,7 +172,7 @@ export default function ImpactOpportunityCard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+          <div className="bg-lacuna-surface-muted p-4 rounded-xl">
             <div
               className="text-xs text-lacuna-text-muted uppercase"
               style={labelFont}
@@ -201,7 +201,7 @@ export default function ImpactOpportunityCard() {
               )}
           </div>
 
-          <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+          <div className="bg-lacuna-surface-muted p-4 rounded-xl">
             <div
               className="text-xs text-lacuna-text-muted uppercase"
               style={labelFont}
@@ -230,7 +230,7 @@ export default function ImpactOpportunityCard() {
               )}
           </div>
 
-          <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+          <div className="bg-lacuna-surface-muted p-4 rounded-xl">
             <div
               className="text-xs text-lacuna-text-muted uppercase"
               style={labelFont}
@@ -246,7 +246,7 @@ export default function ImpactOpportunityCard() {
             </p>
           </div>
 
-          <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+          <div className="bg-lacuna-surface-muted p-4 rounded-xl">
             <div
               className="text-xs text-lacuna-text-muted uppercase"
               style={labelFont}
@@ -264,7 +264,7 @@ export default function ImpactOpportunityCard() {
         </div>
       </div>
 
-      <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-6">
+      <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6">
         <h4
           className="font-medium text-yellow-900 mb-3"
           style={labelFontUppercase}
@@ -282,7 +282,7 @@ export default function ImpactOpportunityCard() {
         </ul>
       </div>
 
-      <div className="bg-lacuna-surface-muted border border-lacuna-border rounded-lg p-4 text-sm text-lacuna-text-secondary">
+      <div className="bg-lacuna-surface-muted border border-lacuna-border rounded-xl p-4 text-sm text-lacuna-text-secondary">
         <strong>Promotion gate:</strong>{" "}
         a composite opportunity score should return only after its component
         definitions are source-resolved, confidence is computed from actual

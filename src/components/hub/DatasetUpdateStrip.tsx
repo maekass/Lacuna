@@ -14,8 +14,8 @@ export default function DatasetUpdateStrip(
   if (!open) return null;
 
   return (
-    <div className="relative rounded-lg border border-border bg-background px-4 py-3">
-      <p className="font-label text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">
+    <div className="relative rounded-xl border border-border bg-background px-4 py-3">
+      <p className="lacuna-kicker text-[10px] text-muted-foreground">
         Dataset
       </p>
       <p className="mt-1 text-sm font-medium text-foreground">{label}</p>

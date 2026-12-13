@@ -58,7 +58,7 @@ export default function BiotheranosticsDossier() {
 
       <section
         aria-labelledby="research-question"
-        className="rounded-2xl border border-lacuna-lavender/50 bg-lacuna-lavender/10 p-5 sm:p-7"
+        className="rounded-xl border border-border bg-lacuna-lavender/10 p-5 sm:p-7"
       >
         <h2
           id="research-question"
@@ -156,7 +156,7 @@ export default function BiotheranosticsDossier() {
           <div
             id={`source-${source.id}`}
             key={source.id}
-            className="scroll-mt-24 border-t border-lacuna-lavender/40 pt-4 text-sm"
+            className="scroll-mt-24 border-t border-border pt-4 text-sm"
           >
             <a className={linkClass} href={source.url}>{source.title}</a>
             <p className="mt-2">{source.publisher}</p>
@@ -172,7 +172,7 @@ export default function BiotheranosticsDossier() {
         ))}
       </section>
 
-      <footer className="flex flex-wrap gap-5 border-t border-lacuna-lavender/40 pt-5 text-sm">
+      <footer className="flex flex-wrap gap-5 border-t border-border pt-5 text-sm">
         <Link className={linkClass} href={`/deals/${BIOTHERANOSTICS_DEAL_ID}`}>
           Related curated deal record
         </Link>

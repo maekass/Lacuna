@@ -101,7 +101,7 @@ function Fact({ label, value }: { label: string; value: string }) {
 
 function RowDetails({ row }: { row: PinnedRowView }) {
   return (
-    <details className="rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-2">
+    <details className="rounded-xl border border-border bg-white px-3 py-2">
       <summary className="cursor-pointer text-sm font-medium text-lacuna-plum">
         {row.title}
         <span className="ml-2 break-all font-mono text-xs text-lacuna-blue/80">
@@ -154,7 +154,7 @@ function DisagreeForm(
   };
 
   return (
-    <div className="mt-4 rounded-lg border border-lacuna-plum/30 bg-lacuna-lavender/10 p-4">
+    <div className="mt-4 rounded-xl border border-lacuna-plum/30 bg-lacuna-lavender/10 p-4">
       <p className="text-sm text-lacuna-blue">
         Your note and this case become a test-case candidate. It downloads to
         your device as JSON. Nothing is saved or sent anywhere. A candidate is
@@ -171,7 +171,7 @@ function DisagreeForm(
         value={note}
         onChange={(event) => onChange({ note: event.target.value })}
         rows={3}
-        className="mt-1 w-full rounded-lg border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum"
+        className="mt-1 w-full rounded-xl border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum"
       />
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         <div>
@@ -186,7 +186,7 @@ function DisagreeForm(
             value={decision}
             onChange={(event) =>
               onChange({ decision: event.target.value as Decision | "" })}
-            className="mt-1 w-full rounded-lg border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum"
+            className="mt-1 w-full rounded-xl border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum"
           >
             <option value="">No proposal</option>
             <option value="flag">Flag</option>
@@ -206,7 +206,7 @@ function DisagreeForm(
             value={route}
             onChange={(event) =>
               onChange({ route: event.target.value as Route | "" })}
-            className="mt-1 w-full rounded-lg border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum"
+            className="mt-1 w-full rounded-xl border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum"
           >
             <option value="">No proposal</option>
             <option value="auto">Decide automatically</option>
@@ -219,14 +219,14 @@ function DisagreeForm(
           type="button"
           onClick={download}
           disabled={!ready}
-          className="rounded-lg bg-lacuna-plum px-3 py-2 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="rounded-xl bg-lacuna-plum px-3 py-2 text-sm font-semibold text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
         >
           Download test-case candidate (JSON)
         </button>
         <button
           type="button"
           onClick={onClose}
-          className="rounded-lg border border-lacuna-lavender/60 bg-white px-3 py-2 text-sm font-medium text-lacuna-plum"
+          className="rounded-xl border border-lacuna-lavender/60 bg-white px-3 py-2 text-sm font-medium text-lacuna-plum"
         >
           Cancel
         </button>
@@ -377,7 +377,7 @@ function RecordCard(
             )
             : null}
 
-          <div className="mt-4 rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/10 p-3">
+          <div className="mt-4 rounded-xl border border-border bg-lacuna-lavender/10 p-3">
             <h4 className="text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
               Why it was routed this way
             </h4>
@@ -406,7 +406,7 @@ function RecordCard(
               <button
                 type="button"
                 onClick={() => onDraft({ ...draft, open: true })}
-                className="mt-4 rounded-lg border border-lacuna-plum/40 bg-white px-3 py-2 text-sm font-semibold text-lacuna-plum"
+                className="mt-4 rounded-xl border border-lacuna-plum/40 bg-white px-3 py-2 text-sm font-semibold text-lacuna-plum"
               >
                 Disagree
               </button>
@@ -457,11 +457,11 @@ export default function CodingReviewDemo({ demo }: { demo: ReviewerDemo }) {
   );
 
   const selectClass =
-    "mt-1 w-full rounded-lg border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum";
+    "mt-1 w-full rounded-xl border border-lacuna-lavender/60 bg-white p-2 text-sm text-lacuna-plum";
 
   return (
     <div>
-      <header className="mb-8 overflow-hidden rounded-3xl border border-lacuna-lavender/40 bg-white/80 p-6 shadow-sm sm:p-8">
+      <header className="mb-8 overflow-hidden rounded-xl border border-border bg-card p-6 sm:p-8">
         <p className="lacuna-eyebrow text-xs font-semibold text-lacuna-blue">
           Payer operations · coding judgment check
         </p>
@@ -585,7 +585,7 @@ export default function CodingReviewDemo({ demo }: { demo: ReviewerDemo }) {
                 onClick={() => setFilter(id)}
                 className={`rounded-full border px-3 py-1.5 text-sm font-medium ${
                   active
-                    ? "border-lacuna-plum bg-lacuna-plum text-white"
+                    ? "border-lacuna-plum bg-lacuna-plum text-primary-foreground"
                     : "border-lacuna-lavender/60 bg-white text-lacuna-plum"
                 }`}
               >

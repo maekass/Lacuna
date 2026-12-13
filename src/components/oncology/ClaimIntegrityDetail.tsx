@@ -148,7 +148,7 @@ export default function ClaimIntegrityDetail({ claimId }: { claimId: string }) {
             onSaved={setRecord}
             onError={setError}
           />
-          <section className="rounded-lg border p-4">
+          <section className="rounded-xl border p-4">
             <h2 className="text-lg font-semibold">Review</h2>
             <label className="mt-3 block text-sm">
               Reviewer rationale

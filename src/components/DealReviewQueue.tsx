@@ -30,7 +30,7 @@ function confidenceClass(confidence: string): string {
   if (confidence === "medium") {
     return "bg-amber-100 text-amber-900 border-amber-200";
   }
-  return "bg-lacuna-lavender/30 text-lacuna-plum/80 border-lacuna-lavender/40";
+  return "bg-lacuna-lavender/30 text-lacuna-plum/80 border-border";
 }
 
 function formatDealValue(millions: number | null): string {
@@ -53,7 +53,7 @@ function PendingDealCard({
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <article className="rounded-lg border border-lacuna-lavender/30 bg-white p-4">
+    <article className="rounded-xl border border-border bg-white p-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -78,7 +78,7 @@ function PendingDealCard({
             >
               {deal.classificationConfidence} confidence
             </span>
-            <span className="rounded-full border border-lacuna-lavender/40 bg-lacuna-lavender/15 px-2 py-0.5 text-[10px] font-medium text-lacuna-plum/80">
+            <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2 py-0.5 text-[10px] font-medium text-lacuna-plum/80">
               {deal.status.replace("_", " ")}
             </span>
             {deal.womensHealthRelevant
@@ -101,7 +101,7 @@ function PendingDealCard({
             href={deal.filingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-md border border-lacuna-lavender/50 px-2.5 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
+            className="rounded-md border border-border px-2.5 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
           >
             SEC filing
           </a>
@@ -109,7 +109,7 @@ function PendingDealCard({
             type="button"
             disabled={busy}
             onClick={() => onReview(deal.dealId, "approved")}
-            className="rounded-md bg-lacuna-plum px-2.5 py-1.5 text-xs font-medium text-white hover:bg-lacuna-blue disabled:opacity-50"
+            className="rounded-md bg-lacuna-plum px-2.5 py-1.5 text-xs font-medium text-primary-foreground hover:bg-lacuna-blue disabled:opacity-50"
           >
             Approve
           </button>
@@ -237,7 +237,7 @@ export default function DealReviewQueue({
   }, []);
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-6 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-6">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-lg font-semibold text-lacuna-plum">
@@ -264,7 +264,7 @@ export default function DealReviewQueue({
           type="button"
           onClick={() => setRefreshToken((n) => n + 1)}
           disabled={loading}
-          className="shrink-0 rounded-md border border-lacuna-lavender/50 px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 disabled:opacity-50"
+          className="shrink-0 rounded-md border border-border px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20 disabled:opacity-50"
         >
           Refresh
         </button>
@@ -296,7 +296,7 @@ export default function DealReviewQueue({
 
       {!loading && items.length === 0 && !error && !needsAuth
         ? (
-          <p className="mt-4 rounded-lg border border-dashed border-lacuna-lavender/40 bg-lacuna-lavender/10 px-4 py-6 text-center text-sm text-lacuna-blue/80">
+          <p className="mt-4 rounded-xl border border-dashed border-border bg-lacuna-lavender/10 px-4 py-6 text-center text-sm text-lacuna-blue/80">
             No pending candidates. Ingest is an operator job, or the weekly cron
             (Mondays 06:00 UTC).
           </p>

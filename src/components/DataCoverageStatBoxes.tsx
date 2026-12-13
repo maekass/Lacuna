@@ -58,7 +58,7 @@ export function CoverageStatBox({
           provenance={{ kind: "assumption", value, model }}
         />
       </p>
-      <p className="text-xs text-lacuna-blue mt-1">{label}</p>
+      <p className="lacuna-kicker mt-1 text-lacuna-blue">{label}</p>
     </div>
   );
 }
@@ -73,9 +73,9 @@ export function CoverageRateTiles({
   sectorsWithDeals: number;
 }) {
   return (
-    <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-border bg-border text-xs md:grid-cols-4">
+    <div className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border text-xs md:grid-cols-4">
       <div className="bg-background px-3 py-2">
-        <span className="text-lacuna-blue">Valuation coverage</span>
+        <span className="font-label text-lacuna-blue">Valuation coverage</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">
           <Metric
             label="Companies with last-known valuation"
@@ -101,7 +101,9 @@ export function CoverageRateTiles({
         </p>
       </div>
       <div className="bg-background px-3 py-2">
-        <span className="text-lacuna-blue">Price disclosure rate</span>
+        <span className="font-label text-lacuna-blue">
+          Price disclosure rate
+        </span>
         <p className="font-semibold text-lacuna-plum mt-0.5">
           <Metric
             label="Price disclosure rate"
@@ -117,11 +119,11 @@ export function CoverageRateTiles({
         </p>
       </div>
       <div className="bg-background px-3 py-2">
-        <span className="text-lacuna-blue">Deal years</span>
+        <span className="font-label text-lacuna-blue">Deal years</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">{yearRange}</p>
       </div>
       <div className="bg-background px-3 py-2">
-        <span className="text-lacuna-blue">Sectors with deals</span>
+        <span className="font-label text-lacuna-blue">Sectors with deals</span>
         <p className="font-semibold text-lacuna-plum mt-0.5">
           <Metric
             label="Sectors with verified deals"

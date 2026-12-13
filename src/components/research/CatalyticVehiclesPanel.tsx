@@ -10,8 +10,7 @@ import {
   type RecyclesReturns,
 } from "@/lib/research/catalyticVehicles";
 
-const LABEL =
-  "font-label text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
 
 const ROLE_ORDER = [
   "structure",
@@ -46,11 +45,11 @@ function recycleText(value: RecyclesReturns): string {
 export default function CatalyticVehiclesPanel() {
   return (
     <section
-      className="grid gap-6 border-t border-lacuna-lavender/40 pt-8"
+      className="grid gap-6 border-t border-border pt-8"
       aria-labelledby="catalytic-vehicles-heading"
       data-catalytic-catalog="vehicles"
     >
-      <div className="rounded-2xl border border-lacuna-plum/30 bg-[#f7f6f8] px-4 py-3">
+      <div className="rounded-xl border border-border bg-muted px-4 py-3">
         <p className={LABEL}>{CATALYTIC_CATALOG_LABEL}</p>
         <h3
           id="catalytic-vehicles-heading"
@@ -66,7 +65,7 @@ export default function CatalyticVehiclesPanel() {
       {CATALYTIC_VEHICLES.map((vehicle) => (
         <article
           key={vehicle.id}
-          className="grid gap-4 rounded-2xl border border-lacuna-lavender/40 px-4 py-4"
+          className="grid gap-4 rounded-xl border border-border px-4 py-4"
           data-catalytic-vehicle={vehicle.id}
           data-reference-case={vehicle.referenceCase ? "yes" : "no"}
         >

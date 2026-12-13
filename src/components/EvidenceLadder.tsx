@@ -60,7 +60,7 @@ export default function EvidenceLadder(
         {ladder.runs.map((run, i) => (
           <li
             key={`${run.tier}-${i}`}
-            className={`rounded-lg border p-3 ${tierStyles[run.tier]}`}
+            className={`rounded-xl border p-3 ${tierStyles[run.tier]}`}
           >
             <p className="text-[11px] font-semibold uppercase tracking-wide opacity-80">
               {run.label}
@@ -85,7 +85,7 @@ export default function EvidenceLadder(
       </ol>
 
       {ladder.limitations.length > 0 && (
-        <div className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-pink/5 p-3">
+        <div className="rounded-xl border border-border bg-lacuna-pink/5 p-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-plum">
             Limitations
           </p>

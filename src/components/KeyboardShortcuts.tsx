@@ -72,7 +72,7 @@ export default function KeyboardShortcuts() {
   return (
     <>
       {awaitingG && (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[150] rounded-full bg-lacuna-plum/90 px-3 py-1.5 text-xs font-medium text-white shadow-lg">
+        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-[150] rounded-full bg-lacuna-plum/90 px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-lg">
           G — press a key to navigate
         </div>
       )}
@@ -92,7 +92,7 @@ export default function KeyboardShortcuts() {
               exit={{ scale: 0.93, opacity: 0 }}
               transition={{ type: "spring", stiffness: 400, damping: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-sm rounded-2xl border border-lacuna-lavender/40 bg-white p-6 shadow-2xl"
+              className="w-full max-w-sm rounded-xl border border-border bg-white p-6 shadow-2xl"
             >
               <div className="mb-5 flex items-center justify-between">
                 <h2 className="text-base font-semibold text-lacuna-plum">
@@ -101,7 +101,7 @@ export default function KeyboardShortcuts() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="rounded-lg p-1 text-lacuna-blue hover:bg-lacuna-pink/10 transition-colors"
+                  className="rounded-xl p-1 text-lacuna-blue hover:bg-lacuna-pink/10 transition-colors"
                   aria-label="Close shortcuts panel"
                 >
                   <X className="h-4 w-4" />
@@ -118,7 +118,7 @@ export default function KeyboardShortcuts() {
                     <div className="flex items-center gap-1 shrink-0">
                       {keys.map((k, i) => (
                         <span key={i} className="flex items-center gap-1">
-                          <kbd className="rounded-md border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-2 py-0.5 font-mono text-xs text-lacuna-plum">
+                          <kbd className="rounded-md border border-border bg-lacuna-lavender/10 px-2 py-0.5 font-mono text-xs text-lacuna-plum">
                             {k}
                           </kbd>
                           {i < keys.length - 1 && (

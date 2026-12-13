@@ -298,7 +298,7 @@ export default function EvidenceTimeline({
   }, [events, width, height]);
 
   return (
-    <div className="bg-white rounded-lg shadow-lg p-6">
+    <div className="bg-white rounded-xl shadow-lg p-6">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className="text-lg font-semibold text-lacuna-plum">
@@ -342,7 +342,7 @@ export default function EvidenceTimeline({
           <motion.div
             initial={{ opacity: 0, y: 5 }}
             animate={{ opacity: 1, y: 0 }}
-            className="absolute bg-lacuna-surface-inverse text-white p-3 rounded-lg shadow-xl text-xs z-10 pointer-events-none"
+            className="absolute bg-lacuna-surface-inverse text-white p-3 rounded-xl shadow-xl text-xs z-10 pointer-events-none"
             style={{
               left: "50%",
               bottom: "100%",
@@ -395,7 +395,7 @@ export default function EvidenceTimeline({
 
       {/* Acquisition context */}
       {acquisitionDate && (
-        <div className="mt-4 p-3 bg-lacuna-lavender/10 rounded-lg">
+        <div className="mt-4 p-3 bg-lacuna-lavender/10 rounded-xl">
           <div className="text-xs font-medium text-lacuna-plum mb-1">
             At Acquisition
           </div>

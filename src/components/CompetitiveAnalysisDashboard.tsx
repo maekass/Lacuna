@@ -139,7 +139,7 @@ export default function CompetitiveAnalysisDashboard() {
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`px-4 py-3 text-sm border-b-2 transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "border-[#5D4E6D] text-[#5D4E6D] font-medium"
+                  ? "border-primary text-primary font-medium"
                   : "border-transparent text-lacuna-text-muted hover:text-lacuna-text-primary"
               }`}
               style={{
@@ -169,7 +169,7 @@ export default function CompetitiveAnalysisDashboard() {
                 onClick={() => setSelectedAcquirer(p.acquirerId)}
                 className={`px-3 py-1 rounded text-sm transition-colors ${
                   selectedAcquirer === p.acquirerId
-                    ? "bg-[#5D4E6D] text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
                 }`}
                 style={labelFont}
@@ -182,7 +182,7 @@ export default function CompetitiveAnalysisDashboard() {
           {selectedPortfolio && (
             <>
               {/* Overview */}
-              <div className="bg-white border border-lacuna-border rounded-lg p-6">
+              <div className="bg-white border border-lacuna-border rounded-xl p-6">
                 <h4
                   className="font-medium mb-3"
                   style={displayFont}
@@ -190,7 +190,7 @@ export default function CompetitiveAnalysisDashboard() {
                   {selectedPortfolio.acquirerName} Portfolio Overview
                 </h4>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-                  <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+                  <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                     <div
                       className="text-2xl font-light"
                       style={{
@@ -207,7 +207,7 @@ export default function CompetitiveAnalysisDashboard() {
                       Acquisitions
                     </div>
                   </div>
-                  <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+                  <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                     <div
                       className="text-2xl font-light"
                       style={{
@@ -225,7 +225,7 @@ export default function CompetitiveAnalysisDashboard() {
                       Median Deal Value
                     </div>
                   </div>
-                  <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+                  <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                     <div
                       className="text-2xl font-light"
                       style={{
@@ -242,7 +242,7 @@ export default function CompetitiveAnalysisDashboard() {
                       Median Target Age
                     </div>
                   </div>
-                  <div className="bg-lacuna-surface-muted p-3 rounded-lg text-center">
+                  <div className="bg-lacuna-surface-muted p-3 rounded-xl text-center">
                     <div
                       className="text-2xl font-light"
                       style={{
@@ -345,7 +345,7 @@ export default function CompetitiveAnalysisDashboard() {
                 onClick={() => setSelectedAcquirer(v.acquirerId)}
                 className={`px-3 py-1 rounded text-sm transition-colors ${
                   selectedAcquirer === v.acquirerId
-                    ? "bg-[#5D4E6D] text-white"
+                    ? "bg-primary text-primary-foreground"
                     : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
                 }`}
                 style={labelFont}
@@ -356,7 +356,7 @@ export default function CompetitiveAnalysisDashboard() {
           </div>
 
           {selectedVelocity && (
-            <div className="bg-white border border-lacuna-border rounded-lg p-6">
+            <div className="bg-white border border-lacuna-border rounded-xl p-6">
               <h4
                 className="font-medium mb-3"
                 style={displayFont}
@@ -370,7 +370,7 @@ export default function CompetitiveAnalysisDashboard() {
                   {selectedVelocity.periods.map((p) => (
                     <div
                       key={p.period}
-                      className="bg-lacuna-surface-muted p-3 rounded-lg text-center"
+                      className="bg-lacuna-surface-muted p-3 rounded-xl text-center"
                     >
                       <div
                         className="text-xs text-lacuna-text-muted uppercase"
@@ -447,7 +447,7 @@ export default function CompetitiveAnalysisDashboard() {
                     {selectedVelocity.events.map((e, i) => (
                       <div
                         key={i}
-                        className="text-sm text-lacuna-text-primary border-l-2 border-[#B8A9C9] pl-3 py-1"
+                        className="text-sm text-lacuna-text-primary border-l-2 border-accent pl-3 py-1"
                       >
                         <span className="text-xs text-lacuna-text-muted">
                           {e.year}
@@ -460,7 +460,7 @@ export default function CompetitiveAnalysisDashboard() {
               )}
 
               {/* Trend */}
-              <div className="bg-lacuna-surface-muted p-3 rounded-lg mb-3">
+              <div className="bg-lacuna-surface-muted p-3 rounded-xl mb-3">
                 <div className="grid grid-cols-3 gap-3 text-sm">
                   <div>
                     <div className="text-xs text-lacuna-text-muted uppercase">
@@ -511,7 +511,7 @@ export default function CompetitiveAnalysisDashboard() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-3"
               style={displayFont}
@@ -556,7 +556,7 @@ export default function CompetitiveAnalysisDashboard() {
           </div>
 
           {/* Contestable Targets List */}
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-3"
               style={displayFont}
@@ -570,7 +570,7 @@ export default function CompetitiveAnalysisDashboard() {
                 .map((t) => (
                   <div
                     key={t.companyId}
-                    className="border border-lacuna-border p-3 rounded-lg"
+                    className="border border-lacuna-border p-3 rounded-xl"
                   >
                     <div className="flex items-start justify-between mb-1">
                       <div>
@@ -605,7 +605,7 @@ export default function CompetitiveAnalysisDashboard() {
           animate={{ opacity: 1 }}
           className="space-y-4"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-3"
               style={displayFont}
@@ -657,7 +657,7 @@ export default function CompetitiveAnalysisDashboard() {
               {typeComparison.byType.map((t) => (
                 <div
                   key={t.type}
-                  className="bg-lacuna-surface-muted p-3 rounded-lg"
+                  className="bg-lacuna-surface-muted p-3 rounded-xl"
                 >
                   <div className="font-medium text-sm capitalize mb-2">
                     {t.type.replace(/_/g, " ")}
@@ -715,7 +715,7 @@ export default function CompetitiveAnalysisDashboard() {
       )}
 
       {/* Bottom-line What We DON'T Do */}
-      <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+      <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
         <h4
           className="font-medium mb-3"
           style={{

@@ -94,7 +94,7 @@ export default function Metric({
         content={<span>{summary}{label ? ` · ${label}` : ""}</span>}
       >
         <SheetTrigger
-          className={`inline-flex items-center gap-1 rounded-md focus-visible:ring-2 focus-visible:ring-lacuna-lavender ${
+          className={`inline-flex items-center gap-1 rounded-md font-sans focus-visible:ring-2 focus-visible:ring-lacuna-lavender ${
             className ?? ""
           }`}
           aria-label={metricTriggerName(display, label)}

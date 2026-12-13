@@ -66,7 +66,7 @@ export default function DealFlowChart(
   const momentum = classifyMomentum(recentTotal, priorTotal);
 
   return (
-    <div className="bg-lacuna-surface rounded-xl shadow-sm border border-lacuna-border p-4 sm:p-6">
+    <div className="bg-lacuna-surface rounded-xl border border-lacuna-border p-4 sm:p-6">
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-start justify-between gap-3 mb-4 sm:mb-6">
         <div>

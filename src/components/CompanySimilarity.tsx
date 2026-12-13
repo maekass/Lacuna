@@ -194,7 +194,7 @@ export default function CompanySimilarity() {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white rounded-xl shadow-sm border border-lacuna-border p-6"
+      className="bg-white rounded-xl border border-lacuna-border p-6"
     >
       <CuratedDatasetBanner className="mb-4" />
       <div className="flex items-center justify-between mb-4">
@@ -222,7 +222,7 @@ export default function CompanySimilarity() {
           onClick={() => setMode("single")}
           className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
             mode === "single"
-              ? "bg-lacuna-plum text-white"
+              ? "bg-lacuna-plum text-primary-foreground"
               : "bg-lacuna-surface-subtle text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
           }`}
         >
@@ -235,7 +235,7 @@ export default function CompanySimilarity() {
             onClick={() => setMode(portfolio.key)}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               mode === portfolio.key
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-secondary hover:bg-lacuna-surface-subtle"
             }`}
           >
@@ -256,7 +256,7 @@ export default function CompanySimilarity() {
             id="company-similarity-select"
             value={selectedCompany}
             onChange={(e) => setSelectedCompany(e.target.value)}
-            className="w-full p-2 border border-lacuna-border-strong rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent"
+            className="w-full p-2 border border-lacuna-border-strong rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-transparent"
           >
             {verifiedCompanies.map((c) => (
               <option key={c.id} value={c.id}>{c.name} — {c.sector}</option>
@@ -266,7 +266,7 @@ export default function CompanySimilarity() {
       )}
 
       {mode === "single" && selected && (
-        <div className="mb-4 p-3 bg-lacuna-surface-muted rounded-lg">
+        <div className="mb-4 p-3 bg-lacuna-surface-muted rounded-xl">
           <p className="font-medium text-lacuna-text-primary">
             {selected.name}
           </p>
@@ -294,7 +294,7 @@ export default function CompanySimilarity() {
       )}
 
       {activePortfolio && (
-        <div className="mb-4 rounded-lg bg-lacuna-surface-muted p-3">
+        <div className="mb-4 rounded-xl bg-lacuna-surface-muted p-3">
           <p className="font-medium text-lacuna-text-primary">
             Companies most similar to the {activePortfolio.investorName}{" "}
             portfolio
@@ -309,7 +309,7 @@ export default function CompanySimilarity() {
       )}
 
       {activePortfolio && portfolioMatches.portfolioCount < 3 && (
-        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+        <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
           {portfolioMatches.portfolioCount === 0
             ? `No ${activePortfolio.shortName} portfolio companies were found in the verified dataset, so a portfolio centroid could not be computed.`
             : `Only ${portfolioMatches.portfolioCount} of ${activePortfolio.companies.length} ${activePortfolio.shortName} portfolio compan${
@@ -334,7 +334,7 @@ export default function CompanySimilarity() {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: i * 0.1 }}
-            className="flex items-center justify-between p-3 border border-lacuna-border-subtle rounded-lg"
+            className="flex items-center justify-between p-3 border border-lacuna-border-subtle rounded-xl"
           >
             <div className="flex-1">
               <div className="flex items-center gap-2">
@@ -410,7 +410,7 @@ export default function CompanySimilarity() {
           </motion.div>
         ))}
         {activeResults.length === 0 && (
-          <div className="rounded-lg border border-lacuna-border-subtle p-4 text-sm text-lacuna-text-muted">
+          <div className="rounded-xl border border-lacuna-border-subtle p-4 text-sm text-lacuna-text-muted">
             {activePortfolio
               ? `No ${activePortfolio.shortName} portfolio matches are available yet.`
               : "No similarity results available for the selected company."}

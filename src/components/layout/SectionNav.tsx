@@ -91,7 +91,7 @@ export default function SectionNav({ sections }: SectionNavProps) {
       </div>
 
       <aside className="hidden lg:block">
-        <details className="sticky top-20 rounded-xl border border-lacuna-lavender/30 bg-lacuna-surface/90 p-2 backdrop-blur-sm">
+        <details className="sticky top-20 rounded-xl border border-border bg-lacuna-surface/90 p-2 backdrop-blur-sm">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm font-medium text-lacuna-plum [&::-webkit-details-marker]:hidden">
             <span>
               <span className="lacuna-kicker block text-[10px] text-lacuna-blue/70">

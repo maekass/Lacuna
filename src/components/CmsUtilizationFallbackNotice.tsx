@@ -21,7 +21,7 @@ export default function CmsUtilizationFallbackNotice() {
     return (
       <p
         role="status"
-        className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
+        className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
       >
         <strong>CMS utilization withheld.</strong>{" "}
         No verified aggregate PUF input is committed (
@@ -36,7 +36,7 @@ export default function CmsUtilizationFallbackNotice() {
   return (
     <p
       role="status"
-      className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
+      className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-950"
     >
       <strong>Research-only utilization context — not decision-grade.</strong>
       {" "}

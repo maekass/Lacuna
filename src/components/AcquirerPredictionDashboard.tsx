@@ -122,13 +122,13 @@ export default function AcquirerPredictionDashboard() {
       <ResearchIntegrityNote />
       <p
         role="note"
-        className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
+        className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-900"
       >
         {DETERMINISTIC_COMPARISON_BOUNDARY}
       </p>
 
       {/* Company Selector */}
-      <div className="bg-white rounded-lg shadow p-4">
+      <div className="bg-white rounded-xl shadow p-4">
         <h4 className="text-sm font-semibold text-lacuna-plum mb-3">
           Select Company to Analyze
         </h4>
@@ -143,7 +143,7 @@ export default function AcquirerPredictionDashboard() {
                 )}
               className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
                 selectedCompany === company.id
-                  ? "bg-lacuna-plum text-white shadow-md"
+                  ? "bg-lacuna-plum text-primary-foreground shadow-md"
                   : "bg-lacuna-lavender/25 text-lacuna-plum hover:bg-lacuna-lavender/40"
               }`}
             >
@@ -164,7 +164,7 @@ export default function AcquirerPredictionDashboard() {
           className="space-y-6"
         >
           {/* Summary Card */}
-          <div className="bg-white rounded-lg shadow-lg p-6">
+          <div className="bg-white rounded-xl shadow-lg p-6">
             <div className="flex items-start justify-between">
               <div>
                 <h3 className="text-xl font-bold text-lacuna-plum">
@@ -210,7 +210,7 @@ export default function AcquirerPredictionDashboard() {
           </div>
 
           {/* Acquirer Rankings */}
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+          <div className="bg-white rounded-xl shadow-lg overflow-hidden">
             <div className="px-6 py-4 border-b border-lacuna-border-subtle">
               <h4 className="font-semibold text-lacuna-plum">
                 Historical acquirer profiles
@@ -277,7 +277,7 @@ export default function AcquirerPredictionDashboard() {
             </div>
           </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-white rounded-xl shadow p-6">
             <h4 className="font-semibold text-lacuna-plum mb-3">
               Exit timing
             </h4>
@@ -287,7 +287,7 @@ export default function AcquirerPredictionDashboard() {
             </p>
           </div>
 
-          <div className="bg-white rounded-lg shadow p-6">
+          <div className="bg-white rounded-xl shadow p-6">
             <h4 className="font-semibold text-lacuna-plum mb-3">
               Same-sector verified deals
             </h4>
@@ -314,7 +314,7 @@ export default function AcquirerPredictionDashboard() {
       )}
 
       {!selectedCompany && (
-        <div className="bg-white rounded-lg shadow-lg p-6">
+        <div className="bg-white rounded-xl shadow-lg p-6">
           <h4 className="font-semibold text-lacuna-plum mb-4">
             Companies with historical profile overlap
           </h4>

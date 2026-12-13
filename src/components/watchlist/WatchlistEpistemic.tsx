@@ -37,7 +37,7 @@ export default function WatchlistEpistemic({
         <BlockLabel>Analytical interpretation</BlockLabel>
         <EvidenceList items={analyticalInterpretation} />
       </div>
-      <aside className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+      <aside className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5">
         <p className="lacuna-kicker text-[10px] text-amber-900">
           Explicit uncertainty
         </p>

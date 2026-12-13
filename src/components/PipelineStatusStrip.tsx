@@ -78,7 +78,7 @@ export default function PipelineStatusStrip({
   const secRunAt = sec?.latest?.ended_at ?? sec?.latest?.started_at;
 
   return (
-    <div className="rounded-lg border border-lacuna-lavender/35 bg-lacuna-lavender/10 px-4 py-3 text-xs text-lacuna-blue">
+    <div className="rounded-xl border border-lacuna-lavender/35 bg-lacuna-lavender/10 px-4 py-3 text-xs text-lacuna-blue">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <span>
           <span className="font-medium text-lacuna-plum">Dataset</span>{" "}

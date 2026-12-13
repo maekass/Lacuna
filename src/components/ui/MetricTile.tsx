@@ -20,7 +20,7 @@ export default function MetricTile({
   return (
     <div
       className={cn(
-        "bg-lacuna-surface-muted p-3 rounded-lg text-center",
+        "bg-lacuna-surface-muted p-3 rounded-xl text-center",
         className,
       )}
     >

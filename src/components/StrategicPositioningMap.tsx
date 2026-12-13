@@ -160,7 +160,7 @@ export default function StrategicPositioningMap(
       </div>
 
       {/* 2D Map */}
-      <div className="bg-white border border-lacuna-border rounded-lg p-6">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <h4
             className="font-medium"
@@ -173,7 +173,7 @@ export default function StrategicPositioningMap(
             onClick={() => setShowForegroundPillars((value) => !value)}
             className={`rounded-xl border px-4 py-2 text-sm font-medium transition-colors ${
               showForegroundPillars
-                ? "border-lacuna-lavender/40 bg-lacuna-pink/10 text-lacuna-plum"
+                ? "border-border bg-lacuna-pink/10 text-lacuna-plum"
                 : "border-lacuna-border bg-white text-lacuna-text-secondary hover:text-lacuna-plum"
             }`}
           >
@@ -183,7 +183,7 @@ export default function StrategicPositioningMap(
 
         <div className="relative">
           {showForegroundPillars && (
-            <div className="absolute right-3 top-3 z-10 rounded-lg border border-lacuna-lavender/40 bg-white/95 p-3 shadow-lg">
+            <div className="absolute right-3 top-3 z-10 rounded-xl border border-border bg-white/95 p-3 shadow-lg">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-lacuna-plum">
                 Foreground Pillars
               </div>
@@ -418,7 +418,7 @@ export default function StrategicPositioningMap(
 
           {/* Tooltip on hover */}
           {hoveredCompany && (
-            <div className="absolute left-2 top-2 bg-white border border-lacuna-border rounded-lg p-3 shadow-lg max-w-xs">
+            <div className="absolute left-2 top-2 bg-white border border-lacuna-border rounded-xl p-3 shadow-lg max-w-xs">
               <div
                 className="font-medium text-sm"
                 style={displayFont}
@@ -467,7 +467,7 @@ export default function StrategicPositioningMap(
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <div className="flex items-start justify-between mb-3">
             <div>
@@ -551,7 +551,7 @@ export default function StrategicPositioningMap(
       )}
 
       {/* Identified Patterns */}
-      <div className="bg-white border border-lacuna-border rounded-lg p-6">
+      <div className="bg-white border border-lacuna-border rounded-xl p-6">
         <h4
           className="font-medium mb-3"
           style={displayFont}
@@ -563,7 +563,7 @@ export default function StrategicPositioningMap(
             <ul className="space-y-2 text-sm text-lacuna-text-primary">
               {pillarPatterns.map((pattern, i) => (
                 <li key={i} className="flex items-start gap-2">
-                  <span className="text-[#5D4E6D] mt-0.5">→</span>
+                  <span className="text-primary mt-0.5">→</span>
                   <span>{pattern}</span>
                 </li>
               ))}
@@ -577,7 +577,7 @@ export default function StrategicPositioningMap(
       </div>
 
       {/* Honest Interpretation */}
-      <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+      <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
         <h4
           className="font-medium mb-3"
           style={{

@@ -56,7 +56,7 @@ export default function HeartInstrumentMap({
             <label
               key={instrument.id}
               className={cn(
-                "flex min-h-11 cursor-pointer flex-col gap-1 rounded-lg border px-3 py-2 sm:flex-row sm:items-center sm:justify-between",
+                "flex min-h-11 cursor-pointer flex-col gap-1 rounded-xl border px-3 py-2 sm:flex-row sm:items-center sm:justify-between",
                 isSelected
                   ? "border-lacuna-plum bg-white"
                   : "border-lacuna-lavender/35 bg-white/60",

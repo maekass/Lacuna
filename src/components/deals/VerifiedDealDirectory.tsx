@@ -47,11 +47,11 @@ export default function VerifiedDealDirectory({
           <div
             className={embedded
               ? "mt-4 overflow-x-auto"
-              : "mt-4 overflow-x-auto rounded-xl border border-lacuna-lavender/40 bg-white/90"}
+              : "mt-4 overflow-x-auto rounded-xl border border-border bg-card"}
           >
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">{heading}</caption>
-              <thead className="border-b border-lacuna-lavender/40 text-[11px] uppercase tracking-wide text-lacuna-plum/70">
+              <thead className="border-b border-border text-[11px] uppercase tracking-wide text-lacuna-plum/70">
                 <tr>
                   <th scope="col" className="px-4 py-2 font-semibold">
                     Transaction

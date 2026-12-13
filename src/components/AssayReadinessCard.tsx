@@ -23,7 +23,7 @@ export default function AssayReadinessCard(
 
   if (!record) {
     return (
-      <p className="rounded-lg border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950/90">
+      <p className="rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950/90">
         {ASSAY_RECORD_MISSING}
       </p>
     );
@@ -32,17 +32,17 @@ export default function AssayReadinessCard(
   return (
     <section
       aria-label="Assay and analytical readiness"
-      className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-5"
+      className="rounded-xl border border-border bg-card p-4 sm:p-5"
     >
       <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <h3 className="text-sm font-semibold uppercase tracking-wide text-lacuna-plum/80">
           Assay &amp; Analytical Readiness
         </h3>
         <div className="flex min-w-0 flex-wrap gap-1.5 sm:max-w-[28rem] sm:justify-end">
-          <span className="rounded-full border border-lacuna-lavender/50 bg-lacuna-lavender/15 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-lacuna-plum">
+          <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-lacuna-plum">
             {record.stage}
           </span>
-          <span className="rounded-full border border-lacuna-lavender/40 px-2.5 py-0.5 text-[11px] leading-snug text-lacuna-blue">
+          <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] leading-snug text-lacuna-blue">
             {record.format}
           </span>
         </div>
@@ -69,7 +69,7 @@ export default function AssayReadinessCard(
           </p>
         </div>
 
-        <aside className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5">
+        <aside className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5">
           <p className="lacuna-kicker text-[10px] text-amber-900">
             Explicit uncertainty
           </p>

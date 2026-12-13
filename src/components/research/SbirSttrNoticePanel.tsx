@@ -22,8 +22,7 @@ import {
   WOMENS_HEALTH_INSTITUTE_CAPS,
 } from "@/lib/research/sbirSttrNotices";
 
-const LABEL =
-  "font-label text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
 
 const januaryCycle = PA_27_100_CYCLES[1];
 const omnibus = SBIR_STTR_NOTICES.find((notice) =>
@@ -50,7 +49,7 @@ export default function SbirSttrNoticePanel() {
         </span>
       </div>
 
-      <div className="rounded-2xl border border-lacuna-plum/30 bg-[#f7f6f8] px-4 py-3">
+      <div className="rounded-xl border border-border bg-muted px-4 py-3">
         <p className={LABEL}>Next standard receipt</p>
         <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">
           SEED names September 5, January 5, and April 5 for every parent
@@ -77,7 +76,7 @@ export default function SbirSttrNoticePanel() {
             Open parent announcements
           </caption>
           <thead>
-            <tr className="border-b border-lacuna-lavender/30 text-lacuna-plum">
+            <tr className="border-b border-border text-lacuna-plum">
               <th scope="col" className="py-1.5 pr-3 font-medium">Notice</th>
               <th scope="col" className="py-1.5 pr-3 font-medium">Track</th>
               <th scope="col" className="py-1.5 pr-3 font-medium">Posted</th>
@@ -161,7 +160,7 @@ export default function SbirSttrNoticePanel() {
             areas
           </caption>
           <thead>
-            <tr className="border-b border-lacuna-lavender/30 text-lacuna-plum">
+            <tr className="border-b border-border text-lacuna-plum">
               <th scope="col" className="py-1.5 pr-3 font-medium">
                 Institute
               </th>
@@ -224,7 +223,7 @@ export default function SbirSttrNoticePanel() {
         {SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent}% STTR).
       </p>
 
-      <details className="rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-3 py-2">
+      <details className="rounded-xl border border-border bg-lacuna-lavender/10 px-3 py-2">
         <summary className="cursor-pointer text-xs font-medium text-lacuna-plum">
           NICHD topic examples
         </summary>

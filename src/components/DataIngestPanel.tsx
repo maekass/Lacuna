@@ -59,7 +59,7 @@ export default function DataIngestPanel() {
   }, []);
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white p-6 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-6">
       <h3 className="text-lg font-semibold text-lacuna-plum">Data pipelines</h3>
       <p className="mt-1 text-sm text-lacuna-blue">
         Status of SEC filing ingest and other public-source exports. Verified
@@ -74,7 +74,7 @@ export default function DataIngestPanel() {
         )
         : (
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            <section className="rounded-lg border border-lacuna-lavender/30 p-4">
+            <section className="rounded-xl border border-border p-4">
               <h4 className="text-sm font-semibold text-lacuna-plum">
                 SEC EDGAR ingest
               </h4>
@@ -125,7 +125,7 @@ export default function DataIngestPanel() {
               </p>
             </section>
 
-            <section className="rounded-lg border border-lacuna-lavender/30 p-4">
+            <section className="rounded-xl border border-border p-4">
               <h4 className="text-sm font-semibold text-lacuna-plum">
                 Free public APIs
               </h4>
@@ -180,7 +180,7 @@ export default function DataIngestPanel() {
               </p>
             </section>
 
-            <section className="rounded-lg border border-lacuna-lavender/30 p-4">
+            <section className="rounded-xl border border-border p-4">
               <h4 className="text-sm font-semibold text-lacuna-plum">
                 SEC EFTS 8-K discovery
               </h4>

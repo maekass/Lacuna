@@ -94,7 +94,7 @@ function ToolCard({ tool }: { tool: ToolLink }) {
     docs: "bg-blue-100 text-blue-800 border-blue-200",
     api: "bg-violet-100 text-violet-800 border-violet-200",
     sdk: "bg-emerald-100 text-emerald-800 border-emerald-200",
-    repo: "bg-slate-100 text-slate-800 border-slate-200",
+    repo: "bg-muted text-foreground border-border",
   };
 
   const typeLabels = {
@@ -109,7 +109,7 @@ function ToolCard({ tool }: { tool: ToolLink }) {
       href={tool.href}
       target={tool.href.startsWith("http") ? "_blank" : undefined}
       rel={tool.href.startsWith("http") ? "noopener noreferrer" : undefined}
-      className="block p-4 bg-white rounded-lg border border-lacuna-lavender/30 hover:border-lacuna-lavender/60 hover:shadow-sm transition-all"
+      className="block rounded-xl border border-border bg-card p-4 transition-colors hover:border-lacuna-lavender/60"
     >
       <div className="flex items-start justify-between">
         <div>
@@ -156,7 +156,7 @@ export default function DeveloperTools() {
             onClick={() => setActiveTab("tools")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               activeTab === "tools"
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-lavender/25 text-lacuna-plum hover:bg-lacuna-lavender/40"
             }`}
           >
@@ -166,7 +166,7 @@ export default function DeveloperTools() {
             onClick={() => setActiveTab("examples")}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               activeTab === "examples"
-                ? "bg-lacuna-plum text-white"
+                ? "bg-lacuna-plum text-primary-foreground"
                 : "bg-lacuna-lavender/25 text-lacuna-plum hover:bg-lacuna-lavender/40"
             }`}
           >
@@ -194,7 +194,7 @@ export default function DeveloperTools() {
             {CODE_EXAMPLES.map((example, idx) => (
               <div
                 key={example.title}
-                className="bg-slate-900 rounded-lg overflow-hidden"
+                className="bg-slate-900 rounded-xl overflow-hidden"
               >
                 <div className="flex items-center justify-between px-4 py-2 bg-slate-800 border-b border-slate-700">
                   <div className="flex items-center gap-2">
@@ -221,7 +221,7 @@ export default function DeveloperTools() {
           </motion.div>
         )}
 
-        <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+        <div className="mt-4 p-3 bg-blue-50 rounded-xl border border-blue-200">
           <p className="text-xs text-blue-800">
             <strong>Engineering Note:</strong>{" "}
             All API endpoints are versioned and follow REST conventions. The

@@ -61,7 +61,7 @@ export default function ObservedSectorComposition() {
         </p>
       </div>
 
-      <div className="bg-white border border-lacuna-lavender/40 rounded-xl overflow-hidden">
+      <div className="bg-white border border-border rounded-xl overflow-hidden">
         <table className="w-full text-sm">
           <thead className="bg-lacuna-pink/15 text-lacuna-plum">
             <tr>
@@ -75,7 +75,7 @@ export default function ObservedSectorComposition() {
             {sectorRows.map((row) => (
               <tr
                 key={row.sector}
-                className="border-t border-lacuna-lavender/30"
+                className="border-t border-border"
               >
                 <td className="p-3 text-lacuna-plum">{row.sector}</td>
                 <td className="p-3 text-right text-lacuna-blue">

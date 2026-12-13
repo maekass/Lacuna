@@ -52,7 +52,7 @@ export default function FoundingYearPromotionFields({
           onChange={(event) =>
             onChange({ foundingSourceUrl: event.target.value })}
           placeholder="https://… page that states the year"
-          className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
         />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -65,7 +65,7 @@ export default function FoundingYearPromotionFields({
             onChange={(event) =>
               onChange({ foundingSourceName: event.target.value })}
             placeholder="Company about page"
-            className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -85,7 +85,7 @@ export default function FoundingYearPromotionFields({
                   : { foundingCorroboratingSourceUrl: null }),
               });
             }}
-            className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
           >
             <option value="">Select source type…</option>
             {FOUNDING_YEAR_SOURCE_TYPES.map((type) => (
@@ -105,7 +105,7 @@ export default function FoundingYearPromotionFields({
             value={value.foundingSourceAccessDate ?? ""}
             onChange={(event) =>
               onChange({ foundingSourceAccessDate: event.target.value })}
-            className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
           />
         </div>
         <div>
@@ -116,7 +116,7 @@ export default function FoundingYearPromotionFields({
             value={value.foundingReviewer ?? ""}
             onChange={(event) =>
               onChange({ foundingReviewer: event.target.value })}
-            className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
           />
         </div>
       </div>
@@ -130,7 +130,7 @@ export default function FoundingYearPromotionFields({
           onChange={(event) =>
             onChange({ foundingEvidenceLocator: event.target.value })}
           placeholder="Quote or heading that states the founding year"
-          className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+          className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
         />
       </div>
       {sourceType === "corroborated_database"
@@ -148,7 +148,7 @@ export default function FoundingYearPromotionFields({
                   foundingCorroboratingSourceUrl: event.target.value,
                 })}
               placeholder="Independent page that states the same year"
-              className="mt-1 w-full rounded-md border border-lacuna-lavender/50 px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-md border border-border px-3 py-2 text-sm"
             />
           </div>
         )

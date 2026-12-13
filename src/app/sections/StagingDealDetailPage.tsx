@@ -275,7 +275,7 @@ export default function StagingDealDetailPage(
 
   if (!deal) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-6 text-sm text-amber-900">
         {error ?? "Staging candidate not found."}
         <Link
           href="/deals#review"
@@ -299,7 +299,7 @@ export default function StagingDealDetailPage(
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-3">
           <Link
             href={promoteSuccess.verifiedDealUrl}
-            className="rounded-md bg-lacuna-plum px-4 py-2 text-center text-sm font-medium text-white"
+            className="rounded-md bg-lacuna-plum px-4 py-2 text-center text-sm font-medium text-primary-foreground"
           >
             View verified deal
           </Link>
@@ -315,7 +315,7 @@ export default function StagingDealDetailPage(
             : null}
           <Link
             href="/deals#review"
-            className="rounded-md border border-lacuna-lavender/50 px-4 py-2 text-center text-sm font-medium text-lacuna-plum"
+            className="rounded-md border border-border px-4 py-2 text-center text-sm font-medium text-lacuna-plum"
           >
             Back to queue
           </Link>
@@ -394,7 +394,7 @@ export default function StagingDealDetailPage(
           />
           {preview?.missingFields.length
             ? (
-              <div className="rounded-lg border border-amber-200 bg-amber-50 p-3">
+              <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">
                 <p className="text-xs font-semibold uppercase text-amber-900">
                   Promotion blockers
                 </p>
@@ -414,7 +414,7 @@ export default function StagingDealDetailPage(
             <button
               type="button"
               onClick={() => void handleReview("approved")}
-              className="rounded-md bg-lacuna-plum px-3 py-1.5 text-xs font-medium text-white"
+              className="rounded-md bg-lacuna-plum px-3 py-1.5 text-xs font-medium text-primary-foreground"
             >
               Approve candidate
             </button>
@@ -425,7 +425,7 @@ export default function StagingDealDetailPage(
             >
               Reject
             </button>
-            <span className="rounded-full border border-lacuna-lavender/40 px-2 py-1 text-[10px] font-medium text-lacuna-plum/80">
+            <span className="rounded-full border border-border px-2 py-1 text-[10px] font-medium text-lacuna-plum/80">
               {deal.status.replace("_", " ")}
             </span>
           </div>
@@ -488,7 +488,7 @@ export default function StagingDealDetailPage(
           type="button"
           disabled={!canPromote || promoting}
           onClick={() => void handlePromote()}
-          className="rounded-md bg-lacuna-plum px-4 py-2 text-sm font-medium text-white disabled:opacity-50"
+          className="rounded-md bg-lacuna-plum px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-50"
         >
           {promoting ? "Promoting…" : "Approve & add to verified"}
         </button>

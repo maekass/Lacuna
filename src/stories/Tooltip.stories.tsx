@@ -31,7 +31,7 @@ export const Default: Story = {
     children: (
       <button
         type="button"
-        className="rounded-lg border border-lacuna-border bg-lacuna-surface px-4 py-2 text-sm text-lacuna-text-primary"
+        className="rounded-xl border border-lacuna-border bg-lacuna-surface px-4 py-2 text-sm text-lacuna-text-primary"
       >
         Hover me
       </button>
@@ -47,7 +47,7 @@ export const LongContent: Story = {
     >
       <button
         type="button"
-        className="rounded-lg border border-lacuna-border bg-lacuna-surface px-4 py-2 text-sm text-lacuna-text-primary"
+        className="rounded-xl border border-lacuna-border bg-lacuna-surface px-4 py-2 text-sm text-lacuna-text-primary"
       >
         Long tooltip
       </button>
@@ -62,7 +62,7 @@ export const DisabledTrigger: Story = {
         <button
           type="button"
           disabled
-          className="cursor-not-allowed rounded-lg border border-lacuna-border-subtle bg-lacuna-surface-muted px-4 py-2 text-sm text-lacuna-text-muted"
+          className="cursor-not-allowed rounded-xl border border-lacuna-border-subtle bg-lacuna-surface-muted px-4 py-2 text-sm text-lacuna-text-muted"
         >
           Disabled (no hover)
         </button>
@@ -81,7 +81,7 @@ export const EdgeAligned: Story = {
       >
         <button
           type="button"
-          className="rounded-lg border border-lacuna-border bg-lacuna-surface px-4 py-2 text-sm text-lacuna-text-primary"
+          className="rounded-xl border border-lacuna-border bg-lacuna-surface px-4 py-2 text-sm text-lacuna-text-primary"
         >
           Near edge
         </button>

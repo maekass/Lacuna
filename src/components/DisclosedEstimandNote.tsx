@@ -39,7 +39,7 @@ export default function DisclosedEstimandNote() {
   const wh = live.womensHealth;
   return (
     <ModelProvenanceHint model={ESTIMAND_MODEL}>
-      <div className="mt-4 cursor-help rounded-lg border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-3 py-2 text-xs text-lacuna-blue">
+      <div className="mt-4 cursor-help rounded-xl border border-border bg-lacuna-lavender/10 px-3 py-2 text-xs text-lacuna-blue">
         <p className="font-semibold text-lacuna-plum">
           Estimand: disclosed-only observed sum (completed women&apos;s health)
         </p>

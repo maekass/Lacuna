@@ -50,7 +50,7 @@ export const METHODS_PAGE: PublicPageMetadataInput = {
   title: "Record Quality and Announcement Timing",
   socialTitle: "Record Quality and Announcement Timing",
   description:
-    "Record-quality grades, observed sector composition, and announcement timing from the curated public-source acquisition dataset. Not a market census.",
+    "How a row enters the curated acquisition file, then record-quality grades, observed sector composition, and announcement timing. Not a market census.",
   path: "/methods",
 };
 

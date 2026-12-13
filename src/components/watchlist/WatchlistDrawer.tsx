@@ -247,7 +247,7 @@ export default function WatchlistDrawer({
                 <p className="lacuna-kicker text-[10px] text-lacuna-plum/80">
                   Public benchmarks
                 </p>
-                <p className="mt-2 rounded-lg border border-border bg-muted px-3 py-2 text-sm leading-relaxed text-foreground">
+                <p className="mt-2 rounded-xl border border-border bg-muted px-3 py-2 text-sm leading-relaxed text-foreground">
                   {candidate.acquirerOverlap.publicBenchmarks}
                 </p>
               </div>

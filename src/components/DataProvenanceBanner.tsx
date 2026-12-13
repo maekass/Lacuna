@@ -14,7 +14,7 @@ const DATA_SOURCES = [
   {
     name: "ClinicalTrials.gov",
     url: "https://clinicaltrials.gov",
-    description: "NIH clinical trial registry (API v2)",
+    description: "NIH trial registry. Search results are not acquisition rows.",
     license: "Public domain per 42 USC §282(j) — open access",
   },
   {
@@ -45,7 +45,7 @@ const COMPLIANCE_ITEMS = [
   {
     title: "Built for diligence & research",
     detail:
-      "Lacuna is an investment-research prototype — for corp VC workflows, portfolio review, and self-hosted exploration under BSL 1.1. It is not investment advice and not a substitute for paid M&A or market-intelligence products.",
+      "Lacuna is a research file for women's-health M&A under BSL 1.1. A missing price stays missing. It is not investment advice and not a substitute for a paid deal-intelligence product.",
   },
   {
     title: "We show our work",
@@ -65,7 +65,7 @@ export default function DataProvenanceBanner() {
     } · updated ${dataProvenance.lastUpdated || "update date not recorded"}`;
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/30 bg-white/60 backdrop-blur-sm overflow-hidden">
+    <div className="rounded-xl border border-border bg-card/60 backdrop-blur-sm overflow-hidden">
       {/* Collapsed bar */}
       <button
         onClick={() => setExpanded(!expanded)}
@@ -88,8 +88,8 @@ export default function DataProvenanceBanner() {
             Open data
           </span>
           <span className="text-xs text-lacuna-blue leading-snug">
-            Thoughtfully sourced from SEC EDGAR, ClinicalTrials.gov, and public
-            filings
+            Deal file cited to SEC filings and company disclosures. Trial search
+            is separate
             {" · "}
             {populationLine}
             {" · "}Open-source · BUSL 1.1
@@ -127,7 +127,7 @@ export default function DataProvenanceBanner() {
                 {DATA_SOURCES.map((src) => (
                   <div
                     key={src.name}
-                    className="rounded-lg bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
+                    className="rounded-xl bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
                   >
                     <div className="flex items-center gap-2">
                       {src.url
@@ -167,7 +167,7 @@ export default function DataProvenanceBanner() {
                 {COMPLIANCE_ITEMS.map((item) => (
                   <div
                     key={item.title}
-                    className="rounded-lg bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
+                    className="rounded-xl bg-lacuna-surface-muted/80 border border-lacuna-border-subtle px-3 py-2"
                   >
                     <p className="text-xs font-medium text-lacuna-plum">
                       {item.title}
@@ -179,7 +179,7 @@ export default function DataProvenanceBanner() {
                 ))}
               </div>
 
-              <div className="mt-3 rounded-lg bg-amber-50/60 border border-amber-200/50 px-3 py-2">
+              <div className="mt-3 rounded-xl bg-amber-50/60 border border-amber-200/50 px-3 py-2">
                 <p className="text-[11px] text-amber-800">
                   <span className="font-medium">Disclaimer:</span>{" "}
                   This platform is an open-source educational tool. Nothing

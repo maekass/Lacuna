@@ -65,7 +65,7 @@ export default function HubQuickActions() {
       <p className="mt-1 max-w-2xl text-sm text-lacuna-blue">
         Six workspaces. Each one is a slice of the same curated file.
       </p>
-      <ul className="mt-4 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2">
+      <ul className="mt-4 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
         {ACTIONS.map((action) => (
           <li key={action.href} className="bg-background">
             <Link

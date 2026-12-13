@@ -19,7 +19,7 @@ const TAB_LABELS: Record<ReviewConsoleTab, string> = {
 function tabButtonClass(active: boolean): string {
   return active
     ? "border-lacuna-plum bg-lacuna-plum/10 text-lacuna-plum"
-    : "border-lacuna-lavender/40 bg-white/70 text-lacuna-blue hover:bg-lacuna-lavender/10";
+    : "border-border bg-white/70 text-lacuna-blue hover:bg-lacuna-lavender/10";
 }
 
 export default function ReviewConsole({
@@ -36,7 +36,7 @@ export default function ReviewConsole({
   );
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-white/90 p-4 sm:p-6 shadow-sm">
+    <div className="rounded-xl border border-border bg-card p-4 sm:p-6">
       <PipelineStatusStrip queueDetail refreshToken={refreshToken} />
 
       <div className="mt-4 flex flex-wrap gap-2">
@@ -60,7 +60,7 @@ export default function ReviewConsole({
         <button
           type="button"
           onClick={() => setRefreshToken((n) => n + 1)}
-          className="ml-auto rounded-full border border-lacuna-lavender/40 bg-white/70 px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/10"
+          className="ml-auto rounded-full border border-border bg-white/70 px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/10"
         >
           Refresh
         </button>

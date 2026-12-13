@@ -51,7 +51,7 @@ export default function ConsumerHealthPage() {
       </header>
 
       <MotionSection delay={0.03} className="mb-10">
-        <div className="overflow-hidden rounded-lg border border-border bg-background">
+        <div className="overflow-hidden rounded-xl border border-border bg-background">
           <DatasetScopeBanner
             embedded
             scope="consumer_health"

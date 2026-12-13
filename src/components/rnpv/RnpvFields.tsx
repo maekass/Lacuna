@@ -86,7 +86,7 @@ export default function RnpvFields(
         </label>
         <button
           type="button"
-          className="touch-target-inline rounded-lg border border-lacuna-plum px-4 py-2 text-sm font-semibold text-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
+          className="touch-target-inline rounded-xl border border-lacuna-plum px-4 py-2 text-sm font-semibold text-lacuna-plum focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lacuna-plum"
           onClick={onLoadPreset}
         >
           Load illustrative preset
@@ -95,7 +95,7 @@ export default function RnpvFields(
       {form.presetId
         ? (
           <p
-            className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+            className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
             role="note"
           >
             Illustrative preset loaded. These figures are hypothetical teaching
@@ -175,7 +175,7 @@ export default function RnpvFields(
           return (
             <fieldset
               key={id}
-              className="rounded-xl border border-lacuna-lavender/40 p-4"
+              className="rounded-xl border border-border p-4"
             >
               <legend className="px-1 font-medium text-lacuna-plum">
                 {STAGE_LABELS[id]}

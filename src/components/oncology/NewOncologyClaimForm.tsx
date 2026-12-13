@@ -144,7 +144,7 @@ export default function NewOncologyClaimForm() {
           {error && <p className="text-sm text-red-700">{error}</p>}
           <button
             type="submit"
-            className="rounded-md bg-lacuna-plum px-3 py-2 text-sm text-white"
+            className="rounded-md bg-lacuna-plum px-3 py-2 text-sm text-primary-foreground"
           >
             Save draft
           </button>

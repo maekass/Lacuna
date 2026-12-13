@@ -15,7 +15,7 @@ function CatalystTable({
     <div className="overflow-x-auto">
       <table className="min-w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-lacuna-lavender/40 text-xs uppercase tracking-wide text-lacuna-blue/70">
+          <tr className="border-b border-border text-xs uppercase tracking-wide text-lacuna-blue/70">
             <th className="px-2 py-2">Scheduled</th>
             <th className="px-2 py-2">Company</th>
             <th className="px-2 py-2">Event</th>

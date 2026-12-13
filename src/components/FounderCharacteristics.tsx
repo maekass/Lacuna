@@ -200,7 +200,7 @@ export default function FounderCharacteristics(
 
       {/* Sample Summary */}
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-pink-50 border border-pink-200 p-4 rounded-lg">
+        <div className="bg-pink-50 border border-pink-200 p-4 rounded-xl">
           <div
             className="text-xs text-pink-700 uppercase mb-2"
             style={labelFont}
@@ -222,7 +222,7 @@ export default function FounderCharacteristics(
           </div>
         </div>
 
-        <div className="bg-blue-50 border border-blue-200 p-4 rounded-lg">
+        <div className="bg-blue-50 border border-blue-200 p-4 rounded-xl">
           <div
             className="text-xs text-blue-700 uppercase mb-2"
             style={labelFont}
@@ -252,7 +252,7 @@ export default function FounderCharacteristics(
             onClick={() => setView(v)}
             className={`px-4 py-2 rounded text-sm transition-colors ${
               view === v
-                ? "bg-[#5D4E6D] text-white"
+                ? "bg-primary text-primary-foreground"
                 : "bg-lacuna-surface-subtle text-lacuna-text-primary hover:bg-lacuna-surface-subtle"
             }`}
             style={labelFont}
@@ -273,7 +273,7 @@ export default function FounderCharacteristics(
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -359,7 +359,7 @@ export default function FounderCharacteristics(
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -408,7 +408,7 @@ export default function FounderCharacteristics(
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -418,7 +418,7 @@ export default function FounderCharacteristics(
           </h4>
 
           <div className="grid grid-cols-2 gap-4">
-            <div className="bg-pink-50 p-4 rounded-lg border border-pink-200">
+            <div className="bg-pink-50 p-4 rounded-xl border border-pink-200">
               <div
                 className="text-xs text-pink-700 uppercase mb-2"
                 style={labelFont}
@@ -444,7 +444,7 @@ export default function FounderCharacteristics(
               </div>
             </div>
 
-            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <div className="bg-blue-50 p-4 rounded-xl border border-blue-200">
               <div
                 className="text-xs text-blue-700 uppercase mb-2"
                 style={labelFont}
@@ -491,7 +491,7 @@ export default function FounderCharacteristics(
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          className="bg-white border border-lacuna-border rounded-lg p-6"
+          className="bg-white border border-lacuna-border rounded-xl p-6"
         >
           <h4
             className="font-medium mb-4"
@@ -501,7 +501,7 @@ export default function FounderCharacteristics(
           </h4>
 
           <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="bg-pink-50 p-4 rounded-lg border border-pink-200">
+            <div className="bg-pink-50 p-4 rounded-xl border border-pink-200">
               <div
                 className="text-xs text-pink-700 uppercase mb-2"
                 style={labelFont}
@@ -532,7 +532,7 @@ export default function FounderCharacteristics(
               </div>
             </div>
 
-            <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <div className="bg-blue-50 p-4 rounded-xl border border-blue-200">
               <div
                 className="text-xs text-blue-700 uppercase mb-2"
                 style={labelFont}
@@ -576,7 +576,7 @@ export default function FounderCharacteristics(
       )}
 
       {/* Bottom-line Interpretation */}
-      <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+      <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
         <h4
           className="font-medium mb-3"
           style={{

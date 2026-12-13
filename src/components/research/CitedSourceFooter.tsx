@@ -10,7 +10,7 @@ export function CitedSourceFooter({
   sources: readonly CitedSource[];
 }) {
   return (
-    <div className="border-t border-lacuna-lavender/30 pt-3">
+    <div className="border-t border-border pt-3">
       <p className="text-[11px] font-medium text-lacuna-text-secondary mb-1">
         Sources
       </p>

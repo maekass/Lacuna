@@ -65,7 +65,7 @@ export default function GapAnalystPanel({
   }, [endpoint, question]);
 
   return (
-    <div className="rounded-xl border border-lacuna-lavender/40 bg-lacuna-pink/5 p-5">
+    <div className="rounded-xl border border-border bg-lacuna-pink/5 p-5">
       <div className="mb-3 flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-lacuna-plum" aria-hidden />
         <h4 className="text-sm font-semibold text-lacuna-plum">
@@ -82,7 +82,7 @@ export default function GapAnalystPanel({
               setQuestion(q);
               void ask(q);
             }}
-            className="rounded-full border border-lacuna-lavender/40 bg-white px-3 py-1 text-[11px] text-lacuna-blue hover:border-lacuna-plum/40"
+            className="rounded-full border border-border bg-white px-3 py-1 text-[11px] text-lacuna-blue hover:border-lacuna-plum/40"
           >
             {q}
           </button>
@@ -97,14 +97,14 @@ export default function GapAnalystPanel({
             if (e.key === "Enter") void ask();
           }}
           placeholder={placeholder}
-          className="flex-1 rounded-lg border border-lacuna-lavender/40 bg-white px-3 py-2 text-sm text-lacuna-plum placeholder:text-lacuna-blue/40"
+          className="flex-1 rounded-xl border border-border bg-white px-3 py-2 text-sm text-lacuna-plum placeholder:text-lacuna-blue/40"
           maxLength={500}
         />
         <button
           type="button"
           onClick={() => void ask()}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-lg bg-lacuna-plum px-4 py-2 text-sm font-medium text-white disabled:opacity-60"
+          className="inline-flex items-center justify-center gap-2 rounded-xl bg-lacuna-plum px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-60"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
           Ask
@@ -116,7 +116,7 @@ export default function GapAnalystPanel({
         </p>
       )}
       {answer && (
-        <div className="mt-3 rounded-lg border border-lacuna-lavender/30 bg-white p-3">
+        <div className="mt-3 rounded-xl border border-border bg-white p-3">
           <p className="text-sm leading-relaxed text-lacuna-blue">{answer}</p>
           <LlmQualityBadge quality={quality} modelId={modelId} />
           {showDeterministicNote && !modelId && !quality && (

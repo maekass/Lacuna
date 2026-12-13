@@ -64,57 +64,69 @@ export default function ResearchPage({
       </MotionSection>
 
       <BiotheranosticsDossierLink />
-      <p className="mb-8 text-sm text-lacuna-blue">
-        <Link
-          className="font-semibold text-lacuna-plum underline"
-          href="/research/oncology/claim-integrity"
-        >
-          Oncology Claim-Integrity Monitor
-        </Link>{" "}
-        compares dated public claims with cited evidence. It is separate from
-        valuation and exit-similarity panels.{" "}
-        <Link
-          className="font-semibold text-lacuna-plum underline"
-          href="/research/health-economics"
-        >
-          Health-economic evidence readiness
-        </Link>{" "}
-        lists missing inputs for burden, budget impact, and cost-effectiveness
-        and does not compute a ratio.{" "}
-        <Link
-          className="font-semibold text-lacuna-plum underline"
-          href="/research/evidence"
-        >
-          Evidence ask
-        </Link>{" "}
-        retrieves dated public CMS excerpts and abstains when they do not
-        support the question.{" "}
-        <Link
-          className="font-semibold text-lacuna-plum underline"
-          href="#sbir-sttr"
-        >
-          NIH SBIR/STTR notices
-        </Link>{" "}
-        are the open non-dilutive parent calendar. They are not awards, equity
-        rounds, or deal values.{" "}
-        <Link
-          className="font-semibold text-lacuna-plum underline"
-          href="#gallup-pivotal"
-        >
-          Gallup–Pivotal survey
-        </Link>{" "}
-        records self-reported answers from the July 2026 full report. Those
-        answers are not clinical prevalence and are not deal inputs.{" "}
-        <Link
-          className="font-semibold text-lacuna-plum underline"
-          href="#heart-diligence"
-        >
-          Catalytic and health-equity diligence
-        </Link>{" "}
-        places two public maternal-health cases on a descriptive HEART
-        continuum. The same section lists cited catalytic vehicles. Those
-        amounts are not deal values, a forecast, or investment advice.
-      </p>
+      <ul className="mb-8 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2">
+        <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
+          <Link
+            className="font-semibold text-lacuna-plum underline"
+            href="/research/oncology/claim-integrity"
+          >
+            Oncology Claim-Integrity Monitor
+          </Link>{" "}
+          compares dated public claims with cited evidence. It is separate from
+          valuation and exit-similarity panels.
+        </li>
+        <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
+          <Link
+            className="font-semibold text-lacuna-plum underline"
+            href="/research/health-economics"
+          >
+            Health-economic evidence readiness
+          </Link>{" "}
+          lists missing inputs for burden, budget impact, and cost-effectiveness
+          and does not compute a ratio.
+        </li>
+        <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
+          <Link
+            className="font-semibold text-lacuna-plum underline"
+            href="/research/evidence"
+          >
+            Evidence ask
+          </Link>{" "}
+          retrieves dated public CMS excerpts and abstains when they do not
+          support the question.
+        </li>
+        <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
+          <Link
+            className="font-semibold text-lacuna-plum underline"
+            href="#sbir-sttr"
+          >
+            NIH SBIR/STTR notices
+          </Link>{" "}
+          are the open non-dilutive parent calendar. They are not awards, equity
+          rounds, or deal values.
+        </li>
+        <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
+          <Link
+            className="font-semibold text-lacuna-plum underline"
+            href="#gallup-pivotal"
+          >
+            Gallup–Pivotal survey
+          </Link>{" "}
+          records self-reported answers from the July 2026 full report. Those
+          answers are not clinical prevalence and are not deal inputs.
+        </li>
+        <li className="bg-background px-4 py-3 text-sm text-lacuna-blue">
+          <Link
+            className="font-semibold text-lacuna-plum underline"
+            href="#heart-diligence"
+          >
+            Catalytic and health-equity diligence
+          </Link>{" "}
+          places two public maternal-health cases on a descriptive HEART
+          continuum. The same section lists cited catalytic vehicles. Those
+          amounts are not deal values, a forecast, or investment advice.
+        </li>
+      </ul>
 
       <MotionSection id="burden-capital-gap" className={SECTION}>
         <SectionHeader

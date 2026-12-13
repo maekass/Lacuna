@@ -92,11 +92,11 @@ export function CommandPaletteButton() {
     <button
       type="button"
       onClick={() => palette.setOpen(true)}
-      className="touch-target-inline inline-flex items-center gap-2 rounded-full border border-lacuna-lavender/50 bg-white/70 px-3 py-1.5 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
+      className="touch-target-inline inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1.5 text-sm font-medium text-lacuna-plum transition-colors hover:bg-lacuna-lavender/20"
     >
       <Search className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="hidden sm:inline">Search</span>
-      <kbd className="hidden rounded border border-lacuna-lavender/40 bg-lacuna-lavender/10 px-1.5 py-0.5 font-mono text-[10px] text-lacuna-plum sm:inline">
+      <kbd className="hidden rounded border border-border bg-lacuna-lavender/10 px-1.5 py-0.5 font-mono text-[10px] text-lacuna-plum sm:inline">
         ⌘K
       </kbd>
     </button>
@@ -136,7 +136,7 @@ function CommandPaletteDialog({ items }: { items: readonly CommandItem[] }) {
             Jump to a workspace, section, or verified deal.
           </DialogDescription>
         </DialogHeader>
-        <div className="border-b border-lacuna-lavender/40 px-4 py-3 pr-12">
+        <div className="border-b border-border px-4 py-3 pr-12">
           <label className="block">
             <span className="sr-only">
               Search workspaces and verified deals

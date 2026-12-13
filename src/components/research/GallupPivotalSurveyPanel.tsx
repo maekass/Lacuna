@@ -13,8 +13,7 @@ import {
   GALLUP_PIVOTAL_TIER,
 } from "@/lib/research/gallupPivotalSurvey";
 
-const LABEL =
-  "font-label text-[0.6875rem] font-semibold uppercase tracking-[0.12em] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
 
 /**
  * Cited Gallup–Pivotal survey figures. The link is the full report.
@@ -34,7 +33,7 @@ export default function GallupPivotalSurveyPanel() {
         </span>
       </div>
 
-      <details className="group rounded-2xl border border-border bg-muted/40">
+      <details className="group rounded-xl border border-border bg-muted/40">
         <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden">
           <span>Cited figures</span>
           <ChevronDown
@@ -64,7 +63,7 @@ export default function GallupPivotalSurveyPanel() {
             {GALLUP_PIVOTAL_FIGURES.map((figure) => (
               <li
                 key={figure.id}
-                className="rounded-2xl border border-border bg-background px-4 py-3"
+                className="rounded-xl border border-border bg-background px-4 py-3"
                 data-gallup-figure={figure.id}
               >
                 <p className="text-sm leading-relaxed text-foreground">

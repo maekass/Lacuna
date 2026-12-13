@@ -204,7 +204,7 @@ export default function FairnessAuditV2() {
               onClick={() => setActiveTab(tab.id as ActiveTab)}
               className={`px-4 py-3 text-sm border-b-2 transition-colors whitespace-nowrap ${
                 activeTab === tab.id
-                  ? "border-[#5D4E6D] text-[#5D4E6D] font-medium"
+                  ? "border-primary text-primary font-medium"
                   : "border-transparent text-lacuna-text-muted hover:text-lacuna-text-primary"
               }`}
               style={{
@@ -228,7 +228,7 @@ export default function FairnessAuditV2() {
         >
           {/* Top-line Metrics */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -249,7 +249,7 @@ export default function FairnessAuditV2() {
               </div>
             </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -271,7 +271,7 @@ export default function FairnessAuditV2() {
               </div>
             </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -290,7 +290,7 @@ export default function FairnessAuditV2() {
               </div>
             </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-lg">
+            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
               <div
                 className="text-xs text-lacuna-text-muted uppercase mb-1"
                 style={labelFont}
@@ -315,7 +315,7 @@ export default function FairnessAuditV2() {
           </div>
 
           {/* Quick Findings */}
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-3"
               style={displayFont}
@@ -364,7 +364,7 @@ export default function FairnessAuditV2() {
           </div>
 
           {/* Interpretation */}
-          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-lg text-white">
+          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
             <h4
               className="font-medium mb-3"
               style={{
@@ -434,7 +434,7 @@ export default function FairnessAuditV2() {
           animate={{ opacity: 1 }}
           className="space-y-6"
         >
-          <div className="bg-white border border-lacuna-border rounded-lg p-6">
+          <div className="bg-white border border-lacuna-border rounded-xl p-6">
             <h4
               className="font-medium mb-4"
               style={displayFont}
@@ -444,7 +444,7 @@ export default function FairnessAuditV2() {
 
             <div className="space-y-4">
               {/* Wilson CIs */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <h5 className="font-medium text-sm mb-2">
                   Wilson Score Confidence Intervals (better than normal for
                   small n)
@@ -478,7 +478,7 @@ export default function FairnessAuditV2() {
               </div>
 
               {/* Fisher's Exact */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <h5 className="font-medium text-sm mb-2">
                   Fisher&apos;s Exact Test (preferred for small samples)
                 </h5>
@@ -506,7 +506,7 @@ export default function FairnessAuditV2() {
               </div>
 
               {/* Multiple Testing */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <h5 className="font-medium text-sm mb-2">
                   Multiple Testing Corrections
                 </h5>
@@ -542,7 +542,7 @@ export default function FairnessAuditV2() {
               </div>
 
               {/* Power */}
-              <div className="bg-lacuna-surface-muted p-4 rounded-lg">
+              <div className="bg-lacuna-surface-muted p-4 rounded-xl">
                 <h5 className="font-medium text-sm mb-2">
                   Statistical Power Analysis
                 </h5>

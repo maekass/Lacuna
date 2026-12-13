@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "total": 1008,
+  "total": 1007,
   "covered": 21,
   "exempt": 46,
-  "uncovered": 941,
+  "uncovered": 940,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
     "src/app/(product)/payer-ops/coding-review/CodingReviewDemo.tsx": 3,
     "src/app/lazyDashboard.tsx": 10,
     "src/app/sections/ConsumerHealthPage.tsx": 7,
-    "src/app/sections/DealDetailPage.tsx": 5,
+    "src/app/sections/DealDetailPage.tsx": 4,
     "src/app/sections/DealsPage.tsx": 12,
     "src/app/sections/HubPage.tsx": 6,
     "src/app/sections/IntelligencePage.tsx": 4,
@@ -291,14 +291,6 @@
       "expression": "verifiedCompanies.length",
       "kind": "numeric-jsx",
       "key": "src/app/sections/ConsumerHealthPage.tsx::ConsumerHealthPage::verifiedCompanies.length",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/app/sections/DealDetailPage.tsx",
-      "functionName": "DealDetailPage",
-      "expression": "0.05",
-      "kind": "numeric-jsx",
-      "key": "src/app/sections/DealDetailPage.tsx::DealDetailPage::0.05",
       "class": "uncovered"
     },
     {
