@@ -142,7 +142,7 @@ export default function HeartInstrumentMap({
                       className="font-semibold text-lacuna-plum underline underline-offset-2"
                       href={portfolioHref}
                     >
-                      RH Capital portfolio notes
+                      Foreground Capital portfolio notes
                     </Link>{" "}
                     are the catalog context. They are not an acquisition
                     prediction.

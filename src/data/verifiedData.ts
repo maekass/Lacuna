@@ -37,7 +37,7 @@ export const verifiedAcquirers = staticDerived
   .verifiedAcquirers as VerifiedAcquirerView[];
 export const dataProvenance = staticDerived.dataProvenance;
 
-/** Foreground Capital / RH Capital portfolio (rhcapital.vc/portfolio, July 2026). */
+/** Foreground Capital portfolio: RH Capital Funds I & II (rhcapital.vc/portfolio, July 2026). */
 export const foregroundPortfolio = RH_CAPITAL_PORTFOLIO_NAMES;
 
 /** Amboy Street Ventures portfolio, per amboystreet.vc/portfolio (June 2026). */

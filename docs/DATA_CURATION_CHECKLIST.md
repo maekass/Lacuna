@@ -167,10 +167,11 @@ Curated VC portfolio company names live in `src/data/verifiedData.ts` as
 brief fit signals. They are **not** M&A acquirers and do not belong in
 `dataset.verified.json` unless the firm itself is a verified deal party.
 
-| Overlay            | Source URL                           | Constant               |
-| ------------------ | ------------------------------------ | ---------------------- |
-| Foreground Capital | https://www.foreground.com/companies | `foregroundPortfolio`  |
-| Amboy Street VC    | https://www.amboystreet.vc/portfolio | `amboyStreetPortfolio` |
+| Overlay            | Source URL                                                     | Constant              |
+| ------------------ | -------------------------------------------------------------- | --------------------- |
+| Foreground Capital | https://rhcapital.vc/portfolio/ (RH Capital Funds I & II)      | `foregroundPortfolio` |
+| Amboy Street VC    | https://www.amboystreet.vc/portfolio                           | `amboyPortfolio`      |
+| Portfolia          | Fund portfolio listing (as of 5/31/26); no public URL recorded | `fundPortfolio`       |
 
 Rules:
 

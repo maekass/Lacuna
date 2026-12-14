@@ -6,7 +6,7 @@ import {
 } from "@/data/rhCapitalPortfolio";
 
 describe("rhCapitalPortfolio", () => {
-  it("lists 24 RH Capital portfolio companies", () => {
+  it("lists 24 Foreground Capital (RH Capital Funds I & II) portfolio companies", () => {
     expect(RH_CAPITAL_PORTFOLIO).toHaveLength(24);
     expect(RH_CAPITAL_PORTFOLIO_NAMES).toHaveLength(24);
   });

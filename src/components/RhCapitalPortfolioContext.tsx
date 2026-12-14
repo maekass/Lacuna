@@ -34,12 +34,12 @@ export default function RhCapitalPortfolioContext() {
       <ModelProvenanceHint model={RH_CAPITAL_MODEL}>
         <div className="mb-4 max-w-3xl cursor-help">
           <h3 className="text-sm font-semibold text-lacuna-plum">
-            RH Capital portfolio (Foreground Capital)
+            Foreground Capital portfolio (RH Capital Funds I & II)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/80">
             {RH_CAPITAL_MANAGER_NOTE}{" "}
             Metrics below are from press releases and trade press — not Lacuna
-            verified M&A deals unless noted as an exit. Toggle the RH Capital
+            verified M&A deals unless noted as an exit. Toggle the Foreground
             overlay on the network graph to highlight these companies.
           </p>
         </div>
@@ -52,11 +52,11 @@ export default function RhCapitalPortfolioContext() {
         />
         <StatBox
           value={String(summary.withCitedFunding)}
-          label="With cited funding total"
+          label="With a cited funding total"
         />
         <StatBox
           value={formatFunding(summary.citedFundingTotalM)}
-          label="Sum of cited funding totals"
+          label="Sum of company lifetime funding, all investors"
         />
         <StatBox
           value={String(summary.exitCount)}
@@ -70,7 +70,9 @@ export default function RhCapitalPortfolioContext() {
             <tr className="border-b border-border text-lacuna-text-secondary">
               <th className="py-2 pr-3 font-medium">Company</th>
               <th className="py-2 pr-3 font-medium">Focus</th>
-              <th className="py-2 pr-3 font-medium">Funding</th>
+              <th className="py-2 pr-3 font-medium">
+                Company lifetime funding
+              </th>
               <th className="py-2 font-medium">Exit / valuation</th>
             </tr>
           </thead>

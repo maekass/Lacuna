@@ -568,5 +568,5 @@ export const RH_CAPITAL_MODEL: ModelProvenance = {
   module: "src/data/rhCapitalPortfolio.ts",
   exportName: "computeRhCapitalPortfolioSummary",
   definition:
-    "Cited funding and exit notes for RH Capital portfolio companies. Not merged into Lacuna verified deals except where a disclosed acquisition already exists (Ovia, Nurx/Ro).",
+    "Cited funding and exit notes for Foreground Capital portfolio companies (RH Capital Funds I & II). Not merged into Lacuna verified deals except where a disclosed acquisition already exists (Ovia, Nurx/Ro).",
 };
