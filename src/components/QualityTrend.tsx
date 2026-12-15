@@ -114,7 +114,7 @@ export default function QualityTrend() {
 
       {view.hasBackfilledRegion
         ? (
-          <p className="mt-3 text-[11px] text-lacuna-blue/70">
+          <p className="mt-3 text-xs text-lacuna-blue/70">
             Lighter bars mark the backfilled region. The ratchet compares only
             consecutive non-backfilled rows.
           </p>

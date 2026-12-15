@@ -363,7 +363,7 @@ export default function SurvivalCurve() {
         ))}
       </div>
 
-      <p className="mt-3 text-[11px] text-lacuna-blue/40 leading-relaxed">
+      <p className="mt-3 text-xs text-lacuna-blue/40 leading-relaxed">
         These curves count a subset of verified companies: a known founding year
         after 1990, in the sectors with the most announcements here. Companies
         with no founding year are excluded, not imputed.{" "}

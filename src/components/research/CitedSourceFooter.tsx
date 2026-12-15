@@ -12,10 +12,10 @@ export function CitedSourceFooter({
 }) {
   return (
     <div className="border-t border-border pt-3">
-      <p className="text-[11px] font-medium text-lacuna-text-secondary mb-1">
+      <p className="text-xs font-medium text-lacuna-text-secondary mb-1">
         Sources
       </p>
-      <ul className="space-y-1 text-[11px] text-lacuna-blue">
+      <ul className="space-y-1 text-xs text-lacuna-blue">
         {sources.map((s) => (
           <li key={s.label}>
             <ExternalLink

@@ -98,7 +98,7 @@ export default function AppShell(
                       <p className="font-script text-[1.85rem] leading-none text-lacuna-plum">
                         Lacuna
                       </p>
-                      <p className="lacuna-kicker mt-1 text-[10px] text-lacuna-blue">
+                      <p className="lacuna-kicker mt-1 text-2xs text-lacuna-blue">
                         Women&apos;s Health M&amp;A
                       </p>
                     </div>
@@ -113,7 +113,7 @@ export default function AppShell(
                 <div className="no-print border-b border-lacuna-lavender/20 glass-layer-tint">
                   <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
                     <div className="flex items-start gap-3">
-                      <span className="lacuna-kicker shrink-0 pt-0.5 text-[10px] text-lacuna-plum/70">
+                      <span className="lacuna-kicker shrink-0 pt-0.5 text-2xs text-lacuna-plum/70">
                         You are here
                       </span>
                       <p className="max-w-4xl text-sm leading-relaxed text-lacuna-blue/80">

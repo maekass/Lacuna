@@ -640,7 +640,7 @@ export default function ForceNetwork(
             animate={{ opacity: 1, x: 0 }}
             className="absolute top-2 left-2 sm:top-4 sm:left-4 max-w-[10rem] rounded-xl bg-white/95 p-2 shadow-lg backdrop-blur-sm sm:max-w-xs sm:p-4"
           >
-            <h4 className="text-[10px] sm:text-xs font-semibold text-lacuna-text-secondary uppercase tracking-wider mb-2 sm:mb-3">
+            <h4 className="text-2xs sm:text-xs font-semibold text-lacuna-text-secondary uppercase tracking-wider mb-2 sm:mb-3">
               Sectors
             </h4>
             <div className="space-y-1 sm:space-y-2">
@@ -653,14 +653,14 @@ export default function ForceNetwork(
                     className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full shrink-0"
                     style={{ backgroundColor: color }}
                   />
-                  <span className="text-[10px] sm:text-xs text-lacuna-text-secondary truncate">
+                  <span className="text-2xs sm:text-xs text-lacuna-text-secondary truncate">
                     {sector}
                   </span>
                 </div>
               ))}
               <div className="flex items-center gap-1.5 sm:gap-2 mt-2 sm:mt-3 pt-1.5 sm:pt-2 border-t border-lacuna-border-subtle">
                 <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-lacuna-surface-inverse border-2 border-amber-400 shrink-0" />
-                <span className="text-[10px] sm:text-xs text-lacuna-text-secondary">
+                <span className="text-2xs sm:text-xs text-lacuna-text-secondary">
                   Acquirer
                 </span>
               </div>
@@ -676,7 +676,7 @@ export default function ForceNetwork(
                         backgroundColor: PORTFOLIO_STYLES[portfolio.key].color,
                       }}
                     />
-                    <span className="text-[10px] sm:text-xs text-lacuna-text-secondary truncate">
+                    <span className="text-2xs sm:text-xs text-lacuna-text-secondary truncate">
                       {portfolio.shortName}
                     </span>
                   </div>
@@ -777,7 +777,7 @@ export default function ForceNetwork(
           className="max-h-[480px] overflow-y-auto rounded-xl border border-border bg-card p-3"
           aria-label="Network nodes list"
         >
-          <p className="mb-2 text-[10px] font-semibold uppercase tracking-wider text-lacuna-blue/70">
+          <p className="mb-2 text-2xs font-semibold uppercase tracking-wider text-lacuna-blue/70">
             Keyboard-friendly list
           </p>
           <ul className="space-y-1">
@@ -794,7 +794,7 @@ export default function ForceNetwork(
                   }`}
                 >
                   <span className="block truncate">{node.name}</span>
-                  <span className="text-[10px] capitalize text-lacuna-blue/70">
+                  <span className="text-2xs capitalize text-lacuna-blue/70">
                     {node.type} · {node.sector}
                   </span>
                 </button>

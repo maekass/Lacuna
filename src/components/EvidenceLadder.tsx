@@ -63,7 +63,7 @@ export default function EvidenceLadder(
             key={`${run.tier}-${i}`}
             className={`rounded-xl border p-3 ${tierStyles[run.tier]}`}
           >
-            <p className="text-[11px] font-semibold uppercase tracking-wide opacity-80">
+            <p className="text-xs font-semibold uppercase tracking-wide opacity-80">
               {run.label}
             </p>
             <p className="mt-1">{run.citation}</p>

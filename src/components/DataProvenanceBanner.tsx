@@ -73,7 +73,7 @@ export default function DataProvenanceBanner() {
         className="w-full flex items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-lacuna-lavender/10 transition-colors"
       >
         <div className="flex items-center gap-3 min-w-0">
-          <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+          <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
             <svg
               width="10"
               height="10"
@@ -146,10 +146,10 @@ export default function DataProvenanceBanner() {
                           </span>
                         )}
                     </div>
-                    <p className="text-[11px] text-lacuna-blue/70 mt-0.5">
+                    <p className="text-xs text-lacuna-blue/70 mt-0.5">
                       {src.description}
                     </p>
-                    <p className="text-[11px] text-lacuna-text-muted mt-0.5 italic">
+                    <p className="text-xs text-lacuna-text-muted mt-0.5 italic">
                       {src.license}
                     </p>
                   </div>
@@ -171,7 +171,7 @@ export default function DataProvenanceBanner() {
                     <p className="text-xs font-medium text-lacuna-plum">
                       {item.title}
                     </p>
-                    <p className="text-[11px] text-lacuna-blue/70 mt-0.5">
+                    <p className="text-xs text-lacuna-blue/70 mt-0.5">
                       {item.detail}
                     </p>
                   </div>
@@ -179,7 +179,7 @@ export default function DataProvenanceBanner() {
               </div>
 
               <div className="mt-3 rounded-xl bg-amber-50/60 border border-amber-200/50 px-3 py-2">
-                <p className="text-[11px] text-amber-800">
+                <p className="text-xs text-amber-800">
                   <span className="font-medium">Disclaimer:</span>{" "}
                   This platform is an open-source educational tool. Nothing
                   herein constitutes investment advice, securities analysis, or
@@ -193,7 +193,7 @@ export default function DataProvenanceBanner() {
           </div>
 
           {/* License reference */}
-          <div className="mt-4 pt-3 border-t border-lacuna-border-subtle flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-lacuna-blue/50">
+          <div className="mt-4 pt-3 border-t border-lacuna-border-subtle flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-lacuna-blue/50">
             <span>Business Source License 1.1</span>
             <span>·</span>
             <ExternalLink

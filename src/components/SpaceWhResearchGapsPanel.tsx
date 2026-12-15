@@ -37,7 +37,7 @@ function StageChip({
   return (
     <span
       title={PIPELINE_STAGE_LABELS[stage]}
-      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
+      className={`inline-flex rounded-full px-2 py-0.5 text-2xs font-medium ${
         reached
           ? "bg-lacuna-plum/15 text-lacuna-plum"
           : "bg-lacuna-surface-subtle text-lacuna-blue/50 line-through decoration-lacuna-blue/30"
@@ -85,12 +85,12 @@ function AssetRow({ view }: { view: PipelineAssetView }) {
           <p className="text-sm font-semibold text-lacuna-plum">
             {view.asset.name}
           </p>
-          <p className="mt-0.5 text-[11px] text-lacuna-blue/80">
+          <p className="mt-0.5 text-xs text-lacuna-blue/80">
             {SPACE_WH_PROVENANCE_LABELS[view.asset.provenanceTag]}
           </p>
         </div>
         {view.isCommercialGap && (
-          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800">
+          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-2xs font-medium text-amber-800">
             Commercial gap
           </span>
         )}
@@ -105,18 +105,18 @@ function AssetRow({ view }: { view: PipelineAssetView }) {
         ))}
       </div>
       {view.linkedCompanies.length > 0 && (
-        <p className="mt-2 text-[11px] text-lacuna-blue">
+        <p className="mt-2 text-xs text-lacuna-blue">
           Linked: {view.linkedCompanies.map((c) => c.name).join(", ")}
         </p>
       )}
       {view.linkedAcquisitions.length > 0 && (
-        <p className="mt-1 text-[11px] text-lacuna-blue">
+        <p className="mt-1 text-xs text-lacuna-blue">
           Deals: {view.linkedAcquisitions
             .map((d) => `${d.acquirerName} ← ${d.targetName}`)
             .join("; ")}
         </p>
       )}
-      <p className="mt-2 text-[11px] leading-relaxed text-lacuna-blue/70">
+      <p className="mt-2 text-xs leading-relaxed text-lacuna-blue/70">
         {view.asset.gapNotes[0]}
       </p>
     </div>
@@ -197,7 +197,7 @@ export default function SpaceWhResearchGapsPanel({
             <h4 className="mb-3 text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
               Gap matrix (assets reaching stage)
             </h4>
-            <table className="w-full min-w-[480px] text-left text-[11px]">
+            <table className="w-full min-w-[480px] text-left text-xs">
               <thead>
                 <tr className="border-b border-border text-lacuna-text-secondary">
                   <th className="py-1.5 pr-2 font-medium">Area</th>

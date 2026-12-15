@@ -217,14 +217,14 @@ export default function WhiteSpaceAnalysis({
                 </p>
               </div>
             )}
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-lacuna-pink/8 px-2.5 py-1 text-[11px] font-medium text-lacuna-plum tabular-nums">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lacuna-pink/8 px-2.5 py-1 text-xs font-medium text-lacuna-plum tabular-nums">
               <span className="h-1.5 w-1.5 rounded-full bg-lacuna-plum/60" />
               {whiteSpaceSectors.length} white-space
             </span>
           </div>
 
           {/* segmented control */}
-          <div className="flex rounded-xl bg-lacuna-surface-subtle p-0.5 text-[11px] font-medium">
+          <div className="flex rounded-xl bg-lacuna-surface-subtle p-0.5 text-xs font-medium">
             {(["all", "whitespace"] as const).map((v) => (
               <button
                 key={v}
@@ -408,7 +408,7 @@ export default function WhiteSpaceAnalysis({
             x={(ML + W - MR) / 2}
             y={H - 14}
             textAnchor="middle"
-            className="text-[10px] fill-lacuna-text-muted font-medium"
+            className="text-2xs fill-lacuna-text-muted font-medium"
             opacity={0.6}
           >
             Deal Count
@@ -418,7 +418,7 @@ export default function WhiteSpaceAnalysis({
             y={(MT + H - MB) / 2}
             textAnchor="middle"
             transform={`rotate(-90 14 ${(MT + H - MB) / 2})`}
-            className="text-[10px] fill-lacuna-text-muted font-medium"
+            className="text-2xs fill-lacuna-text-muted font-medium"
             opacity={0.6}
           >
             Average Valuation · {BASIS_NOT_RECORDED}
@@ -574,7 +574,7 @@ export default function WhiteSpaceAnalysis({
                 }}
               />
               <div className="px-3.5 py-3">
-                <p className="text-[13px] font-semibold text-lacuna-text-primary tracking-tight leading-tight">
+                <p className="text-sm font-semibold text-lacuna-text-primary tracking-tight leading-tight">
                   {hoveredPoint.sector}
                 </p>
                 {hoveredPoint.isWhiteSpace && (
@@ -612,7 +612,7 @@ export default function WhiteSpaceAnalysis({
           <h4 className="text-xs font-semibold uppercase tracking-widest text-lacuna-text-muted">
             White-space sectors
           </h4>
-          <span className="text-[10px] text-lacuna-text-muted tabular-nums">
+          <span className="text-2xs text-lacuna-text-muted tabular-nums">
             {whiteSpaceSectors.length} of {visiblePoints.length} plotted
           </span>
         </div>
@@ -628,7 +628,7 @@ export default function WhiteSpaceAnalysis({
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
                   className="group cursor-default rounded-xl border border-lacuna-border/40 bg-lacuna-surface-muted/50 px-3 py-2.5 transition-colors duration-200 hover:border-lacuna-border"
                 >
-                  <p className="text-[13px] font-medium text-lacuna-text-primary leading-tight">
+                  <p className="text-sm font-medium text-lacuna-text-primary leading-tight">
                     {p.sector}
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -646,7 +646,7 @@ export default function WhiteSpaceAnalysis({
             </div>
           )}
         {unplottedSectors.length > 0 && (
-          <p className="mt-3 text-[10px] text-lacuna-text-muted leading-relaxed">
+          <p className="mt-3 text-2xs text-lacuna-text-muted leading-relaxed">
             Not plotted (single tracked company, no deals):{" "}
             {unplottedSectors.map((p) => p.sector).join(", ")}.
           </p>
@@ -670,7 +670,7 @@ function MetricCell({ label, value }: { label: string; value: string }) {
 
 function Chip({ label }: { label: string }) {
   return (
-    <span className="inline-flex items-center rounded-md bg-lacuna-surface-subtle px-1.5 py-0.5 text-[10px] font-medium text-lacuna-text-secondary tabular-nums">
+    <span className="inline-flex items-center rounded-md bg-lacuna-surface-subtle px-1.5 py-0.5 text-2xs font-medium text-lacuna-text-secondary tabular-nums">
       {label}
     </span>
   );

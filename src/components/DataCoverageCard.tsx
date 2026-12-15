@@ -183,7 +183,7 @@ export default function DataCoverageCard() {
           </div>
           {zeroDealSectorCount > 0
             ? (
-              <p className="mt-2 text-[11px] italic text-lacuna-blue/70">
+              <p className="mt-2 text-xs italic text-lacuna-blue/70">
                 {zeroDealSectorCount} sector
                 {zeroDealSectorCount === 1 ? "" : "s"}{" "}
                 with companies but no verified deals omitted.
@@ -235,7 +235,7 @@ export default function DataCoverageCard() {
         </ul>
         {dataProvenance.sources.length > 5
           ? (
-            <p className="text-[11px] text-lacuna-text-muted mt-2">
+            <p className="text-xs text-lacuna-text-muted mt-2">
               +{dataProvenance.sources.length - 5} more in dataset provenance.
             </p>
           )

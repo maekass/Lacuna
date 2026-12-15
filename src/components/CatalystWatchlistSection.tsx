@@ -34,7 +34,7 @@ function CatalystTable({
                 {row.scheduledDate}
                 {row.actualDate
                   ? (
-                    <span className="block text-[11px] text-lacuna-blue/70">
+                    <span className="block text-xs text-lacuna-blue/70">
                       actual {row.actualDate}
                     </span>
                   )
@@ -47,14 +47,14 @@ function CatalystTable({
                 >
                   {row.company}
                 </ExternalLink>
-                <span className="block text-[11px] text-lacuna-blue/70">
+                <span className="block text-xs text-lacuna-blue/70">
                   {row.drug}
                 </span>
                 {row.dealHref
                   ? (
                     <a
                       href={row.dealHref}
-                      className="mt-0.5 block text-[11px] text-lacuna-plum underline-offset-2 hover:underline"
+                      className="mt-0.5 block text-xs text-lacuna-plum underline-offset-2 hover:underline"
                     >
                       {row.dealLabel || "Verified deal"}
                     </a>
@@ -63,7 +63,7 @@ function CatalystTable({
               </td>
               <td className="px-2 py-2">
                 {row.eventType}
-                <span className="block text-[11px] text-lacuna-blue/70">
+                <span className="block text-xs text-lacuna-blue/70">
                   {row.indication}
                 </span>
               </td>
@@ -73,7 +73,7 @@ function CatalystTable({
                 {row.datePrecision ? ` · ${row.datePrecision}` : ""}
                 {row.trackedLabel
                   ? (
-                    <span className="block text-[11px] text-lacuna-blue/70">
+                    <span className="block text-xs text-lacuna-blue/70">
                       {row.trackedLabel}
                     </span>
                   )
@@ -85,7 +85,7 @@ function CatalystTable({
                         <ExternalLink
                           key={trial.nctId}
                           href={trial.url}
-                          className="block text-[11px] text-lacuna-plum underline-offset-2 hover:underline"
+                          className="block text-xs text-lacuna-plum underline-offset-2 hover:underline"
                         >
                           {trial.nctId}
                           {trial.nihSponsor ? " · NIH" : ""}

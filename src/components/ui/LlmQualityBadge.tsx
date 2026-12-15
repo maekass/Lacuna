@@ -27,7 +27,7 @@ export default function LlmQualityBadge({
   if (!quality) {
     return modelId
       ? (
-        <p className={`text-[10px] text-lacuna-blue/60 ${className}`}>
+        <p className={`text-2xs text-lacuna-blue/60 ${className}`}>
           Model: {modelId}
         </p>
       )
@@ -38,20 +38,20 @@ export default function LlmQualityBadge({
     <div className={`mt-2 space-y-1 ${className}`}>
       <div className="flex flex-wrap items-center gap-2">
         <span
-          className={`inline-flex rounded-full border px-2 py-0.5 text-[10px] font-medium ${
+          className={`inline-flex rounded-full border px-2 py-0.5 text-2xs font-medium ${
             LEVEL_STYLES[quality.level]
           }`}
         >
           Quality {quality.level} ({quality.score})
         </span>
-        <span className="text-[10px] text-lacuna-blue/60">
+        <span className="text-2xs text-lacuna-blue/60">
           {quality.modelId}
           {" · "}
           prompts v{quality.promptVersion}
         </span>
       </div>
       {quality.warnings.length > 0 && (
-        <p className="text-[10px] leading-snug text-lacuna-blue/70">
+        <p className="text-2xs leading-snug text-lacuna-blue/70">
           {quality.warnings.slice(0, 2).join(" · ")}
         </p>
       )}

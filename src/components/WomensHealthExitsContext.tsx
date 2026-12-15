@@ -156,11 +156,11 @@ export default function WomensHealthExitsContext() {
             ))}
           </ul>
           {AOA_EXIT_SECTORS.find((s) => s.subsetNote)?.subsetNote && (
-            <p className="mt-2 text-[11px] italic text-lacuna-blue/70">
+            <p className="mt-2 text-xs italic text-lacuna-blue/70">
               {AOA_EXIT_SECTORS.find((s) => s.subsetNote)?.subsetNote}
             </p>
           )}
-          <p className="mt-2 text-[11px] text-lacuna-blue/80">
+          <p className="mt-2 text-xs text-lacuna-blue/80">
             {formatExitBillions(headline.exitValue2025B)}{" "}
             in transactions in 2025 alone — largest year on record (AOA Dx).
           </p>
@@ -205,15 +205,15 @@ export default function WomensHealthExitsContext() {
         </div>
       </div>
 
-      <p className="mt-4 text-[11px] italic text-lacuna-blue/70" role="note">
+      <p className="mt-4 text-xs italic text-lacuna-blue/70" role="note">
         {headline.recentFiveYearShareNote}
       </p>
 
       <div className="mt-4 border-t border-border pt-3">
-        <p className="text-[11px] font-medium text-lacuna-text-secondary mb-1">
+        <p className="text-xs font-medium text-lacuna-text-secondary mb-1">
           Sources
         </p>
-        <ul className="space-y-1 text-[11px] text-lacuna-blue">
+        <ul className="space-y-1 text-xs text-lacuna-blue">
           {WOMENS_HEALTH_EXITS_SOURCES.map((s) => (
             <li key={s.label}>
               {s.url

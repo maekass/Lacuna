@@ -10,7 +10,7 @@ import {
   type RecyclesReturns,
 } from "@/lib/research/catalyticVehicles";
 
-const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-xs text-lacuna-plum";
 
 const ROLE_ORDER = [
   "structure",

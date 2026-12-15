@@ -189,7 +189,7 @@ export const BusinessModelClassifier: React.FC<BusinessModelClassifierProps> = (
           <select
             value={selectedSector}
             onChange={(e) => setSelectedSector(e.target.value)}
-            className="w-full border border-lacuna-border-strong rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full border border-lacuna-border-strong rounded-md px-3 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <option value="fertility">Fertility</option>
             <option value="maternal_health">Maternal Health</option>

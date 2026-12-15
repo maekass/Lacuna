@@ -81,7 +81,10 @@ export default function ClaimIntegrityRegistry() {
               Methodology: docs/ONCOLOGY_CLAIM_INTEGRITY.md
             </p>
           </div>
-          <form className="mt-6 grid gap-3 sm:grid-cols-3">
+          <form
+            className="mt-6 grid gap-3 sm:grid-cols-3"
+            onSubmit={(event) => event.preventDefault()}
+          >
             <label className="text-xs text-lacuna-blue">
               Search company, asset, indication, biomarker
               <input

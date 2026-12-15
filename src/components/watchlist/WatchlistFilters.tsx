@@ -21,7 +21,7 @@ function pillClass(active: boolean): string {
 function FilterGroup({ label, value, options, onChange }: FilterGroupProps) {
   return (
     <div>
-      <p className="lacuna-kicker text-[10px] text-lacuna-plum/80">{label}</p>
+      <p className="lacuna-kicker text-2xs text-lacuna-plum/80">{label}</p>
       <div
         className="mt-2 flex flex-wrap gap-2"
         role="group"

@@ -28,7 +28,7 @@ export default function DiscreteSources({
 
   return (
     <p
-      className={`text-[10px] leading-snug text-lacuna-text-muted ${className}`}
+      className={`text-2xs leading-snug text-lacuna-text-muted ${className}`}
       title={sources.length > max ? sources.join(" · ") : undefined}
     >
       {prefix ? <span className="text-lacuna-text-muted">{prefix}</span> : null}
@@ -48,7 +48,7 @@ export function DiscreteSourceNote(
 ) {
   return (
     <p
-      className={`text-[10px] italic leading-snug text-lacuna-text-muted ${className}`}
+      className={`text-2xs italic leading-snug text-lacuna-text-muted ${className}`}
     >
       {children}
     </p>

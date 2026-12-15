@@ -78,7 +78,7 @@ export default function PromotionForm({
           placeholder="One sentence from primary source language"
           className="mt-1 min-h-[4.5rem] w-full rounded-md border border-border px-3 py-2 text-sm"
         />
-        <p className="mt-1 text-[11px] leading-relaxed text-lacuna-blue/70">
+        <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/70">
           Curated copy that lands in verified JSON. Do not replace with an LLM
           summary of the 8-K.
         </p>

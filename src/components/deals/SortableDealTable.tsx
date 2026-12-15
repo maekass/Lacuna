@@ -116,7 +116,7 @@ export default function SortableDealTable<T extends ComparableDealSummary>({
                                 {column.label}
                                 <span
                                   aria-hidden="true"
-                                  className="text-[10px]"
+                                  className="text-2xs"
                                 >
                                   {active
                                     ? sort.direction === "asc" ? "↑" : "↓"
