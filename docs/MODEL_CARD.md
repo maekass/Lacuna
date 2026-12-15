@@ -72,7 +72,7 @@ definitions the same count.
 
 The hazard artifact records `datasetSha256`
 `cb7417e85c52bcae53abb2dbaf86c21ab3ccaaa4c88601a01de2fcf128b44891` (`fittedAt`
-2026-10-20, `datasetVersion` v11). That field is the raw-byte hash at export
+2026-12-15, `datasetVersion` v11). That field is the raw-byte hash at export
 (`dataset_sha256` in `ml/hazard/lacuna_hazard/export.py`). It matches the
 SHA-256 of the current file and is not the canonical hash above. The cohort
 counts match a recount of the current file.
@@ -276,7 +276,7 @@ forecast, and it is not a company-year panel.
 | **Interval scope**            | The index interval rescales the exit-share bootstrap interval only.                                                                                                                                                                                                                                                                                  |
 | **Clinical stage is a proxy** | `proxyClinicalStage` reads the funding-stage string. Strings that are empty after stripping an acquisition phrase are withheld. Residual outcome wording and a public-listing string still produce a stage, including `fda_approved` for public. The other four drivers are not certified free of leakage. See [LEAKAGE_AUDIT.md](LEAKAGE_AUDIT.md). |
 | **58 is two different sets**  | 58 valuation disclosures and 58 hazard events overlap in 49 companies. Neither is the 61-deal count.                                                                                                                                                                                                                                                 |
-| **Hazard hash is raw bytes**  | The artifact `datasetSha256` matches the current file SHA-256 and is not the canonical dataset hash. `fittedAt` is 2026-10-20. See Counts.                                                                                                                                                                                                           |
+| **Hazard hash is raw bytes**  | The artifact `datasetSha256` matches the current file SHA-256 and is not the canonical dataset hash. `fittedAt` is 2026-12-15. See Counts.                                                                                                                                                                                                           |
 
 ### Provisional choices
 
