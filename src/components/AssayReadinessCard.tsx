@@ -39,10 +39,10 @@ export default function AssayReadinessCard(
           Assay &amp; Analytical Readiness
         </h3>
         <div className="flex min-w-0 flex-wrap gap-1.5 sm:max-w-[28rem] sm:justify-end">
-          <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2.5 py-0.5 text-[11px] font-medium leading-snug text-lacuna-plum">
+          <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2.5 py-0.5 text-xs font-medium leading-snug text-lacuna-plum">
             {record.stage}
           </span>
-          <span className="rounded-full border border-border px-2.5 py-0.5 text-[11px] leading-snug text-lacuna-blue">
+          <span className="rounded-full border border-border px-2.5 py-0.5 text-xs leading-snug text-lacuna-blue">
             {record.format}
           </span>
         </div>
@@ -54,7 +54,7 @@ export default function AssayReadinessCard(
           <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">
             {record.observedEvidence}
           </p>
-          <p className="mt-2 text-[11px] leading-relaxed text-lacuna-text-muted">
+          <p className="mt-2 text-xs leading-relaxed text-lacuna-text-muted">
             <span className="lacuna-kicker text-[10px] text-lacuna-plum/70">
               Source
             </span>{" "}

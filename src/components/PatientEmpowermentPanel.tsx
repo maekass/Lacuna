@@ -48,7 +48,7 @@ function PrerequisiteCard({ row }: { row: PrerequisiteGapRow }) {
         </span>
       </div>
       <GapIndexBar gapIndexPct={row.meanGapIndexPct} />
-      <p className="mt-2 text-[11px] text-lacuna-blue">
+      <p className="mt-2 text-xs text-lacuna-blue">
         {row.metricCount} metrics · {row.linkedCompanyCount} companies ·{" "}
         {row.linkedDealCount} deals
       </p>
@@ -102,7 +102,7 @@ function DimensionRow({ view }: { view: GapDimensionView }) {
           severity={metric.gapSeverity}
         />
       </td>
-      <td className="p-2 align-top text-[11px] text-lacuna-blue">
+      <td className="p-2 align-top text-xs text-lacuna-blue">
         {view.linkedCompanies.length > 0
           ? (
             <ul className="space-y-0.5">
@@ -147,7 +147,7 @@ function DimensionRow({ view }: { view: GapDimensionView }) {
           )
           : <span className="text-amber-800">Portfolio gap — no matches</span>}
       </td>
-      <td className="p-2 align-top text-right text-[11px] tabular-nums text-lacuna-blue">
+      <td className="p-2 align-top text-right text-xs tabular-nums text-lacuna-blue">
         {view.linkedDeals.length}
         <span className="block text-[10px] text-lacuna-blue/60">
           n={view.addressableInSample} addressable
@@ -232,7 +232,7 @@ export default function PatientEmpowermentPanel({
           </div>
         </ModelProvenanceHint>
 
-        <div className="mb-4 rounded-xl border border-amber-100 bg-amber-50/90 px-3 py-2 text-[11px] text-amber-950">
+        <div className="mb-4 rounded-xl border border-amber-100 bg-amber-50/90 px-3 py-2 text-xs text-amber-950">
           <span className="font-medium">Data freshness:</span>{" "}
           {headline.stalenessNote}
         </div>
@@ -316,14 +316,14 @@ export default function PatientEmpowermentPanel({
           <button
             type="button"
             onClick={downloadCsv}
-            className="rounded-xl border border-lacuna-border bg-white px-3 py-1.5 text-[11px] font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
           >
             Export crosswalk CSV
           </button>
           <button
             type="button"
             onClick={() => void copyJson()}
-            className="rounded-xl border border-lacuna-border bg-white px-3 py-1.5 text-[11px] font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-1.5 text-xs font-medium text-lacuna-plum hover:bg-lacuna-surface-muted"
           >
             Copy summary JSON
           </button>
@@ -368,7 +368,7 @@ export default function PatientEmpowermentPanel({
             Priority ranking (gap × thin coverage)
           </p>
           <table className="w-full min-w-[480px] text-left">
-            <thead className="text-[11px] text-lacuna-text-muted">
+            <thead className="text-xs text-lacuna-text-muted">
               <tr>
                 <th className="p-2 font-medium">Dimension</th>
                 <th className="p-2 font-medium">Gap index</th>
@@ -390,7 +390,7 @@ export default function PatientEmpowermentPanel({
             Top gaps by index (portfolio detail)
           </p>
           <table className="w-full min-w-[720px] text-left">
-            <thead className="bg-lacuna-surface-muted text-[11px] text-lacuna-text-muted">
+            <thead className="bg-lacuna-surface-muted text-xs text-lacuna-text-muted">
               <tr>
                 <th className="p-2 font-medium">Gap dimension</th>
                 <th className="p-2 font-medium">Gap index</th>
@@ -421,7 +421,7 @@ export default function PatientEmpowermentPanel({
           </div>
         </details>
 
-        <p className="mt-4 text-[11px] italic text-lacuna-blue/70" role="note">
+        <p className="mt-4 text-xs italic text-lacuna-blue/70" role="note">
           {data.disclaimer}
         </p>
 

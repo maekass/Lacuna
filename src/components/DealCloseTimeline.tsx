@@ -12,7 +12,7 @@ export default function DealCloseTimeline({ view }: { view: DealDetailView }) {
   return (
     <ol className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-0">
       <li className="rounded-xl border border-border bg-white/90 px-3 py-2">
-        <p className="text-[11px] font-semibold uppercase tracking-wide text-lacuna-plum/70">
+        <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-plum/70">
           Announced
         </p>
         <p className="text-sm font-medium text-lacuna-plum">{announcedLabel}</p>
@@ -43,7 +43,7 @@ export default function DealCloseTimeline({ view }: { view: DealDetailView }) {
               aria-hidden
             />
             <li className="rounded-xl border border-border bg-white/90 px-3 py-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wide text-lacuna-plum/70">
+              <p className="text-xs font-semibold uppercase tracking-wide text-lacuna-plum/70">
                 Closed
               </p>
               <p className="text-sm font-medium text-lacuna-plum">

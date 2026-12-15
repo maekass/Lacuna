@@ -358,7 +358,7 @@ export default function BurdenCapitalGap() {
             neither series is an enterprise value.
           </p>
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-[11px] text-lacuna-blue/80">
+            <table className="w-full min-w-[640px] text-left text-xs text-lacuna-blue/80">
               <thead>
                 <tr className="border-b border-border text-lacuna-plum">
                   <th className="py-1.5 pr-3 font-medium">WEF area</th>
@@ -399,7 +399,7 @@ export default function BurdenCapitalGap() {
             </table>
           </div>
           {orphanValuationAreas.length > 0 && (
-            <p className="mt-2 text-[11px] text-lacuna-blue/65">
+            <p className="mt-2 text-xs text-lacuna-blue/65">
               Crosswalk-only areas (no WEF row):{" "}
               {orphanValuationAreas.join(", ")}.
             </p>

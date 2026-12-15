@@ -352,8 +352,7 @@ h4.uppercase.text-sm {
 }
 
 :where(p, span, div, dt, li, dd).uppercase.text-xs,
-:where(p, span, div, dt, li, dd).uppercase.text-\[10px\],
-:where(p, span, div, dt, li, dd).uppercase.text-\[11px\] {
+:where(p, span, div, dt, li, dd).uppercase.text-\[10px\] {
   font-family: var(--font-label);
   font-weight: 500;
   letter-spacing: 0.16em;

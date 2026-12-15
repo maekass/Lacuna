@@ -53,13 +53,13 @@ export default function CommercializationReadiness() {
         <div className="p-6 space-y-4">
           <ResearchIntegrityNote />
           <div className="rounded-xl border border-border bg-lacuna-lavender/10 p-3">
-            <p className="text-[11px] font-medium uppercase tracking-wide text-lacuna-text-secondary">
+            <p className="text-xs font-medium uppercase tracking-wide text-lacuna-text-secondary">
               Sector context
             </p>
             <p className="mt-1 text-xs leading-relaxed text-lacuna-blue">
               {DIAGNOSTICS_TOOLS_SECTOR_CONTEXT}
             </p>
-            <p className="mt-1 text-[11px] text-lacuna-blue/80">
+            <p className="mt-1 text-xs text-lacuna-blue/80">
               Sector context for diagnostics and tools. It does not assess the
               companies listed below.
             </p>

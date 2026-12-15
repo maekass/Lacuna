@@ -82,7 +82,7 @@ export default function GapAnalystPanel({
               setQuestion(q);
               void ask(q);
             }}
-            className="rounded-full border border-border bg-white px-3 py-1 text-[11px] text-lacuna-blue hover:border-lacuna-plum/40"
+            className="rounded-full border border-border bg-white px-3 py-1 text-xs text-lacuna-blue hover:border-lacuna-plum/40"
           >
             {q}
           </button>

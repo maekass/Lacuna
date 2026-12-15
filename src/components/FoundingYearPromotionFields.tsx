@@ -36,7 +36,7 @@ export default function FoundingYearPromotionFields({
 
   return (
     <div className="space-y-4 sm:col-span-2">
-      <p className="text-[11px] leading-relaxed text-lacuna-blue/70">
+      <p className="text-xs leading-relaxed text-lacuna-blue/70">
         Leave the year blank unless a source states it. Do not infer it from
         company age, funding date, product launch, domain registration, or model
         output.

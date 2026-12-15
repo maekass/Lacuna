@@ -109,7 +109,7 @@ export default function WatchlistDrawer({
           <p className="text-sm leading-relaxed text-foreground">
             {candidate.entityStatusNote}
           </p>
-          <p className="text-[11px] leading-relaxed text-muted-foreground">
+          <p className="text-xs leading-relaxed text-muted-foreground">
             <span className="lacuna-kicker text-[10px] text-lacuna-plum/70">
               Source
             </span>{" "}

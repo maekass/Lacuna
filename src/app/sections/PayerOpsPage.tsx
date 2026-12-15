@@ -310,13 +310,13 @@ export default function PayerOpsPage({
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
                         <TrendingUp className="h-4 w-4 shrink-0 text-lacuna-blue" />
-                        <span className="text-[11px] font-semibold uppercase tracking-wide text-lacuna-blue sm:text-xs">
+                        <span className="text-xs font-semibold uppercase tracking-wide text-lacuna-blue">
                           {s.painPoint}
                         </span>
                       </div>
                       <span
                         className={cn(
-                          "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide",
+                          "inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-xs font-semibold uppercase tracking-wide",
                           momentum === "accelerating" &&
                             "bg-emerald-50 text-emerald-700 border border-emerald-200",
                           momentum === "early" &&
@@ -368,7 +368,7 @@ export default function PayerOpsPage({
                                   <div
                                     key={`${example.targetName}-${example.year}`}
                                   >
-                                    <p className="mt-2 text-[11px] text-lacuna-plum/70">
+                                    <p className="mt-2 text-xs text-lacuna-plum/70">
                                       {example.targetName} →{" "}
                                       {example.acquirerName} ({example.year})
                                     </p>
@@ -393,7 +393,7 @@ export default function PayerOpsPage({
                                     <ModelProvenanceHint
                                       model={VC_SIGNAL_DEAL_COUNT_MODEL}
                                     >
-                                      <p className="mt-2 cursor-help text-[11px] text-lacuna-plum/70">
+                                      <p className="mt-2 cursor-help text-xs text-lacuna-plum/70">
                                         {matchingDeals}{" "}
                                         matching deal{matchingDeals ===
                                             1

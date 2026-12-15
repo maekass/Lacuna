@@ -571,12 +571,12 @@ export default function BurdenCapitalGapValuation() {
                 {/* WHO Cost-Effectiveness */}
                 {result.whocea.category !== "Insufficient data" && (
                   <div className="mt-3 rounded-xl border border-border bg-lacuna-lavender/10 p-3">
-                    <p className="text-[11px] font-semibold text-lacuna-plum mb-1 uppercase tracking-wide">
+                    <p className="text-xs font-semibold text-lacuna-plum mb-1 uppercase tracking-wide">
                       WHO Cost-Effectiveness (illustrative)
                     </p>
                     <div className="flex items-center gap-2 mb-1">
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                        className={`rounded-full px-2 py-0.5 text-xs font-medium ${
                           result.whocea.category === "Very cost-effective"
                             ? "bg-emerald-100 text-emerald-700"
                             : result.whocea.category === "Cost-effective"

@@ -152,13 +152,13 @@ function CompanyOverlapRow({
           <div className="flex flex-wrap gap-2 pt-1">
             <a
               href="#network"
-              className="inline-flex rounded border border-lacuna-border bg-white px-2 py-1 text-[11px] font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
+              className="inline-flex rounded border border-lacuna-border bg-white px-2 py-1 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
             >
               View network graph
             </a>
             <a
               href="/api/dataset/verified"
-              className="inline-flex rounded border border-lacuna-border bg-white px-2 py-1 text-[11px] font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
+              className="inline-flex rounded border border-lacuna-border bg-white px-2 py-1 text-xs font-medium text-lacuna-text-primary hover:bg-lacuna-surface-muted"
             >
               Full dataset JSON
             </a>

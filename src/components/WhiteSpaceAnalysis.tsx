@@ -217,14 +217,14 @@ export default function WhiteSpaceAnalysis({
                 </p>
               </div>
             )}
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-lacuna-pink/8 px-2.5 py-1 text-[11px] font-medium text-lacuna-plum tabular-nums">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-lacuna-pink/8 px-2.5 py-1 text-xs font-medium text-lacuna-plum tabular-nums">
               <span className="h-1.5 w-1.5 rounded-full bg-lacuna-plum/60" />
               {whiteSpaceSectors.length} white-space
             </span>
           </div>
 
           {/* segmented control */}
-          <div className="flex rounded-xl bg-lacuna-surface-subtle p-0.5 text-[11px] font-medium">
+          <div className="flex rounded-xl bg-lacuna-surface-subtle p-0.5 text-xs font-medium">
             {(["all", "whitespace"] as const).map((v) => (
               <button
                 key={v}

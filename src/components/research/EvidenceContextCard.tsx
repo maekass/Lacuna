@@ -64,7 +64,7 @@ export function EvidenceContextCard({
         aria-controls={panelId}
       >
         <span className="min-w-0">
-          <span className="block text-[11px] font-medium uppercase tracking-wide text-lacuna-text-secondary">
+          <span className="block text-xs font-medium uppercase tracking-wide text-lacuna-text-secondary">
             Source context
           </span>
           <span className="block truncate text-xs font-medium text-lacuna-plum">

@@ -122,7 +122,7 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <div className="text-[11px] text-lacuna-blue/60 text-center leading-relaxed max-w-3xl mx-auto">
+        <div className="text-xs text-lacuna-blue/60 text-center leading-relaxed max-w-3xl mx-auto">
           <p>
             © 2026 Lacuna · Made with care for women&apos;s health research ·
             BUSL 1.1 · Open source

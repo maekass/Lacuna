@@ -40,7 +40,7 @@ function DiffSection({
       </div>
       {section.row
         ? (
-          <pre className="mt-2 max-h-40 overflow-auto rounded bg-lacuna-lavender/10 p-2 text-[11px] leading-relaxed text-lacuna-blue">
+          <pre className="mt-2 max-h-40 overflow-auto rounded bg-lacuna-lavender/10 p-2 text-xs leading-relaxed text-lacuna-blue">
             {JSON.stringify(section.row, null, 2)}
           </pre>
         )
@@ -63,7 +63,7 @@ export default function PromotionPreviewDiffPanel({
           Verified JSON preview
         </h3>
         <span
-          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
             ready
               ? "bg-emerald-100 text-emerald-800"
               : "bg-amber-100 text-amber-800"

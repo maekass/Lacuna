@@ -9,7 +9,7 @@ function NeighborLink(
       href={step.href}
       className="block rounded-xl border border-border px-3 py-2 text-sm text-lacuna-plum hover:bg-lacuna-lavender/20"
     >
-      <span className="block text-[11px] font-medium uppercase tracking-wide text-lacuna-blue/70">
+      <span className="block text-xs font-medium uppercase tracking-wide text-lacuna-blue/70">
         {label}
       </span>
       <span className="mt-1 block font-medium">{step.title}</span>

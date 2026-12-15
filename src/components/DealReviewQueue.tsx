@@ -125,7 +125,7 @@ function PendingDealCard({
 
       {deal.classificationKeywords.length > 0
         ? (
-          <p className="mt-2 text-[11px] text-lacuna-blue/70">
+          <p className="mt-2 text-xs text-lacuna-blue/70">
             Keywords: {deal.classificationKeywords.join(", ")}
           </p>
         )

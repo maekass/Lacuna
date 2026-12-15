@@ -179,15 +179,15 @@ export default function DomesticStudyCatalog() {
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1">
                     <HeuristicTierBadge tier={study.dataTier} />
-                    <span className="rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-[11px] font-medium">
+                    <span className="rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 px-2 py-0.5 text-xs font-medium">
                       n={study.sampleSize.toLocaleString()}
                     </span>
                   </div>
                 </div>
-                <p className="text-[11px] text-lacuna-blue/70 mt-2">
+                <p className="text-xs text-lacuna-blue/70 mt-2">
                   {study.sampleSizeNote}
                 </p>
-                <p className="text-[11px] text-lacuna-blue/60 mt-1">
+                <p className="text-xs text-lacuna-blue/60 mt-1">
                   Markers: {study.markerGenes.join(", ")}
                   {study.variantCallsetId && (
                     <>
@@ -201,7 +201,7 @@ export default function DomesticStudyCatalog() {
                 </p>
                 {study.nctIds && study.nctIds.length > 0
                   ? (
-                    <p className="text-[11px] text-lacuna-blue/70 mt-1">
+                    <p className="text-xs text-lacuna-blue/70 mt-1">
                       Registry:{" "}
                       {study.nctIds.map((nctId, index) => (
                         <span key={nctId}>
