@@ -64,6 +64,55 @@
       "accession": "0001193125-12-329033",
       "filedAt": "2012-08-01",
       "quote": "Hologic, Inc. ... today announced that it has successfully completed its acquisition of Gen-Probe Incorporated"
+    },
+    {
+      "dealId": "deal21",
+      "url": "https://www.sec.gov/Archives/edgar/data/1488613/000119312518197011/d207016dex991.htm",
+      "accession": "0001193125-18-197011",
+      "filedAt": "2018-06-19",
+      "quote": "Roche and Foundation Medicine today announced they have entered into a definitive merger agreement at US$ 137.00 per share in cash."
+    },
+    {
+      "dealId": "deal27",
+      "url": "https://www.sec.gov/Archives/edgar/data/845982/000165495416001243/a4655g000.htm",
+      "accession": "0001654954-16-001243",
+      "filedAt": "2016-08-08",
+      "quote": "completed the divestiture of its Gynaecology business to Medtronic plc for $350 million."
+    },
+    {
+      "dealId": "deal34",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm",
+      "accession": "0001140361-22-038147",
+      "filedAt": "2022-10-23",
+      "quote": "Sumitovant will acquire all outstanding shares of Myovant not already owned by Sumitovant for $27.00 per share in cash."
+    },
+    {
+      "dealId": "deal37",
+      "url": "https://www.sec.gov/Archives/edgar/data/1604821/000110465924005384/tm243767d1_ex99-1.htm",
+      "accession": "0001104659-24-005384",
+      "filedAt": "2024-01-22",
+      "quote": "Natera Acquires Reproductive Health Assets from Invitae"
+    },
+    {
+      "dealId": "deal40",
+      "url": "https://www.sec.gov/Archives/edgar/data/203527/000110465920089336/tm2026337d1_ex99-1.htm",
+      "accession": "0001104659-20-089336",
+      "filedAt": "2020-08-02",
+      "quote": "Siemens Healthineers will acquire all outstanding shares of Varian for $177.50 per share in cash."
+    },
+    {
+      "dealId": "deal42",
+      "url": "https://www.sec.gov/Archives/edgar/data/1124140/000110465920118372/tm2034190d2_ex99-1.htm",
+      "accession": "0001104659-20-118372",
+      "filedAt": "2020-10-27",
+      "quote": "Exact Sciences will acquire Thrive for cash and stock consideration of up to $2.15 billion."
+    },
+    {
+      "dealId": "deal46",
+      "url": "https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm",
+      "accession": "0001193125-19-235286",
+      "filedAt": "2019-08-30",
+      "quote": "Hologic acquired approximately 46% of the outstanding shares of SuperSonic Imagine for a price per share of €1.50."
     }
   ]
 }

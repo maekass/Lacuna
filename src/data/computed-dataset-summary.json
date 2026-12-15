@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-10-19T00:00:00.000Z",
+  "generatedAt": "2026-12-14T00:00:00.000Z",
   "model": "computeHeadlineStats/v1",
   "provenance": {
-    "lastUpdated": "2026-10-19",
+    "lastUpdated": "2026-12-14",
     "datasetVersion": "v11",
-    "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246"
+    "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261"
   },
   "headline": {
     "companiesInNetwork": 152,
@@ -22,8 +22,8 @@
     "coverageNumerator": 58,
     "coverageDenominator": 272,
     "coverageReferenceName": "AOA Dx Follow the Exits (2000–2024)",
-    "uniqueSourceCitations": 476,
-    "lastUpdated": "2026-10-19",
+    "uniqueSourceCitations": 482,
+    "lastUpdated": "2026-12-14",
     "datasetVersion": "v11"
   },
   "disclosure": {
@@ -38,7 +38,7 @@
   },
   "census": {
     "datasetVersion": "v11",
-    "lastUpdated": "2026-10-19",
+    "lastUpdated": "2026-12-14",
     "verificationDefinition": "Verified means a human-promoted Tier 1 row in the curated file. Staging and rejected candidates are not in that file and are not counted.",
     "companyDefinition": "Company count is companies.length in the named population. Rows are distinct by id. The same display name on two ids counts twice. Acquirers are a separate list and are not added to the company count.",
     "transactionDefinition": "Deal count is acquisitions.length in the named population. Repeat transactions stay separate. A workspace includes a deal only when its target company is in that workspace. Medicine & biotech and consumer health partition companies; do not add a workspace count to the curated total.",

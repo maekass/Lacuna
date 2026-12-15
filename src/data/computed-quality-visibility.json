@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-19T00:00:00.000Z",
-  "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
+  "generatedAt": "2026-12-14T00:00:00.000Z",
+  "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
   "computationLineageHash": "ad2a3a199ba8289ec8edf6bbc3f409b05838c43f3a54b5c0606ef3ea5ac55efd",
   "datasetVersion": "v11",
   "source": "Lacuna measurement-layer census (quality scores, gated metrics, vintage, display provenance)",
@@ -19,13 +19,13 @@
     "acquisitions": {
       "total": 61,
       "grades": {
-        "A": 28,
+        "A": 35,
         "B": 5,
-        "C": 23,
+        "C": 18,
         "D": 1,
-        "F": 4
+        "F": 2
       },
-      "avgScore": 87
+      "avgScore": 89.8
     },
     "grading": {
       "A": "90-100: SEC filing or equivalent primary source, all fields populated",
@@ -442,18 +442,6 @@
       {
         "id": "deal22",
         "label": "Flatiron Health → Roche",
-        "grade": "F",
-        "score": 60
-      },
-      {
-        "id": "deal21",
-        "label": "Foundation Medicine → Roche",
-        "grade": "F",
-        "score": 60
-      },
-      {
-        "id": "deal46",
-        "label": "SuperSonic Imagine → Hologic",
         "grade": "F",
         "score": 60
       },
