@@ -62,6 +62,13 @@ function citationCount(record: Record<string, unknown>): number {
   return 0;
 }
 
+/** Schema accepts one record or an array. Later layers must see the same rows. */
+function asRecords(data: unknown): unknown[] {
+  if (Array.isArray(data)) return data;
+  if (data == null || typeof data !== "object") return [];
+  return [data];
+}
+
 // 5-layer validation system
 export class DataCertification {
   private static instance: DataCertification;
@@ -224,7 +231,7 @@ export class DataCertification {
     let passed = true;
     let score = 100;
 
-    const arr = Array.isArray(data) ? data : [];
+    const arr = asRecords(data);
     const issues: string[] = [];
 
     for (const item of arr) {
@@ -273,7 +280,7 @@ export class DataCertification {
     let passed = true;
     let score = 100;
 
-    const arr = Array.isArray(data) ? data : [];
+    const arr = asRecords(data);
     let sourcesCount = 0;
     let recordsWithSources = 0;
 
@@ -318,7 +325,7 @@ export class DataCertification {
     let passed = true;
     let score = 100;
 
-    const arr = Array.isArray(data) ? data : [];
+    const arr = asRecords(data);
 
     if (dataType === "acquisitions") {
       const dealTypes = new Set<string>();

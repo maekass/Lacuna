@@ -123,6 +123,24 @@ describe("verified dataset daily certification", () => {
     expect(provenance?.details.join(" ")).toContain("Source coverage: 100.0%");
   });
 
+  it("checks one company object the same way it checks an array", () => {
+    const varian = verifiedDataset.companies.find((company) =>
+      company.id === "c57"
+    );
+    const result = certifier.certify(
+      { ...varian, founded: 1700 },
+      "companies",
+    );
+    const consistency = result.layers.find((layer) =>
+      layer.name === "Consistency"
+    );
+    const quality = result.layers.find((layer) => layer.name === "Quality");
+    expect(consistency?.details.join(" ")).toContain("1700");
+    expect(quality?.details.join(" ")).toContain(
+      "Small dataset size (1 records)",
+    );
+  });
+
   it("records an out-of-range founding year on a real company copy", () => {
     const varian = verifiedDataset.companies.find((company) =>
       company.id === "c57"
