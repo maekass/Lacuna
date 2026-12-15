@@ -14,6 +14,7 @@ import {
   LETTER_SHORTCUTS,
   SHORTCUT_ROWS,
 } from "@/lib/navigation/wayfinding";
+import { OPEN_SHORTCUTS_EVENT, openSearch } from "@/lib/ui/shellEvents";
 
 export default function KeyboardShortcuts() {
   const [open, setOpen] = useState(false);
@@ -42,6 +43,13 @@ export default function KeyboardShortcuts() {
         return;
       }
 
+      if (event.key === "/" && !open) {
+        event.preventDefault();
+        setAwaitingG(false);
+        openSearch();
+        return;
+      }
+
       if (open) return;
 
       if (awaitingG) {
@@ -58,9 +66,16 @@ export default function KeyboardShortcuts() {
       }
     }
 
+    function onOpenShortcuts() {
+      setOpen(true);
+      setAwaitingG(false);
+    }
+
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_SHORTCUTS_EVENT, onOpenShortcuts);
     return () => {
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_SHORTCUTS_EVENT, onOpenShortcuts);
       if (gTimer) clearTimeout(gTimer);
     };
   }, [awaitingG, open, router]);
@@ -122,7 +137,7 @@ export default function KeyboardShortcuts() {
         {open && (
           <motion.div
             {...motionProps}
-            className="fixed inset-0 z-[200] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
+            className="no-print fixed inset-0 z-[200] flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm"
             onClick={() => setOpen(false)}
           >
             <motion.div

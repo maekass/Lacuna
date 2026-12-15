@@ -69,10 +69,11 @@ export default function SectionNav({ sections }: SectionNavProps) {
     return () => observer.disconnect();
   }, [sections]);
 
-  const activeLabel =
-    sections.find((section) => section.id === activeId)?.label ??
-      sections[0]?.label ??
-      "Sections";
+  const activeLabel = sections.find((section) => section.id === activeId)
+    ?.label;
+  const triggerLabel = activeLabel
+    ? `Sections · ${activeLabel}`
+    : "On this page";
 
   const list = (onNavigate?: () => void) => (
     <ul className="space-y-1">
@@ -91,16 +92,16 @@ export default function SectionNav({ sections }: SectionNavProps) {
 
   return (
     <>
-      <div className="lg:hidden mb-4">
+      <div className="no-print mb-4 lg:hidden">
         <MobileSheetNav
           title="On this page"
-          triggerLabel={`Sections · ${activeLabel}`}
+          triggerLabel={triggerLabel}
         >
           <nav aria-label="Page sections">{list()}</nav>
         </MobileSheetNav>
       </div>
 
-      <aside className="hidden lg:block">
+      <aside className="no-print hidden lg:block">
         <details
           open
           className="sticky top-20 rounded-xl border border-border bg-lacuna-surface/90 p-2 backdrop-blur-sm"

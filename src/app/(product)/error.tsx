@@ -51,6 +51,12 @@ export default function ProductError(
         <Button variant="outline" asChild>
           <Link href="/">Back to home</Link>
         </Button>
+        <Button variant="outline" asChild>
+          <Link href="/deals">Verified deals</Link>
+        </Button>
+        <Button variant="outline" asChild>
+          <Link href="/methods">Methods</Link>
+        </Button>
       </div>
     </div>
   );

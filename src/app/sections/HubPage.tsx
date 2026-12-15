@@ -14,6 +14,7 @@ import StatsCardsWithLinks, {
   type StatsCardLinkItem,
 } from "@/components/ui/stats-cards-with-links";
 import type { DatasetChangelog } from "@/lib/data/datasetCoverage";
+import { announcedYearChart } from "@/lib/deals/announcedYearChart";
 import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { useDashboardData } from "@/lib/data/useDashboardData";
@@ -50,17 +51,15 @@ function hubStatLink(
     { href: "/methods", linkLabel: "View methods" };
 }
 
-const MAX_BAR_PX = 96;
-
 function yearBarLabel(year: number, count: number): string {
   return `${year}: ${count}`;
 }
 
-function announcedYear(value: unknown): number | null {
-  if (typeof value !== "string") return null;
-  const match = /^(\d{4})/.exec(value);
-  const year = match ? Number(match[1]) : Number.NaN;
-  return Number.isFinite(year) ? year : null;
+function emptyYearSentence(emptyYears: number): string {
+  if (emptyYears === 1) {
+    return "One year in this range has no dated acquisition, and it has no bar.";
+  }
+  return `${emptyYears} years in this range have no dated acquisition, and they have no bar.`;
 }
 
 export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
@@ -68,35 +67,13 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
   const { headlineStats } = useDashboardData();
   const population = activityPopulationLabel(activeScope);
 
-  const dealsByYear = useMemo(() => {
-    const counts = new Map<number, number>();
-    for (const deal of verifiedAcquisitions) {
-      const year = announcedYear(deal.announcedDate);
-      if (year === null) continue;
-      counts.set(year, (counts.get(year) ?? 0) + 1);
-    }
-    const years = [...counts.keys()].sort((a, b) => a - b);
-    const firstYear = years[0];
-    const lastYear = years[years.length - 1];
-    if (firstYear === undefined || lastYear === undefined) return null;
-
-    const maxCount = Math.max(...counts.values());
-    const rows: { year: number; count: number; barPx: number }[] = [];
-    let datedCount = 0;
-    for (let year = firstYear; year <= lastYear; year += 1) {
-      const count = counts.get(year) ?? 0;
-      datedCount += count;
-      rows.push({
-        year,
-        count,
-        barPx: count === 0
-          ? 2
-          : Math.max(4, Math.round((count / maxCount) * MAX_BAR_PX)),
-      });
-    }
-    const range = `${firstYear} to ${lastYear}`;
-    return { rows, range, datedCount };
-  }, [verifiedAcquisitions]);
+  const dealsByYear = useMemo(
+    () =>
+      announcedYearChart(
+        verifiedAcquisitions.map((deal) => deal.announcedDate),
+      ),
+    [verifiedAcquisitions],
+  );
 
   return (
     <div id="top">
@@ -143,6 +120,9 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                   <p className="mt-1 text-xs text-lacuna-blue/75">
                     {`${population}, announced ${dealsByYear.range}, n = `}
                     {dealsByYear.datedCount} dated deals.
+                    {dealsByYear.emptyYears > 0
+                      ? ` ${emptyYearSentence(dealsByYear.emptyYears)}`
+                      : ""}
                   </p>
                   <ol
                     aria-label={`Verified acquisitions announced ${dealsByYear.range}`}
@@ -154,20 +134,73 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                         aria-label={yearBarLabel(row.year, row.count)}
                         className="flex min-w-[2rem] flex-1 flex-col items-center gap-1"
                       >
-                        <span className="text-xs font-medium text-lacuna-plum">
+                        <span
+                          className={`text-xs font-medium ${
+                            row.count === 0
+                              ? "text-lacuna-blue/70"
+                              : "text-lacuna-plum"
+                          }`}
+                        >
                           {row.count}
                         </span>
-                        <span
-                          aria-hidden="true"
-                          className="w-full rounded-t bg-lacuna-plum/80"
-                          style={{ height: `${row.barPx}px` }}
-                        />
+                        {row.barPx > 0
+                          ? (
+                            <span
+                              aria-hidden="true"
+                              className="w-full rounded-t bg-lacuna-plum/80"
+                              style={{ height: `${row.barPx}px` }}
+                            />
+                          )
+                          : (
+                            <span
+                              aria-hidden="true"
+                              className="w-full border-t border-lacuna-blue/30"
+                            />
+                          )}
                         <span className="text-[11px] text-lacuna-blue/75">
                           {row.year}
                         </span>
                       </li>
                     ))}
                   </ol>
+                  <details className="mt-4">
+                    <summary className="cursor-pointer text-xs font-medium text-lacuna-plum">
+                      Read these years as a table
+                    </summary>
+                    <table className="mt-2 w-full text-left text-sm">
+                      <caption className="sr-only">
+                        {`Verified acquisitions announced ${dealsByYear.range}`}
+                      </caption>
+                      <thead>
+                        <tr className="border-b border-border text-xs text-lacuna-plum/70">
+                          <th scope="col" className="py-1 font-semibold">
+                            Year
+                          </th>
+                          <th scope="col" className="py-1 font-semibold">
+                            Dated acquisitions
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {dealsByYear.rows.map((row) => (
+                          <tr
+                            key={`announced-${row.year}`}
+                            className="border-b border-lacuna-lavender/20 last:border-0"
+                          >
+                            <th
+                              scope="row"
+                              className="py-1 text-left font-normal text-lacuna-blue"
+                            >
+                              {row.year}
+                            </th>
+                            <td className="py-1 text-lacuna-plum">
+                              {row.count}
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </details>
                 </div>
               )
               : null}

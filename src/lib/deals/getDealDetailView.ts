@@ -29,6 +29,7 @@ import {
   type KeyedRegulatoryCitation,
   keyedRegulatoryCitationsForTarget,
 } from "./keyedRegulatoryCitations";
+import { type DossierPlace, dossierPlace } from "./dossierPlace";
 
 export interface DealDetailView {
   deal: DealDetail;
@@ -56,6 +57,8 @@ export interface DealDetailView {
   /** `provenance.lastUpdated` on the dataset this view was built from. */
   datasetUpdated: string;
   readingGuide: DealReadingGuide;
+  /** Position in the workspace list. Null when the deal is in neither scope. */
+  place: DossierPlace | null;
 }
 
 /**
@@ -133,5 +136,6 @@ export function getDealDetailView(
       dataset.provenance.disclaimer,
     ].join(" · "),
     datasetUpdated: dataset.provenance.lastUpdated,
+    place: dossierPlace(dataset, dealId),
   };
 }

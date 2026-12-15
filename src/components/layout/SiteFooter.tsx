@@ -1,6 +1,9 @@
+import Link from "next/link";
 import ExternalLink from "@/components/ui/ExternalLink";
 import { QRCodeSVG } from "qrcode.react";
 import H20SignatoryNote from "@/components/H20SignatoryNote";
+import ReadingTools from "@/components/layout/ReadingTools";
+import { WORKSPACES } from "@/lib/navigation/workspaces";
 
 const DEFAULT_MOBILE_APP_URL = "https://lacuna-maekass.vercel.app";
 
@@ -28,7 +31,7 @@ export default function SiteFooter() {
       <div className="flex flex-col gap-8">
         {mobileAppUrl
           ? (
-            <div className="rounded-xl border border-border bg-white/70 p-5 sm:p-6">
+            <div className="no-print rounded-xl border border-border bg-white/70 p-5 sm:p-6">
               <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-6">
                 <div className="flex-1">
                   <h2 className="text-sm font-semibold tracking-tight text-lacuna-plum">
@@ -61,7 +64,32 @@ export default function SiteFooter() {
           )
           : null}
 
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <nav aria-label="Workspaces" className="no-print">
+          <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm md:justify-start">
+            <li>
+              <Link
+                href="/"
+                className="touch-target-inline font-medium text-lacuna-plum hover:text-lacuna-blue"
+              >
+                Home
+              </Link>
+            </li>
+            {WORKSPACES.map((workspace) => (
+              <li key={workspace.slug}>
+                <Link
+                  href={workspace.href}
+                  className="touch-target-inline text-lacuna-blue hover:text-lacuna-plum"
+                >
+                  {workspace.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <ReadingTools />
+
+        <div className="no-print flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 lacuna-gradient rounded flex items-center justify-center">
               <span className="font-display text-sm font-semibold leading-none text-white">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { VerifiedDealLink } from "@/lib/deals/verifiedDealLinks";
 
-interface VerifiedDealDirectoryProps {
+export interface VerifiedDealDirectoryProps {
   links: readonly VerifiedDealLink[];
   heading: string;
   summary: string;
@@ -68,16 +68,19 @@ export default function VerifiedDealDirectory({
                 {links.map((link) => (
                   <tr
                     key={link.id}
-                    className="border-b border-lacuna-lavender/20 last:border-0"
+                    className="relative border-b border-lacuna-lavender/20 last:border-0 hover:bg-lacuna-lavender/10"
                   >
-                    <td className="px-4 py-2">
+                    <th
+                      scope="row"
+                      className="px-4 py-2 text-left font-normal"
+                    >
                       <Link
                         href={link.href}
-                        className="font-medium text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
+                        className="font-medium text-lacuna-plum underline underline-offset-2 after:absolute after:inset-0 after:content-[''] hover:text-lacuna-blue"
                       >
                         {link.title}
                       </Link>
-                    </td>
+                    </th>
                     <td className="whitespace-nowrap px-4 py-2 text-lacuna-blue">
                       <time dateTime={link.announcedDate}>
                         {link.announcedLabel}

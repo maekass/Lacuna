@@ -66,6 +66,8 @@ describe("wayfinding", () => {
     expect(labels).toContain("Go to Payer Ops");
     expect(SHORTCUT_ROWS[0]?.keys).toEqual(["Ctrl K", "⌘K"]);
     expect(SHORTCUT_ROWS[0]?.join).toBe("or");
+    expect(labels).toContain("Open search while not typing");
+    expect(labels).toContain("Print this page");
   });
 
   it("treats editable regions as typing targets", () => {

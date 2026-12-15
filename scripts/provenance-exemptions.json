@@ -238,5 +238,55 @@
     "key": "src/components/research/SbirSttrNoticePanel.tsx::SbirSttrNoticePanel::SBA_BUDGET_GUIDELINES.sttrShareOfRAndDPercent",
     "category": "citation",
     "reason": "Published STTR share of the NIH R&D budget, 0.45 percent. A cited program figure, not a verified-dataset statistic, and must not use Metric."
+  },
+  {
+    "key": "src/app/sections/HubPage.tsx::HubPage::row.count#2",
+    "category": "ui-count",
+    "reason": "Dated acquisitions in one calendar year, repeated in the year table under the same chart. It indexes those rows, and must not use Metric."
+  },
+  {
+    "key": "src/app/sections/HubPage.tsx::HubPage::row.year#3",
+    "category": "chart-axis",
+    "reason": "Calendar year label in the announcement-year table. It names the row, and must not use Metric."
+  },
+  {
+    "key": "src/components/deals/AcquirerFilteredDirectory.tsx::AcquirerFilteredDirectory::option.count",
+    "category": "ui-count",
+    "reason": "How many rows in this workspace list name that acquirer. It is the filter's option count, and must not use Metric."
+  },
+  {
+    "key": "src/components/deals/DossierPlaceNav.tsx::DossierPlaceNav::place.position",
+    "category": "ui-count",
+    "reason": "This record's place in its workspace list, newest announcement first. It is a reading index, and must not use Metric."
+  },
+  {
+    "key": "src/components/deals/DossierPlaceNav.tsx::DossierPlaceNav::place.total",
+    "category": "ui-count",
+    "reason": "How many verified records are in this dossier's workspace. It is the reading index denominator, and must not use Metric."
+  },
+  {
+    "key": "src/components/layout/AppShell.tsx::AppShell::-1",
+    "category": "ui-control",
+    "reason": "tabIndex that lets the page move focus to the footer. It is an accessibility attribute, not a displayed metric."
+  },
+  {
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::index + 1",
+    "category": "ui-control",
+    "reason": "aria-posinset for the search result under the keyboard. It is an accessibility position, not a displayed metric."
+  },
+  {
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::results.length",
+    "category": "ui-control",
+    "reason": "aria-setsize for the search result list. It is an accessibility size, not a displayed metric."
+  },
+  {
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
+    "category": "ui-count",
+    "reason": "Screen-reader count of command-palette matches for the current keystrokes. It is a live search status, and must not use Metric."
+  },
+  {
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
+    "category": "ui-count",
+    "reason": "Visible count of command-palette matches for the current keystrokes. It is a live search status, and must not use Metric."
   }
 ]

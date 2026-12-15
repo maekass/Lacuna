@@ -1,5 +1,6 @@
 "use client";
 
+import { type ReactNode } from "react";
 import {
   DealFlowChart,
   ForceNetwork,
@@ -19,7 +20,9 @@ import Link from "next/link";
 
 const SECTION = "mb-16 scroll-mt-20 sm:scroll-mt-28";
 
-export default function ConsumerHealthPage() {
+export default function ConsumerHealthPage(
+  { dealDirectory }: { dealDirectory?: ReactNode },
+) {
   const { networkNodes, networkLinks, dealsByYear } = useDashboardData();
   const {
     verifiedCompanies,
@@ -88,6 +91,14 @@ export default function ConsumerHealthPage() {
           <DataQualityVisibility compact />
         </div>
       </MotionSection>
+
+      {dealDirectory
+        ? (
+          <div className="mb-10">
+            {dealDirectory}
+          </div>
+        )
+        : null}
 
       <MotionSection id="network" delay={0.08} className={SECTION}>
         <SectionHeader
