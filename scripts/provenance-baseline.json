@@ -4269,35 +4269,35 @@
       "class": "exempt"
     },
     {
-      "file": "src/components/layout/CommandPalette.tsx",
+      "file": "src/components/layout/CommandPaletteDialog.tsx",
       "functionName": "CommandPaletteDialog",
       "expression": "index + 1",
       "kind": "numeric-jsx",
-      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::index + 1",
+      "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::index + 1",
       "class": "exempt"
     },
     {
-      "file": "src/components/layout/CommandPalette.tsx",
+      "file": "src/components/layout/CommandPaletteDialog.tsx",
       "functionName": "CommandPaletteDialog",
       "expression": "open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
       "kind": "coerced-numeric",
-      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
+      "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
       "class": "exempt"
     },
     {
-      "file": "src/components/layout/CommandPalette.tsx",
+      "file": "src/components/layout/CommandPaletteDialog.tsx",
       "functionName": "CommandPaletteDialog",
       "expression": "query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
       "kind": "coerced-numeric",
-      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
+      "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
       "class": "exempt"
     },
     {
-      "file": "src/components/layout/CommandPalette.tsx",
+      "file": "src/components/layout/CommandPaletteDialog.tsx",
       "functionName": "CommandPaletteDialog",
       "expression": "results.length",
       "kind": "numeric-jsx",
-      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::results.length",
+      "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::results.length",
       "class": "exempt"
     },
     {

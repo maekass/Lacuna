@@ -270,22 +270,22 @@
     "reason": "tabIndex that lets the page move focus to the footer. It is an accessibility attribute, not a displayed metric."
   },
   {
-    "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::index + 1",
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::index + 1",
     "category": "ui-control",
     "reason": "aria-posinset for the search result under the keyboard. It is an accessibility position, not a displayed metric."
   },
   {
-    "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::results.length",
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::results.length",
     "category": "ui-control",
     "reason": "aria-setsize for the search result list. It is an accessibility size, not a displayed metric."
   },
   {
-    "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
     "category": "ui-count",
     "reason": "Screen-reader count of command-palette matches for the current keystrokes. It is a live search status, and must not use Metric."
   },
   {
-    "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
+    "key": "src/components/layout/CommandPaletteDialog.tsx::CommandPaletteDialog::query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
     "category": "ui-count",
     "reason": "Visible count of command-palette matches for the current keystrokes. It is a live search status, and must not use Metric."
   }
