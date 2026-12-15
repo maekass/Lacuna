@@ -31,7 +31,8 @@ const SEC_CITATION_RE =
 const MONTH_OR_QUARTER =
   /\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?|q[1-4])\b/i;
 
-function sourceIsResolvable(source: string | undefined): boolean {
+/** A citation counts as resolvable when it contains a URL or an SEC form name. */
+export function sourceIsResolvable(source: string | undefined): boolean {
   if (!source?.trim()) return false;
   return URL_RE.test(source) || SEC_CITATION_RE.test(source);
 }
