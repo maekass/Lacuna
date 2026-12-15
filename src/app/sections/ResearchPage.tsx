@@ -238,11 +238,7 @@ export default function ResearchPage({
         <HealthEquityDashboard empowermentInsight={empowermentInsight} />
       </MotionSection>
 
-      <MotionSection
-        id="pediatric-keyword-match"
-        delay={0.16}
-        className={SECTION}
-      >
+      <MotionSection id="pediatric-keyword-match" className={SECTION}>
         <SectionHeader
           title="Pediatric keyword matches"
           description="Verified companies whose name or description matches a pediatric keyword. Each result is a keyword match. The company keeps its stored sector."
