@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "total": 1006,
+  "total": 1016,
   "covered": 21,
-  "exempt": 46,
+  "exempt": 56,
   "uncovered": 939,
   "perFileUncovered": {
     "src/app/(product)/layout.tsx": 1,
@@ -455,6 +455,14 @@
     {
       "file": "src/app/sections/HubPage.tsx",
       "functionName": "HubPage",
+      "expression": "row.count",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.count#2",
+      "class": "exempt"
+    },
+    {
+      "file": "src/app/sections/HubPage.tsx",
+      "functionName": "HubPage",
       "expression": "row.year",
       "kind": "numeric-jsx",
       "key": "src/app/sections/HubPage.tsx::HubPage::row.year",
@@ -467,6 +475,14 @@
       "kind": "numeric-jsx",
       "key": "src/app/sections/HubPage.tsx::HubPage::row.year#2",
       "class": "uncovered"
+    },
+    {
+      "file": "src/app/sections/HubPage.tsx",
+      "functionName": "HubPage",
+      "expression": "row.year",
+      "kind": "numeric-jsx",
+      "key": "src/app/sections/HubPage.tsx::HubPage::row.year#3",
+      "class": "exempt"
     },
     {
       "file": "src/app/sections/IntelligencePage.tsx",
@@ -2709,6 +2725,30 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/deals/AcquirerFilteredDirectory.tsx",
+      "functionName": "AcquirerFilteredDirectory",
+      "expression": "option.count",
+      "kind": "numeric-jsx",
+      "key": "src/components/deals/AcquirerFilteredDirectory.tsx::AcquirerFilteredDirectory::option.count",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/deals/DossierPlaceNav.tsx",
+      "functionName": "DossierPlaceNav",
+      "expression": "place.position",
+      "kind": "numeric-jsx",
+      "key": "src/components/deals/DossierPlaceNav.tsx::DossierPlaceNav::place.position",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/deals/DossierPlaceNav.tsx",
+      "functionName": "DossierPlaceNav",
+      "expression": "place.total",
+      "kind": "numeric-jsx",
+      "key": "src/components/deals/DossierPlaceNav.tsx::DossierPlaceNav::place.total",
+      "class": "exempt"
+    },
+    {
       "file": "src/components/deals/SortableDealTable.tsx",
       "functionName": "SortableDealTable",
       "expression": "millions.toLocaleString()",
@@ -4219,6 +4259,46 @@
       "kind": "formatting-call",
       "key": "src/components/InvestmentGradeReimbursementIntel.tsx::InvestmentGradeReimbursementIntel::v.toLocaleString()",
       "class": "covered"
+    },
+    {
+      "file": "src/components/layout/AppShell.tsx",
+      "functionName": "AppShell",
+      "expression": "-1",
+      "kind": "numeric-jsx",
+      "key": "src/components/layout/AppShell.tsx::AppShell::-1",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/layout/CommandPalette.tsx",
+      "functionName": "CommandPaletteDialog",
+      "expression": "index + 1",
+      "kind": "numeric-jsx",
+      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::index + 1",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/layout/CommandPalette.tsx",
+      "functionName": "CommandPaletteDialog",
+      "expression": "open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::open ? (query.trim() ? `${results.length} ${ results.length === 1 ? \"match\" : \"matches\" }.` : \"Workspaces listed.\") : \"\"",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/layout/CommandPalette.tsx",
+      "functionName": "CommandPaletteDialog",
+      "expression": "query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::query.trim() ? `${results.length} ${results.length === 1 ? \"match\" : \"matches\"}` : \"Workspaces\"",
+      "class": "exempt"
+    },
+    {
+      "file": "src/components/layout/CommandPalette.tsx",
+      "functionName": "CommandPaletteDialog",
+      "expression": "results.length",
+      "kind": "numeric-jsx",
+      "key": "src/components/layout/CommandPalette.tsx::CommandPaletteDialog::results.length",
+      "class": "exempt"
     },
     {
       "file": "src/components/layout/SiteFooter.tsx",

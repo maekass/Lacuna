@@ -184,7 +184,7 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                       <tbody>
                         {dealsByYear.rows.map((row) => (
                           <tr
-                            key={row.year}
+                            key={`announced-${row.year}`}
                             className="border-b border-lacuna-lavender/20 last:border-0"
                           >
                             <th
