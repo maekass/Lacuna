@@ -97,6 +97,8 @@ export const SHORTCUT_ROWS: readonly ShortcutRow[] = [
     keys: ["Ctrl K", "⌘K"],
     join: "or",
   },
+  { label: "Open search while not typing", keys: ["/"], join: "then" },
+  { label: "Print this page", keys: ["Ctrl P", "⌘P"], join: "or" },
   { label: "Toggle this panel", keys: ["?"], join: "then" },
   { label: "Go to Home", keys: ["G", "H"], join: "then" },
   { label: "Go to Deals", keys: ["G", "D"], join: "then" },

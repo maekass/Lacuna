@@ -1,3 +1,4 @@
+import DossierPlaceNav from "@/components/deals/DossierPlaceNav";
 import ExternalLink from "@/components/ui/ExternalLink";
 import DealCloseTimeline from "@/components/DealCloseTimeline";
 import DealReadingGuide from "@/components/DealReadingGuide";
@@ -46,26 +47,35 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
   const foundedLabel = deal.target.founded
     ? `Founded ${String(deal.target.founded)}`
     : null;
+  const workspaceCrumb = view.place?.scope === "consumer_health"
+    ? { href: "/consumer", label: "Consumer health" }
+    : { href: "/deals", label: "Deals" };
 
   return (
     <div className="min-w-0">
-      <nav
-        aria-label="Breadcrumb"
-        className="mb-4 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs text-lacuna-blue/80 sm:mb-6 sm:text-sm"
-      >
-        <Link href="/" className="hover:text-lacuna-plum">Hub</Link>
-        <span className="hidden sm:inline mx-1">/</span>
-        <Link href="/deals" className="hover:text-lacuna-plum">Deals</Link>
-        <span className="hidden sm:inline mx-1">/</span>
-        <span
-          aria-current="page"
-          className="w-full truncate text-lacuna-plum sm:w-auto sm:max-w-[12rem] md:max-w-none"
-        >
-          {acq.targetName}
-        </span>
+      <nav aria-label="Breadcrumb" className="mb-4 sm:mb-6">
+        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-lacuna-blue/80 sm:text-sm">
+          <li>
+            <Link href="/" className="hover:text-lacuna-plum">Hub</Link>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden="true">/</span>
+            <Link href={workspaceCrumb.href} className="hover:text-lacuna-plum">
+              {workspaceCrumb.label}
+            </Link>
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="font-medium text-lacuna-plum">
+              {acq.targetName}
+            </span>
+          </li>
+        </ol>
       </nav>
 
       <DealDossierLead view={view} />
+
+      {view.place ? <DossierPlaceNav place={view.place} /> : null}
 
       {acq.id === BIOTHERANOSTICS_DEAL_ID
         ? <BiotheranosticsDossierLink />
@@ -216,6 +226,16 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           >
             Verified deals network
           </Link>
+          {view.place
+            ? (
+              <Link
+                href={view.place.listHref}
+                className="rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"
+              >
+                {view.place.scopeLabel} transaction list
+              </Link>
+            )
+            : null}
           <Link
             href="/methods#data-quality"
             className="rounded-full border border-border px-3 py-1 text-xs font-medium text-lacuna-plum hover:bg-lacuna-lavender/20"

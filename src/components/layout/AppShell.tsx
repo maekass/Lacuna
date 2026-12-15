@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import AmbientDepth from "@/components/layout/AmbientDepth";
 import BackToTop from "@/components/layout/BackToTop";
 import GlobalProvenanceBar from "@/components/layout/GlobalProvenanceBar";
@@ -32,25 +32,56 @@ export default function AppShell(
   const sections = sectionsForPath(pathname);
   const orientation = workspace ??
     (pathname === "/" ? HOME_ORIENTATION : undefined);
+  const mainRef = useRef<HTMLElement | null>(null);
+  const pathRef = useRef(pathname);
 
   function assignMain(node: HTMLElement | null) {
+    mainRef.current = node;
     if (node) node.tabIndex = -1;
   }
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    const hashed = hash ? document.getElementById(hash) : null;
+    if (hashed && !hashed.hasAttribute("tabindex")) {
+      hashed.setAttribute("tabindex", "-1");
+    }
+
+    if (pathRef.current === pathname) {
+      hashed?.focus({ preventScroll: true });
+      return;
+    }
+    pathRef.current = pathname;
+
+    const main = mainRef.current;
+    const heading = main?.querySelector("h1");
+    const target = hashed ??
+      (heading instanceof HTMLElement ? heading : main);
+    if (target && !target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+    }
+    target?.focus({ preventScroll: true });
+  }, [pathname]);
 
   return (
     <ProvenanceProvider globalBarActive>
       <CommandPaletteProvider deals={deals}>
-        <div className="relative min-h-screen bg-gradient-to-br from-lacuna-pink/15 via-background to-lacuna-lavender/20">
+        <div className="app-canvas relative min-h-screen bg-gradient-to-br from-lacuna-pink/15 via-background to-lacuna-lavender/20">
           <a href="#main-content" className="skip-link">
             Skip to main content
+          </a>
+          <a href="#site-footer" className="skip-link">
+            Skip to footer
           </a>
 
           <AmbientDepth />
 
           <div className="relative z-10">
-            <GlobalProvenanceBar line={provenanceLine} />
+            <div className="no-print">
+              <GlobalProvenanceBar line={provenanceLine} />
+            </div>
 
-            <header className="sticky top-0 z-50 border-b border-border glass-layer shadow-[0_4px_24px_-12px_rgba(93,78,109,0.22)]">
+            <header className="no-print sticky top-0 z-50 border-b border-border glass-layer shadow-[0_4px_24px_-12px_rgba(93,78,109,0.22)]">
               <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-2.5 sm:gap-3 sm:px-6 sm:py-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                   <Link
@@ -79,7 +110,7 @@ export default function AppShell(
 
             {orientation
               ? (
-                <div className="border-b border-lacuna-lavender/20 glass-layer-tint">
+                <div className="no-print border-b border-lacuna-lavender/20 glass-layer-tint">
                   <div className="mx-auto max-w-7xl px-4 py-2 sm:px-6">
                     <div className="flex items-start gap-3">
                       <span className="lacuna-kicker shrink-0 pt-0.5 text-[10px] text-lacuna-plum/70">
@@ -105,7 +136,7 @@ export default function AppShell(
               <Breadcrumbs pathname={pathname} />
               {sections.length > 0
                 ? (
-                  <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[180px_minmax(0,1fr)]">
+                  <div className="page-frame grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-[180px_minmax(0,1fr)]">
                     <SectionNav sections={sections} />
                     <div>{children}</div>
                   </div>
@@ -114,8 +145,10 @@ export default function AppShell(
             </main>
 
             <footer
+              id="site-footer"
+              tabIndex={-1}
               aria-label="Site"
-              className="mx-auto max-w-7xl px-4 sm:px-6"
+              className="mx-auto max-w-7xl px-4 outline-none sm:px-6"
             >
               <SiteFooter />
             </footer>

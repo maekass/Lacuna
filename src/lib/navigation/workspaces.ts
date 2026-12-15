@@ -22,6 +22,7 @@ export const WORKSPACES: Workspace[] = [
     tags: ["wearables", "wellness", "digital health"],
     sections: [
       { id: "coverage", label: "Coverage" },
+      { id: "transactions", label: "Transactions" },
       { id: "network", label: "Network" },
       { id: "activity", label: "Activity" },
       { id: "matrix", label: "Matrix" },
@@ -35,6 +36,7 @@ export const WORKSPACES: Workspace[] = [
       "Network graph, deal flow, deals by sector, valuation matrix, and acquirer landscape.",
     tags: ["network", "valuation", "acquirers"],
     sections: [
+      { id: "verified-transactions", label: "Transactions" },
       { id: "data-coverage", label: "Coverage" },
       { id: "data-pipelines", label: "Pipelines" },
       { id: "network", label: "Network" },

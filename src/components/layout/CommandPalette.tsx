@@ -24,6 +24,7 @@ import {
   type CommandItem,
   filterCommandItems,
 } from "@/lib/ui/commandPalette";
+import { OPEN_SEARCH_EVENT } from "@/lib/ui/shellEvents";
 
 interface CommandPaletteContextValue {
   open: boolean;
@@ -70,8 +71,18 @@ export function CommandPaletteProvider({
         setActive(0);
       }
     }
+    function onOpenSearch() {
+      setOpenState(true);
+      setQueryState("");
+      setActive(0);
+    }
+
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener(OPEN_SEARCH_EVENT, onOpenSearch);
+    };
   }, []);
 
   return (
@@ -132,7 +143,7 @@ function CommandPaletteDialog({ items }: { items: readonly CommandItem[] }) {
       open={open}
       onOpenChange={palette.setOpen}
     >
-      <DialogContent className="max-w-xl gap-0 overflow-hidden p-0">
+      <DialogContent className="no-print max-w-xl gap-0 overflow-hidden p-0">
         <DialogHeader className="sr-only">
           <DialogTitle>Search Lacuna</DialogTitle>
           <DialogDescription>
@@ -157,6 +168,20 @@ function CommandPaletteDialog({ items }: { items: readonly CommandItem[] }) {
                 } else if (event.key === "ArrowUp") {
                   event.preventDefault();
                   palette.setActive(Math.max(selected - 1, 0));
+                } else if (event.key === "Home") {
+                  event.preventDefault();
+                  palette.setActive(0);
+                } else if (event.key === "End") {
+                  event.preventDefault();
+                  palette.setActive(Math.max(results.length - 1, 0));
+                } else if (event.key === "PageDown") {
+                  event.preventDefault();
+                  palette.setActive(
+                    Math.min(selected + 5, Math.max(results.length - 1, 0)),
+                  );
+                } else if (event.key === "PageUp") {
+                  event.preventDefault();
+                  palette.setActive(Math.max(selected - 5, 0));
                 } else if (event.key === "Enter" && results[selected]) {
                   event.preventDefault();
                   go(results[selected]);
@@ -178,8 +203,20 @@ function CommandPaletteDialog({ items }: { items: readonly CommandItem[] }) {
         </div>
         <p className="sr-only" aria-live="polite">
           {open
-            ? (query.trim() ? "Search results updated." : "Workspaces listed.")
+            ? (query.trim()
+              ? `${results.length} ${
+                results.length === 1 ? "match" : "matches"
+              }.`
+              : "Workspaces listed.")
             : ""}
+        </p>
+        <p
+          aria-hidden="true"
+          className="border-b border-border px-4 py-2 text-xs text-lacuna-blue/80"
+        >
+          {query.trim()
+            ? `${results.length} ${results.length === 1 ? "match" : "matches"}`
+            : "Workspaces"}
         </p>
         <ul
           id="command-palette-results"
@@ -203,6 +240,8 @@ function CommandPaletteDialog({ items }: { items: readonly CommandItem[] }) {
                   type="button"
                   role="option"
                   aria-selected={index === selected}
+                  aria-posinset={index + 1}
+                  aria-setsize={results.length}
                   onMouseEnter={() =>
                     palette.setActive(index)}
                   onClick={() =>

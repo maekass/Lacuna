@@ -63,8 +63,22 @@ export default function DealDetailActions({
     URL.revokeObjectURL(url);
   }, [briefMarkdown, downloadName]);
 
+  const live = [
+    linkStatus === "ok"
+      ? "Link copied."
+      : linkStatus === "err"
+      ? "Could not copy the link."
+      : "",
+    briefStatus === "ok"
+      ? "Brief copied."
+      : briefStatus === "err"
+      ? "Could not copy the brief."
+      : "",
+  ].filter(Boolean).join(" ");
+
   return (
     <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+      <p className="sr-only" aria-live="polite">{live}</p>
       <button
         type="button"
         onClick={() => void copyLink()}

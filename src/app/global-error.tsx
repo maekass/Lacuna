@@ -87,8 +87,8 @@ export default function GlobalError(
               lineHeight: 1.6,
             }}
           >
-            An unexpected error occurred. Your data has not been affected. If
-            the problem persists, check{" "}
+            This page did not load. The verified file was not changed. If the
+            problem persists, check{" "}
             <a
               href="/api/health"
               style={{ color: "#7c5cbf", textDecoration: "underline" }}
@@ -114,11 +114,12 @@ export default function GlobalError(
             </p>
           )}
 
-          <div style={{ display: "flex", gap: 10 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
             <button
               type="button"
               onClick={() => props.retry()}
               style={{
+                minHeight: 44,
                 padding: "10px 18px",
                 borderRadius: 10,
                 border: "none",
@@ -135,6 +136,7 @@ export default function GlobalError(
             <a
               href="/"
               style={{
+                minHeight: 44,
                 padding: "10px 18px",
                 borderRadius: 10,
                 border: "1px solid rgba(167,139,218,0.4)",
@@ -142,10 +144,29 @@ export default function GlobalError(
                 fontSize: 14,
                 fontWeight: 500,
                 textDecoration: "none",
-                display: "inline-block",
+                display: "inline-flex",
+                alignItems: "center",
               }}
             >
               Back to Hub
+            </a>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- global-error replaces the root layout; Link needs router context which may be broken here */}
+            <a
+              href="/deals"
+              style={{
+                minHeight: 44,
+                padding: "10px 18px",
+                borderRadius: 10,
+                border: "1px solid rgba(167,139,218,0.4)",
+                color: "#5b3b8c",
+                fontSize: 14,
+                fontWeight: 500,
+                textDecoration: "none",
+                display: "inline-flex",
+                alignItems: "center",
+              }}
+            >
+              Verified deals
             </a>
           </div>
         </div>

@@ -26,6 +26,8 @@ export {
 export type { EvidenceLadderResult, EvidenceTier } from "./evidenceLadder";
 export { getDealDetailView } from "./getDealDetailView";
 export type { DealDetailView } from "./getDealDetailView";
+export { dossierPlace } from "./dossierPlace";
+export type { DossierPlace, DossierStep } from "./dossierPlace";
 export {
   sourcedDistinctLastKnownValuation,
   sourcedLastKnownValuationForCompany,

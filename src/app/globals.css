@@ -125,7 +125,8 @@ body {
 }
 
 .skip-link:focus {
-  left: 0;
+  left: 0.75rem;
+  top: 0.75rem;
 }
 
 /* Keyboard focus */
@@ -495,6 +496,26 @@ button.text-4xl {
 @media (max-width: 767px) {
   .ambient-field {
     display: none;
+  }
+}
+
+@media print {
+  .ambient-field,
+  .no-print {
+    display: none !important;
+  }
+
+  .app-canvas,
+  .app-canvas .page-frame {
+    display: block !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
   }
 }
 
