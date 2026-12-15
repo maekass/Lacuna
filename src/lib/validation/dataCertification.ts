@@ -27,6 +27,41 @@ export interface ValidatedData {
   certification: CertificationResult;
 }
 
+/** Earliest founding year the founding-year review will accept. */
+const MIN_FOUNDED_YEAR = 1800;
+
+/**
+ * Required fields follow the verified dataset. `founded` is optional: an
+ * undisclosed year is omitted rather than filled in. Deals cite `source`.
+ */
+const REQUIRED_FIELDS: Record<string, readonly string[]> = {
+  companies: ["id", "name", "sector", "sources"],
+  acquisitions: ["id", "targetId", "acquirerId", "announcedDate", "source"],
+  trials: ["nctId", "phase", "status", "disease", "sponsor"],
+};
+
+function fieldPresent(
+  record: Record<string, unknown>,
+  field: string,
+): boolean {
+  if (!(field in record)) return false;
+  const value = record[field];
+  if (value == null || value === "") return false;
+  if (Array.isArray(value) && value.length === 0) return false;
+  return true;
+}
+
+/** Company rows use `sources`; deal rows use a single `source` citation. */
+function citationCount(record: Record<string, unknown>): number {
+  if (Array.isArray(record.sources) && record.sources.length > 0) {
+    return record.sources.length;
+  }
+  if (typeof record.source === "string" && record.source.trim() !== "") {
+    return 1;
+  }
+  return 0;
+}
+
 // 5-layer validation system
 export class DataCertification {
   private static instance: DataCertification;
@@ -47,7 +82,7 @@ export class DataCertification {
       this.validateCompleteness(data),
       this.validateConsistency(data),
       this.validateProvenance(data),
-      this.validateQuality(data),
+      this.validateQuality(data, dataType),
     ];
 
     const totalScore = layers.reduce((sum, layer) => sum + layer.score, 0) /
@@ -87,28 +122,41 @@ export class DataCertification {
       return { name: "Schema Validation", passed, score, details };
     }
 
-    // Check required fields based on data type
-    const requiredFields: Record<string, string[]> = {
-      companies: ["id", "name", "sector", "founded", "sources"],
-      acquisitions: [
-        "id",
-        "targetId",
-        "acquirerId",
-        "announcedDate",
-        "sources",
-      ],
-      trials: ["nctId", "phase", "status", "disease", "sponsor"],
-    };
+    const fields = REQUIRED_FIELDS[dataType] ?? [];
+    const missingCounts = new Map<string, number>();
+    let nonObjects = 0;
 
-    const fields = requiredFields[dataType] || [];
-    const sample = arr[0] as Record<string, unknown>;
-
-    for (const field of fields) {
-      if (!(field in sample)) {
-        passed = false;
-        score -= 10;
-        details.push(`Missing required field: ${field}`);
+    for (const item of arr) {
+      if (typeof item !== "object" || item === null) {
+        nonObjects++;
+        continue;
       }
+      const record = item as Record<string, unknown>;
+      for (const field of fields) {
+        if (!fieldPresent(record, field)) {
+          missingCounts.set(field, (missingCounts.get(field) ?? 0) + 1);
+        }
+      }
+    }
+
+    if (nonObjects > 0) {
+      passed = false;
+      score -= 10;
+      details.push(
+        nonObjects === 1
+          ? "Record is not an object"
+          : `${nonObjects} records are not objects`,
+      );
+    }
+
+    for (const [field, count] of missingCounts) {
+      passed = false;
+      score -= 10;
+      details.push(
+        count === 1
+          ? `Missing required field: ${field}`
+          : `Missing required field: ${field} (${count} records)`,
+      );
     }
 
     if (passed) {
@@ -183,10 +231,14 @@ export class DataCertification {
       if (typeof item === "object" && item !== null) {
         const record = item as Record<string, unknown>;
 
-        // Check for logical inconsistencies
-        if (record.founded && typeof record.founded === "number") {
-          if (record.founded < 1990 || record.founded > 2026) {
-            issues.push(`Suspicious founding year: ${record.founded}`);
+        if (typeof record.founded === "number") {
+          const currentYear = new Date().getUTCFullYear();
+          if (
+            record.founded < MIN_FOUNDED_YEAR || record.founded > currentYear
+          ) {
+            issues.push(
+              `Founding year outside ${MIN_FOUNDED_YEAR}–${currentYear}: ${record.founded}`,
+            );
           }
         }
 
@@ -227,10 +279,10 @@ export class DataCertification {
 
     for (const item of arr) {
       if (typeof item === "object" && item !== null) {
-        const record = item as Record<string, unknown>;
-        if (record.sources && Array.isArray(record.sources)) {
+        const count = citationCount(item as Record<string, unknown>);
+        if (count > 0) {
           recordsWithSources++;
-          sourcesCount += record.sources.length;
+          sourcesCount += count;
         }
       }
     }
@@ -261,36 +313,52 @@ export class DataCertification {
     return { name: "Provenance", passed, score: Math.max(0, score), details };
   }
 
-  private validateQuality(data: unknown): ValidationLayer {
+  private validateQuality(data: unknown, dataType: string): ValidationLayer {
     const details: string[] = [];
     let passed = true;
     let score = 100;
 
     const arr = Array.isArray(data) ? data : [];
 
-    // Check for data diversity
-    const sectors = new Set<string>();
-    const stages = new Set<string>();
-
-    for (const item of arr) {
-      if (typeof item === "object" && item !== null) {
-        const record = item as Record<string, unknown>;
-        if (record.sector) sectors.add(String(record.sector));
-        if (record.stage) stages.add(String(record.stage));
+    if (dataType === "acquisitions") {
+      const dealTypes = new Set<string>();
+      for (const item of arr) {
+        if (typeof item === "object" && item !== null) {
+          const dealType = (item as Record<string, unknown>).dealType;
+          if (typeof dealType === "string" && dealType !== "") {
+            dealTypes.add(dealType);
+          }
+        }
       }
-    }
+      details.push(`${dealTypes.size} unique deal types`);
+      if (dealTypes.size < 3) {
+        score -= 15;
+        details.push("Low deal-type diversity");
+      }
+    } else {
+      const sectors = new Set<string>();
+      const stages = new Set<string>();
 
-    details.push(`${sectors.size} unique sectors`);
-    details.push(`${stages.size} unique stages`);
+      for (const item of arr) {
+        if (typeof item === "object" && item !== null) {
+          const record = item as Record<string, unknown>;
+          if (record.sector) sectors.add(String(record.sector));
+          if (record.stage) stages.add(String(record.stage));
+        }
+      }
 
-    if (sectors.size < 3) {
-      score -= 15;
-      details.push("Low sector diversity");
-    }
+      details.push(`${sectors.size} unique sectors`);
+      details.push(`${stages.size} unique stages`);
 
-    if (stages.size < 3) {
-      score -= 10;
-      details.push("Low stage diversity");
+      if (sectors.size < 3) {
+        score -= 15;
+        details.push("Low sector diversity");
+      }
+
+      if (stages.size < 3) {
+        score -= 10;
+        details.push("Low stage diversity");
+      }
     }
 
     if (arr.length < 10) {

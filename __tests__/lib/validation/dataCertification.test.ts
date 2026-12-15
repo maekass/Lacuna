@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import verifiedJson from "@/data/dataset.verified.json";
+import { parseStaticVerifiedDatasetJson } from "@/lib/data/staticDataset";
 import { minimalVerifiedDataset } from "../../helpers/fixtures";
 import {
   createDailyCertification,
@@ -6,6 +8,8 @@ import {
   generateVerificationBadge,
   useDataCertification,
 } from "@/lib/validation/dataCertification";
+
+const verifiedDataset = parseStaticVerifiedDatasetJson(verifiedJson);
 
 describe("DataCertification.certify", () => {
   it("certifies verified company slice with quality score (success)", () => {
@@ -80,5 +84,68 @@ describe("createDailyCertification", () => {
 describe("useDataCertification", () => {
   it("returns singleton instance (success)", () => {
     expect(useDataCertification()).toBe(DataCertification.getInstance());
+  });
+});
+
+describe("verified dataset daily certification", () => {
+  const certifier = DataCertification.getInstance();
+
+  it("certifies companies, including founding years before 1990", () => {
+    const result = certifier.certify(verifiedDataset.companies, "companies");
+    const consistency = result.layers.find((layer) =>
+      layer.name === "Consistency"
+    );
+
+    const varian = verifiedDataset.companies.find((company) =>
+      company.id === "c57"
+    );
+    expect(varian?.founded).toBe(1948);
+    expect(result.isValid).toBe(true);
+    expect(consistency?.passed).toBe(true);
+    expect(consistency?.details.join(" ")).not.toContain("1948");
+  });
+
+  it("certifies deals that cite a single source field", () => {
+    const result = certifier.certify(
+      verifiedDataset.acquisitions,
+      "acquisitions",
+    );
+    const schema = result.layers.find((layer) =>
+      layer.name === "Schema Validation"
+    );
+    const provenance = result.layers.find((layer) =>
+      layer.name === "Provenance"
+    );
+
+    expect(result.isValid).toBe(true);
+    expect(schema?.details.join(" ")).not.toContain("Missing required field");
+    expect(provenance?.passed).toBe(true);
+    expect(provenance?.details.join(" ")).toContain("Source coverage: 100.0%");
+  });
+
+  it("records an out-of-range founding year on a real company copy", () => {
+    const varian = verifiedDataset.companies.find((company) =>
+      company.id === "c57"
+    );
+    expect(varian?.founded).toBe(1948);
+
+    const result = certifier.certify(
+      [{ ...varian, founded: 1700 }],
+      "companies",
+    );
+    const consistency = result.layers.find((layer) =>
+      layer.name === "Consistency"
+    );
+    expect(consistency?.details.join(" ")).toContain("1700");
+  });
+
+  it("fails schema when a deal copy drops its source", () => {
+    const { source, ...withoutSource } = verifiedDataset.acquisitions[0];
+    expect(source.length).toBeGreaterThan(0);
+    const result = certifier.certify([withoutSource], "acquisitions");
+    expect(result.layers[0].passed).toBe(false);
+    expect(result.layers[0].details.join(" ")).toContain(
+      "Missing required field: source",
+    );
   });
 });
