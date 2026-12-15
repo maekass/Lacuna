@@ -7,7 +7,10 @@ import PitchBrief, {
   getConfidenceLabel,
   getMarketPosition,
 } from "@/components/PitchBrief";
-import { INVESTOR_PORTFOLIOS, type PortfolioFit } from "@/lib/data/portfolios";
+import {
+  type PortfolioFit,
+  portfolioFitsForCompany,
+} from "@/lib/data/portfolios";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { getVerifiedCompaniesForAnalysis } from "@/lib/data/verifiedDatasetAdapters";
 import type {
@@ -294,38 +297,8 @@ export default function ExitPredictor() {
       })
       .slice(0, 3);
   }, [companyById, selectedCompany, verifiedAcquisitions]);
-  const portfolioFits = useMemo<PortfolioFit[]>(
-    () =>
-      INVESTOR_PORTFOLIOS.map((portfolio) => {
-        const nameSet = new Set<string>(portfolio.companies);
-
-        if (selectedCompany && nameSet.has(selectedCompany.name)) {
-          return {
-            investorName: portfolio.investorName,
-            label: `${portfolio.shortName} portfolio company`,
-            tone: "portfolio" as const,
-          };
-        }
-
-        const sectorSet = new Set(
-          verifiedCompanies
-            .filter((company) => nameSet.has(company.name))
-            .map((company) => company.sector),
-        );
-        if (selectedCompany && sectorSet.has(selectedCompany.sector)) {
-          return {
-            investorName: portfolio.investorName,
-            label: `Sector overlap with ${portfolio.shortName}`,
-            tone: "sector" as const,
-          };
-        }
-
-        return {
-          investorName: portfolio.investorName,
-          label: `No overlap with ${portfolio.shortName}`,
-          tone: "none" as const,
-        };
-      }),
+  const portfolioFits = useMemo<readonly PortfolioFit[]>(
+    () => portfolioFitsForCompany(selectedCompany, verifiedCompanies),
     [selectedCompany, verifiedCompanies],
   );
 
