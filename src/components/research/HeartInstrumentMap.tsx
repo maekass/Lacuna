@@ -10,7 +10,10 @@ import {
   type HeartInstrumentId,
   heartInstrumentOpened,
 } from "@/lib/research/heartDiligence";
+import { investorPortfolio } from "@/lib/data/portfolios";
 import { cn } from "@/lib/utils/cn";
+
+const foregroundInvestor = investorPortfolio("foreground");
 
 interface HeartInstrumentMapProps {
   caseStudy: HeartCaseStudy;
@@ -142,7 +145,7 @@ export default function HeartInstrumentMap({
                       className="font-semibold text-lacuna-plum underline underline-offset-2"
                       href={portfolioHref}
                     >
-                      Foreground Capital portfolio notes
+                      {foregroundInvestor.investorName} portfolio notes
                     </Link>{" "}
                     are the catalog context. They are not an acquisition
                     prediction.

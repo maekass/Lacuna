@@ -9,7 +9,19 @@
  * This is a heuristic scoring model built from published epidemiological data.
  * Dollar output is the verified-dataset stage funding median only — gap scores
  * are not applied as a price. NOT financial advice.
+ *
+ * Maternal mortality ratios, severe maternal morbidity counts, and
+ * preventability statistics are read from EPIDEMIOLOGY_DATABASE.
  */
+
+import {
+  acogMaternal2022Reference,
+  cdcPmss2023Reference,
+  maternalDeathsInThousands,
+  maternalHealthProviderGapNote,
+  mmrcCauses2022Reference,
+  smmTrendReference,
+} from "@/lib/impact/maternalSurveillance";
 
 // ─── Citation registry ────────────────────────────────────────────────────────
 
@@ -85,8 +97,7 @@ export const CITATIONS: Record<string, Citation> = {
   acog_maternal_2022: {
     id: "acog_maternal_2022",
     label: "8",
-    reference:
-      "Centers for Disease Control and Prevention. Pregnancy Mortality Surveillance System. Atlanta, GA: CDC, 2023. US maternal mortality rate 22.3 per 100,000 live births in 2022 — highest among high-income countries.",
+    reference: acogMaternal2022Reference(),
   },
   nwhn_pcos: {
     id: "nwhn_pcos",
@@ -159,14 +170,12 @@ export const CITATIONS: Record<string, Citation> = {
   cdc_pmss_2023: {
     id: "cdc_pmss_2023",
     label: "19",
-    reference:
-      "Hoyert DL. Maternal Mortality Rates in the United States, 2021. NCHS Health E-Stats. Hyattsville, MD: National Center for Health Statistics. 2023. US rate 32.9/100,000 live births (2021, COVID-driven spike; n=1,205); 22.3/100,000 in 2022 (n=817). Non-Hispanic Black: 69.9/100,000 (2021) — 2.6× the non-Hispanic White rate of 26.6. Highest maternal mortality rate among high-income nations.",
+    reference: cdcPmss2023Reference(),
   },
   mmrc_causes_2022: {
     id: "mmrc_causes_2022",
     label: "20",
-    reference:
-      "Trost SL, Beauregard J, Chandra G, et al. Pregnancy-Related Deaths: Data from Maternal Mortality Review Committees in 36 US States, 2017–2019. Atlanta, GA: CDC, 2022. Mental health conditions/SUD: 23% of deaths; cardiac/coronary: 14%; hemorrhage: 13%; hypertensive disorders: 7%; infection: 10%; thrombotic embolism: 9%. Overall: 84% of deaths judged preventable by MMRCs. Mental health deaths: ~100% preventable. Cardiomyopathy: 40% of CV deaths; 51.2% among non-Hispanic Black persons.",
+    reference: mmrcCauses2022Reference(),
   },
   smm_racial_disparity_2024: {
     id: "smm_racial_disparity_2024",
@@ -177,8 +186,7 @@ export const CITATIONS: Record<string, Citation> = {
   smm_trend_1993_2012: {
     id: "smm_trend_1993_2012",
     label: "22",
-    reference:
-      "Callaghan WM, Creanga AA, Kuklina EV. Severe maternal morbidity among delivery and postpartum hospitalizations in the United States. Obstet Gynecol. 2012;120(5):1029–1036. PMID 29030982 (updated review). SMM rate approximately doubled from 28.6/10,000 deliveries (1993) to 144/10,000 (2014) per CDC national surveillance; ~50,000 US women affected annually.",
+    reference: smmTrendReference(),
   },
   aim_bundles_2024: {
     id: "aim_bundles_2024",
@@ -250,8 +258,8 @@ export const BURDEN_AREAS: Record<string, BurdenArea> = {
     datasetSectors: ["Maternal Health"],
     dalyThousandsPerYear: 1_420,
     prevalenceMillion: 3.7,
-    // 2021: n=1,205, rate 32.9/100k (COVID spike); 2022: n=817, rate 22.3/100k (CDC PMSS)
-    annualDeathsThousands: 1.2,
+    // 2021 NVSS death count on EPIDEMIOLOGY_DATABASE, expressed in thousands.
+    annualDeathsThousands: maternalDeathsInThousands("nvss-2021-overall"),
     nihFundingMillionPerYear: 320,
     vcDeployedMillion: 850,
     neglectScore: 5,
@@ -259,8 +267,7 @@ export const BURDEN_AREAS: Record<string, BurdenArea> = {
     regulatoryNote:
       "CMS Birthing-Friendly hospital designation (2023); ARP 2022 Medicaid 12-month postpartum extension (47 states active 2024); AIM safety bundles in 47 states — hemorrhage bundle associated with 20–40% SMM reduction, hypertension bundle with 30% reduction in severe events; Joint Commission ORYX perinatal care (PC) measure set mandating maternal outcomes surveillance; Black Maternal Health Momnibus pending Senate passage.",
     payerCoveragePercent: 65,
-    providerGapNote:
-      "Severe maternal morbidity (SMM) affects >50,000 US women/year — a rate that doubled from 28.6 to >144/10,000 deliveries between 1993 and 2014 per CDC national surveillance. 84% of pregnancy-related deaths are preventable per 36-state MMRC analysis (Trost et al. 2022, CDC): mental health/SUD account for 23% of causes, cardiac/coronary 14%, hemorrhage 13%, infection 10%; mental health deaths are effectively 100% preventable. Suicide accounts for 63% of MH-related maternal deaths; cardiomyopathy for 40% of cardiac deaths (51.2% among non-Hispanic Black women). Mortality rate: 32.9/100,000 live births (2021, n=1,205; COVID-associated spike) declining to 22.3/100,000 (2022, n=817) — still the highest rate among high-income nations. Racial disparity persists: non-Hispanic Black women: 69.9/100,000 (2021) — 2.6× the non-Hispanic White rate of 26.6; Black race carries adjusted OR 2.09 (95% CI 2.05–2.13) for SMM independent of comorbidity burden (Owusu-Bempah 2024, PMID 38407821). Access crisis: 36% of US counties are maternity care deserts (no OB/GYN or CNM), encompassing 5.6M reproductive-age women; 6 states lost >10% of hospital obstetric units 2018–2022 (March of Dimes 2022). ~13,000 CNMs nationally attend ~10% of US births; ACOG projects net OB/GYN workforce deficit through 2030. Medicaid finances 43% of US births; 1 in 5 perinatal women experience mood/anxiety disorders — untreated burden estimated at $14.2B per birth cohort in healthcare utilization and lost productivity (Luca 2019).",
+    providerGapNote: maternalHealthProviderGapNote(),
     citationIds: [
       "gbd2021",
       "acog_maternal_2022",

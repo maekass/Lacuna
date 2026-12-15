@@ -26,10 +26,12 @@ import CatalyticVehiclesPanel from "@/components/research/CatalyticVehiclesPanel
 import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
 import GallupPivotalSurveyPanel from "@/components/research/GallupPivotalSurveyPanel";
 import SbirSttrNoticePanel from "@/components/research/SbirSttrNoticePanel";
-
+import { investorPortfolio } from "@/lib/data/portfolios";
 import type { PatientEmpowermentInsightData } from "@/lib/research/patientEmpowermentInsightTypes";
 import type { PatientEmpowermentSnapshot } from "@/lib/research/patientEmpowermentPipeline";
 import type { TrialToTransactionSnapshot } from "@/lib/research/trialToTransactionPipeline";
+
+const foregroundInvestor = investorPortfolio("foreground");
 
 const SECTION = "mb-16 scroll-mt-20 sm:scroll-mt-28";
 
@@ -169,8 +171,8 @@ export default function ResearchPage({
 
       <MotionSection id="rh-capital-portfolio" delay={0.04} className={SECTION}>
         <SectionHeader
-          title="Foreground Capital portfolio"
-          description="Cited funding and exit notes for the companies listed on rhcapital.vc. Shown on the network graph as Foreground."
+          title={`${foregroundInvestor.investorName} portfolio`}
+          description={`Cited funding and exit notes for the companies listed on rhcapital.vc. Shown on the network graph as ${foregroundInvestor.shortName}.`}
         />
         <RhCapitalPortfolioContext />
       </MotionSection>
