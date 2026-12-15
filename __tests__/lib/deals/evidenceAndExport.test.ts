@@ -136,16 +136,19 @@ describe("evidence ladder", () => {
     ).toBe(false);
   });
 
-  it("does not treat MassDevice coverage without a filing as dual-source", () => {
+  it("treats the Hologic 8-K plus MassDevice as dual-source on deal46", () => {
     const stake = getDealById(dataset, "deal46");
     expect(stake).not.toBeNull();
     const ladder = buildEvidenceLadder(stake!);
     expect(ladder.runs.some((run) => /MassDevice/.test(run.citation))).toBe(
       true,
     );
-    expect(ladder.primaryCount).toBe(0);
-    expect(ladder.hasDualSource).toBe(false);
-    expect(ladder.pressOnly).toBe(true);
+    expect(ladder.runs.some((run) => /SEC EDGAR 8-K/.test(run.citation))).toBe(
+      true,
+    );
+    expect(ladder.primaryCount).toBeGreaterThan(0);
+    expect(ladder.hasDualSource).toBe(true);
+    expect(ladder.pressOnly).toBe(false);
   });
 
   it("keeps CLP Magazine coverage on deal60 as dual-source", () => {
