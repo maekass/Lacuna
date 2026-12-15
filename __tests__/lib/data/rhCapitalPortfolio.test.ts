@@ -35,4 +35,15 @@ describe("rhCapitalPortfolio", () => {
     expect(summary.exitCount).toBe(2);
     expect(summary.exitsWithDisclosedValue).toBe(0);
   });
+
+  it("keeps the cited summary captured before the manager relabel", () => {
+    expect(RH_CAPITAL_PORTFOLIO).toHaveLength(24);
+    expect(computeRhCapitalPortfolioSummary()).toEqual({
+      companyCount: 24,
+      withCitedFunding: 15,
+      citedFundingTotalM: 472.2,
+      exitCount: 2,
+      exitsWithDisclosedValue: 0,
+    });
+  });
 });
