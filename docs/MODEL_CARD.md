@@ -1,17 +1,17 @@
 # Model Card: Exit Similarity Explorer
 
-**Card revised**: 2026-10-19\
+**Card revised**: 2026-12-14\
 **Components**: `ExitPredictor.tsx` and `QuantValuationPanel.tsx` (lazy-loaded
 from `src/app/lazyDashboard.tsx`; mounted on `/deals#quant-valuation` and
 `/deals#similarity-indicators` via `src/app/sections/DealsPage.tsx`)\
 **Type**: Hand-set scores on a curated catalog. Not a fitted or calibrated
 predictive model.\
-**Dataset last updated**: 2026-10-19 (`provenance.lastUpdated`)\
+**Dataset last updated**: 2026-12-14 (`provenance.lastUpdated`)\
 **Dataset version**: v11 (`src/data/computed-dataset-summary.json`
 `provenance.datasetVersion`, also `dataset.verified.json`)\
 **Verified acquisitions**: 61 (`headline.verifiedDeals`)\
 **Canonical dataset hash**:
-`5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246`
+`54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d`
 
 That hash is `hashDataset()` in `src/lib/lineage/datasetHash.ts` applied to the
 materialized dataset (verified JSON plus the economic evidence ledger). The same
@@ -67,11 +67,11 @@ definitions the same count.
 | In-sample catalog share                |    61/152 | 40.1% to one decimal. `overallExitRateEstimate`. The quant panel note rounds it to 40% and prints the acquired-company and company counts. It includes the company in each row. It is not the index base rate for a catalog company, and it is not a population exit rate.                                                                                                                                                                                   |
 | Hazard cohort                          | 58 events | `src/data/ml/hazard/acquisition-time-v1.json`: 152 companies, 49 excluded for a missing founded year, 103 analyzed, 58 events, 45 censored. The 58 events are acquired companies with a founded year. They are not the 58 valuation disclosures: 49 companies are in both sets.                                                                                                                                                                              |
 
-`dataset.verified.json` is 191,073 bytes. SHA-256 of those bytes:
-`d810f3fdad8c66798e4cbf690870bd13f8bda834c90ad3a15a0895328eb47678`.
+`dataset.verified.json` is 193,572 bytes. SHA-256 of those bytes:
+`cb7417e85c52bcae53abb2dbaf86c21ab3ccaaa4c88601a01de2fcf128b44891`.
 
 The hazard artifact records `datasetSha256`
-`d810f3fdad8c66798e4cbf690870bd13f8bda834c90ad3a15a0895328eb47678` (`fittedAt`
+`cb7417e85c52bcae53abb2dbaf86c21ab3ccaaa4c88601a01de2fcf128b44891` (`fittedAt`
 2026-10-20, `datasetVersion` v11). That field is the raw-byte hash at export
 (`dataset_sha256` in `ml/hazard/lacuna_hazard/export.py`). It matches the
 SHA-256 of the current file and is not the canonical hash above. The cohort

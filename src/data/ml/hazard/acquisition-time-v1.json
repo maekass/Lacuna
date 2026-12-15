@@ -6,7 +6,7 @@
   "claimClass": "descriptive",
   "fittedAt": "2026-10-20T02:28:50Z",
   "datasetVersion": "v11",
-  "datasetSha256": "d810f3fdad8c66798e4cbf690870bd13f8bda834c90ad3a15a0895328eb47678",
+  "datasetSha256": "cb7417e85c52bcae53abb2dbaf86c21ab3ccaaa4c88601a01de2fcf128b44891",
   "disclaimer": "Descriptive time-to-acquisition baseline on Lacuna's curated verified catalog. Not a forecast, not an acquisition probability, not investment advice.",
   "allowedClaims": [
     "Breslow / Nelson\u2013Aalen baseline of time to a verified acquisition in this curated sample.",

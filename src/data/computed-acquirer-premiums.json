@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-19T00:00:00.000Z",
+  "generatedAt": "2026-12-14T00:00:00.000Z",
   "datasetVersion": "v11",
-  "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
+  "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
   "source": "Lacuna verified catalog + economic evidence ledger",
   "premiumMetrics": {
     "acquirer.premium.preDealValuation": {
@@ -421,7 +421,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Press reports (Fierce Healthcare, May 2021)"
+              "rawCitation": "Press reports (Fierce Healthcare, May 2021); https://ro.co/press/ro-acquires-modern-fertility/"
             },
             {
               "kind": "prose",
@@ -465,7 +465,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Nasdaq press release (Jul 25, 2024)"
+              "rawCitation": "Nasdaq press release (Jul 25, 2024); https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
             },
             {
               "kind": "prose",
@@ -477,7 +477,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024)"
+              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024); https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
             },
             {
               "kind": "prose",
@@ -525,7 +525,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Cision/Vitrolife press release (Jul 8, 2021); PR Newswire (Nov 30, 2021)"
+              "rawCitation": "Cision/Vitrolife press release (Jul 8, 2021); PR Newswire (Nov 30, 2021); https://news.cision.com/vitrolife-ab--publ-/r/vitrolife-acquires-igenomix-and-creates-a-global-leader-in-reproductive-health,c3382442"
             },
             {
               "kind": "prose",
@@ -541,7 +541,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Gedeon Richter press release (Jun 12, 2024); Budapest Stock Exchange filing"
+              "rawCitation": "Gedeon Richter press release (Jun 12, 2024); Budapest Stock Exchange filing; https://www.gedeonrichter.com/en/news/240612"
             },
             {
               "kind": "prose",
@@ -577,7 +577,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Roche media release (Jun 19, 2018); Fierce Biotech"
+              "rawCitation": "Roche media release (Jun 19, 2018); Fierce Biotech; https://www.sec.gov/Archives/edgar/data/1488613/000119312518197011/d207016dex991.htm"
             },
             {
               "kind": "prose",
@@ -598,6 +598,10 @@
             {
               "kind": "prose",
               "rawCitation": "Company website - foundationmedicine.com"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Roche media release (Apr 6, 2018); https://www.roche.com/media/releases/med-cor-2018-02-15; https://www.roche.com/media/releases/med-cor-2018-04-06"
             },
             {
               "kind": "prose",
@@ -665,7 +669,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 — close confirmation)"
+              "rawCitation": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 — close confirmation); https://www.sec.gov/Archives/edgar/data/845982/000165495416001243/a4655g000.htm"
             },
             {
               "kind": "prose",
@@ -709,7 +713,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire — Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024)"
+              "rawCitation": "Business Wire — Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024); https://www.weil.com/articles/weil-advises-astorg-in-take-private-acquisition-of-hamilton-thorne"
             },
             {
               "kind": "prose",
@@ -737,11 +741,15 @@
             },
             {
               "kind": "prose",
+              "rawCitation": "Globe Newswire — Coloplast press release (Nov 3, 2020); https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/"
+            },
+            {
+              "kind": "prose",
               "rawCitation": "Globe Newswire — Coloplast press release (Nov 3, 2020)"
             },
             {
               "kind": "prose",
-              "rawCitation": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire — completion announcement (Mar 10, 2023)"
+              "rawCitation": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire — completion announcement (Mar 10, 2023); https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -774,6 +782,10 @@
             {
               "kind": "prose",
               "rawCitation": "Globe Newswire — Myriad Genetics press release (Nov 1, 2022)"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Business Wire — Natera press release (Jan 22, 2024); https://www.sec.gov/Archives/edgar/data/1604821/000110465924005384/tm243767d1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -813,7 +825,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire — Varian merger announcement"
+              "rawCitation": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire — Varian merger announcement; https://www.sec.gov/Archives/edgar/data/203527/000110465920089336/tm2026337d1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -845,7 +857,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021)"
+              "rawCitation": "PR Newswire — Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021); https://www.sec.gov/Archives/edgar/data/1124140/000110465920118372/tm2034190d2_ex99-1.htm; https://www.sec.gov/Archives/edgar/data/1124140/000110465921000628/tm211558d1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -909,7 +921,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019)"
+              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019); https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm"
             },
             {
               "kind": "prose",
@@ -981,7 +993,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire press release (August 11, 2020); Bayer.com media (September 9, 2020)"
+              "rawCitation": "Business Wire press release (August 11, 2020); Bayer.com media (September 9, 2020); https://www.bayer.com/media/en-us/bayer-to-acquire-uk-based-biotech-kandy-therapeutics-ltd/"
             },
             {
               "kind": "prose",
@@ -1029,7 +1041,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Axios Pro (April 13, 2022); Fertility Bridge (January 26, 2023); CNMC approval (December 21, 2022)"
+              "rawCitation": "Axios Pro (April 13, 2022); Fertility Bridge (January 26, 2023); CNMC approval (December 21, 2022); https://www.fertilitybridge.com/news-articles/world-largest-fertility-clinic-acquisition-kkr-ivirma"
             },
             {
               "kind": "prose",
@@ -1045,7 +1057,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "EQT Group press release (July 28, 2023); Times of India (July 29, 2023)"
+              "rawCitation": "EQT Group press release (July 28, 2023); Times of India (July 29, 2023); https://eqtgroup.com/news/bpea-eqt-to-acquire-a-majority-stake-in-indira-ivf-indias-largest-chain-of-fertility-clinics-2023-07-28"
             },
             {
               "kind": "prose",
@@ -2396,8 +2408,8 @@
             }
           ],
           "datasetVersion": "v11",
-          "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-          "computedAt": "2026-10-19T00:00:00.000Z"
+          "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+          "computedAt": "2026-12-14T00:00:00.000Z"
         }
       }
     },
@@ -2802,7 +2814,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Nasdaq press release (Jul 25, 2024)"
+              "rawCitation": "Nasdaq press release (Jul 25, 2024); https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
             },
             {
               "kind": "prose",
@@ -2814,7 +2826,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024)"
+              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024); https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
             },
             {
               "kind": "prose",
@@ -2850,7 +2862,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Cision/Vitrolife press release (Jul 8, 2021); PR Newswire (Nov 30, 2021)"
+              "rawCitation": "Cision/Vitrolife press release (Jul 8, 2021); PR Newswire (Nov 30, 2021); https://news.cision.com/vitrolife-ab--publ-/r/vitrolife-acquires-igenomix-and-creates-a-global-leader-in-reproductive-health,c3382442"
             },
             {
               "kind": "prose",
@@ -2866,7 +2878,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Gedeon Richter press release (Jun 12, 2024); Budapest Stock Exchange filing"
+              "rawCitation": "Gedeon Richter press release (Jun 12, 2024); Budapest Stock Exchange filing; https://www.gedeonrichter.com/en/news/240612"
             },
             {
               "kind": "prose",
@@ -2902,7 +2914,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Roche media release (Jun 19, 2018); Fierce Biotech"
+              "rawCitation": "Roche media release (Jun 19, 2018); Fierce Biotech; https://www.sec.gov/Archives/edgar/data/1488613/000119312518197011/d207016dex991.htm"
             },
             {
               "kind": "prose",
@@ -2923,6 +2935,10 @@
             {
               "kind": "prose",
               "rawCitation": "Company website - foundationmedicine.com"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Roche media release (Apr 6, 2018); https://www.roche.com/media/releases/med-cor-2018-02-15; https://www.roche.com/media/releases/med-cor-2018-04-06"
             },
             {
               "kind": "prose",
@@ -2990,7 +3006,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 — close confirmation)"
+              "rawCitation": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 — close confirmation); https://www.sec.gov/Archives/edgar/data/845982/000165495416001243/a4655g000.htm"
             },
             {
               "kind": "prose",
@@ -3022,7 +3038,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire — Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024)"
+              "rawCitation": "Business Wire — Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024); https://www.weil.com/articles/weil-advises-astorg-in-take-private-acquisition-of-hamilton-thorne"
             },
             {
               "kind": "prose",
@@ -3050,7 +3066,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire — completion announcement (Mar 10, 2023)"
+              "rawCitation": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire — completion announcement (Mar 10, 2023); https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -3114,7 +3130,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire — Varian merger announcement"
+              "rawCitation": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire — Varian merger announcement; https://www.sec.gov/Archives/edgar/data/203527/000110465920089336/tm2026337d1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -3146,7 +3162,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021)"
+              "rawCitation": "PR Newswire — Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021); https://www.sec.gov/Archives/edgar/data/1124140/000110465920118372/tm2034190d2_ex99-1.htm; https://www.sec.gov/Archives/edgar/data/1124140/000110465921000628/tm211558d1_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -3210,7 +3226,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019)"
+              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019); https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm"
             },
             {
               "kind": "prose",
@@ -3282,7 +3298,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "EQT Group press release (July 28, 2023); Times of India (July 29, 2023)"
+              "rawCitation": "EQT Group press release (July 28, 2023); Times of India (July 29, 2023); https://eqtgroup.com/news/bpea-eqt-to-acquire-a-majority-stake-in-indira-ivf-indias-largest-chain-of-fertility-clinics-2023-07-28"
             },
             {
               "kind": "prose",
@@ -4496,8 +4512,8 @@
             }
           ],
           "datasetVersion": "v11",
-          "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-          "computedAt": "2026-10-19T00:00:00.000Z"
+          "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+          "computedAt": "2026-12-14T00:00:00.000Z"
         }
       }
     }
@@ -4610,7 +4626,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Nasdaq press release (Jul 25, 2024)"
+              "rawCitation": "Nasdaq press release (Jul 25, 2024); https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
             },
             {
               "kind": "prose",
@@ -4622,7 +4638,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024)"
+              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024); https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
             },
             {
               "kind": "prose",
@@ -4682,7 +4698,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019)"
+              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019); https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm"
             },
             {
               "kind": "prose",
@@ -5395,8 +5411,8 @@
             }
           ],
           "datasetVersion": "v11",
-          "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-          "computedAt": "2026-10-19T00:00:00.000Z"
+          "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+          "computedAt": "2026-12-14T00:00:00.000Z"
         }
       }
     },
@@ -5507,7 +5523,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Nasdaq press release (Jul 25, 2024)"
+              "rawCitation": "Nasdaq press release (Jul 25, 2024); https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
             },
             {
               "kind": "prose",
@@ -5519,7 +5535,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024)"
+              "rawCitation": "Tracxn acquisition records; Hologic investor relations (Oct 2024); https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
             },
             {
               "kind": "prose",
@@ -5579,7 +5595,7 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019)"
+              "rawCitation": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019); https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm"
             },
             {
               "kind": "prose",
@@ -6291,8 +6307,8 @@
             }
           ],
           "datasetVersion": "v11",
-          "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-          "computedAt": "2026-10-19T00:00:00.000Z"
+          "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+          "computedAt": "2026-12-14T00:00:00.000Z"
         }
       }
     }
@@ -6335,8 +6351,8 @@
         "contributors": [],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6402,8 +6418,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6494,8 +6510,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6611,8 +6627,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6703,8 +6719,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6770,8 +6786,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6837,8 +6853,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -6904,8 +6920,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7021,8 +7037,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7113,8 +7129,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7180,8 +7196,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7247,8 +7263,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7314,8 +7330,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7381,8 +7397,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7448,8 +7464,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7515,8 +7531,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7582,8 +7598,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7699,8 +7715,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7766,8 +7782,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7833,8 +7849,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7900,8 +7916,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -7967,8 +7983,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8034,8 +8050,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8101,8 +8117,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8168,8 +8184,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8235,8 +8251,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8302,8 +8318,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8369,8 +8385,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8436,8 +8452,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8503,8 +8519,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8574,8 +8590,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8645,8 +8661,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8716,8 +8732,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8837,8 +8853,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8908,8 +8924,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -8979,8 +8995,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9050,8 +9066,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9171,8 +9187,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9267,8 +9283,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9338,8 +9354,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9409,8 +9425,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9480,8 +9496,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9551,8 +9567,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9622,8 +9638,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9718,8 +9734,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9789,8 +9805,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9860,8 +9876,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -9931,8 +9947,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -10002,8 +10018,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -10073,8 +10089,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -10144,8 +10160,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -10215,8 +10231,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -10286,8 +10302,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     },
     {
@@ -10357,8 +10373,8 @@
         ],
         "suppression": "n<5",
         "datasetVersion": "v11",
-        "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
-        "computedAt": "2026-10-19T00:00:00.000Z"
+        "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
+        "computedAt": "2026-12-14T00:00:00.000Z"
       }
     }
   ]

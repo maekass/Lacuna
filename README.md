@@ -410,7 +410,7 @@ reconstruct these relationships responsibly.
 - n=61 verified deals · 152 companies · 38 acquirers. Medicine-and-biotech and
   consumer health are labeled subsets of this file, not a second census.
   Definitions: [DATASET_CENSUS.md](docs/DATASET_CENSUS.md).
-- `dataset.verified.json` v11 (`provenance.lastUpdated: 2026-10-19`).
+- `dataset.verified.json` v11 (`provenance.lastUpdated: 2026-12-14`).
 - Sources are public: SEC filings, press releases, investor relations, and fund
   portfolio listings, graded in
   [DATA_CURATION_CHECKLIST.md](docs/DATA_CURATION_CHECKLIST.md). Promotion does

@@ -15,7 +15,7 @@ import {
 } from "@/lib/ai/rag/faissFlat";
 import { filterAdmissiblePassages } from "@/lib/ai/rag/filters";
 
-const asOfDate = process.env.LACUNA_FAISS_AS_OF ?? "2026-11-01";
+const asOfDate = process.env.LACUNA_FAISS_AS_OF ?? "2026-12-14";
 const destination = process.argv[2] ??
   "ml/clinical_trials/output/evidence-faiss.json";
 const admissible = filterAdmissiblePassages(defaultEvidenceCorpus(), {

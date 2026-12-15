@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-19T00:00:00.000Z",
-  "datasetHash": "5a0a432d5db8bda2b5e926a479465bdddcb9e48f0fbbbb37364c1a376ab4b246",
+  "generatedAt": "2026-12-14T00:00:00.000Z",
+  "datasetHash": "54ddb12b612aa425975a26521a8c6f670b43e99b92ed4d9c9a4021b95f06486d",
   "source": "Lacuna verified catalog + economic evidence ledger",
   "grading": {
     "A": "90-100: SEC filing or equivalent primary source, all fields populated",
@@ -24,13 +24,13 @@
     "acquisitions": {
       "total": 61,
       "grades": {
-        "A": 28,
+        "A": 35,
         "B": 5,
-        "F": 4,
-        "C": 23,
+        "F": 2,
+        "C": 18,
         "D": 1
       },
-      "avgScore": 87
+      "avgScore": 89.8
     }
   },
   "companies": [
@@ -2256,13 +2256,13 @@
       "id": "deal21",
       "target": "Foundation Medicine",
       "acquirer": "Roche",
-      "sourceQuality": "F",
-      "sourceDescription": "Unverified or unknown source",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 60,
-      "grade": "F"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal22",
@@ -2328,13 +2328,13 @@
       "id": "deal27",
       "target": "Smith & Nephew Gynecology (Truclear)",
       "acquirer": "Medtronic",
-      "sourceQuality": "C",
-      "sourceDescription": "Company press release",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 83,
-      "grade": "C"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal28",
@@ -2412,13 +2412,13 @@
       "id": "deal34",
       "target": "Myovant Sciences",
       "acquirer": "Sumitovant Biopharma (Sumitomo Pharma)",
-      "sourceQuality": "C",
-      "sourceDescription": "Company press release",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 83,
-      "grade": "C"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal35",
@@ -2448,13 +2448,13 @@
       "id": "deal37",
       "target": "Invitae Reproductive Health",
       "acquirer": "Natera",
-      "sourceQuality": "C",
-      "sourceDescription": "Company press release",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 83,
-      "grade": "C"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal38",
@@ -2484,13 +2484,13 @@
       "id": "deal40",
       "target": "Varian Medical Systems",
       "acquirer": "Siemens Healthineers",
-      "sourceQuality": "C",
-      "sourceDescription": "Company press release",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 83,
-      "grade": "C"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal41",
@@ -2508,13 +2508,13 @@
       "id": "deal42",
       "target": "Thrive Earlier Detection",
       "acquirer": "Exact Sciences",
-      "sourceQuality": "C",
-      "sourceDescription": "Company press release",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 83,
-      "grade": "C"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal43",
@@ -2556,13 +2556,13 @@
       "id": "deal46",
       "target": "SuperSonic Imagine",
       "acquirer": "Hologic",
-      "sourceQuality": "F",
-      "sourceDescription": "Unverified or unknown source",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
       "completeness": 100,
       "hasDealValue": true,
       "hasSource": true,
-      "overallScore": 60,
-      "grade": "F"
+      "overallScore": 100,
+      "grade": "A"
     },
     {
       "id": "deal47",
