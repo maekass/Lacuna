@@ -9,8 +9,24 @@ Compared against `src/data/computed-dataset-summary.json`:
 | Field           | Baseline value |
 | --------------- | -------------- |
 | Verified deals  | 61             |
-| Last updated    | 2026-10-19     |
+| Last updated    | 2026-12-14     |
 | Dataset version | v11            |
+
+2026-12-14 — citation locators on 22 existing deals. No new deals and no
+announced-date edits. Each URL below was opened and names the buyer and the
+target. SEC archive URLs are also in
+`staging/source-backfill/manual-verified.json`. deal3 (Ro/Nurx), deal5
+(Teladoc/Maven), and deal6 (Teladoc/Kindbody) are unchanged: no page was found.
+Press URLs that returned a bot block (Business Wire, PR Newswire, Medtronic,
+MassDevice, AuntMinnie, Astellas, Axios, Hims & Hers IR, Sumitomo close) were
+not added.
+
+Pages whose printed date disagrees with `announcedDate` were still attached, and
+the date was left as stored: deal8 Endomag (page 2024-04-29, stored 2024-05-20),
+deal9 Gynesonics (page 2024-10-14, stored 2024-09-15), deal22 Flatiron agreement
+(page 2018-02-15, stored 2018-01-08), deal34 Myovant (page 2022-10-23, stored
+2022-10-24), deal46 SuperSonic 8-K (filed 2019-08-30, stored announcement
+2019-06-21).
 
 2026-10-19 — v11. Added `deal61` Labcorp / BioReference Health select assets
 (announced **2024-03-28**; Asset Purchase Agreement dated 2024-03-27; closed
