@@ -120,7 +120,7 @@ export default function GapAnalystPanel({
           <p className="text-sm leading-relaxed text-lacuna-blue">{answer}</p>
           <LlmQualityBadge quality={quality} modelId={modelId} />
           {showDeterministicNote && !modelId && !quality && (
-            <p className="mt-2 text-[10px] text-lacuna-blue/60">
+            <p className="mt-2 text-2xs text-lacuna-blue/60">
               Deterministic summary (LLM not configured)
             </p>
           )}

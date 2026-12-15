@@ -37,7 +37,7 @@ function StageChip({
   return (
     <span
       title={PIPELINE_STAGE_LABELS[stage]}
-      className={`inline-flex rounded-full px-2 py-0.5 text-[10px] font-medium ${
+      className={`inline-flex rounded-full px-2 py-0.5 text-2xs font-medium ${
         reached
           ? "bg-lacuna-plum/15 text-lacuna-plum"
           : "bg-lacuna-surface-subtle text-lacuna-blue/50 line-through decoration-lacuna-blue/30"
@@ -90,7 +90,7 @@ function AssetRow({ view }: { view: PipelineAssetView }) {
           </p>
         </div>
         {view.isCommercialGap && (
-          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-800">
+          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-2xs font-medium text-amber-800">
             Commercial gap
           </span>
         )}

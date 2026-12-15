@@ -591,34 +591,34 @@ export default function BurdenCapitalGapValuation() {
                           ?.toLocaleString()}/DALY averted
                       </span>
                     </div>
-                    <p className="text-[10px] text-lacuna-blue/60 leading-relaxed">
+                    <p className="text-2xs text-lacuna-blue/60 leading-relaxed">
                       {result.whocea.thresholdContext}
                     </p>
                     {/* Payer/provider access gap note */}
-                    <p className="text-[10px] text-lacuna-blue/55 mt-1 leading-relaxed border-t border-lacuna-lavender/20 pt-1">
+                    <p className="text-2xs text-lacuna-blue/55 mt-1 leading-relaxed border-t border-lacuna-lavender/20 pt-1">
                       <span className="font-medium">Access gap:</span>{" "}
                       {result.whocea.providerGapNote}
                     </p>
                     {/* Assumption detail — stage-adjusted penetration + payer factor */}
                     <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5">
-                      <span className="text-[10px] text-lacuna-blue/40">
+                      <span className="text-2xs text-lacuna-blue/40">
                         Effective penetration:{" "}
                         {(result.whocea.effectivePenetration * 100).toFixed(2)}%
                         (stage base ×{" "}
                         {result.whocea.payerCoverageFactor.toFixed(2)}× payer
                         factor)
                       </span>
-                      <span className="text-[10px] text-lacuna-blue/40">
+                      <span className="text-2xs text-lacuna-blue/40">
                         Program cost: ${result.whocea.programCostM.toFixed(1)}M
                       </span>
-                      <span className="text-[10px] text-lacuna-blue/40">
+                      <span className="text-2xs text-lacuna-blue/40">
                         DALYs averted:{" "}
                         {result.whocea.dalysAvertedEstimate?.toLocaleString()}
                         {" "}
                         over 10 yr
                       </span>
                     </div>
-                    <p className="text-[10px] text-lacuna-blue/35 mt-1 leading-relaxed">
+                    <p className="text-2xs text-lacuna-blue/35 mt-1 leading-relaxed">
                       Reference: WHO-CHOICE (Tan-Torres Edejer et al. 2003); US
                       GDP/capita $76,330 (World Bank 2023). Not a formal ICER —
                       illustrative framing only.

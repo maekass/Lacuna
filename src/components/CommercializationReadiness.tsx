@@ -117,7 +117,7 @@ export default function CommercializationReadiness() {
                         {company.name}
                       </h4>
                       {isMaternalHealth(company) && (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] border border-lacuna-lavender text-lacuna-plum bg-lacuna-lavender/10">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-2xs border border-lacuna-lavender text-lacuna-plum bg-lacuna-lavender/10">
                           Maternal health text
                         </span>
                       )}

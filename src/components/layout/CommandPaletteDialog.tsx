@@ -191,7 +191,7 @@ export function CommandPaletteDialog(
                       {item.detail}
                     </span>
                   </span>
-                  <span className="lacuna-kicker shrink-0 pt-1 text-[10px] text-lacuna-blue/70">
+                  <span className="lacuna-kicker shrink-0 pt-1 text-2xs text-lacuna-blue/70">
                     {item.group}
                   </span>
                 </button>

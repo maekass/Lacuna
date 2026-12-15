@@ -43,7 +43,7 @@ export default function ValuationMatrixGrid({
               className="p-2 text-center text-xs font-medium text-lacuna-text-secondary"
             >
               <span className="block truncate">{sector}</span>
-              <span className="mt-1 inline-block rounded-full bg-amber-50 px-2 py-0.5 text-[10px] text-amber-700">
+              <span className="mt-1 inline-block rounded-full bg-amber-50 px-2 py-0.5 text-2xs text-amber-700">
                 {momentum[sector]}
               </span>
             </div>

@@ -405,7 +405,7 @@ export default function StrategicPositioningMap(
                         x={xScale(company.xPosition)}
                         y={yScale(company.yPosition) - radius + 13}
                         textAnchor="middle"
-                        className="pointer-events-none text-[10px] fill-white font-medium"
+                        className="pointer-events-none text-2xs fill-white font-medium"
                       >
                         {company.pillar}
                       </text>

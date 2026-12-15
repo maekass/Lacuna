@@ -95,7 +95,7 @@ export default function RhCapitalPortfolioContext() {
                   {company.totalFundingM == null ? "—" : (
                     <span>
                       {formatFunding(company.totalFundingM)}
-                      <span className="mt-0.5 block text-[10px] text-lacuna-text-muted">
+                      <span className="mt-0.5 block text-2xs text-lacuna-text-muted">
                         {company.sources[0] ?? company.primarySourceUrl}
                       </span>
                     </span>

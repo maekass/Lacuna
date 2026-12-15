@@ -193,7 +193,7 @@ export default function DomesticStudyCatalog() {
                     <>
                       {" "}
                       · callset{" "}
-                      <code className="text-[10px]">
+                      <code className="text-2xs">
                         {study.variantCallsetId}
                       </code>
                     </>
@@ -217,7 +217,7 @@ export default function DomesticStudyCatalog() {
                     </p>
                   )
                   : null}
-                <p className="text-[10px] text-lacuna-blue/50 mt-1">
+                <p className="text-2xs text-lacuna-blue/50 mt-1">
                   {study.source}
                 </p>
               </article>

@@ -86,7 +86,7 @@ export default function AssayReadinessSummary() {
         <h3 className="text-sm font-semibold text-lacuna-plum">
           Documented assay readiness
         </h3>
-        <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-lacuna-plum">
+        <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2.5 py-0.5 text-2xs font-medium uppercase tracking-wide text-lacuna-plum">
           {groups.length} {groups.length === 1 ? "company" : "companies"}
         </span>
       </div>

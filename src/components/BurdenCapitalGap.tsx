@@ -293,12 +293,12 @@ export default function BurdenCapitalGap() {
             {tooltip.row.burdenDALYsM !== null && (
               <p>Burden: {tooltip.row.burdenDALYsM}M DALYs</p>
             )}
-            <p className="mt-1 border-t border-white/20 pt-1 text-[10px] opacity-90">
+            <p className="mt-1 border-t border-white/20 pt-1 text-2xs opacity-90">
               {formatModelProvenanceLine(BURDEN_CAPITAL_GAP_MODEL)}
             </p>
             <ExternalLink
               href={modelSourceHref(BURDEN_CAPITAL_GAP_MODEL.module)}
-              className="text-[10px] underline underline-offset-2"
+              className="text-2xs underline underline-offset-2"
             >
               View source →
             </ExternalLink>

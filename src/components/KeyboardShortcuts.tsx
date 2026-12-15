@@ -23,9 +23,22 @@ export default function KeyboardShortcuts() {
   const reduceMotion = useReducedMotion() === true;
   const dialogRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
+  const awaitingGRef = useRef(false);
+  const openRef = useRef(open);
+  const gTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
-    let gTimer: ReturnType<typeof setTimeout> | undefined;
+    openRef.current = open;
+  }, [open]);
+
+  useEffect(() => {
+    function disarmG() {
+      if (gTimer.current) clearTimeout(gTimer.current);
+      gTimer.current = undefined;
+      if (!awaitingGRef.current) return;
+      awaitingGRef.current = false;
+      setAwaitingG(false);
+    }
 
     function onKeyDown(event: globalThis.KeyboardEvent) {
       if (isTypingTarget(event.target)) return;
@@ -33,42 +46,45 @@ export default function KeyboardShortcuts() {
 
       if (event.key === "Escape") {
         setOpen(false);
-        setAwaitingG(false);
+        disarmG();
         return;
       }
 
       if (event.key === "?") {
         setOpen((value) => !value);
-        setAwaitingG(false);
+        disarmG();
         return;
       }
 
-      if (event.key === "/" && !open) {
+      if (event.key === "/" && !openRef.current) {
         event.preventDefault();
-        setAwaitingG(false);
+        disarmG();
         openSearch();
         return;
       }
 
-      if (open) return;
+      if (openRef.current) return;
 
-      if (awaitingG) {
-        if (gTimer) clearTimeout(gTimer);
-        setAwaitingG(false);
+      if (awaitingGRef.current) {
+        disarmG();
         const dest = LETTER_SHORTCUTS[event.key.toLowerCase()];
         if (dest) router.push(dest);
         return;
       }
 
       if (event.key.toLowerCase() === "g") {
+        awaitingGRef.current = true;
         setAwaitingG(true);
-        gTimer = setTimeout(() => setAwaitingG(false), 1500);
+        gTimer.current = setTimeout(() => {
+          awaitingGRef.current = false;
+          setAwaitingG(false);
+        }, 1500);
       }
     }
 
     function onOpenShortcuts() {
       setOpen(true);
-      setAwaitingG(false);
+      disarmG();
     }
 
     window.addEventListener("keydown", onKeyDown);
@@ -76,9 +92,9 @@ export default function KeyboardShortcuts() {
     return () => {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener(OPEN_SHORTCUTS_EVENT, onOpenShortcuts);
-      if (gTimer) clearTimeout(gTimer);
+      if (gTimer.current) clearTimeout(gTimer.current);
     };
-  }, [awaitingG, open, router]);
+  }, [router]);
 
   useEffect(() => {
     if (!open) return;

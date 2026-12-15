@@ -81,7 +81,7 @@ export default function WorkspaceNav() {
 
           <div className="absolute left-0 right-0 top-full z-50 mt-2 rounded-xl border border-border bg-white/95 p-2 shadow-xl backdrop-blur-md lg:left-auto lg:right-0 lg:w-96">
             <div className="px-3 py-2">
-              <p className="lacuna-kicker text-[10px] text-lacuna-blue/70">
+              <p className="lacuna-kicker text-2xs text-lacuna-blue/70">
                 Choose a research path
               </p>
               <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/75">

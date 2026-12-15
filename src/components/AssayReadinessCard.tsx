@@ -6,7 +6,7 @@ interface AssayReadinessCardProps {
 
 function BlockLabel({ children }: { children: string }) {
   return (
-    <p className="lacuna-kicker text-[10px] text-lacuna-plum/80">
+    <p className="lacuna-kicker text-2xs text-lacuna-plum/80">
       {children}
     </p>
   );
@@ -55,7 +55,7 @@ export default function AssayReadinessCard(
             {record.observedEvidence}
           </p>
           <p className="mt-2 text-xs leading-relaxed text-lacuna-text-muted">
-            <span className="lacuna-kicker text-[10px] text-lacuna-plum/70">
+            <span className="lacuna-kicker text-2xs text-lacuna-plum/70">
               Source
             </span>{" "}
             {record.sourceLabel}
@@ -70,7 +70,7 @@ export default function AssayReadinessCard(
         </div>
 
         <aside className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5">
-          <p className="lacuna-kicker text-[10px] text-amber-900">
+          <p className="lacuna-kicker text-2xs text-amber-900">
             Explicit uncertainty
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-amber-950">

@@ -71,11 +71,11 @@ function PriorityRow({ view }: { view: GapDimensionView }) {
       </td>
       <td className="p-2 align-top text-right text-xs tabular-nums text-lacuna-blue">
         {view.evidenceCoveragePct}%
-        <span className="block text-[10px] text-lacuna-blue/60">evidence</span>
+        <span className="block text-2xs text-lacuna-blue/60">evidence</span>
       </td>
       <td className="p-2 align-top text-right text-xs tabular-nums text-lacuna-blue">
         {view.curatedCoveragePct}%
-        <span className="block text-[10px] text-lacuna-blue/60">curated</span>
+        <span className="block text-2xs text-lacuna-blue/60">curated</span>
       </td>
     </tr>
   );
@@ -87,7 +87,7 @@ function DimensionRow({ view }: { view: GapDimensionView }) {
     <tr className="border-t border-lacuna-lavender/20 hover:bg-lacuna-surface-muted/50">
       <td className="p-2 align-top">
         <p className="text-xs font-medium text-lacuna-plum">{metric.label}</p>
-        <p className="mt-0.5 text-[10px] text-lacuna-blue/70">
+        <p className="mt-0.5 text-2xs text-lacuna-blue/70">
           Cited: {metric.citedValue} ·{" "}
           <HeuristicTierBadge
             tier={metric.dataTier}
@@ -149,16 +149,16 @@ function DimensionRow({ view }: { view: GapDimensionView }) {
       </td>
       <td className="p-2 align-top text-right text-xs tabular-nums text-lacuna-blue">
         {view.linkedDeals.length}
-        <span className="block text-[10px] text-lacuna-blue/60">
+        <span className="block text-2xs text-lacuna-blue/60">
           n={view.addressableInSample} addressable
         </span>
-        <span className="block text-[10px] text-emerald-700">
+        <span className="block text-2xs text-emerald-700">
           {view.curatedCoveragePct}% curated
         </span>
-        <span className="block text-[10px] text-sky-800">
+        <span className="block text-2xs text-sky-800">
           {view.evidenceCoveragePct}% evidence
         </span>
-        <span className="block text-[10px] text-lacuna-blue/80">
+        <span className="block text-2xs text-lacuna-blue/80">
           {view.heuristicCoveragePct}% heuristic
         </span>
       </td>
@@ -305,7 +305,7 @@ export default function PatientEmpowermentPanel({
           />
         </div>
 
-        <p className="mt-2 text-[10px] text-lacuna-blue/60">
+        <p className="mt-2 text-2xs text-lacuna-blue/60">
           Unweighted mean {summary.meanGapIndexPct}/100 across{" "}
           {summary.metricCount} dimensions · mean evidence coverage{" "}
           {summary.meanEvidenceCoveragePct}% · n={headline.surveyRespondents

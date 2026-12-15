@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { consumeReviewAuthErrorFromLocation } from "@/lib/infra/reviewAuthError";
 import { reportWarning } from "@/lib/observability/reportError";
 
@@ -39,6 +39,10 @@ export default function ReviewAccessGate({
   const [status, setStatus] = useState<GateStatus>("loading");
   const [actor, setActor] = useState<SessionActor | null>(null);
   const [readOnly, setReadOnly] = useState(false);
+  const onUnlockedRef = useRef(onUnlocked);
+  useEffect(() => {
+    onUnlockedRef.current = onUnlocked;
+  }, [onUnlocked]);
 
   const applySession = useCallback((body: SessionResponse) => {
     setGithubAvailable(body.githubSignInAvailable === true);
@@ -46,6 +50,7 @@ export default function ReviewAccessGate({
     if (body.authenticated) {
       setActor(body.actor ?? { label: "Reviewer", method: "github" });
       setStatus("signed_in");
+      onUnlockedRef.current?.();
       return;
     }
     setActor(null);
@@ -98,13 +103,12 @@ export default function ReviewAccessGate({
       }
       setToken("");
       applySession(body);
-      onUnlocked?.();
     } catch {
       setError("Could not unlock review tools.");
     } finally {
       setBusy(false);
     }
-  }, [token, applySession, onUnlocked]);
+  }, [token, applySession]);
 
   const handleSignOut = useCallback(async () => {
     setBusy(true);

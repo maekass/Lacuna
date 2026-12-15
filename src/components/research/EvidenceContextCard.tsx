@@ -71,7 +71,7 @@ export function EvidenceContextCard({
             {summary}
           </span>
         </span>
-        <span className="shrink-0 text-[10px] font-medium text-lacuna-blue">
+        <span className="shrink-0 text-2xs font-medium text-lacuna-blue">
           {open ? "Hide" : "Details"}
         </span>
       </button>

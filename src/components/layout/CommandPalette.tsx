@@ -125,7 +125,7 @@ export function CommandPaletteButton() {
     >
       <Search className="h-3.5 w-3.5" aria-hidden="true" />
       <span className="hidden sm:inline">Search</span>
-      <kbd className="hidden rounded border border-border bg-lacuna-lavender/10 px-1.5 py-0.5 font-mono text-[10px] text-lacuna-plum sm:inline">
+      <kbd className="hidden rounded border border-border bg-lacuna-lavender/10 px-1.5 py-0.5 font-mono text-2xs text-lacuna-plum sm:inline">
         Ctrl/⌘ K
       </kbd>
     </button>

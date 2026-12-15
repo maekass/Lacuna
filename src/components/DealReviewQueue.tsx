@@ -2,7 +2,7 @@
 import ExternalLink from "@/components/ui/ExternalLink";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useId, useState } from "react";
 import ReviewAccessGate from "@/components/ReviewAccessGate";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 import { REVIEW_QUEUE_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
@@ -52,6 +52,7 @@ function PendingDealCard({
   onReview: (dealId: string, status: PendingDealStatus) => void;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const excerptId = useId();
 
   return (
     <article className="rounded-xl border border-border bg-white p-4">
@@ -73,18 +74,18 @@ function PendingDealCard({
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             <span
-              className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide ${
+              className={`rounded-full border px-2 py-0.5 text-2xs font-semibold uppercase tracking-wide ${
                 confidenceClass(deal.classificationConfidence)
               }`}
             >
               {deal.classificationConfidence} confidence
             </span>
-            <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2 py-0.5 text-[10px] font-medium text-lacuna-plum/80">
+            <span className="rounded-full border border-border bg-lacuna-lavender/15 px-2 py-0.5 text-2xs font-medium text-lacuna-plum/80">
               {deal.status.replace("_", " ")}
             </span>
             {deal.womensHealthRelevant
               ? (
-                <span className="rounded-full border border-lacuna-pink/50 bg-lacuna-pink/20 px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
+                <span className="rounded-full border border-lacuna-pink/50 bg-lacuna-pink/20 px-2 py-0.5 text-2xs font-medium text-lacuna-plum">
                   WH relevant
                 </span>
               )
@@ -136,18 +137,20 @@ function PendingDealCard({
           <div className="mt-3">
             <button
               type="button"
+              aria-expanded={expanded}
+              aria-controls={excerptId}
               onClick={() => setExpanded((v) => !v)}
               className="text-xs font-medium text-lacuna-plum underline underline-offset-2 hover:text-lacuna-blue"
             >
               {expanded ? "Hide" : "Show"} Item 2.01 excerpt
             </button>
-            {expanded
-              ? (
-                <p className="mt-2 rounded-md bg-lacuna-lavender/15 p-3 text-xs leading-relaxed text-lacuna-blue">
-                  {deal.item201Excerpt}
-                </p>
-              )
-              : null}
+            <p
+              id={excerptId}
+              hidden={!expanded}
+              className="mt-2 rounded-md bg-lacuna-lavender/15 p-3 text-xs leading-relaxed text-lacuna-blue"
+            >
+              {deal.item201Excerpt}
+            </p>
           </div>
         )
         : null}

@@ -25,7 +25,7 @@ function FundingBadge(
   const showAmount = company.totalFundingM != null &&
     Boolean(fundingSource);
   return (
-    <span className="inline-flex max-w-[16rem] flex-col rounded-full bg-lacuna-lavender/20 px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
+    <span className="inline-flex max-w-[16rem] flex-col rounded-full bg-lacuna-lavender/20 px-2 py-0.5 text-2xs font-medium text-lacuna-plum">
       <span>
         {label}
         {showAmount
@@ -152,7 +152,7 @@ export default function TherapeuticAreaCoveragePanel({
         </table>
       </div>
 
-      <p className="mt-3 text-[10px] italic text-lacuna-blue/60 leading-relaxed">
+      <p className="mt-3 text-2xs italic text-lacuna-blue/60 leading-relaxed">
         {methodology}
       </p>
     </details>

@@ -340,6 +340,7 @@ export default function EvidenceMaturityDashboard() {
         {(["date", "value"] as const).map((key) => (
           <button
             key={key}
+            type="button"
             onClick={() => setSortBy(key)}
             className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
               sortBy === key
@@ -358,6 +359,8 @@ export default function EvidenceMaturityDashboard() {
           return (
             <button
               key={row.id}
+              type="button"
+              aria-expanded={isExpanded}
               onClick={() => setExpandedId(isExpanded ? null : row.id)}
               className="w-full text-left rounded-xl border border-border hover:border-lacuna-lavender/60 transition-colors"
             >
@@ -367,7 +370,7 @@ export default function EvidenceMaturityDashboard() {
                     <span className="text-sm font-medium text-lacuna-plum truncate">
                       {row.name}
                     </span>
-                    <span className="px-1.5 py-0.5 rounded text-[10px] font-medium border border-lacuna-border text-lacuna-text-secondary">
+                    <span className="px-1.5 py-0.5 rounded text-2xs font-medium border border-lacuna-border text-lacuna-text-secondary">
                       {row.registry
                         ? "Registry fields recorded"
                         : "No registry record"}

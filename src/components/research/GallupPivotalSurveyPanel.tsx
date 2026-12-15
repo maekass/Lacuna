@@ -13,7 +13,7 @@ import {
   GALLUP_PIVOTAL_TIER,
 } from "@/lib/research/gallupPivotalSurvey";
 
-const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-xs text-lacuna-plum";
 
 /**
  * Cited Gallup–Pivotal survey figures. The link is the full report.

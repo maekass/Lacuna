@@ -374,7 +374,7 @@ export default function PayerOpsPage({
                                     </p>
                                     {example.rationale
                                       ? (
-                                        <p className="mt-1 text-[10px] italic text-lacuna-plum/60 leading-snug">
+                                        <p className="mt-1 text-2xs italic text-lacuna-plum/60 leading-snug">
                                           &ldquo;{example.rationale.slice(
                                             0,
                                             120,
@@ -648,7 +648,7 @@ export default function PayerOpsPage({
                 }}
                 className="h-2 w-full touch-pan-x accent-lacuna-plum"
               />
-              <div className="mt-0.5 flex justify-between text-[10px] text-white/45">
+              <div className="mt-0.5 flex justify-between text-2xs text-white/45">
                 <span>5%</span>
                 <span>25%</span>
               </div>
@@ -679,7 +679,7 @@ export default function PayerOpsPage({
                 }}
                 className="h-2 w-full touch-pan-x accent-lacuna-plum"
               />
-              <div className="mt-0.5 flex justify-between text-[10px] text-white/45">
+              <div className="mt-0.5 flex justify-between text-2xs text-white/45">
                 <span>10%</span>
                 <span>60%</span>
               </div>
@@ -955,7 +955,7 @@ function StatChip({
 }) {
   return (
     <div className="rounded-xl bg-lacuna-surface-subtle px-2 py-2 text-center">
-      <div className="text-[10px] font-semibold uppercase tracking-wide text-lacuna-blue">
+      <div className="text-2xs font-semibold uppercase tracking-wide text-lacuna-blue">
         {label}
       </div>
       <div className="mt-0.5 text-sm font-semibold text-lacuna-plum">

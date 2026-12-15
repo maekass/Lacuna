@@ -31,12 +31,12 @@ function DiffSection({
           {title}
         </p>
         <span
-          className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${badge}`}
+          className={`rounded-full px-2 py-0.5 text-2xs font-semibold ${badge}`}
         >
           {section.action}
         </span>
         <span className="text-xs text-lacuna-blue">{section.label}</span>
-        <span className="text-[10px] text-lacuna-blue/60">({section.id})</span>
+        <span className="text-2xs text-lacuna-blue/60">({section.id})</span>
       </div>
       {section.row
         ? (

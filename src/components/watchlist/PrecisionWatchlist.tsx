@@ -105,6 +105,7 @@ export default function PrecisionWatchlist({
           <div className="mt-4 rounded-xl border border-dashed border-border px-4 py-6 text-center">
             <p className="text-sm text-muted-foreground">
               No notes match these filters.
+              {selected ? " The open note is still available." : ""}
             </p>
             <button
               type="button"

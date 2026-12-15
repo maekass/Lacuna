@@ -1,7 +1,7 @@
 "use client";
 import ExternalLink from "@/components/ui/ExternalLink";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -36,7 +36,7 @@ interface WatchlistDrawerProps {
 function Field({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="lacuna-kicker text-[10px] text-lacuna-plum/80">{label}</p>
+      <p className="lacuna-kicker text-2xs text-lacuna-plum/80">{label}</p>
       <p className="mt-1 text-sm leading-relaxed text-lacuna-blue">{value}</p>
     </div>
   );
@@ -54,6 +54,7 @@ export default function WatchlistDrawer({
     "idle",
   );
   const [epistemicOpen, setEpistemicOpen] = useState(false);
+  const epistemicId = useId();
   const citation = candidate.institutionalPedigree;
   const href = citationHref(citation.sourceUrl);
 
@@ -110,7 +111,7 @@ export default function WatchlistDrawer({
             {candidate.entityStatusNote}
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
-            <span className="lacuna-kicker text-[10px] text-lacuna-plum/70">
+            <span className="lacuna-kicker text-2xs text-lacuna-plum/70">
               Source
             </span>{" "}
             {href
@@ -230,7 +231,7 @@ export default function WatchlistDrawer({
             </TabsContent>
             <TabsContent value="overlap" className="mt-4 space-y-4">
               <div>
-                <p className="lacuna-kicker text-[10px] text-lacuna-plum/80">
+                <p className="lacuna-kicker text-2xs text-lacuna-plum/80">
                   Verified acquirer names
                 </p>
                 <WatchlistAcquirerChips
@@ -243,7 +244,7 @@ export default function WatchlistDrawer({
                 value={candidate.acquirerOverlap.strategicRationale}
               />
               <div>
-                <p className="lacuna-kicker text-[10px] text-lacuna-plum/80">
+                <p className="lacuna-kicker text-2xs text-lacuna-plum/80">
                   Public benchmarks
                 </p>
                 <p className="mt-2 rounded-xl border border-border bg-muted px-3 py-2 text-sm leading-relaxed text-foreground">
@@ -258,9 +259,10 @@ export default function WatchlistDrawer({
             type="button"
             className="w-full text-left"
             aria-expanded={epistemicOpen}
+            aria-controls={epistemicId}
             onClick={() => setEpistemicOpen((open) => !open)}
           >
-            <span className="lacuna-kicker text-[10px] text-lacuna-plum/80">
+            <span className="lacuna-kicker text-2xs text-lacuna-plum/80">
               Epistemic notes
             </span>
             <span className="mt-1 block text-xs text-muted-foreground">
@@ -268,17 +270,13 @@ export default function WatchlistDrawer({
               uncertainty
             </span>
           </button>
-          {epistemicOpen
-            ? (
-              <div className="mt-3">
-                <WatchlistEpistemic
-                  observedEvidence={candidate.observedEvidence}
-                  analyticalInterpretation={candidate.analyticalInterpretation}
-                  explicitUncertainty={candidate.explicitUncertainty}
-                />
-              </div>
-            )
-            : null}
+          <div id={epistemicId} hidden={!epistemicOpen} className="mt-3">
+            <WatchlistEpistemic
+              observedEvidence={candidate.observedEvidence}
+              analyticalInterpretation={candidate.analyticalInterpretation}
+              explicitUncertainty={candidate.explicitUncertainty}
+            />
+          </div>
         </footer>
       </SheetContent>
     </Sheet>

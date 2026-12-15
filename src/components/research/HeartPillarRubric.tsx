@@ -13,7 +13,7 @@ interface HeartPillarRubricProps {
   payerOpsHref: string;
 }
 
-const PATH_LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
+const PATH_LABEL = "lacuna-kicker text-xs text-lacuna-plum";
 
 /**
  * Four-pillar descriptive placement for the selected case.
