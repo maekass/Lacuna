@@ -81,7 +81,7 @@ export const DISEASE_MARKER_PANELS: readonly DiseaseMarkerPanel[] = [
     id: "sickle_cell",
     title: "Sickle cell disease (HBB)",
     summary:
-      "Hemoglobin beta (HBB) variants including HbS cause sickle cell disease and trait; newborn screening and gene therapy pipelines are active investment areas.",
+      "HBB variants, including HbS, cause sickle cell disease and trait, making the condition relevant to gene-therapy, diagnostics and newborn-screening diligence; population burden and therapeutic value remain separate questions.",
     disparityNote:
       "~1 in 365 Black or African American births affected by SCD in the US; ~1 in 13 carry sickle cell trait (CDC 2024).",
     genes: [
