@@ -63,7 +63,7 @@ export default function ValuationMatrixGrid({
             {row.map((cell) => (
               <motion.div key={`${cell.stage}:${cell.sector}`} className="p-1">
                 <div
-                  className="flex h-12 items-center justify-center rounded-md transition-all hover:scale-105 hover:shadow-md"
+                  className="flex h-12 items-center justify-center rounded-md transition-[transform,box-shadow] active:scale-105 hover:shadow-md"
                   style={{ backgroundColor: colorFor(cell, maxValuation) }}
                   title={cell.totalCount > 0
                     ? `${cell.totalCount} compan${
