@@ -8,6 +8,12 @@
 
 export type HealthEquityDataTier = "cited_epidemiology" | "illustrative_static";
 
+/**
+ * Life-stage tags an existing focus-area summary already supports.
+ * Sickle cell cites newborn screening. Maternal mortality cites pregnancy.
+ */
+export type HealthEquityLifeStage = "newborn" | "pregnancy";
+
 export interface HealthEquityFocusArea {
   id: string;
   title: string;
@@ -19,6 +25,8 @@ export interface HealthEquityFocusArea {
   relatedSectors: readonly string[];
   markerGenes: readonly string[];
   epidemiologyCondition?: string;
+  /** Omitted when no existing summary supports a life-stage tag. */
+  lifeStages?: readonly HealthEquityLifeStage[];
 }
 
 export const HEALTH_EQUITY_FOCUS_AREAS: readonly HealthEquityFocusArea[] = [
@@ -36,6 +44,7 @@ export const HEALTH_EQUITY_FOCUS_AREAS: readonly HealthEquityFocusArea[] = [
     relatedSectors: ["Maternal Health", "Diagnostics", "Wearables"],
     markerGenes: ["FLT1", "ERAP2", "INHBA"],
     epidemiologyCondition: "Maternal Health Complications",
+    lifeStages: ["pregnancy"],
   },
   {
     id: "pcos-genetics",
@@ -81,6 +90,7 @@ export const HEALTH_EQUITY_FOCUS_AREAS: readonly HealthEquityFocusArea[] = [
     relatedSectors: ["Diagnostics", "Precision Medicine"],
     markerGenes: ["HBB", "HBA1", "HBA2"],
     epidemiologyCondition: "Sickle Cell Disease",
+    lifeStages: ["newborn"],
   },
   {
     id: "lupus-genetics",

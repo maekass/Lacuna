@@ -5,12 +5,15 @@ import {
   HEALTH_EQUITY_FOCUS_AREAS,
   type HealthEquityDataTier,
   type HealthEquityFocusArea,
+  type HealthEquityLifeStage,
 } from "@/lib/impact/healthEquityFocusAreas";
 
 const VALID_TIERS: HealthEquityDataTier[] = [
   "cited_epidemiology",
   "illustrative_static",
 ];
+
+const VALID_LIFE_STAGES: HealthEquityLifeStage[] = ["newborn", "pregnancy"];
 
 function assertFocusAreaShape(area: HealthEquityFocusArea): void {
   expect(area.id).toMatch(/^[a-z0-9-]+$/);
@@ -21,6 +24,12 @@ function assertFocusAreaShape(area: HealthEquityFocusArea): void {
   expect(area.source.length).toBeGreaterThan(0);
   expect(area.relatedSectors.length).toBeGreaterThan(0);
   expect(area.markerGenes.length).toBeGreaterThan(0);
+  if (area.lifeStages !== undefined) {
+    expect(area.lifeStages.length).toBeGreaterThan(0);
+    for (const stage of area.lifeStages) {
+      expect(VALID_LIFE_STAGES).toContain(stage);
+    }
+  }
 }
 
 describe("HEALTH_EQUITY_FOCUS_AREAS", () => {
@@ -65,6 +74,25 @@ describe("HEALTH_EQUITY_FOCUS_AREAS", () => {
       expect(area.epidemiologyCondition).toBeUndefined();
       expect(area.source.toLowerCase()).toContain("illustrative");
     }
+  });
+
+  it("lifeStages only uses values an existing summary supports (success)", () => {
+    const maternal = HEALTH_EQUITY_FOCUS_AREAS.find((area) =>
+      area.id === "maternal-mortality"
+    );
+    const sickle = HEALTH_EQUITY_FOCUS_AREAS.find((area) =>
+      area.id === "sickle-cell-genetics"
+    );
+    expect(maternal?.lifeStages).toEqual(["pregnancy"]);
+    expect(maternal?.disparityLabel.toLowerCase()).toContain("pregnancy");
+    expect(sickle?.lifeStages).toEqual(["newborn"]);
+    expect(sickle?.summary.toLowerCase()).toContain("newborn");
+
+    const tagged = HEALTH_EQUITY_FOCUS_AREAS.filter((area) => area.lifeStages);
+    expect(tagged.map((area) => area.id).sort()).toEqual([
+      "maternal-mortality",
+      "sickle-cell-genetics",
+    ]);
   });
 
   it("related sectors align with verified dataset sector vocabulary (edge)", () => {

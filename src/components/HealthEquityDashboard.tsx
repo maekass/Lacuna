@@ -11,7 +11,23 @@ import {
   HEALTH_EQUITY_FOCUS_AREAS,
   type HealthEquityDataTier,
   type HealthEquityFocusArea,
+  type HealthEquityLifeStage,
 } from "@/lib/impact/healthEquityFocusAreas";
+
+const LIFE_STAGE_LABELS: Record<HealthEquityLifeStage, string> = {
+  newborn: "Newborn",
+  pregnancy: "Pregnancy",
+};
+
+const LIFE_STAGE_OPTIONS: readonly HealthEquityLifeStage[] = [
+  "newborn",
+  "pregnancy",
+];
+
+function lifeStageFromSelect(value: string): HealthEquityLifeStage | "all" {
+  if (value === "newborn" || value === "pregnancy") return value;
+  return "all";
+}
 
 const tierLabels: Record<HealthEquityDataTier, string> = {
   cited_epidemiology: "Cited epidemiology (static)",
@@ -213,6 +229,16 @@ function FocusAreaCard({
         <p className="font-medium text-lacuna-text-primary mt-0.5">
           {area.disparityLabel}
         </p>
+        {area.lifeStages && area.lifeStages.length > 0
+          ? (
+            <p className="text-lacuna-text-secondary mt-1">
+              Life stage:{" "}
+              {area.lifeStages.map((stage) => LIFE_STAGE_LABELS[stage]).join(
+                ", ",
+              )}
+            </p>
+          )
+          : null}
         {area.addressablePopulation
           ? (
             <p className="text-lacuna-text-secondary mt-1">
@@ -272,6 +298,9 @@ export default function HealthEquityDashboard({
   const lastUpdated = dataProvenance.lastUpdated || "—";
 
   const [sectorFilter, setSectorFilter] = useState<string>("all");
+  const [lifeStageFilter, setLifeStageFilter] = useState<
+    HealthEquityLifeStage | "all"
+  >("all");
   const [focusFilter, setFocusFilter] = useState<string>("all");
   const [portfolioOnly, setPortfolioOnly] = useState(false);
   const [companyQuery, setCompanyQuery] = useState("");
@@ -334,6 +363,10 @@ export default function HealthEquityDashboard({
     return focusAreas
       .filter((area) => focusFilter === "all" || area.id === focusFilter)
       .filter((area) =>
+        lifeStageFilter === "all" ||
+        area.lifeStages?.includes(lifeStageFilter)
+      )
+      .filter((area) =>
         sectorFilter === "all" || area.relatedSectors.includes(sectorFilter)
       )
       .filter((area) => !portfolioOnly || area.verifiedCompanies.length > 0)
@@ -362,6 +395,7 @@ export default function HealthEquityDashboard({
   }, [
     focusAreas,
     focusFilter,
+    lifeStageFilter,
     sectorFilter,
     portfolioOnly,
     companyQuery,
@@ -393,6 +427,7 @@ export default function HealthEquityDashboard({
 
   const resetFilters = () => {
     setSectorFilter("all");
+    setLifeStageFilter("all");
     setFocusFilter("all");
     setPortfolioOnly(false);
     setCompanyQuery("");
@@ -424,8 +459,8 @@ export default function HealthEquityDashboard({
         </p>
         <ul className="mt-2 space-y-1 text-xs text-lacuna-text-secondary list-disc pl-5">
           <li>
-            Filter by focus area, sector, or company; expand a row for sources
-            and deal provenance.
+            Filter by focus area, life stage, sector, or company; expand a row
+            for sources and deal provenance.
           </li>
           <li>
             Epidemiology numbers are static citations (OAIS reference list), not
@@ -447,6 +482,23 @@ export default function HealthEquityDashboard({
             {HEALTH_EQUITY_FOCUS_AREAS.map((area) => (
               <option key={area.id} value={area.id}>
                 {area.title}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="flex flex-col gap-1 text-xs text-lacuna-text-secondary min-w-[10rem]">
+          Life stage
+          <select
+            value={lifeStageFilter}
+            onChange={(e) =>
+              setLifeStageFilter(lifeStageFromSelect(e.target.value))}
+            className="rounded-xl border border-lacuna-border bg-white px-3 py-2 text-sm text-lacuna-text-primary"
+          >
+            <option value="all">All life stages</option>
+            {LIFE_STAGE_OPTIONS.map((stage) => (
+              <option key={stage} value={stage}>
+                {LIFE_STAGE_LABELS[stage]}
               </option>
             ))}
           </select>
