@@ -33,6 +33,288 @@ export interface EpidemiologyData {
   year: number;
   confidence: "high";
   notes: string;
+  /**
+   * Separate surveillance constructs for this condition.
+   * Mortality ratios and preventability statistics stay on different metrics.
+   */
+  surveillanceMetrics?: readonly SurveillanceMetric[];
+}
+
+/**
+ * A surveillance construct attached to one epidemiology row.
+ * Mortality ratios, preventability determinations, and severe maternal
+ * morbidity counts are different metrics. Do not collapse them into one figure.
+ */
+export type SurveillanceVerification = "verified" | "unverified";
+
+export interface MortalityRatioMetric {
+  kind: "mortality_ratio";
+  id: string;
+  /** Calendar year of the deaths. Omitted when the source states only a multiple. */
+  dataYear?: number;
+  /** Deaths per 100,000 live births. Omitted when component rates were not stated. */
+  ratePer100k?: number;
+  deaths?: number;
+  population: string;
+  /** Multiple stated without component rates. Ratios of stored rates are computed, not stored. */
+  statedMultiple?: number;
+  source: string;
+  publicationYear?: number;
+  verification: SurveillanceVerification;
+}
+
+export interface PreventabilityMetric {
+  kind: "preventability";
+  id: string;
+  /** Display form already used for this determination, such as ">80%" or "84%". */
+  stated: string;
+  reviewPeriod: string;
+  population: string;
+  source: string;
+  publicationYear: number;
+  verification: SurveillanceVerification;
+}
+
+export interface SevereMaternalMorbidityMetric {
+  kind: "severe_maternal_morbidity";
+  id: string;
+  annualCount?: number;
+  ratePer10kStart?: number;
+  rateYearStart?: number;
+  ratePer10kEnd?: number;
+  rateYearEnd?: number;
+  source: string;
+  verification: SurveillanceVerification;
+}
+
+export type SurveillanceMetric =
+  | MortalityRatioMetric
+  | PreventabilityMetric
+  | SevereMaternalMorbidityMetric;
+
+const NCHS_2024_SOURCE =
+  "CDC/NCHS Maternal Mortality Rates in the United States, 2024 (published Mar 2026)";
+const NCHS_2022_SOURCE =
+  "Hoyert DL. Maternal mortality rates in the United States, 2022. NCHS Health E-Stats. 2024.";
+const NCHS_2021_SOURCE =
+  "Hoyert DL. Maternal Mortality Rates in the United States, 2021. NCHS Health E-Stats. 2023.";
+const MMRC_HEADLINE_SOURCE =
+  "CDC Maternal Mortality Review Committees, 2017–2019 preventability analysis";
+const SMM_ROW_SOURCE =
+  "CDC Pregnancy Mortality Surveillance System (2024); NIH IMPROVE Initiative; NICHD Preeclampsia prevalence estimates";
+const SMM_TREND_SOURCE =
+  "Callaghan WM, Creanga AA, Kuklina EV. Severe maternal morbidity among delivery and postpartum hospitalizations in the United States. Obstet Gynecol. 2012;120(5):1029–1036. PMID 29030982 (updated review). CDC national surveillance.";
+
+const SEVERE_MATERNAL_MORBIDITY_METRICS: readonly SurveillanceMetric[] = [
+  {
+    kind: "severe_maternal_morbidity",
+    id: "smm-annual-60k",
+    annualCount: 60_000,
+    source: SMM_ROW_SOURCE,
+    verification: "unverified",
+  },
+  {
+    kind: "severe_maternal_morbidity",
+    id: "smm-annual-50k",
+    annualCount: 50_000,
+    source: SMM_TREND_SOURCE,
+    verification: "unverified",
+  },
+  {
+    kind: "severe_maternal_morbidity",
+    id: "smm-rate-1993-2014",
+    ratePer10kStart: 28.6,
+    rateYearStart: 1993,
+    ratePer10kEnd: 144,
+    rateYearEnd: 2014,
+    source: SMM_TREND_SOURCE,
+    verification: "unverified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "smm-unverified-black-multiple",
+    statedMultiple: 3.4,
+    population: "Black women",
+    source: SMM_ROW_SOURCE,
+    verification: "unverified",
+  },
+];
+
+const MATERNAL_HEALTH_METRICS: readonly SurveillanceMetric[] = [
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2024-overall",
+    dataYear: 2024,
+    ratePer100k: 17.9,
+    deaths: 649,
+    population: "US overall",
+    source: NCHS_2024_SOURCE,
+    publicationYear: 2026,
+    verification: "verified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2024-black",
+    dataYear: 2024,
+    ratePer100k: 44.8,
+    population: "Black women",
+    source: NCHS_2024_SOURCE,
+    publicationYear: 2026,
+    verification: "verified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2024-white",
+    dataYear: 2024,
+    ratePer100k: 14.2,
+    population: "White women",
+    source: NCHS_2024_SOURCE,
+    publicationYear: 2026,
+    verification: "verified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2022-overall",
+    dataYear: 2022,
+    ratePer100k: 22.3,
+    deaths: 817,
+    population: "US overall",
+    source: NCHS_2022_SOURCE,
+    publicationYear: 2024,
+    verification: "verified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2021-overall",
+    dataYear: 2021,
+    ratePer100k: 32.9,
+    deaths: 1_205,
+    population: "US overall",
+    source: NCHS_2021_SOURCE,
+    publicationYear: 2023,
+    verification: "verified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2021-black",
+    dataYear: 2021,
+    ratePer100k: 69.9,
+    population: "non-Hispanic Black women",
+    source: NCHS_2021_SOURCE,
+    publicationYear: 2023,
+    verification: "verified",
+  },
+  {
+    kind: "mortality_ratio",
+    id: "nvss-2021-white",
+    dataYear: 2021,
+    ratePer100k: 26.6,
+    population: "non-Hispanic White women",
+    source: NCHS_2021_SOURCE,
+    publicationYear: 2023,
+    verification: "verified",
+  },
+  {
+    kind: "preventability",
+    id: "mmrc-2017-2019-headline",
+    stated: ">80%",
+    reviewPeriod: "2017–2019",
+    population: "pregnancy-related deaths reviewed by MMRCs in 36 US states",
+    source: MMRC_HEADLINE_SOURCE,
+    publicationYear: 2022,
+    verification: "verified",
+  },
+  {
+    kind: "preventability",
+    id: "mmrc-2017-2019-table",
+    stated: "84%",
+    reviewPeriod: "2017–2019",
+    population: "pregnancy-related deaths reviewed by MMRCs in 36 US states",
+    source:
+      "Trost SL, Beauregard J, Chandra G, et al. Pregnancy-Related Deaths: Data from Maternal Mortality Review Committees in 36 US States, 2017–2019. Atlanta, GA: CDC, 2022.",
+    publicationYear: 2022,
+    verification: "verified",
+  },
+  {
+    kind: "preventability",
+    id: "mmrc-mental-health",
+    stated: "100%",
+    reviewPeriod: "2017–2019",
+    population:
+      "pregnancy-related deaths attributed to mental health conditions",
+    source:
+      "Trost SL, Beauregard J, Chandra G, et al. Pregnancy-Related Deaths: Data from Maternal Mortality Review Committees in 36 US States, 2017–2019. Atlanta, GA: CDC, 2022.",
+    publicationYear: 2022,
+    verification: "unverified",
+  },
+];
+
+function groupedCount(value: number): string {
+  return new Intl.NumberFormat("en-US").format(value);
+}
+
+function mortalityMetric(
+  metrics: readonly SurveillanceMetric[],
+  id: string,
+): MortalityRatioMetric {
+  const found = metrics.find((metric) => metric.id === id);
+  if (!found || found.kind !== "mortality_ratio") {
+    throw new Error(`missing mortality metric ${id}`);
+  }
+  return found;
+}
+
+function smmMetric(
+  metrics: readonly SurveillanceMetric[],
+  id: string,
+): SevereMaternalMorbidityMetric {
+  const found = metrics.find((metric) => metric.id === id);
+  if (!found || found.kind !== "severe_maternal_morbidity") {
+    throw new Error(`missing severe maternal morbidity metric ${id}`);
+  }
+  return found;
+}
+
+function oneDecimalRateRatio(
+  numerator: MortalityRatioMetric,
+  denominator: MortalityRatioMetric,
+): string {
+  if (
+    numerator.ratePer100k == null || denominator.ratePer100k == null ||
+    denominator.ratePer100k === 0
+  ) {
+    throw new Error("mortality ratio requires two rates");
+  }
+  return (numerator.ratePer100k / denominator.ratePer100k).toFixed(1);
+}
+
+function severeMaternalMorbidityNotes(
+  metrics: readonly SurveillanceMetric[],
+): string {
+  const annual = smmMetric(metrics, "smm-annual-60k");
+  if (annual.annualCount == null) {
+    throw new Error("smm-annual-60k has no count");
+  }
+  return `~${
+    groupedCount(annual.annualCount)
+  } women experience severe maternal morbidity annually; includes preeclampsia, hemorrhage, sepsis complications`;
+}
+
+function maternalHealthComplicationNotes(
+  metrics: readonly SurveillanceMetric[],
+): string {
+  const overall = mortalityMetric(metrics, "nvss-2024-overall");
+  const black = mortalityMetric(metrics, "nvss-2024-black");
+  const white = mortalityMetric(metrics, "nvss-2024-white");
+  if (
+    overall.deaths == null || overall.ratePer100k == null ||
+    overall.dataYear == null
+  ) {
+    throw new Error("2024 overall maternal mortality metric is incomplete");
+  }
+  return `${overall.deaths} maternal deaths in ${overall.dataYear} (${overall.ratePer100k}/100K live births); Black women ${black.ratePer100k}/100K vs White ${white.ratePer100k}/100K (${
+    oneDecimalRateRatio(black, white)
+  }x disparity)`;
 }
 
 // Peer-reviewed epidemiology estimates (US only, for consistency)
@@ -45,12 +327,11 @@ export const EPIDEMIOLOGY_DATABASE: EpidemiologyData[] = [
       upperBound: 4.0,
       unit: "millions",
     },
-    source:
-      "CDC Pregnancy Mortality Surveillance System (2024); NIH IMPROVE Initiative; NICHD Preeclampsia prevalence estimates",
+    source: SMM_ROW_SOURCE,
     year: 2024,
     confidence: "high",
-    notes:
-      "~60,000 women experience severe maternal morbidity annually; 3.4x higher mortality for Black women; 80% of deaths preventable; includes preeclampsia, hemorrhage, sepsis complications",
+    surveillanceMetrics: SEVERE_MATERNAL_MORBIDITY_METRICS,
+    notes: severeMaternalMorbidityNotes(SEVERE_MATERNAL_MORBIDITY_METRICS),
   },
   {
     condition: "PCOS (Polycystic Ovary Syndrome)",
@@ -90,11 +371,11 @@ export const EPIDEMIOLOGY_DATABASE: EpidemiologyData[] = [
       upperBound: 1.0,
       unit: "millions",
     },
-    source: "CDC NCHS Maternal Mortality Rates in the US, 2024 (Mar 2026)",
+    source: NCHS_2024_SOURCE,
     year: 2026,
     confidence: "high",
-    notes:
-      "649 maternal deaths in 2024 (17.9/100K live births); Black women 44.8/100K vs White 14.2/100K (3.2x disparity)",
+    surveillanceMetrics: MATERNAL_HEALTH_METRICS,
+    notes: maternalHealthComplicationNotes(MATERNAL_HEALTH_METRICS),
   },
   {
     condition: "Uterine Fibroids",

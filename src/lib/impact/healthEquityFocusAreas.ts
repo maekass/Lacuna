@@ -4,7 +4,15 @@
  * MeshIC policy: disparity claims keep the population, outcome and denominator
  * explicit. A mortality ratio must not be combined with a preventability
  * statistic from a different surveillance construct as if they were one metric.
+ * Maternal mortality ratios and the MMRC preventability headline are read from
+ * EPIDEMIOLOGY_DATABASE, not copied here.
  */
+
+import {
+  maternalHealthDisparityLabel,
+  maternalHealthSourceLine,
+  maternalHealthSourceYear,
+} from "@/lib/impact/maternalSurveillance";
 
 export type HealthEquityDataTier = "cited_epidemiology" | "illustrative_static";
 
@@ -27,12 +35,10 @@ export const HEALTH_EQUITY_FOCUS_AREAS: readonly HealthEquityFocusArea[] = [
     title: "Maternal mortality prevention",
     summary:
       "Maternal mortality remains substantially higher for Black women in the United States. Remote monitoring, access, quality-improvement and early-warning approaches are relevant diligence themes, but clinical benefit must be evaluated separately from the disparity statistic.",
-    disparityLabel:
-      "2024 maternal mortality: Black women 44.8 vs White women 14.2 deaths per 100,000 live births (~3.2×). Separately, CDC MMRC review of 2017–2019 pregnancy-related deaths found >80% preventable.",
+    disparityLabel: maternalHealthDisparityLabel(),
     dataTier: "cited_epidemiology",
-    source:
-      "CDC/NCHS Maternal Mortality Rates in the United States, 2024 (published Mar 2026); CDC Maternal Mortality Review Committees, 2017–2019 preventability analysis",
-    sourceYear: 2026,
+    source: maternalHealthSourceLine(),
+    sourceYear: maternalHealthSourceYear(),
     relatedSectors: ["Maternal Health", "Diagnostics", "Wearables"],
     markerGenes: ["FLT1", "ERAP2", "INHBA"],
     epidemiologyCondition: "Maternal Health Complications",
