@@ -118,7 +118,7 @@ export function CommandPaletteDialog(
                 }
               }}
               placeholder="Search workspaces and verified deals"
-              className="w-full bg-transparent text-sm text-lacuna-plum placeholder:text-lacuna-blue/40 focus:outline-none"
+              className="w-full bg-transparent text-sm text-lacuna-plum placeholder:text-lacuna-blue/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               role="combobox"
               aria-autocomplete="list"
               aria-expanded={open}

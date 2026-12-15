@@ -89,7 +89,7 @@ export default function AppShell(
                     aria-label="Lacuna home"
                     className="group flex shrink-0 items-center gap-2 sm:gap-3"
                   >
-                    <div className="flex h-10 w-10 items-center justify-center rounded-lg lacuna-gradient transition-transform group-hover:scale-105">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-lg lacuna-gradient transition-transform group-active:scale-105">
                       <span className="font-display text-xl font-semibold leading-none text-white">
                         L
                       </span>
@@ -131,7 +131,7 @@ export default function AppShell(
             <main
               ref={assignMain}
               id="main-content"
-              className="mx-auto max-w-7xl px-4 py-6 outline-none sm:px-6 sm:py-12"
+              className="mx-auto max-w-7xl px-4 py-6 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-6 sm:py-12"
             >
               <Breadcrumbs pathname={pathname} />
               {sections.length > 0

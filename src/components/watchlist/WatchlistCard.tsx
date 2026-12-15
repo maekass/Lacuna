@@ -45,7 +45,7 @@ export default function WatchlistCard({
     selected && "ring-2 ring-ring",
   );
   const control =
-    "flex w-full flex-col gap-2 px-(--card-spacing) text-left focus-visible:outline-none";
+    "flex w-full flex-col gap-2 px-(--card-spacing) text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   const label = `Open ${candidate.name} note`;
 
   return (
