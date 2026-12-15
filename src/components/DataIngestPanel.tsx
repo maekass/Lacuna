@@ -121,7 +121,7 @@ export default function DataIngestPanel() {
                     {SEC_INGEST_PUBLIC_UNAVAILABLE}
                   </p>
                 )}
-              <p className="mt-2 text-[11px] text-lacuna-blue/60">
+              <p className="mt-2 text-xs text-lacuna-blue/60">
                 This page reports status. It does not start an ingest.
               </p>
             </section>
@@ -159,7 +159,7 @@ export default function DataIngestPanel() {
                     </div>
                     <div className="col-span-2">
                       <dt className="text-lacuna-blue/70">Folder</dt>
-                      <dd className="font-mono text-[11px] text-lacuna-plum break-all">
+                      <dd className="font-mono text-xs text-lacuna-plum break-all">
                         {freeApi.latest.directory}
                       </dd>
                     </div>
@@ -170,11 +170,11 @@ export default function DataIngestPanel() {
                     {freeApi?.message ?? "No export on disk yet."}
                   </p>
                 )}
-              <p className="mt-2 text-[11px] text-lacuna-blue/60">
+              <p className="mt-2 text-xs text-lacuna-blue/60">
                 Batch export is an operator script. This page only shows the
                 latest on-disk status.
               </p>
-              <p className="mt-2 text-[11px] text-lacuna-blue/60">
+              <p className="mt-2 text-xs text-lacuna-blue/60">
                 API: <code>/api/ingest/free-apis/status</code>
               </p>
             </section>
@@ -186,10 +186,10 @@ export default function DataIngestPanel() {
               <p className="mt-1 text-xs text-lacuna-blue">
                 Full-text search for Item 2.01 + women&apos;s health terms →
                 {" "}
-                <code className="text-[11px]">lacuna_deals</code>{" "}
+                <code className="text-xs">lacuna_deals</code>{" "}
                 upsert (same review queue).
               </p>
-              <p className="mt-2 text-[11px] text-lacuna-blue/60">
+              <p className="mt-2 text-xs text-lacuna-blue/60">
                 Discovery writes a staging queue. Import API:{" "}
                 <code>/api/deals/candidates/import</code>
               </p>

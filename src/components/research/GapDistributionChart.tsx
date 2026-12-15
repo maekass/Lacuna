@@ -75,7 +75,7 @@ export function GapDistributionChart({
           {sortedMetrics.map(({ metric }) => (
             <div
               key={metric.id}
-              className="flex items-center gap-2 text-[10px]"
+              className="flex items-center gap-2 text-2xs"
             >
               <span
                 className="w-24 truncate text-lacuna-blue/80"

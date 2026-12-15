@@ -107,7 +107,7 @@ export default function DataQualitySection() {
                         style={{ width: bar.companiesWidth }}
                       />
                     </div>
-                    <p className="mt-0.5 text-[11px] text-lacuna-blue">
+                    <p className="mt-0.5 text-xs text-lacuna-blue">
                       Companies {bar.companiesCountLabel}
                     </p>
                   </div>
@@ -120,7 +120,7 @@ export default function DataQualitySection() {
                         style={{ width: bar.dealsWidth }}
                       />
                     </div>
-                    <p className="mt-0.5 text-[11px] text-lacuna-blue">
+                    <p className="mt-0.5 text-xs text-lacuna-blue">
                       Deals {bar.dealsCountLabel}
                     </p>
                   </div>

@@ -45,7 +45,7 @@ export default function CitedFindingCard({
               : null}
             {badge
               ? (
-                <span className="rounded-full border border-border bg-white px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
+                <span className="rounded-full border border-border bg-white px-2 py-0.5 text-2xs font-medium text-lacuna-plum">
                   {badge}
                 </span>
               )
@@ -89,7 +89,7 @@ export default function CitedFindingCard({
                     : null}
                   {row.citation
                     ? (
-                      <span className="block text-[10px] text-lacuna-blue/70">
+                      <span className="block text-2xs text-lacuna-blue/70">
                         {row.citation}
                       </span>
                     )
@@ -98,7 +98,7 @@ export default function CitedFindingCard({
                     ? (
                       <ExternalLink
                         href={row.href}
-                        className="mt-0.5 block text-[10px] font-medium text-sky-800 underline underline-offset-2"
+                        className="mt-0.5 block text-2xs font-medium text-sky-800 underline underline-offset-2"
                       >
                         {row.hrefLabel ?? "Source →"}
                       </ExternalLink>

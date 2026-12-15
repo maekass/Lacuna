@@ -55,11 +55,7 @@ function WatchlistLabel() {
 export function IntelligenceViewFallback() {
   return (
     <nav aria-label="Intelligence views" className="mb-8 flex flex-wrap gap-2">
-      <Link
-        href="/intelligence"
-        className={pill(true)}
-        aria-current="page"
-      >
+      <Link href="/intelligence" className={pill(false)}>
         Acquirer & Payer Intelligence
       </Link>
       <Link href="/intelligence?view=watchlist" className={pill(false)}>

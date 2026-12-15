@@ -40,7 +40,7 @@ export default function PromotionChecklist({
           Promotion checklist
         </p>
         <span
-          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
+          className={`rounded-full px-2 py-0.5 text-xs font-medium ${
             ready
               ? "bg-emerald-100 text-emerald-800"
               : "bg-amber-100 text-amber-800"

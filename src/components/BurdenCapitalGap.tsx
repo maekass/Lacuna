@@ -293,12 +293,12 @@ export default function BurdenCapitalGap() {
             {tooltip.row.burdenDALYsM !== null && (
               <p>Burden: {tooltip.row.burdenDALYsM}M DALYs</p>
             )}
-            <p className="mt-1 border-t border-white/20 pt-1 text-[10px] opacity-90">
+            <p className="mt-1 border-t border-white/20 pt-1 text-2xs opacity-90">
               {formatModelProvenanceLine(BURDEN_CAPITAL_GAP_MODEL)}
             </p>
             <ExternalLink
               href={modelSourceHref(BURDEN_CAPITAL_GAP_MODEL.module)}
-              className="text-[10px] underline underline-offset-2"
+              className="text-2xs underline underline-offset-2"
             >
               View source →
             </ExternalLink>
@@ -358,7 +358,7 @@ export default function BurdenCapitalGap() {
             neither series is an enterprise value.
           </p>
           <div className="mt-3 overflow-x-auto">
-            <table className="w-full min-w-[640px] text-left text-[11px] text-lacuna-blue/80">
+            <table className="w-full min-w-[640px] text-left text-xs text-lacuna-blue/80">
               <thead>
                 <tr className="border-b border-border text-lacuna-plum">
                   <th className="py-1.5 pr-3 font-medium">WEF area</th>
@@ -399,7 +399,7 @@ export default function BurdenCapitalGap() {
             </table>
           </div>
           {orphanValuationAreas.length > 0 && (
-            <p className="mt-2 text-[11px] text-lacuna-blue/65">
+            <p className="mt-2 text-xs text-lacuna-blue/65">
               Crosswalk-only areas (no WEF row):{" "}
               {orphanValuationAreas.join(", ")}.
             </p>

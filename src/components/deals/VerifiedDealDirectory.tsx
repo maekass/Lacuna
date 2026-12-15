@@ -51,7 +51,7 @@ export default function VerifiedDealDirectory({
           >
             <table className="w-full min-w-[36rem] text-left text-sm">
               <caption className="sr-only">{heading}</caption>
-              <thead className="border-b border-border text-[11px] uppercase tracking-wide text-lacuna-plum/70">
+              <thead className="border-b border-border text-xs uppercase tracking-wide text-lacuna-plum/70">
                 <tr>
                   <th scope="col" className="px-4 py-2 font-semibold">
                     Transaction

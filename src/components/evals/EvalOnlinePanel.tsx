@@ -67,7 +67,7 @@ export default function EvalOnlinePanel() {
 
   return (
     <Card>
-      <p className="lacuna-kicker text-[10px] text-lacuna-blue/70">
+      <p className="lacuna-kicker text-2xs text-lacuna-blue/70">
         Online · this server process
       </p>
       <h2 className="mt-1 text-lg font-semibold text-lacuna-plum">
@@ -101,7 +101,7 @@ export default function EvalOnlinePanel() {
           <>
             <dl className="mt-4 grid gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-border px-3 py-2">
-                <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
+                <dt className="text-2xs uppercase tracking-wide text-lacuna-blue/70">
                   Traces
                 </dt>
                 <dd className="text-sm font-medium text-lacuna-plum">
@@ -109,7 +109,7 @@ export default function EvalOnlinePanel() {
                 </dd>
               </div>
               <div className="rounded-xl border border-border px-3 py-2">
-                <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
+                <dt className="text-2xs uppercase tracking-wide text-lacuna-blue/70">
                   Hallucination flags
                 </dt>
                 <dd className="text-sm font-medium text-lacuna-plum">
@@ -117,7 +117,7 @@ export default function EvalOnlinePanel() {
                 </dd>
               </div>
               <div className="rounded-xl border border-border px-3 py-2">
-                <dt className="text-[10px] uppercase tracking-wide text-lacuna-blue/70">
+                <dt className="text-2xs uppercase tracking-wide text-lacuna-blue/70">
                   Latency
                 </dt>
                 <dd className="text-sm font-medium text-lacuna-plum">

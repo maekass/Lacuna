@@ -25,7 +25,7 @@ function FundingBadge(
   const showAmount = company.totalFundingM != null &&
     Boolean(fundingSource);
   return (
-    <span className="inline-flex max-w-[16rem] flex-col rounded-full bg-lacuna-lavender/20 px-2 py-0.5 text-[10px] font-medium text-lacuna-plum">
+    <span className="inline-flex max-w-[16rem] flex-col rounded-full bg-lacuna-lavender/20 px-2 py-0.5 text-2xs font-medium text-lacuna-plum">
       <span>
         {label}
         {showAmount
@@ -72,7 +72,7 @@ export default function TherapeuticAreaCoveragePanel({
         entries without verifiable funding fields.
       </p>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 text-[11px]">
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 text-xs">
         <div className="rounded-md bg-white/60 border border-lacuna-lavender/20 px-2 py-1.5">
           <span className="text-lacuna-blue/70">Crunchbase search</span>
           <p className="font-semibold text-lacuna-plum">
@@ -98,7 +98,7 @@ export default function TherapeuticAreaCoveragePanel({
       </div>
 
       <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-lacuna-lavender/25 bg-white/70">
-        <table className="w-full min-w-[640px] text-left text-[11px]">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="sticky top-0 bg-lacuna-pink/10 text-lacuna-blue">
             <tr>
               <th className="p-2 font-medium">Company</th>
@@ -152,7 +152,7 @@ export default function TherapeuticAreaCoveragePanel({
         </table>
       </div>
 
-      <p className="mt-3 text-[10px] italic text-lacuna-blue/60 leading-relaxed">
+      <p className="mt-3 text-2xs italic text-lacuna-blue/60 leading-relaxed">
         {methodology}
       </p>
     </details>

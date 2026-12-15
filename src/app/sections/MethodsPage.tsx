@@ -48,9 +48,8 @@ export default function MethodsPage(
           <p className="border-t border-border px-4 py-3 text-xs text-lacuna-blue/80">
             This page does not publish causal effects, Bayesian posteriors, or
             sensitivity bounds. Disclosed-value headlines use the{" "}
-            <code className="text-[11px]">disclosed_only_observed_sum</code>
-            {" "}
-            estimand from <code className="text-[11px]">lacunaDataset</code>
+            <code className="text-xs">disclosed_only_observed_sum</code>{" "}
+            estimand from <code className="text-xs">lacunaDataset</code>
             ; see{" "}
             <ExternalLink
               href="https://github.com/maekass/Lacuna/blob/main/docs/LIMITATIONS.md"

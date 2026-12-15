@@ -26,7 +26,7 @@ function GradeStrip({
       {cells.map(([label, count, className]) => (
         <span
           key={label}
-          className={`rounded px-1.5 py-0.5 text-[11px] font-medium ${className}`}
+          className={`rounded px-1.5 py-0.5 text-xs font-medium ${className}`}
         >
           {`${label} ${count}`}
         </span>
@@ -226,7 +226,7 @@ export default function DataQualityVisibility({
             <p className="text-xs font-medium text-muted-foreground mb-2">
               Most uncovered numeric render files
             </p>
-            <ul className="space-y-1 text-[11px] text-muted-foreground">
+            <ul className="space-y-1 text-xs text-muted-foreground">
               {displayProvenance.topUncoveredFiles.map((row) => (
                 <li key={row.file} className="flex justify-between gap-3">
                   <span className="truncate">{row.file}</span>
@@ -237,7 +237,7 @@ export default function DataQualityVisibility({
           </div>
         )}
 
-      <p className="mt-4 text-[11px] text-slate-500">
+      <p className="mt-4 text-xs text-slate-500">
         {`Artifact ${census.datasetVersion ?? "unknown"} · hash ${
           census.datasetHash.slice(0, 12)
         } · ${census.generatedAt}${

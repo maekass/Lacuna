@@ -29,7 +29,7 @@ export function EffectiveNBadge({
         </p>
         <p className="text-sm font-semibold mt-1">{badge.label}</p>
         <p
-          className={`mt-1 inline-block rounded border px-1.5 py-0.5 text-[11px] capitalize ${
+          className={`mt-1 inline-block rounded border px-1.5 py-0.5 text-xs capitalize ${
             tierStyles[badge.tier]
           }`}
         >

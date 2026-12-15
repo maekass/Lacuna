@@ -122,7 +122,7 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
               : null}
             {deal.target.sources && deal.target.sources.length > 0
               ? (
-                <ul className="mt-2 list-disc space-y-0.5 pl-4 text-[11px] text-lacuna-blue/70">
+                <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-lacuna-blue/70">
                   {deal.target.sources.slice(0, 3).map((source) => (
                     <li key={source} className="min-w-0">
                       {(source.startsWith("http://") ||
@@ -173,7 +173,7 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
               <h2 className="text-lg font-semibold text-lacuna-plum">
                 Why this buyer
               </h2>
-              <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-lacuna-blue/70">
+              <p className="mt-1 text-xs font-medium uppercase tracking-wide text-lacuna-blue/70">
                 Curated copy from the verified dataset — not an 8-K LLM summary
               </p>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue">

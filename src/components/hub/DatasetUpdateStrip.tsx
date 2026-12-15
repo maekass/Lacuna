@@ -15,7 +15,7 @@ export default function DatasetUpdateStrip(
 
   return (
     <div className="relative rounded-xl border border-border bg-background px-4 py-3">
-      <p className="lacuna-kicker text-[10px] text-muted-foreground">
+      <p className="lacuna-kicker text-2xs text-muted-foreground">
         Dataset
       </p>
       <p className="mt-1 text-sm font-medium text-foreground">{label}</p>

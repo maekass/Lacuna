@@ -38,7 +38,7 @@ export function GapIndexBar({
       {showSeverity && severity
         ? (
           <span
-            className={`inline-flex w-fit rounded-full border px-1.5 py-0.5 text-[10px] font-medium ${
+            className={`inline-flex w-fit rounded-full border px-1.5 py-0.5 text-2xs font-medium ${
               SEVERITY_STYLES[severity]
             }`}
           >

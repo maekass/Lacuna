@@ -18,7 +18,7 @@ export default function DealKeyedRegulatoryCitations({
       <h2 className="text-lg font-semibold text-lacuna-plum">
         Keyed registry citations
       </h2>
-      <p className="mt-1 text-[11px] font-medium uppercase tracking-wide text-lacuna-blue/70">
+      <p className="mt-1 text-xs font-medium uppercase tracking-wide text-lacuna-blue/70">
         Public NCT or CPT URLs attached to this target — not a live name search
       </p>
       <ul className="mt-3 space-y-2">

@@ -29,7 +29,7 @@ interface HeartDiligencePanelProps {
   workspace: "research" | "payer-ops";
 }
 
-const LABEL = "lacuna-kicker text-[0.6875rem] text-lacuna-plum";
+const LABEL = "lacuna-kicker text-xs text-lacuna-plum";
 
 /**
  * Case toggle, HEART continuum, and Lifecycle Capital instrument map.

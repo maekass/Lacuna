@@ -424,7 +424,7 @@ export default function StagingDealDetailPage(
             >
               Reject
             </button>
-            <span className="rounded-full border border-border px-2 py-1 text-[10px] font-medium text-lacuna-plum/80">
+            <span className="rounded-full border border-border px-2 py-1 text-2xs font-medium text-lacuna-plum/80">
               {deal.status.replace("_", " ")}
             </span>
           </div>

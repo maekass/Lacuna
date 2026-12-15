@@ -296,7 +296,7 @@ export default function ClinicalTrialTracker() {
                   .map(([status, count]) => (
                     <span
                       key={status}
-                      className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                      className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                         STATUS_COLORS[status] || STATUS_COLORS.UNKNOWN
                       }`}
                     >
@@ -353,18 +353,18 @@ export default function ClinicalTrialTracker() {
                     </div>
                     <div className="flex items-center gap-2 shrink-0 mt-1 sm:mt-0 flex-wrap justify-end">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${
+                        className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                           STATUS_COLORS[trial.status] || STATUS_COLORS.UNKNOWN
                         }`}
                       >
                         {statusLabel(trial.status)}
                       </span>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-lacuna-surface-subtle text-lacuna-text-primary">
+                      <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-lacuna-surface-subtle text-lacuna-text-primary">
                         {trial.phase}
                       </span>
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-[11px] text-lacuna-blue/70">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2 text-xs text-lacuna-blue/70">
                     <span>
                       <ExternalLink
                         href={`https://clinicaltrials.gov/study/${trial.nctId}`}
@@ -396,7 +396,7 @@ export default function ClinicalTrialTracker() {
 
           {/* Disclaimer */}
           <div className="mt-4 pt-3 border-t border-lacuna-border-subtle">
-            <p className="text-[11px] text-lacuna-blue/50">
+            <p className="text-xs text-lacuna-blue/50">
               Data sourced from{" "}
               <ExternalLink
                 href="https://clinicaltrials.gov"

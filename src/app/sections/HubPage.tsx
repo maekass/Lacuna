@@ -157,7 +157,7 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
                               className="w-full border-t border-lacuna-blue/30"
                             />
                           )}
-                        <span className="text-[11px] text-lacuna-blue/75">
+                        <span className="text-xs text-lacuna-blue/75">
                           {row.year}
                         </span>
                       </li>

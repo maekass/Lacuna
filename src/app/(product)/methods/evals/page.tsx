@@ -26,7 +26,7 @@ export default async function EvalsPage() {
   return (
     <div className="max-w-3xl">
       <header className="mb-8">
-        <p className="lacuna-kicker text-[10px] text-lacuna-blue/70">
+        <p className="lacuna-kicker text-xs text-lacuna-blue/70">
           Methods
         </p>
         <h1 className="lacuna-gradient-text mt-2 text-3xl font-bold">

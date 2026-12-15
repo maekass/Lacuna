@@ -64,14 +64,14 @@ export function EvidenceContextCard({
         aria-controls={panelId}
       >
         <span className="min-w-0">
-          <span className="block text-[11px] font-medium uppercase tracking-wide text-lacuna-text-secondary">
+          <span className="block text-xs font-medium uppercase tracking-wide text-lacuna-text-secondary">
             Source context
           </span>
           <span className="block truncate text-xs font-medium text-lacuna-plum">
             {summary}
           </span>
         </span>
-        <span className="shrink-0 text-[10px] font-medium text-lacuna-blue">
+        <span className="shrink-0 text-2xs font-medium text-lacuna-blue">
           {open ? "Hide" : "Details"}
         </span>
       </button>
