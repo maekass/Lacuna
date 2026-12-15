@@ -25,7 +25,10 @@ import {
   sectorNodeColors,
   stageAxisPositions,
 } from "@/lib/network/strategicPositioningHelpers";
+import { investorPortfolio } from "@/lib/data/portfolios";
 import { displayFont, LABEL_FONT, labelFont } from "@/lib/theme/typography";
+
+const foregroundInvestor = investorPortfolio("foreground");
 import MetricTile from "@/components/ui/MetricTile";
 import DealTargetLastKnownValuation from "@/components/DealTargetLastKnownValuation";
 import { sourcedLastKnownValuationForCompany } from "@/lib/deals/sourcedLastKnownValuation";
@@ -106,7 +109,7 @@ export default function StrategicPositioningMap(
     const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
     if (ranked.length === 0) {
       return [
-        "No companies map to a Foreground pillar in the current dataset.",
+        `No companies map to a ${foregroundInvestor.shortName} pillar in the current dataset.`,
       ];
     }
     return ranked.map(([pillar, count]) =>
@@ -116,7 +119,7 @@ export default function StrategicPositioningMap(
 
   const pillarCoverageSummary = useMemo(() => {
     const covered = companyPositions.filter((company) => company.pillar).length;
-    return `${covered} of ${companyPositions.length} companies map to a Foreground Capital pillar.`;
+    return `${covered} of ${companyPositions.length} companies map to a ${foregroundInvestor.investorName} pillar.`;
   }, [companyPositions]);
 
   // Scales (X: sector grouping, Y: stage maturity)
@@ -177,7 +180,7 @@ export default function StrategicPositioningMap(
                 : "border-lacuna-border bg-white text-lacuna-text-secondary hover:text-lacuna-plum"
             }`}
           >
-            Foreground Pillars
+            {foregroundInvestor.shortName} Pillars
           </button>
         </div>
 
@@ -185,7 +188,7 @@ export default function StrategicPositioningMap(
           {showForegroundPillars && (
             <div className="absolute right-3 top-3 z-10 rounded-xl border border-border bg-white/95 p-3 shadow-lg">
               <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-lacuna-plum">
-                Foreground Pillars
+                {foregroundInvestor.shortName} Pillars
               </div>
               <div className="space-y-2 text-xs">
                 {Object.entries(pillarColors).map(([pillar, color]) => (
@@ -526,7 +529,7 @@ export default function StrategicPositioningMap(
               className="text-xs text-lacuna-text-muted uppercase mb-1"
               style={labelFont}
             >
-              Foreground Fit
+              {foregroundInvestor.shortName} Fit
             </div>
             <div className="flex flex-wrap gap-1">
               {selectedCompany.pillar
@@ -542,7 +545,7 @@ export default function StrategicPositioningMap(
                 )
                 : (
                   <span className="text-xs px-2 py-1 bg-lacuna-surface-subtle rounded text-lacuna-text-primary">
-                    No Foreground pillar mapping
+                    No {foregroundInvestor.shortName} pillar mapping
                   </span>
                 )}
             </div>
@@ -595,7 +598,8 @@ export default function StrategicPositioningMap(
             This is exploratory pattern recognition, not statistical hypothesis
             testing.
           </strong>
-          Foreground pillar chips are a thematic overlay, not a modeled output.
+          {foregroundInvestor.shortName}{" "}
+          pillar chips are a thematic overlay, not a modeled output.
         </p>
       </div>
     </motion.div>
