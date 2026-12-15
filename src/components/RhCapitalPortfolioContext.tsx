@@ -9,7 +9,10 @@ import {
   RH_CAPITAL_PORTFOLIO,
   RH_CAPITAL_SOURCES,
 } from "@/data/rhCapitalPortfolio";
+import { investorPortfolio } from "@/lib/data/portfolios";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
+
+const foregroundInvestor = investorPortfolio("foreground");
 
 function StatBox({ value, label }: { value: string; label: string }) {
   return (
@@ -34,12 +37,14 @@ export default function RhCapitalPortfolioContext() {
       <ModelProvenanceHint model={RH_CAPITAL_MODEL}>
         <div className="mb-4 max-w-3xl cursor-help">
           <h3 className="text-sm font-semibold text-lacuna-plum">
-            Foreground Capital portfolio (RH Capital Funds I & II)
+            {foregroundInvestor.investorName}{" "}
+            portfolio (RH Capital Funds I & II)
           </h3>
           <p className="mt-1 text-xs leading-relaxed text-lacuna-blue/80">
             {RH_CAPITAL_MANAGER_NOTE}{" "}
             Metrics below are from press releases and trade press — not Lacuna
-            verified M&A deals unless noted as an exit. Toggle the Foreground
+            verified M&A deals unless noted as an exit. Toggle the{" "}
+            {foregroundInvestor.shortName}{" "}
             overlay on the network graph to highlight these companies.
           </p>
         </div>
