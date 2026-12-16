@@ -30,5 +30,11 @@
     ".next/dev/types/**/*.ts",
     "**/*.mts"
   ],
-  "exclude": ["node_modules", "**/*.stories.tsx", ".storybook", "e2e"]
+  "exclude": [
+    "node_modules",
+    "**/*.stories.tsx",
+    ".storybook",
+    "e2e",
+    "life-science-ma"
+  ]
 }
