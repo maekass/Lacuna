@@ -57,6 +57,8 @@ export interface AcquisitionRecord {
   acquirerId: string;
   companyId: string;
   year: number;
+  /** Announcement day, `YYYY-MM-DD`, when the verified deal records one. */
+  announcedOn?: string;
   value?: number;
 }
 
@@ -443,37 +445,78 @@ export interface MarketStructureResult {
   descriptivePattern: string;
 }
 
+const CALENDAR_DAY = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+function calendarDay(value: string | undefined): string | null {
+  if (!value) return null;
+  const day = value.slice(0, 10);
+  return CALENDAR_DAY.test(day) ? day : null;
+}
+
+/** True when the candidate deal was announced before the target deal. */
+function dealPrecedes(
+  earlier: { year: number; announcedOn?: string },
+  later: { year: number; announcedOn?: string },
+): boolean {
+  const earlierDay = calendarDay(earlier.announcedOn);
+  const laterDay = calendarDay(later.announcedOn);
+  if (earlierDay && laterDay) return earlierDay < laterDay;
+  return earlier.year < later.year;
+}
+
+function earliestOwnDeal(
+  own: readonly AcquisitionRecord[],
+  yearAcquired: number,
+): { year: number; announcedOn?: string } {
+  const dated = own
+    .map((deal) => calendarDay(deal.announcedOn))
+    .filter((day): day is string => day !== null)
+    .sort();
+  const earliest = dated[0];
+  return earliest
+    ? { year: Number(earliest.slice(0, 4)), announcedOn: earliest }
+    : { year: yearAcquired };
+}
+
 export function analyzeMarketStructure(
   acquirers: Acquirer[],
   acquisitions: AcquisitionRecord[],
   companies: AcquiredCompany[],
 ): MarketStructureResult {
-  // Build a map of which sectors each acquirer has bought in
-  const acquirerSectorMap = new Map<string, Set<string>>();
+  // Same-sector deals, with the announcement used to decide "prior".
+  const sectorDeals = new Map<string, AcquisitionRecord[]>();
   const buyersByCompany = new Map<string, Set<string>>();
-  acquisitions.forEach((a) => {
-    const buyers = buyersByCompany.get(a.companyId) ?? new Set<string>();
-    buyers.add(a.acquirerId);
-    buyersByCompany.set(a.companyId, buyers);
-    const company = companies.find((c) => c.id === a.companyId);
+  const companyById = new Map(
+    companies.map((company) => [company.id, company]),
+  );
+  acquisitions.forEach((acquisition) => {
+    const buyers = buyersByCompany.get(acquisition.companyId) ??
+      new Set<string>();
+    buyers.add(acquisition.acquirerId);
+    buyersByCompany.set(acquisition.companyId, buyers);
+    const company = companyById.get(acquisition.companyId);
     if (!company) return;
-    if (!acquirerSectorMap.has(a.acquirerId)) {
-      acquirerSectorMap.set(a.acquirerId, new Set());
-    }
-    acquirerSectorMap.get(a.acquirerId)!.add(company.sector);
+    const key = `${acquisition.acquirerId}\0${company.sector}`;
+    const deals = sectorDeals.get(key) ?? [];
+    deals.push(acquisition);
+    sectorDeals.set(key, deals);
   });
 
-  // Other acquirers with a prior deal in the same sector. The buyer of
-  // record is not a second plausible buyer. A missing founding year is
-  // not evidence that the age was compatible.
+  // Other acquirers with a same-sector deal announced before this one.
+  // The buyer of record is not a second plausible buyer. A missing
+  // founding year is not evidence that the age was compatible.
   const contestableTargets: ContestableTarget[] = companies.map((company) => {
     const potentialBuyers: ContestableTarget["potentialBuyers"] = [];
     const recordedBuyers = buyersByCompany.get(company.id) ?? new Set<string>();
+    const targetDeal = earliestOwnDeal(
+      acquisitions.filter((deal) => deal.companyId === company.id),
+      company.yearAcquired,
+    );
 
     acquirers.forEach((acquirer) => {
       if (recordedBuyers.has(acquirer.id)) return;
-      const acquirerSectors = acquirerSectorMap.get(acquirer.id);
-      if (!acquirerSectors?.has(company.sector)) return;
+      const precedents = sectorDeals.get(`${acquirer.id}\0${company.sector}`);
+      if (!precedents?.some((deal) => dealPrecedes(deal, targetDeal))) return;
       if (company.yearFounded === undefined) return;
       const age = company.yearAcquired - company.yearFounded;
       if (age < 0 || age > 8) return;

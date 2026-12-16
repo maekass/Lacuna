@@ -263,10 +263,14 @@ export function getVerifiedCompetitiveAnalysisData(data: VerifiedDerivedData): {
   const acquisitions: AcquisitionRecord[] = verifiedAcquisitions.flatMap(
     (d) => {
       const year = calendarYear(d.announcedDate);
+      const announcedOn = /^\d{4}-\d{2}-\d{2}/.test(d.announcedDate)
+        ? d.announcedDate.slice(0, 10)
+        : undefined;
       return year === null ? [] : [{
         acquirerId: d.acquirerId,
         companyId: d.targetId,
         year,
+        ...(announcedOn ? { announcedOn } : {}),
         value: d.dealValue,
       }];
     },

@@ -225,6 +225,71 @@ describe("analyzeMarketStructure", () => {
       )?.potentialBuyers,
     ).toEqual([]);
   });
+
+  it("counts only same-sector deals announced before the target", () => {
+    const target: AcquiredCompany = {
+      id: "target",
+      name: "Target",
+      sector: "Fertility",
+      stage: "series_a",
+      yearFounded: 2008,
+      yearAcquired: 2012,
+      geography: "us",
+    };
+    const later: AcquiredCompany = {
+      ...target,
+      id: "later",
+      name: "Later",
+      yearFounded: 2016,
+      yearAcquired: 2021,
+    };
+    const earlierSameYear: AcquiredCompany = {
+      ...target,
+      id: "earlier-day",
+      name: "Earlier day",
+      yearFounded: 2006,
+      yearAcquired: 2012,
+    };
+    const buyers: Acquirer[] = [
+      { id: "recorded", name: "Recorded", type: "strategic_healthcare" },
+      { id: "future", name: "Future", type: "strategic_healthcare" },
+      { id: "same-year", name: "Same year", type: "strategic_healthcare" },
+      { id: "earlier-day", name: "Earlier day", type: "strategic_healthcare" },
+    ];
+    const structure = analyzeMarketStructure(
+      buyers,
+      [
+        {
+          acquirerId: "recorded",
+          companyId: "target",
+          year: 2012,
+          announcedOn: "2012-06-01",
+        },
+        {
+          acquirerId: "future",
+          companyId: "later",
+          year: 2021,
+          announcedOn: "2021-03-01",
+        },
+        {
+          acquirerId: "same-year",
+          companyId: "later",
+          year: 2012,
+        },
+        {
+          acquirerId: "earlier-day",
+          companyId: "earlier-day",
+          year: 2012,
+          announcedOn: "2012-01-15",
+        },
+      ],
+      [target, later, earlierSameYear],
+    );
+    expect(
+      structure.contestableTargets.find((row) => row.companyId === "target")
+        ?.potentialBuyers.map((buyer) => buyer.acquirerId),
+    ).toEqual(["earlier-day"]);
+  });
 });
 
 describe("compareAcquirerTypes", () => {
