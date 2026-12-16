@@ -4,6 +4,7 @@ import {
   isMedBiotechRelevantCompany,
   loadDataset,
   screenAnnouncement,
+  stripHtml,
   verifyLifeScienceDataset,
 } from "../../life-science-ma/bot/lib/lifeScience.ts";
 import {
@@ -58,6 +59,16 @@ describe("life-science announcement screen", () => {
         "This is not a wellness product. The buyer acquired an FDA-cleared endometriosis therapeutic.",
     });
     expect(result.decision).toBe("stage");
+  });
+});
+
+describe("filing text cleanup", () => {
+  it("drops tags and leaves entities encoded", () => {
+    const text = stripHtml(
+      "<script>ignore this</script ><p>Item 2.01 &amp; endometriosis</p>",
+    );
+    expect(text).toBe("Item 2.01 &amp; endometriosis");
+    expect(text.includes("<")).toBe(false);
   });
 });
 

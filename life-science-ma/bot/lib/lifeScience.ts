@@ -458,17 +458,41 @@ export async function verifyLifeScienceDataset(
   };
 }
 
+function skipBlock(
+  html: string,
+  lower: string,
+  start: number,
+  tag: string,
+): number {
+  const closeAt = lower.indexOf(`</${tag}`, start);
+  if (closeAt === -1) return html.length;
+  const end = html.indexOf(">", closeAt);
+  return end === -1 ? html.length : end + 1;
+}
+
+/** Drop tags so the screen reads words. Entities stay encoded. */
 export function stripHtml(html: string): string {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&quot;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
+  const lower = html.toLowerCase();
+  let text = "";
+  let index = 0;
+  while (index < html.length) {
+    if (html[index] !== "<") {
+      text += html[index];
+      index += 1;
+      continue;
+    }
+    const head = lower.slice(index, index + 7);
+    if (head.startsWith("<script")) {
+      index = skipBlock(html, lower, index + 7, "script");
+    } else if (head.startsWith("<style")) {
+      index = skipBlock(html, lower, index + 6, "style");
+    } else {
+      const end = html.indexOf(">", index + 1);
+      index = end === -1 ? html.length : end + 1;
+    }
+    text += " ";
+  }
+  return text.replace(/\s+/g, " ").trim();
 }
 
 export const EFTS_QUERY =
