@@ -25,5 +25,8 @@ describe("DISEASE_MARKER_PANELS", () => {
     const panel = getDiseaseMarkerPanel("sickle_cell");
     expect(panel?.queryGenes).toContain("HBB");
     expect(panel?.disparityNote.toLowerCase()).toContain("black");
+    expect(panel?.summary.toLowerCase()).not.toContain("investment");
+    expect(panel?.summary).toContain("diligence");
+    expect(panel?.summary).toContain("separate questions");
   });
 });

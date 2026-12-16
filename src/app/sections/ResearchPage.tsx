@@ -24,6 +24,7 @@ import AssayReadinessSummary from "@/components/research/AssayReadinessSummary";
 import MarketContextLookup from "@/components/research/MarketContextLookup";
 import CatalyticVehiclesPanel from "@/components/research/CatalyticVehiclesPanel";
 import HeartDiligencePanel from "@/components/research/HeartDiligencePanel";
+import PediatricBridgePanel from "@/components/research/PediatricBridgePanel";
 import GallupPivotalSurveyPanel from "@/components/research/GallupPivotalSurveyPanel";
 import SbirSttrNoticePanel from "@/components/research/SbirSttrNoticePanel";
 import { investorPortfolio } from "@/lib/data/portfolios";
@@ -237,6 +238,14 @@ export default function ResearchPage({
           description="Maternal mortality, PCOS, hereditary breast cancer, sickle cell, lupus, and Lynch syndrome — with disparities that disproportionately affect Black women in the verified portfolio."
         />
         <HealthEquityDashboard empowermentInsight={empowermentInsight} />
+      </MotionSection>
+
+      <MotionSection id="pediatric-keyword-match" className={SECTION}>
+        <SectionHeader
+          title="Pediatric keyword matches"
+          description="Verified companies whose name or description matches a pediatric keyword. Each result is a keyword match. The company keeps its stored sector."
+        />
+        <PediatricBridgePanel />
       </MotionSection>
 
       <MotionSection id="heart-diligence" className={SECTION}>

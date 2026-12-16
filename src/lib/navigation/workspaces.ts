@@ -79,6 +79,7 @@ export const WORKSPACES: Workspace[] = [
       { id: "market-context", label: "After market" },
       { id: "variant-callsets", label: "Genetics" },
       { id: "health-equity", label: "Markers" },
+      { id: "pediatric-keyword-match", label: "Pediatric keywords" },
       { id: "heart-diligence", label: "HEART" },
       { id: "impact-assessment", label: "Impact" },
     ],

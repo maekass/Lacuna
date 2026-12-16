@@ -22,6 +22,14 @@ describe("sectionsForPath", () => {
     expect(sectionsForPath("/deals/staging/deal1")).toEqual([]);
   });
 
+  it("lists the pediatric keyword section on the research outline", () => {
+    expect(sectionsForPath("/research").map((section) => section.id)).toContain(
+      "pediatric-keyword-match",
+    );
+    expect(sectionsForPath("/deals").map((section) => section.id)).not
+      .toContain("pediatric-keyword-match");
+  });
+
   it("lists HEART diligence on the research and payer-ops outlines", () => {
     expect(sectionsForPath("/research").map((section) => section.id))
       .toContain("heart-diligence");
