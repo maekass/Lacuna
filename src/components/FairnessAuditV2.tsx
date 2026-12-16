@@ -219,10 +219,9 @@ export default function FairnessAuditV2() {
             ? (
               <div className="bg-white border border-lacuna-border rounded-xl p-6 text-sm text-lacuna-text-secondary">
                 <p>
-                  Verified companies n={sampleCompanies.length}. Founder gender
-                  is not in the verified dataset, so women-founded and
-                  men-founded rates, Wilson intervals, and Fisher&apos;s exact
-                  test are not reported.
+                  Founder gender is not in the verified dataset, so
+                  women-founded and men-founded rates, Wilson intervals, and
+                  Fisher&apos;s exact test are not reported.
                 </p>
                 {catalogAcquisitionRate !== null && (
                   <p className="mt-3">
