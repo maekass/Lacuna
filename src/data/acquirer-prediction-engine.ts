@@ -48,7 +48,8 @@ export interface AcquirerProfile {
   typicalDealSize: { min: number; max: number } | null;
   recentActivity: "high" | "medium" | "low";
   strategicPriorities: string[];
-  integrationStyle: "hands_on" | "hands_off" | "platform";
+  /** `unknown` when the catalog does not record an integration style. */
+  integrationStyle: "hands_on" | "hands_off" | "platform" | "unknown";
 }
 
 export interface HistoricalAcquisition {
@@ -237,6 +238,7 @@ function calculateCulturalFit(
   acquirer: AcquirerProfile,
 ): number | null {
   if (company.stage === "unknown") return null;
+  if (acquirer.integrationStyle === "unknown") return null;
 
   // Early stage companies prefer hands-off acquirers
   const stagePrefersHandsOff = ["seed", "series_a"].includes(company.stage);

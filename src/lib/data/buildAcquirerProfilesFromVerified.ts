@@ -41,17 +41,18 @@ function recentActivityFromDate(
 }
 
 /**
- * Range around disclosed prices only.
- * No disclosed prices → null. A $10–500M band is not invented.
+ * Min and max of disclosed prices, in USD millions.
+ * No disclosed prices → null. The range is not widened past the observations.
  */
 function dealSizeRange(
   disclosedValues: number[],
 ): { min: number; max: number } | null {
   if (disclosedValues.length === 0) return null;
   const sorted = [...disclosedValues].sort((a, b) => a - b);
-  const min = Math.max(1, Math.round(sorted[0] * 0.5));
-  const max = Math.round(sorted[sorted.length - 1] * 1.5);
-  if (!(max > min)) return null;
+  const min = sorted[0];
+  const max = sorted[sorted.length - 1];
+  if (min === undefined || max === undefined) return null;
+  if (!Number.isFinite(min) || !Number.isFinite(max) || max < min) return null;
   return { min, max };
 }
 
@@ -151,7 +152,7 @@ export function buildAcquirerProfilesFromVerified(
       strategicPriorities: strategicPriorities.length > 0
         ? strategicPriorities
         : [acquirer.sector ?? "healthcare"],
-      integrationStyle: "platform",
+      integrationStyle: "unknown",
     };
   });
 }

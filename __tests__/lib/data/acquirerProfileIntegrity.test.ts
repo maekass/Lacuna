@@ -18,6 +18,30 @@ describe("acquirer profile integrity", () => {
     );
     expect(profiles[0]?.typicalDealSize).toBeNull();
     expect(profiles[0]?.stagePreference).toEqual([]);
+    expect(profiles[0]?.integrationStyle).toBe("unknown");
+  });
+
+  it("keeps the disclosed min and max instead of widening them", () => {
+    const deal = {
+      id: "d1",
+      targetId: "t",
+      acquirerId: "a",
+      targetName: "Target",
+      acquirerName: "Buyer",
+      announcedDate: "2020-06-01",
+      dealType: "Acquisition",
+      strategicRationale: "Disclosed price only.",
+      source: "https://example.com/filing",
+    };
+    const profiles = buildAcquirerProfilesFromVerified(
+      [{ id: "a", name: "Buyer", sector: "Healthcare", hq: "Dublin, Ireland" }],
+      [
+        { ...deal, dealValue: 10 },
+        { ...deal, id: "d2", announcedDate: "2021-06-01", dealValue: 40 },
+      ],
+      [],
+    );
+    expect(profiles[0]?.typicalDealSize).toEqual({ min: 10, max: 40 });
   });
 
   it("does not read an acquisition outcome as a growth-stage preference", () => {

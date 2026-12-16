@@ -245,4 +245,19 @@ describe("adaptQuantCompany", () => {
     expect(adapted.hasValuationInput).toBe(false);
     expect(adapted.company.raisedToDate).toBeUndefined();
   });
+
+  it("does not treat a missing headquarters as a US focus", () => {
+    const adapted = adaptQuantCompany({
+      id: "c3",
+      name: "NoHq",
+      sector: "Fertility",
+      stage: "Private (Seed)",
+      founded: 2020,
+      sources: [],
+    });
+    expect(adapted.company.geographicFocus).toEqual([]);
+    expect(adapted.proxiedFields).toContain(
+      "geographic focus withheld — no headquarters",
+    );
+  });
 });

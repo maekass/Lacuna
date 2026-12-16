@@ -172,7 +172,10 @@ export class AcquisitionPredictor {
       riskFactors.push("Early clinical stage");
     }
     if (driverScores.teamQuality < 5) riskFactors.push("Weak management team");
-    if (!company.geographicFocus.includes("US")) {
+    if (
+      company.geographicFocus.length > 0 &&
+      !company.geographicFocus.includes("US")
+    ) {
       riskFactors.push("Limited US presence");
     }
     if (driverScores.geographicArbitrage < 2) {

@@ -16,6 +16,7 @@
  */
 
 import { BASIS_NOT_RECORDED } from "@/lib/data/valueBasisLabel";
+import { sampleMedian } from "@/lib/stats/primitives";
 
 export interface Acquirer {
   id: string;
@@ -27,7 +28,8 @@ export interface Acquirer {
     | "venture_capital"
     | "corporate_health";
   marketCap?: number; // millions
-  sizeTier: "fortune_500" | "mid_market" | "small_cap";
+  /** Omitted when the verified acquirer row has no size classification. */
+  sizeTier?: "fortune_500" | "mid_market" | "small_cap";
   founded?: number;
   headquarters?: string;
 }
@@ -43,11 +45,12 @@ export interface AcquiredCompany {
     | "series_b"
     | "series_c"
     | "series_d_plus"
-    | "public";
+    | "public"
+    | "unspecified";
   yearFounded?: number;
   yearAcquired: number;
   acquisitionValue?: number; // millions
-  geography: "us" | "eu" | "asia" | "global";
+  geography: "us" | "eu" | "asia" | "global" | "unknown";
 }
 
 export interface AcquisitionRecord {
@@ -83,7 +86,8 @@ export interface PortfolioComposition {
   valueStats: {
     total: number;
     mean: number;
-    median: number;
+    /** Null when no price was disclosed. Never a substitute zero. */
+    median: number | null;
     range: [number, number];
     disclosed: number; // number with disclosed values
   };
@@ -91,7 +95,8 @@ export interface PortfolioComposition {
   // Company age at acquisition
   ageAtAcquisitionStats: {
     mean: number;
-    median: number;
+    /** Null when no company has a founding year. */
+    median: number | null;
     min: number;
     max: number;
   };
@@ -118,8 +123,14 @@ export function analyzePortfolio(
       sectorComposition: [],
       stageComposition: [],
       geographyComposition: [],
-      valueStats: { total: 0, mean: 0, median: 0, range: [0, 0], disclosed: 0 },
-      ageAtAcquisitionStats: { mean: 0, median: 0, min: 0, max: 0 },
+      valueStats: {
+        total: 0,
+        mean: 0,
+        median: null,
+        range: [0, 0],
+        disclosed: 0,
+      },
+      ageAtAcquisitionStats: { mean: 0, median: null, min: 0, max: 0 },
       descriptivePattern: "No acquisitions in dataset",
     };
   }
@@ -168,14 +179,13 @@ export function analyzePortfolio(
     .map((c) => c.acquisitionValue)
     .filter((v): v is number => v !== undefined && v > 0);
 
+  const valueMedian = sampleMedian(values);
   const valueStats = {
     total: values.reduce((s, v) => s + v, 0),
     mean: values.length > 0
       ? values.reduce((s, v) => s + v, 0) / values.length
       : 0,
-    median: values.length > 0
-      ? [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
-      : 0,
+    median: valueMedian,
     range: values.length > 0
       ? [Math.min(...values), Math.max(...values)] as [number, number]
       : [0, 0] as [number, number],
@@ -187,11 +197,10 @@ export function analyzePortfolio(
     .filter((c) => c.yearFounded !== undefined)
     .map((c) => c.yearAcquired - c.yearFounded!)
     .filter((a) => a >= 0);
+  const ageMedian = sampleMedian(ages);
   const ageAtAcquisitionStats = {
     mean: ages.length > 0 ? ages.reduce((s, v) => s + v, 0) / ages.length : 0,
-    median: ages.length > 0
-      ? [...ages].sort((a, b) => a - b)[Math.floor(ages.length / 2)]
-      : 0,
+    median: ageMedian,
     min: ages.length > 0 ? Math.min(...ages) : 0,
     max: ages.length > 0 ? Math.max(...ages) : 0,
   };
@@ -207,8 +216,12 @@ export function analyzePortfolio(
     `Most common stage: ${
       topStage.stage.replace(/_/g, " ")
     } (${topStage.count} deals). ` +
-    `Median age at acquisition: ${ageAtAcquisitionStats.median} years. ` +
-    `${values.length} of ${acquiredCompanies.length} acquisitions have disclosed values (median: $${valueStats.median}M · ${BASIS_NOT_RECORDED}).`;
+    (ageMedian === null
+      ? "Median age at acquisition: insufficient disclosed data. "
+      : `Median age at acquisition: ${ageMedian} years. `) +
+    (valueMedian === null
+      ? `${values.length} of ${acquiredCompanies.length} acquisitions have a disclosed price.`
+      : `${values.length} of ${acquiredCompanies.length} acquisitions have disclosed values (median: $${valueMedian}M · ${BASIS_NOT_RECORDED}).`);
 
   return {
     acquirerId: acquirer.id,
@@ -437,7 +450,11 @@ export function analyzeMarketStructure(
 ): MarketStructureResult {
   // Build a map of which sectors each acquirer has bought in
   const acquirerSectorMap = new Map<string, Set<string>>();
+  const buyersByCompany = new Map<string, Set<string>>();
   acquisitions.forEach((a) => {
+    const buyers = buyersByCompany.get(a.companyId) ?? new Set<string>();
+    buyers.add(a.acquirerId);
+    buyersByCompany.set(a.companyId, buyers);
     const company = companies.find((c) => c.id === a.companyId);
     if (!company) return;
     if (!acquirerSectorMap.has(a.acquirerId)) {
@@ -446,28 +463,26 @@ export function analyzeMarketStructure(
     acquirerSectorMap.get(a.acquirerId)!.add(company.sector);
   });
 
-  // For each company, find which acquirers could have plausibly bought it
+  // Other acquirers with a prior deal in the same sector. The buyer of
+  // record is not a second plausible buyer. A missing founding year is
+  // not evidence that the age was compatible.
   const contestableTargets: ContestableTarget[] = companies.map((company) => {
     const potentialBuyers: ContestableTarget["potentialBuyers"] = [];
+    const recordedBuyers = buyersByCompany.get(company.id) ?? new Set<string>();
 
     acquirers.forEach((acquirer) => {
+      if (recordedBuyers.has(acquirer.id)) return;
       const acquirerSectors = acquirerSectorMap.get(acquirer.id);
-      if (!acquirerSectors) return;
-
-      // Criterion: Same sector AND age compatible
-      if (acquirerSectors.has(company.sector)) {
-        const age = company.yearFounded !== undefined
-          ? company.yearAcquired - company.yearFounded
-          : null;
-        if (age === null || age <= 8) { // Reasonable age for acquisition
-          potentialBuyers.push({
-            acquirerId: acquirer.id,
-            acquirerName: acquirer.name,
-            reason:
-              `Previously acquired in ${company.sector}, company age ${age}y compatible`,
-          });
-        }
-      }
+      if (!acquirerSectors?.has(company.sector)) return;
+      if (company.yearFounded === undefined) return;
+      const age = company.yearAcquired - company.yearFounded;
+      if (age < 0 || age > 8) return;
+      potentialBuyers.push({
+        acquirerId: acquirer.id,
+        acquirerName: acquirer.name,
+        reason:
+          `Previously acquired in ${company.sector}; age at exit ${age} years`,
+      });
     });
 
     let contestability: "high" | "medium" | "low";
@@ -540,9 +555,9 @@ export interface TypeComparisonResult {
     stageDistribution: { stage: string; count: number; percentage: number }[];
     sectorDistribution: { sector: string; count: number; percentage: number }[];
     valueStats: {
-      medianTargetValue: number;
+      medianTargetValue: number | null;
       avgTargetAge: number;
-      medianTargetAge: number;
+      medianTargetAge: number | null;
     };
   }[];
   comparativeFindings: string[];
@@ -616,15 +631,11 @@ export function compareAcquirerTypes(
       stageDistribution,
       sectorDistribution,
       valueStats: {
-        medianTargetValue: values.length > 0
-          ? [...values].sort((a, b) => a - b)[Math.floor(values.length / 2)]
-          : 0,
+        medianTargetValue: sampleMedian(values),
         avgTargetAge: ages.length > 0
           ? ages.reduce((s, v) => s + v, 0) / ages.length
           : 0,
-        medianTargetAge: ages.length > 0
-          ? [...ages].sort((a, b) => a - b)[Math.floor(ages.length / 2)]
-          : 0,
+        medianTargetAge: sampleMedian(ages),
       },
     });
   });
@@ -687,7 +698,10 @@ export function compareAcquirerTypes(
 
   // Median values
   byType.forEach((t) => {
-    if (t.valueStats.medianTargetValue > 0) {
+    if (
+      t.valueStats.medianTargetValue !== null &&
+      t.valueStats.medianTargetValue > 0
+    ) {
       findings.push(
         `${
           t.type.replace(/_/g, " ")

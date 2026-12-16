@@ -84,6 +84,26 @@ export default function GenderInferenceQuality({
     inferred: founders.filter((f) => f.source === "inferred").length,
   };
 
+  if (founders.length === 0) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="space-y-6"
+      >
+        <AnalysisPanelHeader
+          title="Gender Inference Quality Report"
+          subtitle="Not computed from this dataset"
+          size="md"
+        />
+        <p className="text-sm text-lacuna-text-secondary">
+          Founder names are not in the verified dataset. Provider accuracy and
+          name-origin calibration are not shown.
+        </p>
+      </motion.div>
+    );
+  }
+
   const expectedMisclassifications = Math.round(
     stats.total * (1 - overallAccuracy),
   );
