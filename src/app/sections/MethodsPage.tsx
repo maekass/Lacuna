@@ -67,7 +67,15 @@ export default function MethodsPage(
               Model output checks
             </Link>{" "}
             score answers by meaning and judge bands. They are separate from
-            these dataset grades.
+            these dataset grades.{" "}
+            <Link
+              href="/methods/operations"
+              className="font-medium text-lacuna-plum underline underline-offset-2"
+            >
+              Operating picture
+            </Link>{" "}
+            is the coverage SQL, the repeat-acquirer pilot, and the spreadsheet
+            for this file.
           </p>
         </div>
       </header>

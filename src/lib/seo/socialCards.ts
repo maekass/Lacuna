@@ -59,6 +59,15 @@ export const METHODS_EVALS_SOCIAL_CARD: WorkspaceSocialCard = {
   alt: "Lacuna model-output checks for offline similarity and judge bands",
 };
 
+export const OPERATIONS_SOCIAL_CARD: WorkspaceSocialCard = {
+  title: "Operations",
+  subtitle: "Coverage queries, a pilot queue, and a spreadsheet model",
+  tags: ["SQL", "pilot", "spreadsheet"],
+  eyebrow: "Methods",
+  alt:
+    "Lacuna operating picture for coverage queries, a review pilot, and a spreadsheet model",
+};
+
 export const INTELLIGENCE_SOCIAL_CARD: WorkspaceSocialCard = {
   title: "Intelligence",
   subtitle: "Reimbursement, overlap, and a separate watchlist",
