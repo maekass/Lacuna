@@ -85,6 +85,19 @@ describe("analyzeFounderCharacteristics", () => {
     expect(result.womenFounders.sectorDistribution.Fertility).toBe(2);
   });
 
+  it("does not put unlabeled founders in the men-founded group", () => {
+    const result = analyzeFounderCharacteristics([
+      company({
+        companyId: "blank",
+        founders: [],
+        wasAcquired: false,
+      }),
+    ]);
+    expect(result.womenFounders.count).toBe(0);
+    expect(result.menFounders.count).toBe(0);
+    expect(result.womenFounders.avgNetworkSize).toBeNull();
+  });
+
   it("returns zero acquisition average when not acquired (edge)", () => {
     const result = analyzeFounderCharacteristics([
       company({ wasAcquired: false, acquisitionValue: undefined }),

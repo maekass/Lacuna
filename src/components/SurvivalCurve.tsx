@@ -6,7 +6,7 @@
  * Origin: company founding year.
  * Event: acquisition announcement date.
  * Censoring: companies still active (unacquired) are right-censored at
- *   the dataset reference date (2026).
+ *   the dataset `lastUpdated` year.
  *
  * Stratified by sector (top 4 by acquisition count).
  * Curves describe this curated set. No log-rank test is shown.
@@ -17,9 +17,8 @@ import * as d3 from "d3";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
 import { COMPANY_YEAR_PANEL_LIMIT } from "@/lib/data/foundingYearPolicy";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
+import { calendarYear } from "@/lib/format/calendarDate";
 import { type KMResult, stratifiedKM } from "@/lib/stats/survival";
-
-const REFERENCE_YEAR = 2026;
 const MAX_GROUPS = 4;
 
 const PALETTE = [
@@ -30,7 +29,9 @@ const PALETTE = [
 ];
 
 export default function SurvivalCurve() {
-  const { verifiedCompanies, verifiedAcquisitions } = useVerifiedDataset();
+  const { verifiedCompanies, verifiedAcquisitions, dataProvenance } =
+    useVerifiedDataset();
+  const referenceYear = calendarYear(dataProvenance.lastUpdated);
   const svgRef = useRef<SVGSVGElement>(null);
   const [hoveredGroup, setHoveredGroup] = useState<string | null>(null);
 
@@ -38,7 +39,8 @@ export default function SurvivalCurve() {
     // Build acquisition lookup: targetId → earliest acquisition year
     const acqYearByTarget = new Map<string, number>();
     for (const acq of verifiedAcquisitions) {
-      const year = new Date(acq.announcedDate).getFullYear();
+      const year = calendarYear(acq.announcedDate);
+      if (year === null) continue;
       const existing = acqYearByTarget.get(acq.targetId);
       if (!existing || year < existing) acqYearByTarget.set(acq.targetId, year);
     }
@@ -67,7 +69,10 @@ export default function SurvivalCurve() {
         const founded = c.founded as number;
         const acqYear = acqYearByTarget.get(c.id);
         const event = acqYear !== undefined ? (1 as const) : (0 as const);
-        const time = Math.max(0.5, (acqYear ?? REFERENCE_YEAR) - founded);
+        const time = Math.max(
+          0.5,
+          (acqYear ?? referenceYear ?? founded) - founded,
+        );
         return { time, event, group: c.sector };
       });
 
@@ -77,7 +82,7 @@ export default function SurvivalCurve() {
       .filter((g): g is KMResult => !!g);
 
     return { kmResults: sorted };
-  }, [verifiedCompanies, verifiedAcquisitions]);
+  }, [referenceYear, verifiedCompanies, verifiedAcquisitions]);
 
   useEffect(() => {
     if (!svgRef.current || kmResults.length === 0) return;
@@ -248,8 +253,8 @@ export default function SurvivalCurve() {
           Kaplan-Meier curve on this curated set · origin = founding year ·
           event = acquisition announcement · companies without an announcement
           stay in the curve through{" "}
-          {REFERENCE_YEAR}. The curve keeps top sectors whose founding year is
-          after 1990. {COMPANY_YEAR_PANEL_LIMIT}{" "}
+          {referenceYear ?? "the dataset vintage"}. The curve keeps top sectors
+          whose founding year is after 1990. {COMPANY_YEAR_PANEL_LIMIT}{" "}
           Shaded bands are Greenwood intervals for these rows. Tick marks are
           companies still unacquired in the dataset.
         </p>

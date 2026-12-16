@@ -1991,9 +1991,9 @@
     {
       "file": "src/components/CompetitiveAnalysisDashboard.tsx",
       "functionName": "CompetitiveAnalysisDashboard",
-      "expression": "selectedPortfolio.ageAtAcquisitionStats.median",
-      "kind": "numeric-jsx",
-      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::selectedPortfolio.ageAtAcquisitionStats.median",
+      "expression": "selectedPortfolio.ageAtAcquisitionStats.median === null ? \"Insufficient disclosed data\" : `${selectedPortfolio.ageAtAcquisitionStats.median}y`",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::selectedPortfolio.ageAtAcquisitionStats.median === null ? \"Insufficient disclosed data\" : `${selectedPortfolio.ageAtAcquisitionStats.median}y`",
       "class": "uncovered"
     },
     {
@@ -2015,9 +2015,9 @@
     {
       "file": "src/components/CompetitiveAnalysisDashboard.tsx",
       "functionName": "CompetitiveAnalysisDashboard",
-      "expression": "selectedPortfolio.valueStats.median",
-      "kind": "numeric-jsx",
-      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::selectedPortfolio.valueStats.median",
+      "expression": "selectedPortfolio.valueStats.median === null ? \"Insufficient disclosed data\" : `$${selectedPortfolio.valueStats.median}M · ${BASIS_NOT_RECORDED}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::selectedPortfolio.valueStats.median === null ? \"Insufficient disclosed data\" : `$${selectedPortfolio.valueStats.median}M · ${BASIS_NOT_RECORDED}`",
       "class": "uncovered"
     },
     {
@@ -2063,17 +2063,17 @@
     {
       "file": "src/components/CompetitiveAnalysisDashboard.tsx",
       "functionName": "CompetitiveAnalysisDashboard",
-      "expression": "t.valueStats.medianTargetAge",
-      "kind": "numeric-jsx",
-      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::t.valueStats.medianTargetAge",
+      "expression": "t.valueStats.medianTargetAge === null ? \"Insufficient disclosed data\" : `${t.valueStats.medianTargetAge}y`",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::t.valueStats.medianTargetAge === null ? \"Insufficient disclosed data\" : `${t.valueStats.medianTargetAge}y`",
       "class": "uncovered"
     },
     {
       "file": "src/components/CompetitiveAnalysisDashboard.tsx",
       "functionName": "CompetitiveAnalysisDashboard",
-      "expression": "t.valueStats.medianTargetValue",
-      "kind": "numeric-jsx",
-      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::t.valueStats.medianTargetValue",
+      "expression": "t.valueStats.medianTargetValue === null ? \"Insufficient disclosed data\" : `$${t.valueStats.medianTargetValue}M · ${BASIS_NOT_RECORDED}`",
+      "kind": "coerced-numeric",
+      "key": "src/components/CompetitiveAnalysisDashboard.tsx::CompetitiveAnalysisDashboard::t.valueStats.medianTargetValue === null ? \"Insufficient disclosed data\" : `$${t.valueStats.medianTargetValue}M · ${BASIS_NOT_RECORDED}`",
       "class": "uncovered"
     },
     {
@@ -3103,9 +3103,17 @@
     {
       "file": "src/components/FairnessAuditV2.tsx",
       "functionName": "FairnessAuditV2",
-      "expression": "(parityAnalysis.difference.difference * 100).toFixed(0)",
+      "expression": "(catalogAcquisitionRate * 100).toFixed(1)",
       "kind": "formatting-call",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.difference.difference * 100).toFixed(0)",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(catalogAcquisitionRate * 100).toFixed(1)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/FairnessAuditV2.tsx",
+      "functionName": "FairnessAuditV2",
+      "expression": "(parityAnalysis.difference.difference * 100).toFixed( 0, )",
+      "kind": "formatting-call",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.difference.difference * 100).toFixed( 0, )",
       "class": "uncovered"
     },
     {
@@ -3113,7 +3121,7 @@
       "functionName": "FairnessAuditV2",
       "expression": "(parityAnalysis.difference.difference * 100).toFixed(0)",
       "kind": "formatting-call",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.difference.difference * 100).toFixed(0)#2",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.difference.difference * 100).toFixed(0)",
       "class": "uncovered"
     },
     {
@@ -3199,6 +3207,14 @@
     {
       "file": "src/components/FairnessAuditV2.tsx",
       "functionName": "FairnessAuditV2",
+      "expression": "(parityAnalysis.power.minimumDetectableDifference * 100) .toFixed( 0, )",
+      "kind": "formatting-call",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.power.minimumDetectableDifference * 100) .toFixed( 0, )",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/FairnessAuditV2.tsx",
+      "functionName": "FairnessAuditV2",
       "expression": "(parityAnalysis.power.minimumDetectableDifference * 100) .toFixed(0)",
       "kind": "formatting-call",
       "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.power.minimumDetectableDifference * 100) .toFixed(0)",
@@ -3226,14 +3242,6 @@
       "expression": "(parityAnalysis.power.minimumDetectableDifference * 100) .toFixed(1)",
       "kind": "formatting-call",
       "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.power.minimumDetectableDifference * 100) .toFixed(1)#3",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/FairnessAuditV2.tsx",
-      "functionName": "FairnessAuditV2",
-      "expression": "(parityAnalysis.power.minimumDetectableDifference * 100).toFixed( 0, )",
-      "kind": "formatting-call",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.power.minimumDetectableDifference * 100).toFixed( 0, )",
       "class": "uncovered"
     },
     {
@@ -3282,22 +3290,6 @@
       "expression": "(parityAnalysis.womenRate * 100).toFixed(1)",
       "kind": "formatting-call",
       "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::(parityAnalysis.womenRate * 100).toFixed(1)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/FairnessAuditV2.tsx",
-      "functionName": "FairnessAuditV2",
-      "expression": "0.94",
-      "kind": "numeric-jsx",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::0.94",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/FairnessAuditV2.tsx",
-      "functionName": "FairnessAuditV2",
-      "expression": "Math.abs(parityAnalysis.difference.difference)",
-      "kind": "numeric-jsx",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::Math.abs(parityAnalysis.difference.difference)",
       "class": "uncovered"
     },
     {
@@ -3375,6 +3367,14 @@
     {
       "file": "src/components/FairnessAuditV2.tsx",
       "functionName": "FairnessAuditV2",
+      "expression": "parityAnalysis.fisher.pValue .toFixed(3)",
+      "kind": "formatting-call",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::parityAnalysis.fisher.pValue .toFixed(3)",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/FairnessAuditV2.tsx",
+      "functionName": "FairnessAuditV2",
       "expression": "parityAnalysis.fisher.pValue.toFixed(3)",
       "kind": "formatting-call",
       "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::parityAnalysis.fisher.pValue.toFixed(3)",
@@ -3391,25 +3391,9 @@
     {
       "file": "src/components/FairnessAuditV2.tsx",
       "functionName": "FairnessAuditV2",
-      "expression": "parityAnalysis.fisher.pValue.toFixed(3)",
-      "kind": "formatting-call",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::parityAnalysis.fisher.pValue.toFixed(3)#3",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/FairnessAuditV2.tsx",
-      "functionName": "FairnessAuditV2",
       "expression": "parityAnalysis.fisher.pValue.toFixed(4)",
       "kind": "formatting-call",
       "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::parityAnalysis.fisher.pValue.toFixed(4)",
-      "class": "uncovered"
-    },
-    {
-      "file": "src/components/FairnessAuditV2.tsx",
-      "functionName": "FairnessAuditV2",
-      "expression": "parityAnalysis.menRate",
-      "kind": "numeric-jsx",
-      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::parityAnalysis.menRate",
       "class": "uncovered"
     },
     {
@@ -3426,6 +3410,14 @@
       "expression": "parityAnalysis.womenLed",
       "kind": "numeric-jsx",
       "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::parityAnalysis.womenLed",
+      "class": "uncovered"
+    },
+    {
+      "file": "src/components/FairnessAuditV2.tsx",
+      "functionName": "FairnessAuditV2",
+      "expression": "sampleCompanies.filter((company) => company.yearAcquired !== undefined ).length",
+      "kind": "numeric-jsx",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::sampleCompanies.filter((company) => company.yearAcquired !== undefined ).length",
       "class": "uncovered"
     },
     {
@@ -3461,6 +3453,14 @@
       "class": "uncovered"
     },
     {
+      "file": "src/components/FairnessAuditV2.tsx",
+      "functionName": "FairnessAuditV2",
+      "expression": "sampleCompanies.length",
+      "kind": "numeric-jsx",
+      "key": "src/components/FairnessAuditV2.tsx::FairnessAuditV2::sampleCompanies.length#5",
+      "class": "uncovered"
+    },
+    {
       "file": "src/components/FairnessLimitations.tsx",
       "functionName": "FairnessLimitations",
       "expression": "(effectSize * 100).toFixed(0)",
@@ -3471,25 +3471,25 @@
     {
       "file": "src/components/FairnessLimitations.tsx",
       "functionName": "FairnessLimitations",
-      "expression": "(minimumDetectableDifference * 100).toFixed(1)",
+      "expression": "(planningMde * 100).toFixed(0)",
       "kind": "formatting-call",
-      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::(minimumDetectableDifference * 100).toFixed(1)",
+      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::(planningMde * 100).toFixed(0)",
       "class": "uncovered"
     },
     {
       "file": "src/components/FairnessLimitations.tsx",
       "functionName": "FairnessLimitations",
-      "expression": "(observedPower.minimumDetectableDifference * 100).toFixed(0)",
+      "expression": "(planningMde * 100).toFixed(0)",
       "kind": "formatting-call",
-      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::(observedPower.minimumDetectableDifference * 100).toFixed(0)",
+      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::(planningMde * 100).toFixed(0)#2",
       "class": "uncovered"
     },
     {
       "file": "src/components/FairnessLimitations.tsx",
       "functionName": "FairnessLimitations",
-      "expression": "(observedPower.minimumDetectableDifference * 100).toFixed(0)",
+      "expression": "(planningMde * 100).toFixed(1)",
       "kind": "formatting-call",
-      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::(observedPower.minimumDetectableDifference * 100).toFixed(0)#2",
+      "key": "src/components/FairnessLimitations.tsx::FairnessLimitations::(planningMde * 100).toFixed(1)",
       "class": "uncovered"
     },
     {
@@ -6991,9 +6991,9 @@
     {
       "file": "src/components/SurvivalCurve.tsx",
       "functionName": "SurvivalCurve",
-      "expression": "REFERENCE_YEAR",
-      "kind": "numeric-jsx",
-      "key": "src/components/SurvivalCurve.tsx::SurvivalCurve::REFERENCE_YEAR",
+      "expression": "referenceYear ?? \"the dataset vintage\"",
+      "kind": "coerced-numeric",
+      "key": "src/components/SurvivalCurve.tsx::SurvivalCurve::referenceYear ?? \"the dataset vintage\"",
       "class": "uncovered"
     },
     {

@@ -21,4 +21,15 @@ describe("age at acquisition announcement", () => {
     expect(exitAgeAtAnnouncement(2020, "year", "2018-01-01")).toBeNull();
     expect(peerExitAgeMedian(new Map([["a", null]]), "b")).toBeNull();
   });
+
+  it("averages the two central peer ages", () => {
+    expect(peerExitAgeMedian(
+      new Map([
+        ["a", 2],
+        ["b", 10],
+        ["scored", 1],
+      ]),
+      "scored",
+    )).toBe(6);
+  });
 });

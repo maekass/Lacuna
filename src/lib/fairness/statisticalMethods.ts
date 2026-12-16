@@ -282,6 +282,9 @@ export function cohenH(p1: number, p2: number): {
  * Returns the minimum detectable difference at 80% prospective power rather
  * than post-hoc observed power, which is a deterministic transform of the
  * observed p-value and is not useful for interpreting that same result.
+ *
+ * `recommendedSampleSize` is the total sample under equal allocation (both
+ * arms). The per-arm size is half of that, rounded up before doubling.
  */
 export function powerAnalysis(
   p1: number,
@@ -306,12 +309,13 @@ export function powerAnalysis(
   const zBeta80 = 0.8416;
   const minimumDetectableDifference = (zAlpha + zBeta80) * pooledSe;
 
-  // Sample size needed for 80% power to detect the observed difference
-  const recommendedSampleSize = observedDifference > 0
-    ? Math.ceil(
-      2 * Math.pow((zAlpha + zBeta80) / observedDifference, 2) *
-        pooledVariance,
-    )
+  // Total n under equal allocation. The expression inside is one arm.
+  const perArm = observedDifference > 0
+    ? 2 * Math.pow((zAlpha + zBeta80) / observedDifference, 2) *
+      pooledVariance
+    : Infinity;
+  const recommendedSampleSize = Number.isFinite(perArm)
+    ? Math.ceil(perArm) * 2
     : Infinity;
 
   const interpretation = observedDifference >= minimumDetectableDifference

@@ -75,8 +75,12 @@ export default function QuantValuationPanel() {
         const prediction = predictor.predictAcquisition(company);
         const topDriver = (Object.entries(prediction.driverScores) as [
           DriverKey,
-          number,
-        ][]).sort((a, b) => b[1] - a[1])[0][0];
+          number | null,
+        ][])
+          .flatMap((entry) =>
+            entry[1] === null ? [] : [[entry[0], entry[1]] as const]
+          )
+          .sort((a, b) => b[1] - a[1])[0]?.[0];
         const consensusValue = numericOrNull(valuation.consensus);
         const hasComparableAnchor = valuation.valuations.some(
           (v) => v.methodName === "Comparable Deals" && v.confidence > 0,
@@ -97,7 +101,7 @@ export default function QuantValuationPanel() {
             : null,
           hasComparableAnchor,
           similarityIndex: numericOrNull(prediction.probability),
-          topDriver: DRIVER_LABELS[topDriver],
+          topDriver: topDriver ? DRIVER_LABELS[topDriver] : "Unavailable",
         };
       },
     );
