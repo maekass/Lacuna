@@ -30,6 +30,63 @@ describe("verifiedDatasetAdapters", () => {
     expect(acquirers.some((a) => a.id === "acquirer-hologic")).toBe(true);
     expect(companies.some((c) => c.id === "c24")).toBe(true);
     expect(acquisitions).toHaveLength(1);
+    const hologic = acquirers.find((a) => a.id === "acquirer-hologic");
+    expect(hologic?.headquarters).toBe("Marlborough, MA");
+    expect(hologic?.sizeTier).toBeUndefined();
+    const target = companies.find((c) => c.id === "c24");
+    expect(target?.stage).toBe("unspecified");
+    expect(target?.geography).toBe("us");
+    expect(target?.yearAcquired).toBe(2021);
+  });
+
+  it("reads a 1 January announcement in that calendar year", () => {
+    const shifted = buildVerifiedDerivedData({
+      ...minimalVerifiedDataset,
+      acquisitions: minimalVerifiedDataset.acquisitions.map((deal) => ({
+        ...deal,
+        announcedDate: "2024-01-01",
+      })),
+    });
+    const { acquisitions, companies } = getVerifiedCompetitiveAnalysisData(
+      shifted,
+    );
+    expect(acquisitions[0]?.year).toBe(2024);
+    expect(companies[0]?.yearAcquired).toBe(2024);
+  });
+
+  it("does not label missing or non-US headquarters as the United States", () => {
+    const relabeled = buildVerifiedDerivedData({
+      ...minimalVerifiedDataset,
+      companies: minimalVerifiedDataset.companies.map((company) =>
+        company.id === "c24" ? { ...company, hq: "Toronto, Canada" } : company
+      ),
+    });
+    const { companies } = getVerifiedCompetitiveAnalysisData(relabeled);
+    expect(companies.find((c) => c.id === "c24")?.geography).toBe("unknown");
+
+    const london = buildVerifiedDerivedData({
+      ...minimalVerifiedDataset,
+      companies: minimalVerifiedDataset.companies.map((company) =>
+        company.id === "c24" ? { ...company, hq: "London, UK" } : company
+      ),
+    });
+    expect(
+      getVerifiedCompetitiveAnalysisData(london).companies.find((c) =>
+        c.id === "c24"
+      )?.geography,
+    ).toBe("eu");
+
+    const dublin = buildVerifiedDerivedData({
+      ...minimalVerifiedDataset,
+      companies: minimalVerifiedDataset.companies.map((company) =>
+        company.id === "c24" ? { ...company, hq: "Dublin, Ireland" } : company
+      ),
+    });
+    expect(
+      getVerifiedCompetitiveAnalysisData(dublin).companies.find((c) =>
+        c.id === "c24"
+      )?.geography,
+    ).toBe("eu");
   });
 
   it("getVerifiedNetworkGraph returns nodes and edges (success)", () => {

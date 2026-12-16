@@ -55,32 +55,42 @@ const FAIRNESS_METRIC_INCOMPATIBILITY = [
 
 export default function FairnessLimitations({
   sampleSize,
-  observedEffect = 0.07,
-  baselineRate = 0.30,
+  observedEffect,
+  baselineRate,
 }: FairnessLimitationsProps) {
   const [activeSection, setActiveSection] = useState<
     "power" | "metrics" | "selection" | "causal" | null
   >(null);
 
-  // Power analysis for different effect sizes
-  const powerByEffect = [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5].map(
-    (effectSize) => {
+  const half = Math.max(sampleSize / 2, 1);
+  // One planning MDE at the catalog base rate. It does not move with the
+  // hypothetical effect row, and it is not a default 30% base rate.
+  const planningMde = baselineRate === undefined
+    ? null
+    : powerAnalysis(baselineRate, baselineRate, half, half)
+      .minimumDetectableDifference;
+
+  const powerByEffect = baselineRate === undefined
+    ? []
+    : [0.1, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5].map((effectSize) => {
       const power = powerAnalysis(
         baselineRate,
         baselineRate + effectSize,
-        sampleSize / 2,
-        sampleSize / 2,
+        half,
+        half,
       );
       return { effectSize, ...power };
-    },
-  );
+    });
 
-  const observedPower = powerAnalysis(
-    baselineRate,
-    baselineRate + observedEffect,
-    sampleSize / 2,
-    sampleSize / 2,
-  );
+  const observedPower = observedEffect === undefined ||
+      baselineRate === undefined
+    ? null
+    : powerAnalysis(
+      baselineRate,
+      baselineRate + observedEffect,
+      half,
+      half,
+    );
 
   return (
     <motion.div
@@ -126,7 +136,9 @@ export default function FairnessLimitations({
           </div>
           <p className="text-xs text-red-600">
             With n={sampleSize}, the prospective minimum detectable difference
-            is {(observedPower.minimumDetectableDifference * 100).toFixed(0)}pp
+            is {planningMde === null
+              ? "not computed without a base rate"
+              : `${(planningMde * 100).toFixed(0)}pp`}
           </p>
         </button>
 
@@ -230,7 +242,7 @@ export default function FairnessLimitations({
                 <th className="text-left py-2">Effect Size (Δ)</th>
                 <th className="text-left py-2">Cohen&apos;s h</th>
                 <th className="text-right py-2">Prospective MDE</th>
-                <th className="text-right py-2">Recommended n</th>
+                <th className="text-right py-2">Recommended total n</th>
                 <th className="text-left py-2 pl-4">Interpretation</th>
               </tr>
             </thead>
@@ -239,12 +251,15 @@ export default function FairnessLimitations({
                 (
                   {
                     effectSize,
-                    minimumDetectableDifference,
                     recommendedSampleSize,
-                    interpretation,
                   },
                 ) => {
-                  const h = cohenH(baselineRate, baselineRate + effectSize);
+                  const h = cohenH(
+                    baselineRate ?? 0,
+                    (baselineRate ?? 0) + effectSize,
+                  );
+                  const abovePlan = planningMde !== null &&
+                    effectSize >= planningMde;
                   return (
                     <tr
                       key={effectSize}
@@ -257,7 +272,9 @@ export default function FairnessLimitations({
                         {h.h.toFixed(2)} ({h.magnitude})
                       </td>
                       <td className="py-2 text-right">
-                        {(minimumDetectableDifference * 100).toFixed(1)}pp
+                        {planningMde === null
+                          ? "—"
+                          : `${(planningMde * 100).toFixed(1)}pp`}
                       </td>
                       <td className="py-2 text-right text-lacuna-text-muted">
                         {recommendedSampleSize < 10000
@@ -265,7 +282,9 @@ export default function FairnessLimitations({
                           : "∞"}
                       </td>
                       <td className="py-2 pl-4 text-xs text-lacuna-text-secondary">
-                        {interpretation}
+                        {abovePlan
+                          ? "At or above the prospective MDE"
+                          : "Below the prospective MDE"}
                       </td>
                     </tr>
                   );
@@ -275,13 +294,20 @@ export default function FairnessLimitations({
           </table>
 
           <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-800">
-            <strong>Bottom Line:</strong>{" "}
-            With our current sample size, the prospective minimum detectable
-            difference is approximately{" "}
-            {(observedPower.minimumDetectableDifference * 100).toFixed(0)}pp. A
-            null finding does NOT mean &quot;no bias exists&quot; - it means
-            &quot;we couldn&apos;t detect bias smaller than this
-            threshold.&quot;
+            <strong>Bottom line:</strong> {planningMde === null
+              ? "A prospective minimum detectable difference needs a base rate from the verified catalog."
+              : (
+                <>
+                  With the current sample, split evenly, the prospective minimum
+                  detectable difference at the catalog acquisition share is
+                  about{" "}
+                  {(planningMde * 100).toFixed(0)}pp. Recommended total n is
+                  both arms. A null finding does not mean no difference exists.
+                </>
+              )}
+            {observedPower
+              ? ` The supplied contrast is ${observedPower.interpretation}.`
+              : ""}
           </div>
         </motion.div>
       )}

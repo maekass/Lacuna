@@ -215,8 +215,9 @@ export default function CompetitiveAnalysisDashboard() {
                         color: "#4A5D8A",
                       }}
                     >
-                      ${selectedPortfolio.valueStats.median}M ·{" "}
-                      {BASIS_NOT_RECORDED}
+                      {selectedPortfolio.valueStats.median === null
+                        ? "Insufficient disclosed data"
+                        : `$${selectedPortfolio.valueStats.median}M · ${BASIS_NOT_RECORDED}`}
                     </div>
                     <div
                       className="text-xs text-lacuna-text-muted uppercase mt-1"
@@ -233,7 +234,9 @@ export default function CompetitiveAnalysisDashboard() {
                         color: "#E8B4B8",
                       }}
                     >
-                      {selectedPortfolio.ageAtAcquisitionStats.median}y
+                      {selectedPortfolio.ageAtAcquisitionStats.median === null
+                        ? "Insufficient disclosed data"
+                        : `${selectedPortfolio.ageAtAcquisitionStats.median}y`}
                     </div>
                     <div
                       className="text-xs text-lacuna-text-muted uppercase mt-1"
@@ -519,9 +522,11 @@ export default function CompetitiveAnalysisDashboard() {
               Sector Contestability
             </h4>
             <p className="text-sm text-lacuna-text-secondary mb-4">
-              Companies with 3+ plausible buyers (same sector match) are
-              &quot;high contestability.&quot; Higher rate = more competitive
-              sector.
+              Plausible buyers are other acquirers with a prior verified deal in
+              the same sector, when age at exit is known and at most 8 years.
+              The buyer of record is not counted again, and a missing founding
+              year is not treated as a match. Three or more plausible buyers is
+              &quot;high contestability.&quot;
             </p>
 
             <div className="space-y-2 mb-4">
@@ -642,10 +647,14 @@ export default function CompetitiveAnalysisDashboard() {
                     <td className="py-2 text-right">{t.count}</td>
                     <td className="py-2 text-right">{t.totalAcquisitions}</td>
                     <td className="py-2 text-right">
-                      ${t.valueStats.medianTargetValue}M · {BASIS_NOT_RECORDED}
+                      {t.valueStats.medianTargetValue === null
+                        ? "Insufficient disclosed data"
+                        : `$${t.valueStats.medianTargetValue}M · ${BASIS_NOT_RECORDED}`}
                     </td>
                     <td className="py-2 text-right">
-                      {t.valueStats.medianTargetAge}y
+                      {t.valueStats.medianTargetAge === null
+                        ? "Insufficient disclosed data"
+                        : `${t.valueStats.medianTargetAge}y`}
                     </td>
                   </tr>
                 ))}

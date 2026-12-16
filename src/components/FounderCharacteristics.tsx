@@ -341,15 +341,19 @@ export default function FounderCharacteristics(
           </div>
 
           <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded text-sm text-yellow-800">
-            <strong>Confounding Insight:</strong>{" "}
-            Women founders are over-represented in
-            {sectorComparison.filter((s) =>
-              s.diff > 0.15
-            ).map((s) =>
-              ` ${s.sector}`
-            ).join(", ") || " some sectors"}, which may have systematically
-            different acquisition profiles. This sector mix confounds gender
-            comparisons.
+            <strong>Sector mix:</strong>{" "}
+            {womenLed.length === 0 || menLed.length === 0
+              ? "A gender comparison needs companies in both groups. An empty group is not described as over-represented."
+              : (
+                <>
+                  Women founders are a larger share in
+                  {sectorComparison.filter((s) => s.diff > 0.15).map((s) =>
+                    ` ${s.sector}`
+                  ).join(", ") ||
+                    " no sector by more than 15 percentage points"}
+                  . Sector mix can differ from a gender contrast.
+                </>
+              )}
           </div>
         </motion.div>
       )}

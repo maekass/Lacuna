@@ -74,6 +74,20 @@ export function normalQuantile(p: number): number {
     ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
 }
 
+/**
+ * Median of a sample. Even counts average the two central observations.
+ * Empty input is null — there is no substitute value.
+ * Does not mutate `values`.
+ */
+export function sampleMedian(values: readonly number[]): number | null {
+  if (values.length === 0) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 0
+    ? (sorted[mid - 1]! + sorted[mid]!) / 2
+    : sorted[mid]!;
+}
+
 /** Error function approximation. */
 export function erf(value: number): number {
   const sign = value >= 0 ? 1 : -1;

@@ -10,6 +10,7 @@ import type {
   Acquirer,
   AcquisitionRecord,
 } from "@/lib/competitive/acquirerAnalysis";
+import { calendarYear } from "@/lib/format/calendarDate";
 
 /**
  * Map a catalog stage string onto the explorer's stage buckets.
@@ -98,37 +99,110 @@ function inferAcquirerType(name: string): Acquirer["type"] {
   return "strategic_healthcare";
 }
 
-function inferGeography(
-  hq: string | undefined,
-): "us" | "eu" | "asia" | "global" {
-  if (!hq) return "us";
-  const h = hq.toLowerCase();
-  if (
-    h.includes("uk") || h.includes("england") ||
-    h.includes("denmark") || h.includes("spain") ||
-    h.includes("finland") || h.includes("belgium") ||
-    h.includes("sweden") || h.includes("switzerland") ||
-    h.includes("hungary") || h.includes("germany") ||
-    h.includes("france") || h.includes("netherlands")
-  ) return "eu";
-  if (
-    h.includes("japan") || h.includes("china") || h.includes("korea") ||
-    h.includes("india")
-  ) return "asia";
-  return "us";
+const EUROPE_HQ = [
+  "uk",
+  "england",
+  "ireland",
+  "scotland",
+  "wales",
+  "denmark",
+  "spain",
+  "finland",
+  "belgium",
+  "sweden",
+  "switzerland",
+  "hungary",
+  "germany",
+  "france",
+  "netherlands",
+  "norway",
+  "austria",
+  "italy",
+  "portugal",
+  "poland",
+  "luxembourg",
+  "iceland",
+  "greece",
+];
+
+const ASIA_HQ = ["japan", "china", "korea", "india", "singapore"];
+
+/** Places that are not the US, Europe, or Asia buckets in this taxonomy. */
+const OTHER_HQ = [
+  "canada",
+  "australia",
+  "israel",
+  "mexico",
+  "brazil",
+  "nigeria",
+  "kenya",
+  "south africa",
+];
+
+function hqIncludes(hq: string, tokens: readonly string[]): boolean {
+  return tokens.some((token) => {
+    const pattern = new RegExp(
+      `(?:^|[^a-z])${token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:[^a-z]|$)`,
+      "i",
+    );
+    return pattern.test(hq);
+  });
 }
 
+/**
+ * Coarse HQ bucket. Missing and unrecognized headquarters stay `unknown`.
+ * They are not counted as the United States.
+ */
+function inferGeography(
+  hq: string | undefined,
+): AcquiredCompany["geography"] {
+  if (!hq?.trim()) return "unknown";
+  const h = hq.toLowerCase();
+  if (hqIncludes(h, EUROPE_HQ)) return "eu";
+  if (hqIncludes(h, ASIA_HQ)) return "asia";
+  if (hqIncludes(h, OTHER_HQ)) return "unknown";
+  if (
+    /,\s*[a-z]{2}$/i.test(hq) || h.includes("united states") ||
+    h.includes("usa")
+  ) {
+    return "us";
+  }
+  return "unknown";
+}
+
+/**
+ * Funding-stage bucket for competitive charts.
+ * An acquisition, license, or unrecognized label is `unspecified`.
+ * It is not stored as Series B.
+ */
 function mapCompanyStage(stage: string): AcquiredCompany["stage"] {
-  const s = stage.toLowerCase();
+  const s = stage.toLowerCase()
+    .replace(
+      /majority stake acquired(?:\s+by\s+[^()]*)?(?:\s*\([^)]*\))?/g,
+      " ",
+    )
+    .replace(/assets acquired(?:\s+by\s+[^()]*)?(?:\s*\([^)]*\))?/g, " ")
+    .replace(/select assets under agreement[\s\S]*/g, " ")
+    .replace(/acquired(?:\s+by\s+[^()]*)?(?:\s*\([^)]*\))?/g, " ")
+    .replace(/products licensed(?:\s+to\s+[^()]*)?(?:\s*\([^)]*\))?/g, " ")
+    .replace(/[()]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!s || s === "private") return "unspecified";
   if (s.includes("pre-seed") || s.includes("student")) return "pre_seed";
   if (s.includes("seed")) return "seed";
   if (s.includes("series a")) return "series_a";
   if (s.includes("series b")) return "series_b";
   if (s.includes("series c")) return "series_c";
-  if (s.includes("series d") || s.includes("series f")) return "series_d_plus";
+  if (
+    s.includes("series d") || s.includes("series e") ||
+    s.includes("series f") || s.includes("series g") ||
+    s.includes("late") || s.includes("pre-ipo")
+  ) {
+    return "series_d_plus";
+  }
   if (s.includes("public")) return "public";
-  if (s.includes("acquired")) return "series_b";
-  return "series_b";
+  return "unspecified";
 }
 
 /** Competitive analysis inputs derived only from verified acquisitions. */
@@ -142,18 +216,23 @@ export function getVerifiedCompetitiveAnalysisData(data: VerifiedDerivedData): {
   for (const a of verifiedAcquirers) acquirerIds.add(a.id);
   for (const d of verifiedAcquisitions) acquirerIds.add(d.acquirerId);
 
+  const acquirerRecordById = new Map(
+    verifiedAcquirers.map((acquirer) => [acquirer.id, acquirer]),
+  );
   const acquirerNameById = new Map<string, string>();
   for (const a of verifiedAcquirers) acquirerNameById.set(a.id, a.name);
-  for (const c of verifiedCompanies) acquirerNameById.set(c.id, c.name);
+  for (const c of verifiedCompanies) {
+    if (!acquirerNameById.has(c.id)) acquirerNameById.set(c.id, c.name);
+  }
 
   const acquirers: Acquirer[] = [...acquirerIds].map((id) => {
+    const record = acquirerRecordById.get(id);
     const name = acquirerNameById.get(id) ?? id;
     return {
       id,
       name,
       type: inferAcquirerType(name),
-      sizeTier: "mid_market",
-      headquarters: "US",
+      ...(record?.hq ? { headquarters: record.hq } : {}),
     };
   });
 
@@ -161,31 +240,41 @@ export function getVerifiedCompetitiveAnalysisData(data: VerifiedDerivedData): {
     verifiedAcquisitions.map((d) => d.targetId),
   );
 
-  const companies: AcquiredCompany[] = verifiedCompanies
-    .filter((c) => acquiredTargetIds.has(c.id))
-    .map((c) => {
-      const deal = verifiedAcquisitions.find((d) => d.targetId === c.id);
-      const yearAcquired = deal
-        ? new Date(deal.announcedDate).getFullYear()
-        : (c.founded ?? new Date().getFullYear());
-      return {
-        id: c.id,
-        name: c.name,
-        sector: c.sector,
-        stage: mapCompanyStage(c.stage),
-        yearFounded: c.founded,
-        yearAcquired,
-        acquisitionValue: deal?.dealValue,
-        geography: inferGeography(c.hq),
-      };
-    });
+  const companies: AcquiredCompany[] = verifiedCompanies.flatMap((c) => {
+    if (!acquiredTargetIds.has(c.id)) return [];
+    const deal = verifiedAcquisitions.find((d) => d.targetId === c.id);
+    const yearAcquired = deal ? calendarYear(deal.announcedDate) : null;
+    if (!deal || yearAcquired === null) return [];
+    const company: AcquiredCompany = {
+      id: c.id,
+      name: c.name,
+      sector: c.sector,
+      stage: mapCompanyStage(c.stage),
+      yearAcquired,
+      geography: inferGeography(c.hq),
+      ...(c.founded === undefined ? {} : { yearFounded: c.founded }),
+      ...(deal.dealValue === undefined
+        ? {}
+        : { acquisitionValue: deal.dealValue }),
+    };
+    return [company];
+  });
 
-  const acquisitions: AcquisitionRecord[] = verifiedAcquisitions.map((d) => ({
-    acquirerId: d.acquirerId,
-    companyId: d.targetId,
-    year: new Date(d.announcedDate).getFullYear(),
-    value: d.dealValue,
-  }));
+  const acquisitions: AcquisitionRecord[] = verifiedAcquisitions.flatMap(
+    (d) => {
+      const year = calendarYear(d.announcedDate);
+      const announcedOn = /^\d{4}-\d{2}-\d{2}/.test(d.announcedDate)
+        ? d.announcedDate.slice(0, 10)
+        : undefined;
+      return year === null ? [] : [{
+        acquirerId: d.acquirerId,
+        companyId: d.targetId,
+        year,
+        ...(announcedOn ? { announcedOn } : {}),
+        value: d.dealValue,
+      }];
+    },
+  );
 
   return { acquirers, companies, acquisitions };
 }

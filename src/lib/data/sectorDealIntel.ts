@@ -8,6 +8,7 @@
  */
 
 import type { ModelProvenance } from "@/lib/provenance/modelProvenance";
+import { sampleMedian } from "@/lib/stats/primitives";
 
 /** Deals workspace anchor for one sector chip. Omits the query when unknown. */
 export function sectorDealsHref(sector: string | null | undefined): string {
@@ -70,12 +71,7 @@ export function isPortfolioDiagnosticSector(sector: string): boolean {
 export function medianDisclosedDealValueM(
   values: readonly number[],
 ): number | null {
-  if (values.length === 0) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0
-    ? (sorted[mid - 1]! + sorted[mid]!) / 2
-    : sorted[mid]!;
+  return sampleMedian(values);
 }
 
 /**

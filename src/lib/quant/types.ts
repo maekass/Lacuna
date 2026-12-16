@@ -107,7 +107,8 @@ export interface AcquisitionPredictionResult {
     marketTiming: number;
     teamQuality: number;
     strategicFit: number;
-    geographicArbitrage: number;
+    /** Null when headquarters was withheld. A known non-matching region is 0. */
+    geographicArbitrage: number | null;
   };
   riskFactors: string[];
   modelCaveats: string[];

@@ -35,6 +35,7 @@ import {
 } from "@/lib/fairness/statisticalMethods";
 import CuratedDatasetBanner from "@/components/CuratedDatasetBanner";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
+import { calendarYear } from "@/lib/format/calendarDate";
 import {
   DISPLAY_FONT,
   displayFont,
@@ -45,7 +46,7 @@ import {
 /** Founder gender is not in the verified public dataset — no name-inference panel. */
 const SAMPLE_FOUNDERS: FounderClassification[] = [];
 
-const hasFounderGenderLabels = false;
+const hasFounderGenderLabels: boolean = false;
 
 type ActiveTab =
   | "overview"
@@ -65,9 +66,9 @@ export default function FairnessAuditV2() {
           name: c.name,
           sector: c.sector,
           stage: c.stage,
-          yearFounded: c.founded ?? 0,
+          yearFounded: c.founded,
           yearAcquired: deal
-            ? new Date(deal.announcedDate).getFullYear()
+            ? calendarYear(deal.announcedDate) ?? undefined
             : undefined,
           acquisitionValue: deal?.dealValue,
           hasWomenFounder: false,
@@ -79,28 +80,16 @@ export default function FairnessAuditV2() {
 
   const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
 
-  // Calculate demographic parity with rigorous statistics
+  const catalogAcquisitionRate = sampleCompanies.length === 0
+    ? null
+    : sampleCompanies.filter((company) => company.yearAcquired !== undefined)
+      .length / sampleCompanies.length;
+
+  // Calculate demographic parity with rigorous statistics.
+  // Without founder-gender labels the contrast is not computed. Placeholder
+  // counts must not be passed to Fisher's exact test or a Wilson interval.
   const parityAnalysis = useMemo(() => {
-    if (!hasFounderGenderLabels) {
-      const acquired = sampleCompanies.filter((c) => c.yearAcquired).length;
-      return {
-        womenLed: 0,
-        menLed: sampleCompanies.length,
-        womenAcquired: 0,
-        menAcquired: acquired,
-        womenRate: 0,
-        menRate: sampleCompanies.length > 0
-          ? acquired / sampleCompanies.length
-          : 0,
-        womenCI: [0, 0] as [number, number],
-        menCI: [0, 0] as [number, number],
-        difference: proportionDifferenceCI(0, 1, 0, 1),
-        fisher: fishersExactTest(0, 1, 0, 1),
-        power: powerAnalysis(0, 0, 1, 1),
-        bonferroni: bonferroniCorrection([1]),
-        benjaminiHochberg: benjaminiHochbergCorrection([1]),
-      };
-    }
+    if (!hasFounderGenderLabels) return null;
 
     const womenLed = sampleCompanies.filter((c) => c.hasWomenFounder);
     const menLed = sampleCompanies.filter((c) => !c.hasWomenFounder);
@@ -176,7 +165,7 @@ export default function FairnessAuditV2() {
             </h2>
             <p className="text-sm text-red-700 mt-1">
               Verified companies n={sampleCompanies.length}.{" "}
-              {hasFounderGenderLabels
+              {hasFounderGenderLabels && parityAnalysis
                 ? `Prospective minimum detectable difference: ${
                   (parityAnalysis.power.minimumDetectableDifference * 100)
                     .toFixed(0)
@@ -226,209 +215,256 @@ export default function FairnessAuditV2() {
           animate={{ opacity: 1 }}
           className="space-y-6"
         >
-          {/* Top-line Metrics */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
-              <div
-                className="text-xs text-lacuna-text-muted uppercase mb-1"
-                style={labelFont}
-              >
-                Sample Size
+          {!parityAnalysis
+            ? (
+              <div className="bg-white border border-lacuna-border rounded-xl p-6 text-sm text-lacuna-text-secondary">
+                <p>
+                  Founder gender is not in the verified dataset, so
+                  women-founded and men-founded rates, Wilson intervals, and
+                  Fisher&apos;s exact test are not reported.
+                </p>
+                {catalogAcquisitionRate !== null && (
+                  <p className="mt-3">
+                    Catalog acquisition share, unlabeled by founder gender:{" "}
+                    {(catalogAcquisitionRate * 100).toFixed(1)}% (
+                    {sampleCompanies.filter((company) =>
+                      company.yearAcquired !== undefined
+                    ).length} of {sampleCompanies.length}).
+                  </p>
+                )}
               </div>
-              <div
-                className="text-3xl font-light"
-                style={{
-                  fontFamily: DISPLAY_FONT,
-                  color: "#5D4E6D",
-                }}
-              >
-                {sampleCompanies.length}
-              </div>
-              <div className="text-xs text-lacuna-text-secondary mt-1">
-                companies
-              </div>
-            </div>
+            )
+            : (
+              <>
+                {/* Top-line Metrics */}
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                  <div className="bg-white border border-lacuna-border p-4 rounded-xl">
+                    <div
+                      className="text-xs text-lacuna-text-muted uppercase mb-1"
+                      style={labelFont}
+                    >
+                      Sample Size
+                    </div>
+                    <div
+                      className="text-3xl font-light"
+                      style={{
+                        fontFamily: DISPLAY_FONT,
+                        color: "#5D4E6D",
+                      }}
+                    >
+                      {sampleCompanies.length}
+                    </div>
+                    <div className="text-xs text-lacuna-text-secondary mt-1">
+                      companies
+                    </div>
+                  </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
-              <div
-                className="text-xs text-lacuna-text-muted uppercase mb-1"
-                style={labelFont}
-              >
-                Women-Founded
-              </div>
-              <div
-                className="text-3xl font-light"
-                style={{
-                  fontFamily: DISPLAY_FONT,
-                  color: "#E8B4B8",
-                }}
-              >
-                {((parityAnalysis.womenLed / sampleCompanies.length) * 100)
-                  .toFixed(0)}%
-              </div>
-              <div className="text-xs text-lacuna-text-secondary mt-1">
-                {parityAnalysis.womenLed} of {sampleCompanies.length}
-              </div>
-            </div>
+                  <div className="bg-white border border-lacuna-border p-4 rounded-xl">
+                    <div
+                      className="text-xs text-lacuna-text-muted uppercase mb-1"
+                      style={labelFont}
+                    >
+                      Women-Founded
+                    </div>
+                    <div
+                      className="text-3xl font-light"
+                      style={{
+                        fontFamily: DISPLAY_FONT,
+                        color: "#E8B4B8",
+                      }}
+                    >
+                      {((parityAnalysis.womenLed / sampleCompanies.length) *
+                        100)
+                        .toFixed(0)}%
+                    </div>
+                    <div className="text-xs text-lacuna-text-secondary mt-1">
+                      {parityAnalysis.womenLed} of {sampleCompanies.length}
+                    </div>
+                  </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
-              <div
-                className="text-xs text-lacuna-text-muted uppercase mb-1"
-                style={labelFont}
-              >
-                Minimum Detectable Difference
-              </div>
-              <div
-                className="text-3xl font-light text-red-600"
-                style={displayFont}
-              >
-                {(parityAnalysis.power.minimumDetectableDifference * 100)
-                  .toFixed(1)}pp
-              </div>
-              <div className="text-xs text-lacuna-text-secondary mt-1">
-                at 80% prospective power
-              </div>
-            </div>
+                  <div className="bg-white border border-lacuna-border p-4 rounded-xl">
+                    <div
+                      className="text-xs text-lacuna-text-muted uppercase mb-1"
+                      style={labelFont}
+                    >
+                      Minimum Detectable Difference
+                    </div>
+                    <div
+                      className="text-3xl font-light text-red-600"
+                      style={displayFont}
+                    >
+                      {(parityAnalysis.power.minimumDetectableDifference * 100)
+                        .toFixed(1)}pp
+                    </div>
+                    <div className="text-xs text-lacuna-text-secondary mt-1">
+                      at 80% prospective power
+                    </div>
+                  </div>
 
-            <div className="bg-white border border-lacuna-border p-4 rounded-xl">
-              <div
-                className="text-xs text-lacuna-text-muted uppercase mb-1"
-                style={labelFont}
-              >
-                Fisher P-value
-              </div>
-              <div
-                className="text-3xl font-light"
-                style={{
-                  fontFamily: DISPLAY_FONT,
-                  color: "#4A5D8A",
-                }}
-              >
-                {parityAnalysis.fisher.pValue.toFixed(3)}
-              </div>
-              <div className="text-xs text-lacuna-text-secondary mt-1">
-                {parityAnalysis.fisher.pValue < 0.05
-                  ? "significant"
-                  : "not significant"}
-              </div>
-            </div>
-          </div>
+                  <div className="bg-white border border-lacuna-border p-4 rounded-xl">
+                    <div
+                      className="text-xs text-lacuna-text-muted uppercase mb-1"
+                      style={labelFont}
+                    >
+                      Fisher P-value
+                    </div>
+                    <div
+                      className="text-3xl font-light"
+                      style={{
+                        fontFamily: DISPLAY_FONT,
+                        color: "#4A5D8A",
+                      }}
+                    >
+                      {parityAnalysis.fisher.pValue.toFixed(3)}
+                    </div>
+                    <div className="text-xs text-lacuna-text-secondary mt-1">
+                      {parityAnalysis.fisher.pValue < 0.05
+                        ? "significant"
+                        : "not significant"}
+                    </div>
+                  </div>
+                </div>
 
-          {/* Quick Findings */}
-          <div className="bg-white border border-lacuna-border rounded-xl p-6">
-            <h4
-              className="font-medium mb-3"
-              style={displayFont}
-            >
-              Headline Findings (with Statistical Rigor)
-            </h4>
-            <ul className="space-y-2 text-sm text-lacuna-text-primary">
-              <li>
-                • <strong>Women-founded acquisition rate:</strong>{" "}
-                {(parityAnalysis.womenRate * 100).toFixed(0)}% [95% Wilson CI:
-                {" "}
-                {(parityAnalysis.womenCI[0] * 100).toFixed(0)}%,{" "}
-                {(parityAnalysis.womenCI[1] * 100).toFixed(0)}%]
-              </li>
-              <li>
-                • <strong>Men-founded acquisition rate:</strong>{" "}
-                {(parityAnalysis.menRate * 100).toFixed(0)}% [95% Wilson CI:
-                {" "}
-                {(parityAnalysis.menCI[0] * 100).toFixed(0)}%,{" "}
-                {(parityAnalysis.menCI[1] * 100).toFixed(0)}%]
-              </li>
-              <li>
-                • <strong>Difference:</strong>{" "}
-                {(parityAnalysis.difference.difference * 100).toFixed(0)}pp{" "}
-                [95% Newcombe CI:{" "}
-                {(parityAnalysis.difference.lower * 100).toFixed(0)}pp,{" "}
-                {(parityAnalysis.difference.upper * 100).toFixed(0)}pp]
-              </li>
-              <li>
-                • <strong>Fisher&apos;s exact test:</strong> p ={" "}
-                {parityAnalysis.fisher.pValue.toFixed(3)}{" "}
-                ({parityAnalysis.fisher.interpretation})
-              </li>
-              <li>
-                • <strong>Bonferroni-corrected α:</strong>{" "}
-                {parityAnalysis.bonferroni.adjustedAlpha.toFixed(3)}
-                ({parityAnalysis.bonferroni.numSignificant} of{" "}
-                {parityAnalysis.bonferroni.numTests} tests significant)
-              </li>
-              <li>
-                • <strong>Prospective MDE:</strong>{" "}
-                {(parityAnalysis.power.minimumDetectableDifference * 100)
-                  .toFixed(1)}pp ({parityAnalysis.power.interpretation})
-              </li>
-            </ul>
-          </div>
+                {/* Quick Findings */}
+                <div className="bg-white border border-lacuna-border rounded-xl p-6">
+                  <h4
+                    className="font-medium mb-3"
+                    style={displayFont}
+                  >
+                    Headline Findings (with Statistical Rigor)
+                  </h4>
+                  <ul className="space-y-2 text-sm text-lacuna-text-primary">
+                    <li>
+                      • <strong>Women-founded acquisition rate:</strong>{" "}
+                      {(parityAnalysis.womenRate * 100).toFixed(0)}% [95% Wilson
+                      CI: {(parityAnalysis.womenCI[0] * 100).toFixed(0)}%,{" "}
+                      {(parityAnalysis.womenCI[1] * 100).toFixed(0)}%]
+                    </li>
+                    <li>
+                      • <strong>Men-founded acquisition rate:</strong>{" "}
+                      {(parityAnalysis.menRate * 100).toFixed(0)}% [95% Wilson
+                      CI: {(parityAnalysis.menCI[0] * 100).toFixed(0)}%,{" "}
+                      {(parityAnalysis.menCI[1] * 100).toFixed(0)}%]
+                    </li>
+                    <li>
+                      • <strong>Difference:</strong>{" "}
+                      {(parityAnalysis.difference.difference * 100).toFixed(
+                        0,
+                      )}pp [95% Newcombe CI:{" "}
+                      {(parityAnalysis.difference.lower * 100).toFixed(0)}pp,
+                      {" "}
+                      {(parityAnalysis.difference.upper * 100).toFixed(0)}pp]
+                    </li>
+                    <li>
+                      • <strong>Fisher&apos;s exact test:</strong> p ={" "}
+                      {parityAnalysis.fisher.pValue.toFixed(3)}{" "}
+                      ({parityAnalysis.fisher.interpretation})
+                    </li>
+                    <li>
+                      • <strong>Bonferroni-corrected α:</strong>{" "}
+                      {parityAnalysis.bonferroni.adjustedAlpha.toFixed(3)}
+                      ({parityAnalysis.bonferroni.numSignificant} of{" "}
+                      {parityAnalysis.bonferroni.numTests} tests significant)
+                    </li>
+                    <li>
+                      • <strong>Prospective MDE:</strong>{" "}
+                      {(parityAnalysis.power.minimumDetectableDifference * 100)
+                        .toFixed(1)}pp ({parityAnalysis.power.interpretation})
+                    </li>
+                  </ul>
+                </div>
 
-          {/* Interpretation */}
-          <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
-            <h4
-              className="font-medium mb-3"
-              style={{
-                fontFamily: LABEL_FONT,
-                textTransform: "uppercase",
-                letterSpacing: "0.1em",
-              }}
-            >
-              Academically Responsible Interpretation
-            </h4>
-            <p className="text-sm leading-relaxed">
-              The observed difference of{" "}
-              {(parityAnalysis.difference.difference * 100).toFixed(0)}pp is
-              {" "}
-              <strong>
-                {parityAnalysis.fisher.pValue < 0.05 ? "" : "NOT "}statistically
-                significant
-              </strong>
-              (Fisher&apos;s exact p={parityAnalysis.fisher.pValue.toFixed(3)}).
-              The confidence interval [{(parityAnalysis.difference.lower * 100)
-                .toFixed(0)}pp,{" "}
-              {(parityAnalysis.difference.upper * 100).toFixed(0)}pp]
-              {parityAnalysis.difference.lower *
-                    parityAnalysis.difference.upper > 0
-                ? " excludes zero"
-                : " includes zero"}.
-              <br />
-              <br />
-              The prospective minimum detectable difference is{" "}
-              {(parityAnalysis.power.minimumDetectableDifference * 100).toFixed(
-                0,
-              )}pp.
-              <strong>A null result is inconclusive, not exonerating.</strong>
-            </p>
-          </div>
+                {/* Interpretation */}
+                <div className="bg-gradient-to-r from-[#E8B4B8] via-[#B8A9C9] to-[#4A5D8A] p-6 rounded-xl text-white">
+                  <h4
+                    className="font-medium mb-3"
+                    style={{
+                      fontFamily: LABEL_FONT,
+                      textTransform: "uppercase",
+                      letterSpacing: "0.1em",
+                    }}
+                  >
+                    Academically Responsible Interpretation
+                  </h4>
+                  <p className="text-sm leading-relaxed">
+                    The observed difference of{" "}
+                    {(parityAnalysis.difference.difference * 100).toFixed(0)}pp
+                    is{" "}
+                    <strong>
+                      {parityAnalysis.fisher.pValue < 0.05
+                        ? ""
+                        : "NOT "}statistically significant
+                    </strong>
+                    (Fisher&apos;s exact p={parityAnalysis.fisher.pValue
+                      .toFixed(3)}). The confidence interval
+                    [{(parityAnalysis.difference.lower * 100)
+                      .toFixed(0)}pp,{" "}
+                    {(parityAnalysis.difference.upper * 100).toFixed(0)}pp]
+                    {parityAnalysis.difference.lower *
+                          parityAnalysis.difference.upper > 0
+                      ? " excludes zero"
+                      : " includes zero"}.
+                    <br />
+                    <br />
+                    The prospective minimum detectable difference is{" "}
+                    {(parityAnalysis.power.minimumDetectableDifference * 100)
+                      .toFixed(
+                        0,
+                      )}pp.
+                    <strong>
+                      A null result is inconclusive, not exonerating.
+                    </strong>
+                  </p>
+                </div>
 
-          {/* Navigation Hint */}
-          <div className="text-center text-sm text-lacuna-text-muted">
-            Use the tabs above to explore detailed analyses
-          </div>
+                {/* Navigation Hint */}
+                <div className="text-center text-sm text-lacuna-text-muted">
+                  Use the tabs above to explore detailed analyses
+                </div>
+              </>
+            )}
         </motion.div>
       )}
 
       {activeTab === "limitations" && (
         <FairnessLimitations
           sampleSize={sampleCompanies.length}
-          observedEffect={Math.abs(parityAnalysis.difference.difference)}
-          baselineRate={parityAnalysis.menRate}
+          {...(catalogAcquisitionRate === null
+            ? {}
+            : { baselineRate: catalogAcquisitionRate })}
+          {...(hasFounderGenderLabels && parityAnalysis
+            ? {
+              observedEffect: Math.abs(parityAnalysis.difference.difference),
+            }
+            : {})}
         />
       )}
 
       {activeTab === "gender" && (
-        <GenderInferenceQuality
-          founders={SAMPLE_FOUNDERS}
-          overallAccuracy={0.94}
-          apiProvider="Gender-API"
-        />
+        <GenderInferenceQuality founders={SAMPLE_FOUNDERS} />
       )}
 
       {activeTab === "characteristics" && (
-        <FounderCharacteristics companies={sampleCompanies} />
+        hasFounderGenderLabels
+          ? <FounderCharacteristics companies={sampleCompanies} />
+          : (
+            <div className="bg-white border border-lacuna-border rounded-xl p-6 text-sm text-lacuna-text-secondary">
+              Founder gender is not in the verified dataset. Companies are not
+              labeled men-founded in its place, and time-to-acquisition is not
+              compared.
+            </div>
+          )
       )}
 
-      {activeTab === "parity" && (
+      {activeTab === "parity" && !parityAnalysis && (
+        <div className="bg-white border border-lacuna-border rounded-xl p-6 text-sm text-lacuna-text-secondary">
+          Founder gender is not in the verified dataset. Fisher&apos;s exact
+          test, odds ratios, and multiple-testing corrections are not computed
+          from placeholder counts.
+        </div>
+      )}
+
+      {activeTab === "parity" && parityAnalysis && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

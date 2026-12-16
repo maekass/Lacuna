@@ -151,6 +151,46 @@ describe("AcquisitionPredictor", () => {
     expect(strong).toBeNull();
     expect(weak).toBeNull();
   });
+
+  it("does not score a missing headquarters as a known non-US geography", () => {
+    const priors: EmpiricalPriors = {
+      overallExitRateEstimate: sufficient({
+        value: 0.4,
+        sampleSize: 20,
+        confidenceInterval: [0.2, 0.6],
+      }),
+      companyCount: 20,
+      dealCount: 8,
+      disclosedDealCount: 8,
+      disclosedFraction: 1,
+      selectionCaveat: "test",
+      medianDealValueAllEstimate: missingInput("none"),
+      medianFundingMultipleAllEstimate: missingInput("none"),
+      sectorPriors: new Map(),
+      derivationNote: "test",
+    };
+    const anchored = new AcquisitionPredictor(priors);
+    const withheld = anchored.predictAcquisition(
+      makeCompany({ clinicalStage: "fda_approved", geographicFocus: [] }),
+    );
+    const asia = anchored.predictAcquisition(
+      makeCompany({
+        clinicalStage: "fda_approved",
+        geographicFocus: ["Asia"],
+      }),
+    );
+    expect(withheld.driverScores.geographicArbitrage).toBeNull();
+    expect(asia.driverScores.geographicArbitrage).toBe(0);
+    expect(withheld.riskFactors).not.toContain(
+      "Geographic concentration risk",
+    );
+    expect(asia.riskFactors).toContain("Geographic concentration risk");
+    const withheldProbability = numericOrNull(withheld.probability);
+    const asiaProbability = numericOrNull(asia.probability);
+    expect(withheldProbability).not.toBeNull();
+    expect(asiaProbability).not.toBeNull();
+    expect(withheldProbability).toBeGreaterThan(asiaProbability!);
+  });
 });
 
 describe("HealthImpactModeler", () => {
@@ -244,5 +284,20 @@ describe("adaptQuantCompany", () => {
     });
     expect(adapted.hasValuationInput).toBe(false);
     expect(adapted.company.raisedToDate).toBeUndefined();
+  });
+
+  it("does not treat a missing headquarters as a US focus", () => {
+    const adapted = adaptQuantCompany({
+      id: "c3",
+      name: "NoHq",
+      sector: "Fertility",
+      stage: "Private (Seed)",
+      founded: 2020,
+      sources: [],
+    });
+    expect(adapted.company.geographicFocus).toEqual([]);
+    expect(adapted.proxiedFields).toContain(
+      "geographic focus withheld — no headquarters",
+    );
   });
 });

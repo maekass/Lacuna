@@ -240,14 +240,14 @@ export interface FounderCharacteristics {
     count: number;
     sectorDistribution: Record<string, number>;
     stageDistribution: Record<string, number>;
-    avgNetworkSize: number;
+    avgNetworkSize: number | null;
     avgAcquisitionValue: number;
   };
   menFounders: {
     count: number;
     sectorDistribution: Record<string, number>;
     stageDistribution: Record<string, number>;
-    avgNetworkSize: number;
+    avgNetworkSize: number | null;
     avgAcquisitionValue: number;
   };
   systemicDifferences: string[];
@@ -262,7 +262,15 @@ export function analyzeFounderCharacteristics(
       f.confidence >= GENDER_INFERENCE_QUALITY.highConfidenceThreshold
     )
   );
-  const menLed = companies.filter((c) => !womenLed.includes(c));
+  const womenIds = new Set(womenLed.map((c) => c.companyId));
+  // Unlabeled, ambiguous-only, and empty founder lists are not men.
+  const menLed = companies.filter((c) =>
+    !womenIds.has(c.companyId) &&
+    c.founders.some((f) =>
+      f.inferredGender === "male" &&
+      f.confidence >= GENDER_INFERENCE_QUALITY.highConfidenceThreshold
+    )
+  );
 
   const getSectorDist = (
     cos: CompanyWithFounders[],
@@ -314,14 +322,14 @@ export function analyzeFounderCharacteristics(
       count: womenLed.length,
       sectorDistribution: womenSectors,
       stageDistribution: getStageDist(womenLed),
-      avgNetworkSize: 0, // Would need network data
+      avgNetworkSize: null,
       avgAcquisitionValue: avgAcqValue(womenLed),
     },
     menFounders: {
       count: menLed.length,
       sectorDistribution: getSectorDist(menLed),
       stageDistribution: getStageDist(menLed),
-      avgNetworkSize: 0,
+      avgNetworkSize: null,
       avgAcquisitionValue: avgAcqValue(menLed),
     },
     systemicDifferences,

@@ -111,6 +111,12 @@ describe("powerAnalysis", () => {
     expect(result.recommendedSampleSize).toBe(Infinity);
   });
 
+  it("recommends the total sample under equal allocation", () => {
+    const result = powerAnalysis(0.5, 0.3, 100, 100);
+    // Per arm is ceil(2 * ((z_a + z_b) / 0.2)^2 * 0.24); total is twice that.
+    expect(result.recommendedSampleSize).toBe(190);
+  });
+
   it("uses pooled variance for the prospective MDE", () => {
     const result = powerAnalysis(0.8, 0.2, 50, 50);
     // scipy.stats.norm.ppf(0.975)=1.95996398454005 and p_pooled=0.5.

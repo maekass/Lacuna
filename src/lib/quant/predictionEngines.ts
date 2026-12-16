@@ -78,7 +78,12 @@ export class AcquisitionPredictor {
     return Math.min(score, 10);
   }
 
-  private scoreGeographicArbitrage(company: QuantCompany): number {
+  /**
+   * Null when no headquarters was recorded. A known region that matches
+   * neither the US nor Africa scores 0 and keeps its weight.
+   */
+  private scoreGeographicArbitrage(company: QuantCompany): number | null {
+    if (company.geographicFocus.length === 0) return null;
     let score = 0;
     if (company.geographicFocus.includes("Africa")) {
       score += 5;
@@ -132,11 +137,22 @@ export class AcquisitionPredictor {
       geographicArbitrage: this.scoreGeographicArbitrage(company),
     };
 
-    const weightedScore = Object.entries(driverScores).reduce(
-      (sum, [key, score]) =>
-        sum + score * DRIVER_WEIGHTS[key as keyof typeof DRIVER_WEIGHTS],
-      0,
-    ) / 10;
+    // A withheld driver is left out and the remaining weights are
+    // renormalized. Scoring it as 0 would treat missing headquarters
+    // as a known geography outside the US and Africa.
+    let weighted = 0;
+    let weightSum = 0;
+    for (
+      const key of Object.keys(DRIVER_WEIGHTS) as Array<
+        keyof typeof DRIVER_WEIGHTS
+      >
+    ) {
+      const score = driverScores[key];
+      if (score === null) continue;
+      weighted += score * DRIVER_WEIGHTS[key];
+      weightSum += DRIVER_WEIGHTS[key];
+    }
+    const weightedScore = weightSum > 0 ? weighted / weightSum / 10 : 0;
 
     const { rate: exitRate, basis } = this.indexBaseRate(company);
     let probability: QuantValue<number>;
@@ -172,10 +188,16 @@ export class AcquisitionPredictor {
       riskFactors.push("Early clinical stage");
     }
     if (driverScores.teamQuality < 5) riskFactors.push("Weak management team");
-    if (!company.geographicFocus.includes("US")) {
+    if (
+      company.geographicFocus.length > 0 &&
+      !company.geographicFocus.includes("US")
+    ) {
       riskFactors.push("Limited US presence");
     }
-    if (driverScores.geographicArbitrage < 2) {
+    if (
+      driverScores.geographicArbitrage !== null &&
+      driverScores.geographicArbitrage < 2
+    ) {
       riskFactors.push("Geographic concentration risk");
     }
 

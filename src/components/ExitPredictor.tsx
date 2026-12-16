@@ -19,6 +19,7 @@ import type {
 } from "@/lib/data/verifiedDataHelpers";
 import { factorCoverageScore } from "@/lib/quant/exitFactorCoverage";
 import { exitAgeAtAnnouncement, peerExitAgeMedian } from "@/lib/quant/exitAge";
+import { sampleMedian } from "@/lib/stats/primitives";
 import { indicatorBand } from "@/lib/quant/indicatorBands";
 import type { Company, ExitPrediction } from "@/lib/types";
 import { DETERMINISTIC_COMPARISON_BOUNDARY } from "@/lib/research/evidenceBoundaries";
@@ -45,13 +46,6 @@ const CURRENT_YEAR = new Date().getUTCFullYear();
 
 function clamp(value: number, min: number, max: number) {
   return Math.max(min, Math.min(max, value));
-}
-
-/** Lower median. Empty input is unavailable — there is no substitute value. */
-function medianOrNull(values: readonly number[]): number | null {
-  if (values.length === 0) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  return sorted[Math.floor(sorted.length / 2)];
 }
 
 function pickLikelyAcquirer(
@@ -141,7 +135,7 @@ export function buildPredictions(data: VerifiedDerivedData): PredictionRow[] {
         "Pre-IPO",
       ].includes(company.stage);
       const peerAcquired = acquiredCompanies.filter((c) => c.id !== company.id);
-      const peerValuationMedian = medianOrNull(
+      const peerValuationMedian = sampleMedian(
         peerAcquired.map((c) => c.valuation).filter((v): v is number =>
           typeof v === "number" && Number.isFinite(v)
         ),

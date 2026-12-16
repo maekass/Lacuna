@@ -61,8 +61,13 @@ export function proxyClinicalStage(stage: string): ClinicalStage | null {
   return "phase2";
 }
 
-/** Infer a coarse geographic focus from an HQ string. EU maps to US bucket. */
-function inferGeographicFocus(hq: string): GeographicRegion[] {
+/**
+ * Infer a coarse geographic focus from an HQ string.
+ * A blank headquarters is withheld. Europe still maps to the US bucket,
+ * and that proxy is named in `proxiedFields`.
+ */
+function inferGeographicFocus(hq: string | undefined): GeographicRegion[] {
+  if (!hq?.trim()) return [];
   const h = hq.toLowerCase();
   if (
     h.includes("nigeria") || h.includes("kenya") || h.includes("ghana") ||
@@ -113,6 +118,7 @@ export function adaptQuantCompany(
     : undefined;
 
   const clinicalStage = proxyClinicalStage(view.stage);
+  const geographicFocus = inferGeographicFocus(view.hq);
 
   const company: QuantCompany = {
     id: view.id,
@@ -122,7 +128,7 @@ export function adaptQuantCompany(
     ...(clinicalStage ? { clinicalStage } : {}),
     ...(raisedToDate === undefined ? {} : { raisedToDate }),
     customerCount: 0, // not in verified data — not fabricated
-    geographicFocus: inferGeographicFocus(view.hq ?? ""),
+    geographicFocus,
     condition: proxyCondition(view.sector),
     // annualRevenue, ebitda, targetMarketSize, clinicalEfficacy, teamMetrics:
     // intentionally undefined — absent from the verified dataset.
@@ -132,7 +138,9 @@ export function adaptQuantCompany(
     clinicalStage
       ? "clinical stage (proxied from funding stage)"
       : "clinical stage withheld — catalog stage is an acquisition outcome",
-    "geographic focus (inferred from HQ)",
+    geographicFocus.length === 0
+      ? "geographic focus withheld — no headquarters"
+      : "geographic focus (inferred from HQ)",
     "condition (inferred from sector)",
   ];
   if (raisedToDate === undefined) {
