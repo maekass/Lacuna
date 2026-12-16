@@ -37,6 +37,12 @@ export const DEEP_PAGES: readonly DeepPage[] = [
     keywords: "evals judge similarity traces",
   },
   {
+    href: "/methods/operations",
+    label: "Operating picture of the verified file",
+    detail: "Methods",
+    keywords: "operations sql spreadsheet pilot queue brief",
+  },
+  {
     href: "/payer-ops/coding-review",
     label: "Coding judgment reviewer view",
     detail: "Payer Ops",
