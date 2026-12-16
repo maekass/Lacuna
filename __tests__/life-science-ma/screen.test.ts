@@ -8,6 +8,8 @@ import {
   verifyLifeScienceDataset,
 } from "../../life-science-ma/bot/lib/lifeScience.ts";
 import {
+  documentUrl,
+  firstFilingDocument,
   parseEfts,
   parseSubmissions,
   scanRecentFilings,
@@ -57,6 +59,30 @@ describe("life-science announcement screen", () => {
     const result = screenAnnouncement({
       text:
         "This is not a wellness product. The buyer acquired an FDA-cleared endometriosis therapeutic.",
+    });
+    expect(result.decision).toBe("stage");
+  });
+
+  it("still rejects consumer wellness when an earlier clause says the price was not disclosed", () => {
+    const result = screenAnnouncement({
+      text:
+        "The price was not disclosed. The buyer acquired a consumer wellness subscription app.",
+    });
+    expect(result.decision).toBe("reject_consumer");
+  });
+
+  it("does not treat an excluded device as the acquired asset", () => {
+    const result = screenAnnouncement({
+      text:
+        "The buyer acquired a fertility clinic chain. The deal excludes any FDA-approved device.",
+    });
+    expect(result.decision).toBe("reject_out_of_scope");
+  });
+
+  it("stages an FDA-cleared at-home diagnostic", () => {
+    const result = screenAnnouncement({
+      text:
+        "The buyer acquired an FDA-cleared at-home endometriosis diagnostic.",
     });
     expect(result.decision).toBe("stage");
   });
@@ -135,6 +161,7 @@ describe("SEC filing parsers", () => {
             file_date: "2026-12-15",
             adsh: "0001234567-26-000001",
           },
+          _id: "0001234567-26-000001:d8k.htm",
           highlight: {
             text: ["Item 2.01 acquisition of an endometriosis therapeutic"],
           },
@@ -144,6 +171,7 @@ describe("SEC filing parsers", () => {
     expect(parsed.total).toBe(1);
     expect(parsed.filings[0]?.companyName).toBe("Example Therapeutics");
     expect(parsed.filings[0]?.highlight).toMatch(/endometriosis therapeutic/);
+    expect(parsed.filings[0]?.primaryDocument).toBe("d8k.htm");
   });
 
   it("keeps Item 2.01 filings and drops other 8-Ks", () => {
@@ -161,6 +189,7 @@ describe("SEC filing parsers", () => {
               "Completion of acquisition",
               "Officer change",
             ],
+            primaryDocument: ["ex99.htm", "d8k.htm"],
           },
         },
       }),
@@ -169,5 +198,18 @@ describe("SEC filing parsers", () => {
     );
     expect(filings).toHaveLength(1);
     expect(filings[0]?.items).toBe("2.01,9.01");
+    expect(filings[0]?.primaryDocument).toBe("ex99.htm");
+  });
+
+  it("points at the primary filing document rather than the index", () => {
+    expect(documentUrl("1234567", "0001234567-26-000001", "ex99.htm")).toBe(
+      "https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/ex99.htm",
+    );
+    const linked = firstFilingDocument(
+      '<a href="/Archives/edgar/data/1234567/000123456726000001/0001234567-26-000001-index.html">index</a><a href="/Archives/edgar/data/1234567/000123456726000001/d8k.htm">8-K</a>',
+    );
+    expect(linked).toBe(
+      "https://www.sec.gov/Archives/edgar/data/1234567/000123456726000001/d8k.htm",
+    );
   });
 });

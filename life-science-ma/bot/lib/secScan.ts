@@ -39,6 +39,7 @@ export type ScanResult = {
   tickersChecked: string[];
   tickersMissingFromSec: string[];
   deferredCount: number;
+  reviewedAccessions: string[];
   staged: FilingReview[];
   rejected: FilingReview[];
   applicableWebsites: DatasetVerification["applicableWebsites"];
@@ -55,6 +56,7 @@ export type PendingFiling = {
   items: string;
   description: string;
   highlight: string;
+  primaryDocument: string;
 };
 
 function pause(): Promise<void> {
@@ -128,6 +130,10 @@ export function parseEfts(
     const accession = stringField(source, "adsh");
     const cik = ciks[0]?.replace(/^0+/, "") ?? "";
     if (!cik || !accession) continue;
+    const hitId = stringField(hit ?? {}, "_id");
+    const fileFromId = hitId.includes(":")
+      ? hitId.split(":").slice(1).join(":")
+      : "";
     filings.push({
       accession,
       cik,
@@ -137,6 +143,7 @@ export function parseEfts(
       items: stringField(source, "items"),
       description: "",
       highlight: highlightText(hit?.highlight),
+      primaryDocument: stringField(source, "file_name") || fileFromId,
     });
   }
   return { total, filings };
@@ -173,6 +180,7 @@ export function parseSubmissions(
   const forms = stringList(recent.form);
   const items = stringList(recent.items);
   const descriptions = stringList(recent.primaryDocDescription);
+  const documents = stringList(recent.primaryDocument);
   const cikRaw = root?.cik;
   const cik = typeof cikRaw === "string"
     ? cikRaw.replace(/^0+/, "")
@@ -199,12 +207,82 @@ export function parseSubmissions(
       items: item,
       description: descriptions[i] ?? "",
       highlight: "",
+      primaryDocument: documents[i] ?? "",
     });
   }
   return found;
 }
 
-function screenFiling(filing: PendingFiling, excerpt: string): FilingReview {
+export function documentUrl(
+  cik: string,
+  accession: string,
+  fileName: string,
+): string {
+  const digits = cik.replace(/\D/g, "").replace(/^0+/, "");
+  const compact = accession.replace(/-/g, "");
+  const file = fileName.replace(/^\/+/, "");
+  return `https://www.sec.gov/Archives/edgar/data/${digits}/${compact}/${file}`;
+}
+
+/** First non-index HTML document linked from an SEC filing index. */
+export function firstFilingDocument(indexHtml: string): string | null {
+  for (const match of indexHtml.matchAll(/href="([^"]+\.html?)"/gi)) {
+    const href = match[1];
+    if (!href || href.includes("-index")) continue;
+    if (href.startsWith("http://") || href.startsWith("https://")) return href;
+    if (href.startsWith("/")) return `https://www.sec.gov${href}`;
+    return href;
+  }
+  return null;
+}
+
+async function loadFilingExcerpt(
+  filing: PendingFiling,
+  userAgent: string,
+): Promise<{ excerpt: string; sourceUrl: string; requests: number }> {
+  if (filing.primaryDocument) {
+    const sourceUrl = documentUrl(
+      filing.cik,
+      filing.accession,
+      filing.primaryDocument,
+    );
+    const html = await secGet(sourceUrl, userAgent, "text/html");
+    return {
+      excerpt: stripHtml(html).slice(0, 3500),
+      sourceUrl,
+      requests: 1,
+    };
+  }
+  const indexUrl = filingIndexUrl(filing.cik, filing.accession);
+  const indexHtml = await secGet(indexUrl, userAgent, "text/html");
+  const linked = firstFilingDocument(indexHtml);
+  if (!linked) {
+    return {
+      excerpt: stripHtml(indexHtml).slice(0, 3500),
+      sourceUrl: indexUrl,
+      requests: 1,
+    };
+  }
+  const sourceUrl = linked.startsWith("https://")
+    ? linked
+    : documentUrl(filing.cik, filing.accession, linked);
+  const host = new URL(sourceUrl).hostname.toLowerCase();
+  if (host !== "www.sec.gov" && host !== "sec.gov") {
+    return {
+      excerpt: stripHtml(indexHtml).slice(0, 3500),
+      sourceUrl: indexUrl,
+      requests: 1,
+    };
+  }
+  const html = await secGet(sourceUrl, userAgent, "text/html");
+  return { excerpt: stripHtml(html).slice(0, 3500), sourceUrl, requests: 2 };
+}
+
+function screenFiling(
+  filing: PendingFiling,
+  excerpt: string,
+  sourceUrl: string,
+): FilingReview {
   const text = [
     filing.form,
     filing.items ? `Item ${filing.items}` : "",
@@ -221,7 +299,7 @@ function screenFiling(filing: PendingFiling, excerpt: string): FilingReview {
     companyName: filing.companyName,
     form: filing.form,
     filingDate: filing.filingDate,
-    sourceUrl: filingIndexUrl(filing.cik, filing.accession),
+    sourceUrl,
     decision: screened.decision,
     reasons: screened.reasons,
     excerpt: excerpt.slice(0, 400),
@@ -233,6 +311,7 @@ export async function scanRecentFilings(options: {
   maxDocuments?: number;
   batchSize?: number;
   startCursor?: number;
+  seenAccessions?: readonly string[];
   now?: Date;
 }): Promise<ScanResult> {
   const now = options.now ?? new Date();
@@ -250,6 +329,7 @@ export async function scanRecentFilings(options: {
       tickersChecked: [],
       tickersMissingFromSec: [],
       deferredCount: 0,
+      reviewedAccessions: [],
       staged: [],
       rejected: [],
       applicableWebsites: [],
@@ -269,6 +349,7 @@ export async function scanRecentFilings(options: {
       tickersChecked: [],
       tickersMissingFromSec: [],
       deferredCount: 0,
+      reviewedAccessions: [],
       staged: [],
       rejected: [],
       applicableWebsites: verification.applicableWebsites,
@@ -356,35 +437,40 @@ export async function scanRecentFilings(options: {
 
   const staged: FilingReview[] = [];
   const rejected: FilingReview[] = [];
+  const reviewedAccessions: string[] = [];
+  const seen = new Set(options.seenAccessions ?? []);
   let fetched = 0;
   let deferredCount = 0;
   for (const filing of pending.values()) {
+    if (seen.has(filing.accession)) continue;
     const localText = [filing.highlight, filing.description].filter(Boolean)
       .join(" ");
     let excerpt = localText;
+    let sourceUrl = filing.primaryDocument
+      ? documentUrl(filing.cik, filing.accession, filing.primaryDocument)
+      : filingIndexUrl(filing.cik, filing.accession);
     if (excerpt.length < 80) {
       if (fetched >= maxDocuments) {
         deferredCount += 1;
         continue;
       }
       try {
-        const html = await secGet(
-          filingIndexUrl(filing.cik, filing.accession),
-          userAgent,
-          "text/html",
-        );
-        fetched += 1;
-        excerpt = stripHtml(html).slice(0, 3500);
+        const loaded = await loadFilingExcerpt(filing, userAgent);
+        fetched += loaded.requests;
+        excerpt = loaded.excerpt;
+        sourceUrl = loaded.sourceUrl;
       } catch (error) {
         fetched += 1;
         errors.push(
           error instanceof Error
             ? error.message
-            : `filing index failed for ${filing.accession}`,
+            : `filing document failed for ${filing.accession}`,
         );
+        continue;
       }
     }
-    const review = screenFiling(filing, excerpt);
+    const review = screenFiling(filing, excerpt, sourceUrl);
+    reviewedAccessions.push(filing.accession);
     if (review.decision === "stage") staged.push(review);
     else if (rejected.length < 15) rejected.push(review);
   }
@@ -398,6 +484,7 @@ export async function scanRecentFilings(options: {
     tickersChecked: batch,
     tickersMissingFromSec: missing,
     deferredCount,
+    reviewedAccessions,
     staged,
     rejected,
     applicableWebsites: verification.applicableWebsites,

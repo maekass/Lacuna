@@ -68,7 +68,6 @@ const CONSUMER_PATTERNS: ReadonlyArray<{ label: string; re: RegExp }> = [
   { label: "lifestyle brand", re: /\blifestyle brand\b/i },
   { label: "supplement", re: /\bsupplements?\b/i },
   { label: "fertility app", re: /\bfertility app\b/i },
-  { label: "at-home test", re: /\bat-home tests?\b/i },
 ];
 
 const SERVICE_PATTERNS: ReadonlyArray<{ label: string; re: RegExp }> = [
@@ -198,6 +197,12 @@ function sentencesOf(text: string): string[] {
   return parts.length > 0 ? parts : [text];
 }
 
+/** True when the words immediately before a match deny that match. */
+function immediatelyNegated(before: string): boolean {
+  return /\b(not|no|without|never|isn't|isnt|aren't|arent|exclud\w*|except)\s+(?:a|an|the|any)?\s*$/i
+    .test(before);
+}
+
 function unnegatedLabels(
   text: string,
   patterns: ReadonlyArray<{ label: string; re: RegExp }>,
@@ -207,12 +212,19 @@ function unnegatedLabels(
     const hit = sentencesOf(text).some((sentence) => {
       const match = pattern.re.exec(sentence);
       if (match === null || match.index === undefined) return false;
-      const before = sentence.slice(0, match.index);
-      return !/\b(not|no|without|never)\b/i.test(before);
+      return !immediatelyNegated(sentence.slice(0, match.index));
     });
     if (hit) labels.push(pattern.label);
   }
   return labels;
+}
+
+function hasUnnegated(text: string, pattern: RegExp): boolean {
+  return sentencesOf(text).some((sentence) => {
+    const match = pattern.exec(sentence);
+    if (match === null || match.index === undefined) return false;
+    return !immediatelyNegated(sentence.slice(0, match.index));
+  });
 }
 
 /**
@@ -241,7 +253,7 @@ export function screenAnnouncement(input: {
   }
 
   const service = unnegatedLabels(text, SERVICE_PATTERNS);
-  if (service.length > 0 && !STRONG_LIFE_SCIENCE_RE.test(text)) {
+  if (service.length > 0 && !hasUnnegated(text, STRONG_LIFE_SCIENCE_RE)) {
     return {
       decision: "reject_out_of_scope",
       reasons: service.map((label) =>

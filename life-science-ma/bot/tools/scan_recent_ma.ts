@@ -5,6 +5,7 @@ import { scanRecentFilings } from "../lib/secScan.ts";
 
 const CURSOR_KEY = "scan:submissionCursor";
 const CANDIDATE_KEY = "candidates";
+const REVIEWED_KEY = "scan:reviewed";
 
 type CandidateRecord = {
   accession: string;
@@ -15,6 +16,11 @@ type CandidateRecord = {
   reasons: string[];
   excerpt: string;
 };
+
+function reviewedAccessions(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is string => typeof item === "string");
+}
 
 function cursorIndex(value: unknown): number {
   if (typeof value !== "object" || value === null || !("index" in value)) {
@@ -70,7 +76,12 @@ export default defineTool({
   }),
   async execute({ sinceDate }, ctx) {
     const cursor = cursorIndex(await ctx.host.kv.get(CURSOR_KEY));
-    const result = await scanRecentFilings({ sinceDate, startCursor: cursor });
+    const seen = reviewedAccessions(await ctx.host.kv.get(REVIEWED_KEY));
+    const result = await scanRecentFilings({
+      sinceDate,
+      startCursor: cursor,
+      seenAccessions: seen,
+    });
     if (result.secStatus !== "ok") return result;
 
     const cutoff = new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString()
@@ -92,6 +103,12 @@ export default defineTool({
     }
     await ctx.host.kv.put(CANDIDATE_KEY, stored);
     await ctx.host.kv.put(CURSOR_KEY, { index: result.nextCursor });
+    const reviewed = [...new Set([...result.reviewedAccessions, ...seen])]
+      .slice(
+        0,
+        500,
+      );
+    await ctx.host.kv.put(REVIEWED_KEY, reviewed);
     return { ...result, storedCandidateCount: Object.keys(stored).length };
   },
 });
