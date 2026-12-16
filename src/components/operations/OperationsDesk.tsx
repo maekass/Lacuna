@@ -1,3 +1,6 @@
+"use client";
+
+import Metric from "@/components/Metric";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -11,8 +14,13 @@ import {
   stakeholderBrief,
 } from "@/lib/operations/brief";
 import type { OperationsModel } from "@/lib/operations/model";
+import {
+  OPERATIONS_MODELS,
+  operationsMetric,
+} from "@/lib/operations/provenance";
 import { OperationsQueue } from "@/components/operations/OperationsQueue";
 import { OperationsTables } from "@/components/operations/OperationsTables";
+import type { ReactNode } from "react";
 
 interface OperationsDeskProps {
   model: OperationsModel;
@@ -20,8 +28,8 @@ interface OperationsDeskProps {
 
 function Stat({ label, value, note }: {
   label: string;
-  value: string;
-  note: string;
+  value: ReactNode;
+  note: ReactNode;
 }) {
   return (
     <Card size="sm">
@@ -39,12 +47,8 @@ function Stat({ label, value, note }: {
 /** Operating picture: coverage, pilot checks, queue, and the spreadsheet. */
 export function OperationsDesk({ model }: OperationsDeskProps) {
   const brief = stakeholderBrief(model);
-  const price = model.medianDisclosedUsdMillions === null
-    ? "Blank"
-    : formatOperationsNumber(model.medianDisclosedUsdMillions);
-  const lag = model.medianCloseLagDays === null
-    ? "Blank"
-    : formatOperationsNumber(model.medianCloseLagDays);
+  const priceMissing = model.medianDisclosedUsdMillions === null;
+  const lagMissing = model.medianCloseLagDays === null;
 
   return (
     <div className="max-w-4xl">
@@ -76,27 +80,111 @@ export function OperationsDesk({ model }: OperationsDeskProps) {
       >
         <Stat
           label="Verified deals"
-          value={String(model.file.deals)}
-          note={`${model.sectorCount} sectors, ${model.acquirerCount} acquirers`}
+          value={
+            <Metric
+              label="Verified deals"
+              provenance={operationsMetric(
+                model.file.deals,
+                OPERATIONS_MODELS.deals,
+              )}
+            />
+          }
+          note={
+            <>
+              <Metric
+                label="Sectors with a verified deal"
+                provenance={operationsMetric(
+                  model.sectorCount,
+                  OPERATIONS_MODELS.sectors,
+                )}
+              />
+              {" sectors, "}
+              <Metric
+                label="Acquirers on verified deals"
+                provenance={operationsMetric(
+                  model.acquirerCount,
+                  OPERATIONS_MODELS.acquirers,
+                )}
+              />
+              {" acquirers"}
+            </>
+          }
         />
         <Stat
           label="Disclosed prices"
-          value={String(model.file.disclosed)}
-          note={`${model.file.withheld} withheld in a note`}
+          value={
+            <Metric
+              label="Disclosed prices"
+              provenance={operationsMetric(
+                model.file.disclosed,
+                OPERATIONS_MODELS.disclosed,
+              )}
+            />
+          }
+          note={
+            <>
+              <Metric
+                label="Withheld prices"
+                provenance={operationsMetric(
+                  model.file.withheld,
+                  OPERATIONS_MODELS.withheld,
+                )}
+              />
+              {" withheld in a note"}
+            </>
+          }
         />
         <Stat
           label="Median price"
-          value={price}
-          note={price === "Blank"
-            ? "No disclosed price"
-            : `Million USD, n=${model.file.disclosed}`}
+          value={
+            <Metric
+              label="Median disclosed price"
+              formatValue={formatOperationsNumber}
+              provenance={operationsMetric(
+                model.medianDisclosedUsdMillions,
+                OPERATIONS_MODELS.medianPrice,
+                { sampleSize: model.file.disclosed },
+              )}
+            />
+          }
+          note={priceMissing ? "No disclosed price" : (
+            <>
+              {"Million USD, n="}
+              <Metric
+                label="Disclosed-price sample"
+                provenance={operationsMetric(
+                  model.file.disclosed,
+                  OPERATIONS_MODELS.disclosed,
+                )}
+              />
+            </>
+          )}
         />
         <Stat
           label="Median close lag"
-          value={lag}
-          note={lag === "Blank"
-            ? "No usable pair"
-            : `Days, n=${model.closeLagSample}`}
+          value={
+            <Metric
+              label="Median close lag"
+              formatValue={formatOperationsNumber}
+              provenance={operationsMetric(
+                model.medianCloseLagDays,
+                OPERATIONS_MODELS.medianLag,
+                { sampleSize: model.closeLagSample },
+              )}
+            />
+          }
+          note={lagMissing ? "No usable pair" : (
+            <>
+              {"Days, n="}
+              <Metric
+                label="Close-lag sample"
+                provenance={operationsMetric(
+                  model.closeLagSample,
+                  OPERATIONS_MODELS.closeLagSample,
+                )}
+              />
+            </>
+          )}
         />
       </section>
 

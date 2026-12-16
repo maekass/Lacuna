@@ -1,3 +1,4 @@
+import Metric from "@/components/Metric";
 import {
   Card,
   CardContent,
@@ -6,6 +7,10 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { type OperationsModel, PILOT_MIN_DEALS } from "@/lib/operations/model";
+import {
+  OPERATIONS_MODELS,
+  operationsMetric,
+} from "@/lib/operations/provenance";
 
 interface OperationsQueueProps {
   model: OperationsModel;
@@ -38,10 +43,24 @@ export function OperationsQueue({ model }: OperationsQueueProps) {
                   <Card size="sm">
                     <CardHeader>
                       <CardTitle>
-                        {index + 1}. {item.title}
+                        <Metric
+                          label="Queue position"
+                          provenance={operationsMetric(
+                            index + 1,
+                            OPERATIONS_MODELS.queueRank,
+                          )}
+                        />
+                        {`. ${item.title}`}
                       </CardTitle>
                       <CardDescription>
-                        {item.blockedRows} rows
+                        <Metric
+                          label={`${item.title} blocked rows`}
+                          provenance={operationsMetric(
+                            item.blockedRows,
+                            OPERATIONS_MODELS.blockedRows,
+                          )}
+                        />
+                        {" rows"}
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-2 text-sm leading-relaxed">
@@ -75,12 +94,46 @@ export function OperationsQueue({ model }: OperationsQueueProps) {
           Pilot
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          {model.pilotAcquirers} acquirers with at least {PILOT_MIN_DEALS}{" "}
-          verified deals cover {model.pilotDeals}{" "}
-          rows. Pass counts are rows that clear the check. The denominator is
-          {" "}
-          {model.file.deals} on the full file and {model.pilotDeals}{" "}
-          on the pilot.
+          <Metric
+            label="Pilot acquirers"
+            provenance={operationsMetric(
+              model.pilotAcquirers,
+              OPERATIONS_MODELS.pilotAcquirers,
+            )}
+          />
+          {" acquirers with at least "}
+          <Metric
+            label="Pilot deal floor"
+            provenance={operationsMetric(
+              PILOT_MIN_DEALS,
+              OPERATIONS_MODELS.pilotFloor,
+            )}
+          />
+          {" verified deals cover "}
+          <Metric
+            label="Pilot deals"
+            provenance={operationsMetric(
+              model.pilotDeals,
+              OPERATIONS_MODELS.pilotDeals,
+            )}
+          />
+          {" rows. Pass counts are rows that clear the check. The denominator is "}
+          <Metric
+            label="Verified deals"
+            provenance={operationsMetric(
+              model.file.deals,
+              OPERATIONS_MODELS.deals,
+            )}
+          />
+          {" on the full file and "}
+          <Metric
+            label="Pilot deals"
+            provenance={operationsMetric(
+              model.pilotDeals,
+              OPERATIONS_MODELS.pilotDeals,
+            )}
+          />
+          {" on the pilot."}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-sm">
@@ -112,10 +165,38 @@ export function OperationsQueue({ model }: OperationsQueueProps) {
                     {stage.rule}
                   </td>
                   <td className="whitespace-nowrap py-2 pr-3 tabular-nums">
-                    {stage.fullFile} / {model.file.deals}
+                    <Metric
+                      label={`${stage.label} on the full file`}
+                      provenance={operationsMetric(
+                        stage.fullFile,
+                        OPERATIONS_MODELS.stagePass,
+                      )}
+                    />
+                    {" / "}
+                    <Metric
+                      label="Verified deals"
+                      provenance={operationsMetric(
+                        model.file.deals,
+                        OPERATIONS_MODELS.deals,
+                      )}
+                    />
                   </td>
                   <td className="whitespace-nowrap py-2 tabular-nums">
-                    {stage.pilot} / {model.pilotDeals}
+                    <Metric
+                      label={`${stage.label} on the pilot`}
+                      provenance={operationsMetric(
+                        stage.pilot,
+                        OPERATIONS_MODELS.stagePass,
+                      )}
+                    />
+                    {" / "}
+                    <Metric
+                      label="Pilot deals"
+                      provenance={operationsMetric(
+                        model.pilotDeals,
+                        OPERATIONS_MODELS.pilotDeals,
+                      )}
+                    />
                   </td>
                 </tr>
               ))}

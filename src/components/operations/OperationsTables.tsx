@@ -1,19 +1,18 @@
+import Metric from "@/components/Metric";
 import { formatOperationsNumber } from "@/lib/operations/brief";
 import {
   type OperationsModel,
   PILOT_MIN_DEALS,
   SECTOR_SHEET_MIN_DISCLOSED,
 } from "@/lib/operations/model";
+import {
+  OPERATIONS_MODELS,
+  operationsMetric,
+} from "@/lib/operations/provenance";
 import { operationsQueries } from "@/lib/operations/queries";
 
 interface OperationsTablesProps {
   model: OperationsModel;
-}
-
-function medianCell(value: number | null): string {
-  return value === null
-    ? "Insufficient disclosed data"
-    : formatOperationsNumber(value);
 }
 
 /** Sector sheets, acquirer load, and the SQL that reproduces the counts. */
@@ -29,8 +28,15 @@ export function OperationsTables({ model }: OperationsTablesProps) {
           Sector sheets
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          A median is filled when the sector has at least{" "}
-          {SECTOR_SHEET_MIN_DISCLOSED} disclosed prices.
+          {"A median is filled when the sector has at least "}
+          <Metric
+            label="Sector sheet floor"
+            provenance={operationsMetric(
+              SECTOR_SHEET_MIN_DISCLOSED,
+              OPERATIONS_MODELS.sectorFloor,
+            )}
+          />
+          {" disclosed prices."}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[36rem] border-collapse text-sm">
@@ -56,13 +62,43 @@ export function OperationsTables({ model }: OperationsTablesProps) {
                   <th scope="row" className="py-2 pr-3 text-left font-medium">
                     {sector.sector}
                   </th>
-                  <td className="py-2 pr-3 tabular-nums">{sector.deals}</td>
-                  <td className="py-2 pr-3 tabular-nums">{sector.disclosed}</td>
                   <td className="py-2 pr-3 tabular-nums">
-                    {sector.closeRecorded}
+                    <Metric
+                      label={`${sector.sector} deals`}
+                      provenance={operationsMetric(
+                        sector.deals,
+                        OPERATIONS_MODELS.sectorDeals,
+                      )}
+                    />
+                  </td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    <Metric
+                      label={`${sector.sector} disclosed prices`}
+                      provenance={operationsMetric(
+                        sector.disclosed,
+                        OPERATIONS_MODELS.sectorDisclosed,
+                      )}
+                    />
+                  </td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    <Metric
+                      label={`${sector.sector} close dates`}
+                      provenance={operationsMetric(
+                        sector.closeRecorded,
+                        OPERATIONS_MODELS.sectorClose,
+                      )}
+                    />
                   </td>
                   <td className="py-2">
-                    {medianCell(sector.medianDisclosedUsdMillions)}
+                    <Metric
+                      label={`${sector.sector} median disclosed price`}
+                      formatValue={formatOperationsNumber}
+                      provenance={operationsMetric(
+                        sector.medianDisclosedUsdMillions,
+                        OPERATIONS_MODELS.sectorMedian,
+                        { sampleSize: sector.disclosed },
+                      )}
+                    />
                   </td>
                 </tr>
               ))}
@@ -79,8 +115,15 @@ export function OperationsTables({ model }: OperationsTablesProps) {
           Acquirer load
         </h2>
         <p className="mt-1 text-sm text-muted-foreground">
-          Pilot rows are acquirers with at least {PILOT_MIN_DEALS}{" "}
-          verified deals.
+          {"Pilot rows are acquirers with at least "}
+          <Metric
+            label="Pilot deal floor"
+            provenance={operationsMetric(
+              PILOT_MIN_DEALS,
+              OPERATIONS_MODELS.pilotFloor,
+            )}
+          />
+          {" verified deals."}
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[32rem] border-collapse text-sm">
@@ -112,12 +155,32 @@ export function OperationsTables({ model }: OperationsTablesProps) {
                       )
                       : null}
                   </th>
-                  <td className="py-2 pr-3 tabular-nums">{acquirer.deals}</td>
                   <td className="py-2 pr-3 tabular-nums">
-                    {acquirer.disclosed}
+                    <Metric
+                      label={`${acquirer.acquirerName} deals`}
+                      provenance={operationsMetric(
+                        acquirer.deals,
+                        OPERATIONS_MODELS.acquirerDeals,
+                      )}
+                    />
                   </td>
                   <td className="py-2 pr-3 tabular-nums">
-                    {acquirer.closeRecorded}
+                    <Metric
+                      label={`${acquirer.acquirerName} disclosed prices`}
+                      provenance={operationsMetric(
+                        acquirer.disclosed,
+                        OPERATIONS_MODELS.acquirerDisclosed,
+                      )}
+                    />
+                  </td>
+                  <td className="py-2 pr-3 tabular-nums">
+                    <Metric
+                      label={`${acquirer.acquirerName} close dates`}
+                      provenance={operationsMetric(
+                        acquirer.closeRecorded,
+                        OPERATIONS_MODELS.acquirerClose,
+                      )}
+                    />
                   </td>
                   <td className="py-2">{acquirer.pilot ? "Yes" : "No"}</td>
                 </tr>
