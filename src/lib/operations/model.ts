@@ -3,6 +3,7 @@ import type {
   VerifiedDataset,
 } from "@/lib/data/datasetTypes";
 import { medianDisclosedDealValueM } from "@/lib/data/sectorDealIntel";
+import { recordedConsiderationIsDisclosed } from "@/lib/deals/dealDossierCopy";
 
 /**
  * A sector operating sheet publishes a median only at this many disclosed prices.
@@ -18,13 +19,19 @@ export const PILOT_MIN_DEALS = 2;
 
 const DAY_MS = 86_400_000;
 
-export type ConsiderationState = "disclosed" | "withheld" | "unrecorded";
+export type ConsiderationState =
+  | "disclosed"
+  | "unofficial"
+  | "withheld"
+  | "unrecorded";
 
 export type SectorSheet = "issued" | "withheld";
 
 export interface OperationsFileCounts {
   deals: number;
   disclosed: number;
+  /** A stored number the note does not treat as disclosed consideration. */
+  unofficial: number;
   withheld: number;
   unrecorded: number;
   closeRecorded: number;
@@ -116,13 +123,19 @@ export function utcDaySpan(start: string, end: string): number | null {
 }
 
 /**
- * A number is disclosed. Any other non-empty note is a recorded withhold.
- * An empty note is the same as a missing note.
+ * Catalog disclosure rule. A number the note calls an estimate, or not
+ * disclosed, is unofficial and stays out of disclosed counts and medians.
+ * A non-empty note with no number is a recorded withhold. An empty note
+ * with no number is the same as a missing note.
  */
 export function considerationState(
   deal: Pick<VerifiedAcquisition, "dealValue" | "dealValueNote">,
 ): ConsiderationState {
-  if (typeof deal.dealValue === "number") return "disclosed";
+  if (typeof deal.dealValue === "number") {
+    return recordedConsiderationIsDisclosed(deal.dealValue, deal.dealValueNote)
+      ? "disclosed"
+      : "unofficial";
+  }
   if (typeof deal.dealValueNote === "string" && deal.dealValueNote !== "") {
     return "withheld";
   }
@@ -163,6 +176,8 @@ export function buildOperationsModel(
   const deals = facts.length;
   const disclosed =
     facts.filter((fact) => fact.consideration === "disclosed").length;
+  const unofficial =
+    facts.filter((fact) => fact.consideration === "unofficial").length;
   const withheld =
     facts.filter((fact) => fact.consideration === "withheld").length;
   const unrecorded =
@@ -174,6 +189,7 @@ export function buildOperationsModel(
     .map((fact) => fact.lagDays)
     .filter((days): days is number => days !== null && days >= 0);
   const disclosedValues = dataset.acquisitions
+    .filter((deal) => considerationState(deal) === "disclosed")
     .map((deal) => deal.dealValue)
     .filter((value): value is number => typeof value === "number");
 
@@ -311,7 +327,7 @@ export function buildOperationsModel(
       id: "consideration",
       label: "Consideration recorded",
       rule:
-        "dealValue is a number, or dealValueNote states that the price was withheld.",
+        "The row has a disclosed price, an unofficial estimate, or a withhold note.",
       fullFile: countWhere(
         facts,
         (fact) => fact.consideration !== "unrecorded",
@@ -395,6 +411,12 @@ export function buildOperationsModel(
         : `${withheld} rows record a withheld price in dealValueNote. Those rows stay out of medians and sums.`,
     },
     {
+      id: "unofficial-estimates",
+      text: unofficial === 0
+        ? "No row stores a number the catalog keeps out of disclosed consideration."
+        : `${unofficial} rows store a number the note does not treat as disclosed consideration. Those amounts stay out of disclosed counts and medians.`,
+    },
+    {
       id: "acquirer-names",
       text: renamed.length === 0
         ? "Each acquirer id is recorded under one name."
@@ -419,6 +441,7 @@ export function buildOperationsModel(
     file: {
       deals,
       disclosed,
+      unofficial,
       withheld,
       unrecorded,
       closeRecorded,

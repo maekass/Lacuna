@@ -70,6 +70,7 @@ export function operationsSheetRows(
     countRow("summary", "file", "sectors", model.sectorCount),
     countRow("summary", "file", "acquirers", model.acquirerCount),
     countRow("summary", "file", "disclosed_prices", model.file.disclosed),
+    countRow("summary", "file", "unofficial_amounts", model.file.unofficial),
     countRow("summary", "file", "withheld_prices", model.file.withheld),
     countRow(
       "summary",
@@ -231,8 +232,20 @@ export function operationsSheetRows(
           ? formatOperationsNumber(deal.dealValue!)
           : "",
         "usd_millions",
-        consideration === "disclosed" ? "" : (deal.dealValueNote ?? ""),
+        deal.dealValueNote ?? "",
       ),
+      ...(consideration === "unofficial"
+        ? [
+          row(
+            "deal",
+            deal.id,
+            "recorded_amount",
+            formatOperationsNumber(deal.dealValue!),
+            "usd_millions",
+            deal.dealValueNote ?? "",
+          ),
+        ]
+        : []),
       row("deal", deal.id, "consideration", consideration, "state"),
       row(
         "deal",

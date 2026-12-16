@@ -48,7 +48,7 @@ export function stakeholderBrief(model: OperationsModel): readonly string[] {
 
   return [
     `As of ${model.asOf}, the verified file holds ${file.deals} acquisitions across ${model.sectorCount} sectors and ${model.acquirerCount} acquirers.`,
-    `${file.disclosed} rows disclose a price. ${file.withheld} rows record a withheld price and stay out of the median. ${price}`,
+    `${file.disclosed} rows disclose a price. ${file.unofficial} rows store a number the note does not treat as disclosed consideration, and those amounts stay out of the median. ${file.withheld} rows record a withheld price and stay out of the median. ${price}`,
     `${file.closeRecorded} rows record a close date. ${file.closeMissing} rows leave closedDate blank, and those rows are omitted from cycle time. ${lag}`,
     `${model.pilotAcquirers} acquirers have at least ${PILOT_MIN_DEALS} verified deals and cover ${model.pilotDeals} rows. The same checks run on that cohort and on the full file. On the cohort, consideration is recorded for ${consideration.pilot} rows, a close date is recorded for ${close.pilot} rows, and ${sectorSheet.pilot} rows sit in a sector that clears the sheet rule.`,
     queue,

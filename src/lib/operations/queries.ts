@@ -14,10 +14,77 @@ export interface OperationsQuery {
   sql: string;
 }
 
+/**
+ * Note phrases that keep a stored number from counting as disclosed.
+ * Same phrases as `recordedConsiderationIsDisclosed` in dealDossierCopy.
+ * `estimated` is matched as a whole word with the separators value notes use.
+ * `LIKE` is used so the parity database can run the same text as Postgres.
+ */
+const BLOCKING_PHRASES = [
+  "not officially disclosed",
+  "not publicly disclosed",
+  "not fully disclosed",
+  "terms not disclosed",
+  "value not disclosed",
+] as const;
+
+const ESTIMATED_WORD_PATTERNS = [
+  "estimated %",
+  "% estimated %",
+  "% estimated",
+  "%(estimated)%",
+  "%(estimated %",
+  "% estimated)",
+  "% estimated.%",
+  "% estimated,%",
+] as const;
+
+function sqlColumn(column: string): string {
+  if (!/^[a-z_]+(\.[a-z_]+)?$/.test(column)) {
+    throw new Error(`unsafe sql column ${column}`);
+  }
+  return column;
+}
+
+function noteLike(column: string, pattern: string): string {
+  return `LOWER(COALESCE(${column}, '')) LIKE '${pattern}'`;
+}
+
+/** SQL for a note that blocks official disclosure. */
+export function noteBlocksDisclosureSql(noteColumn: string): string {
+  const column = sqlColumn(noteColumn);
+  const phrases = BLOCKING_PHRASES.map((phrase) =>
+    noteLike(column, `%${phrase}%`)
+  );
+  const estimated = ESTIMATED_WORD_PATTERNS.map((pattern) =>
+    noteLike(column, pattern)
+  );
+  return [...phrases, ...estimated].join(" OR ");
+}
+
+/** SQL for a numeric amount the catalog treats as disclosed consideration. */
+export function disclosedPriceSql(
+  valueColumn: string,
+  noteColumn: string,
+): string {
+  const value = sqlColumn(valueColumn);
+  return `${value} IS NOT NULL AND NOT (${
+    noteBlocksDisclosureSql(noteColumn)
+  })`;
+}
+
 /** File-level counts. A withheld price is a note with no number. */
 export const COVERAGE_SQL = `SELECT
   COUNT(*) AS deals,
-  SUM(CASE WHEN deal_value IS NOT NULL THEN 1 ELSE 0 END) AS disclosed,
+  SUM(CASE WHEN ${
+  disclosedPriceSql("deal_value", "deal_value_note")
+} THEN 1 ELSE 0 END) AS disclosed,
+  SUM(CASE
+    WHEN deal_value IS NOT NULL AND (${
+  noteBlocksDisclosureSql("deal_value_note")
+}) THEN 1
+    ELSE 0
+  END) AS unofficial,
   SUM(CASE
     WHEN deal_value IS NULL AND COALESCE(deal_value_note, '') <> '' THEN 1
     ELSE 0
@@ -33,7 +100,9 @@ FROM acquisitions`;
 export const SECTOR_SQL = `SELECT
   c.sector AS sector,
   COUNT(*) AS deals,
-  SUM(CASE WHEN a.deal_value IS NOT NULL THEN 1 ELSE 0 END) AS disclosed,
+  SUM(CASE WHEN ${
+  disclosedPriceSql("a.deal_value", "a.deal_value_note")
+} THEN 1 ELSE 0 END) AS disclosed,
   SUM(CASE WHEN a.closed_date IS NOT NULL THEN 1 ELSE 0 END) AS close_recorded
 FROM acquisitions a
 JOIN companies c ON c.id = a.target_id
@@ -48,7 +117,9 @@ ORDER BY deals DESC, c.sector ASC`;
 export const ACQUIRER_SQL = `SELECT
   acquirer_id,
   COUNT(*) AS deals,
-  SUM(CASE WHEN deal_value IS NOT NULL THEN 1 ELSE 0 END) AS disclosed,
+  SUM(CASE WHEN ${
+  disclosedPriceSql("deal_value", "deal_value_note")
+} THEN 1 ELSE 0 END) AS disclosed,
   SUM(CASE WHEN closed_date IS NOT NULL THEN 1 ELSE 0 END) AS close_recorded
 FROM acquisitions
 GROUP BY acquirer_id
@@ -70,7 +141,7 @@ ORDER BY id`;
 /** Disclosed prices, in USD millions, for the same even-n median. */
 export const DISCLOSED_VALUES_SQL = `SELECT deal_value
 FROM acquisitions
-WHERE deal_value IS NOT NULL
+WHERE ${disclosedPriceSql("deal_value", "deal_value_note")}
 ORDER BY deal_value`;
 
 function sqlInt(value: number, label: string): number {
@@ -100,7 +171,9 @@ export function sectorSheetBacklogSql(minDisclosed: number): string {
 FROM (
   SELECT
     c.sector AS sector,
-    SUM(CASE WHEN a.deal_value IS NOT NULL THEN 1 ELSE 0 END) AS disclosed
+    SUM(CASE WHEN ${
+    disclosedPriceSql("a.deal_value", "a.deal_value_note")
+  } THEN 1 ELSE 0 END) AS disclosed
   FROM acquisitions a
   JOIN companies c ON c.id = a.target_id
   GROUP BY c.sector

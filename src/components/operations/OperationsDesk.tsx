@@ -124,6 +124,14 @@ export function OperationsDesk({ model }: OperationsDeskProps) {
           note={
             <>
               <Metric
+                label="Unofficial estimates"
+                provenance={operationsMetric(
+                  model.file.unofficial,
+                  OPERATIONS_MODELS.unofficial,
+                )}
+              />
+              {" unofficial estimates stay out. "}
+              <Metric
                 label="Withheld prices"
                 provenance={operationsMetric(
                   model.file.withheld,

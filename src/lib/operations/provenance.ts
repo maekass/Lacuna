@@ -13,7 +13,14 @@ export const OPERATIONS_MODELS = {
   disclosed: {
     module: MODULE,
     exportName: "buildOperationsModel",
-    definition: "Rows whose dealValue is a number.",
+    definition:
+      "Rows whose stored amount passes the catalog disclosure rule. A note that calls the figure an estimate or not disclosed keeps it out.",
+  },
+  unofficial: {
+    module: MODULE,
+    exportName: "buildOperationsModel",
+    definition:
+      "Rows with a numeric dealValue whose note calls the figure an estimate or not disclosed. Excluded from disclosed counts and medians.",
   },
   withheld: {
     module: MODULE,
@@ -35,7 +42,7 @@ export const OPERATIONS_MODELS = {
     module: MODULE,
     exportName: "buildOperationsModel",
     definition:
-      "Even-n median of disclosed dealValue in USD millions. The mean of the two central observations when the count is even. Blank when no price is disclosed.",
+      "Even-n median of catalog-disclosed dealValue in USD millions. The mean of the two central observations when the count is even. Unofficial estimates are excluded. Blank when no price is disclosed.",
   },
   medianLag: {
     module: MODULE,

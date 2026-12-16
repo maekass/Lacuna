@@ -11,6 +11,7 @@ import { medianDisclosedDealValueM } from "@/lib/data/sectorDealIntel";
 import { stakeholderBrief } from "@/lib/operations/brief";
 import {
   buildOperationsModel,
+  considerationState,
   type OperationsModel,
   SECTOR_SHEET_MIN_DISCLOSED,
   utcDaySpan,
@@ -153,8 +154,10 @@ describe("operating picture", () => {
   it("orders the queue by blocked rows and states the file date in the brief", () => {
     const file = getStaticVerifiedDataset();
     const model = buildOperationsModel(file);
-    expect(model.file.disclosed + model.file.withheld + model.file.unrecorded)
-      .toBe(model.file.deals);
+    expect(
+      model.file.disclosed + model.file.unofficial + model.file.withheld +
+        model.file.unrecorded,
+    ).toBe(model.file.deals);
     expect(model.file.closeRecorded + model.file.closeMissing).toBe(
       model.file.deals,
     );
@@ -209,6 +212,76 @@ describe("operating picture", () => {
     ]));
     expect(hostile).toContain(`"'=cmd"`);
   });
+
+  it("treats an estimated note as unofficial and keeps a lookalike word disclosed", () => {
+    expect(considerationState({
+      dealValue: 8,
+      dealValueNote: "Estimated range",
+    })).toBe("unofficial");
+    expect(considerationState({
+      dealValue: 8,
+      dealValueNote: "estimatedly sourced cash",
+    })).toBe("disclosed");
+  });
+
+  it("keeps unofficial estimates out of disclosed medians and sector sheets", () => {
+    const model = buildOperationsModel(dataset(
+      [
+        deal({
+          id: "d1",
+          dealValue: 10,
+          dealValueNote: "Cash consideration",
+        }),
+        deal({
+          id: "d2",
+          dealValue: 30,
+          dealValueNote: "Cash consideration",
+        }),
+        deal({
+          id: "d3",
+          dealValue: 999,
+          dealValueNote:
+            "Estimated acquisition price (not officially disclosed)",
+        }),
+      ],
+      [company("c1", "General Wellness")],
+    ));
+    expect(model.file.disclosed).toBe(2);
+    expect(model.file.unofficial).toBe(1);
+    expect(model.medianDisclosedUsdMillions).toBe(20);
+    expect(model.sectors[0]?.disclosed).toBe(2);
+    expect(model.sectors[0]?.sheet).toBe("withheld");
+    expect(model.sectors[0]?.medianDisclosedUsdMillions).toBeNull();
+  });
+
+  it("leaves the two catalog estimates out of the verified file median", () => {
+    const file = getStaticVerifiedDataset();
+    const model = buildOperationsModel(file);
+    const unofficial = file.acquisitions
+      .filter((item) => considerationState(item) === "unofficial")
+      .map((item) => item.id);
+    expect(unofficial).toEqual(["deal2", "deal3"]);
+    const wellness = model.sectors.find((sector) =>
+      sector.sector === "General Wellness"
+    );
+    expect(wellness?.sheet).toBe("withheld");
+    expect(wellness?.medianDisclosedUsdMillions).toBeNull();
+    const lines = operationsSpreadsheet(file).split("\n");
+    const forendo = lines.find((line) =>
+      line.startsWith('"deal","deal15","disclosed_value"')
+    );
+    expect(forendo).toContain('"75"');
+    expect(forendo).toContain("$75M upfront");
+    const nurxDisclosed = lines.find((line) =>
+      line.startsWith('"deal","deal3","disclosed_value"')
+    );
+    expect(nurxDisclosed).toContain(',"",');
+    const nurxAmount = lines.find((line) =>
+      line.startsWith('"deal","deal3","recorded_amount"')
+    );
+    expect(nurxAmount).toContain('"300"');
+    expect(nurxAmount).toContain("not officially disclosed");
+  });
 });
 
 describe("operating SQL matches the model", () => {
@@ -241,6 +314,7 @@ describe("operating SQL matches the model", () => {
     const row = result.rows[0] as Record<string, unknown>;
     expect(num(row.deals)).toBe(model.file.deals);
     expect(num(row.disclosed)).toBe(model.file.disclosed);
+    expect(num(row.unofficial)).toBe(model.file.unofficial);
     expect(num(row.withheld)).toBe(model.file.withheld);
     expect(num(row.unrecorded)).toBe(model.file.unrecorded);
     expect(num(row.close_recorded)).toBe(model.file.closeRecorded);
