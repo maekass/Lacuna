@@ -165,4 +165,67 @@ describe("acquirer profile integrity", () => {
     expect(match.estimatedValue?.median).toBe(40);
     expect(match.financialFit).not.toBeNull();
   });
+
+  it("scores a single disclosed price instead of dropping financial fit", () => {
+    const sector: SectorPrior = {
+      sector: "fertility",
+      dealCount: 4,
+      disclosedDealCount: 4,
+      disclosedFraction: 1,
+      selectionCaveat: "test",
+      companyCount: 4,
+      acquiredInSector: 2,
+      medianDealValueEstimate: missingInput("none"),
+      medianFundingMultipleEstimate: sufficient({
+        value: 2,
+        sampleSize: 4,
+        confidenceInterval: [2, 2],
+      }),
+      sectorExitRateEstimate: missingInput("none"),
+    };
+    const priors: EmpiricalPriors = {
+      overallExitRateEstimate: missingInput("none"),
+      companyCount: 4,
+      dealCount: 4,
+      disclosedDealCount: 4,
+      disclosedFraction: 1,
+      selectionCaveat: "test",
+      medianDealValueAllEstimate: missingInput("none"),
+      medianFundingMultipleAllEstimate: missingInput("none"),
+      sectorPriors: new Map([["fertility", sector]]),
+      derivationNote: "test",
+    };
+    const company: CompanyProfile = {
+      id: "c",
+      name: "Co",
+      sector: "fertility",
+      stage: "series_b",
+      capabilities: [],
+      technology: [],
+      fundingTotal: 20,
+      foundingYear: 2016,
+    };
+    const buyer = (
+      min: number,
+      max: number,
+    ): AcquirerProfile => ({
+      id: "a",
+      name: "Buyer",
+      type: "strategic_healthcare",
+      acquisitionHistory: [],
+      sectorFocus: ["fertility"],
+      stagePreference: ["series_b"],
+      typicalDealSize: { min, max },
+      recentActivity: "low",
+      strategicPriorities: [],
+      integrationStyle: "unknown",
+    });
+    // Estimate is 20 * 2 = 40.
+    expect(calculateMatchScore(company, buyer(1450, 1450), priors).financialFit)
+      .toBe(40);
+    expect(calculateMatchScore(company, buyer(40, 40), priors).financialFit)
+      .toBe(100);
+    expect(calculateMatchScore(company, buyer(10, 10), priors).financialFit)
+      .toBe(30);
+  });
 });

@@ -261,12 +261,19 @@ function calculateFinancialFit(
 
   const estimatedValue = estimate.medianM;
   const { min, max } = acquirer.typicalDealSize;
-  const rangeWidth = max - min;
-  if (!(rangeWidth > 0) || !Number.isFinite(estimatedValue)) return null;
+  if (
+    !Number.isFinite(estimatedValue) || !Number.isFinite(min) ||
+    !Number.isFinite(max) || max < min
+  ) {
+    return null;
+  }
 
   if (estimatedValue < min) return 40;
   if (estimatedValue > max) return 30;
+  // One disclosed price is a point, not an empty range.
+  if (max === min) return 100;
 
+  const rangeWidth = max - min;
   const rangeMid = (min + max) / 2;
   const distanceFromMid = Math.abs(estimatedValue - rangeMid);
   return Math.max(40, 100 - (distanceFromMid / rangeWidth) * 40);
