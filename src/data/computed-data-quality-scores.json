@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-14T00:00:00.000Z",
-  "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
   "source": "Lacuna verified catalog + economic evidence ledger",
   "grading": {
     "A": "90-100: SEC filing or equivalent primary source, all fields populated",
@@ -11,26 +11,26 @@
   },
   "summary": {
     "companies": {
-      "total": 152,
+      "total": 163,
       "grades": {
         "B": 39,
-        "C": 44,
-        "D": 58,
+        "C": 47,
+        "D": 66,
         "A": 3,
         "F": 8
       },
-      "avgScore": 64
+      "avgScore": 63.7
     },
     "acquisitions": {
-      "total": 61,
+      "total": 74,
       "grades": {
-        "A": 35,
+        "A": 37,
         "B": 5,
         "F": 2,
-        "C": 18,
+        "C": 29,
         "D": 1
       },
-      "avgScore": 89.8
+      "avgScore": 86.5
     }
   },
   "companies": [
@@ -1377,14 +1377,14 @@
       "id": "c104",
       "name": "Gameto",
       "sector": "Biotech",
-      "sourceQuality": "B",
-      "sourceDescription": "Reputable press/trade publication",
-      "completeness": 55,
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
+      "completeness": 64,
       "hasValuation": false,
       "hasFunding": false,
       "hasSource": true,
-      "overallScore": 56,
-      "grade": "D"
+      "overallScore": 69,
+      "grade": "C"
     },
     {
       "id": "c105",
@@ -1730,11 +1730,11 @@
       "sector": "Maternal Health",
       "sourceQuality": "B",
       "sourceDescription": "Reputable press/trade publication",
-      "completeness": 55,
+      "completeness": 64,
       "hasValuation": false,
       "hasFunding": false,
       "hasSource": true,
-      "overallScore": 56,
+      "overallScore": 59,
       "grade": "D"
     },
     {
@@ -2009,6 +2009,149 @@
       "hasSource": true,
       "overallScore": 69,
       "grade": "C"
+    },
+    {
+      "id": "c153",
+      "name": "Organon",
+      "sector": "Reproductive Health",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 69,
+      "grade": "C"
+    },
+    {
+      "id": "c154",
+      "name": "Theramex",
+      "sector": "Reproductive Health",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 52,
+      "grade": "D"
+    },
+    {
+      "id": "c155",
+      "name": "Mayne Pharma",
+      "sector": "Reproductive Health",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 59,
+      "grade": "D"
+    },
+    {
+      "id": "c156",
+      "name": "Myriad Genetics Prenatal Health testing business",
+      "sector": "Diagnostics",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 69,
+      "grade": "C"
+    },
+    {
+      "id": "c157",
+      "name": "Reveal Genomics",
+      "sector": "Breast Health",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 52,
+      "grade": "D"
+    },
+    {
+      "id": "c158",
+      "name": "Elektra Health",
+      "sector": "Menopause",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 59,
+      "grade": "D"
+    },
+    {
+      "id": "c159",
+      "name": "Swehl",
+      "sector": "Maternal Health",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 55,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 56,
+      "grade": "D"
+    },
+    {
+      "id": "c160",
+      "name": "Momtech",
+      "sector": "Maternal Health",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 55,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 56,
+      "grade": "D"
+    },
+    {
+      "id": "c161",
+      "name": "Ovestin (European commercialisation rights)",
+      "sector": "Menopause",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 52,
+      "grade": "D"
+    },
+    {
+      "id": "c162",
+      "name": "Lemme",
+      "sector": "General Wellness",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 64,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 59,
+      "grade": "D"
+    },
+    {
+      "id": "c163",
+      "name": "Embr Labs thermal technology and intellectual property",
+      "sector": "Wearables",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 55,
+      "hasValuation": false,
+      "hasFunding": false,
+      "hasSource": true,
+      "overallScore": 56,
+      "grade": "D"
     }
   ],
   "acquisitions": [
@@ -2743,6 +2886,162 @@
       "hasSource": true,
       "overallScore": 100,
       "grade": "A"
+    },
+    {
+      "id": "deal62",
+      "target": "Organon",
+      "acquirer": "Sun Pharma",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
+      "completeness": 100,
+      "hasDealValue": true,
+      "hasSource": true,
+      "overallScore": 100,
+      "grade": "A"
+    },
+    {
+      "id": "deal63",
+      "target": "Gameto",
+      "acquirer": "Ferring Pharmaceuticals",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 78,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 61,
+      "grade": "C"
+    },
+    {
+      "id": "deal64",
+      "target": "Theramex",
+      "acquirer": "Cinven",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 78,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 61,
+      "grade": "C"
+    },
+    {
+      "id": "deal65",
+      "target": "Mayne Pharma",
+      "acquirer": "Gedeon Richter",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 78,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 68,
+      "grade": "C"
+    },
+    {
+      "id": "deal66",
+      "target": "Myriad Genetics Prenatal Health testing business",
+      "acquirer": "LabCorp",
+      "sourceQuality": "A",
+      "sourceDescription": "SEC filing (primary government source)",
+      "completeness": 89,
+      "hasDealValue": true,
+      "hasSource": true,
+      "overallScore": 97,
+      "grade": "A"
+    },
+    {
+      "id": "deal67",
+      "target": "Reveal Genomics",
+      "acquirer": "Hologic",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 78,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 61,
+      "grade": "C"
+    },
+    {
+      "id": "deal68",
+      "target": "Elektra Health",
+      "acquirer": "Flo Health",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 78,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 68,
+      "grade": "C"
+    },
+    {
+      "id": "deal69",
+      "target": "Swehl",
+      "acquirer": "Willow",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 89,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 72,
+      "grade": "C"
+    },
+    {
+      "id": "deal70",
+      "target": "Momtech",
+      "acquirer": "Willow",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 89,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 72,
+      "grade": "C"
+    },
+    {
+      "id": "deal71",
+      "target": "Ovestin (European commercialisation rights)",
+      "acquirer": "Ennogen Healthcare International",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 89,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 64,
+      "grade": "C"
+    },
+    {
+      "id": "deal72",
+      "target": "Elvie",
+      "acquirer": "Willow",
+      "sourceQuality": "C",
+      "sourceDescription": "Company press release",
+      "completeness": 89,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 64,
+      "grade": "C"
+    },
+    {
+      "id": "deal73",
+      "target": "Lemme",
+      "acquirer": "The Quality Group",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 78,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 68,
+      "grade": "C"
+    },
+    {
+      "id": "deal74",
+      "target": "Embr Labs thermal technology and intellectual property",
+      "acquirer": "Therabody",
+      "sourceQuality": "B",
+      "sourceDescription": "Reputable press/trade publication",
+      "completeness": 89,
+      "hasDealValue": false,
+      "hasSource": true,
+      "overallScore": 72,
+      "grade": "C"
     }
   ]
 }

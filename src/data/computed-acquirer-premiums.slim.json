@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T00:00:00.000Z",
-  "datasetVersion": "v11",
-  "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "datasetVersion": "v12",
+  "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
   "metrics": [
     {
       "metricId": "acquirer.premium.preDealValuation",

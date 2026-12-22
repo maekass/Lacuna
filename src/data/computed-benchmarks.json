@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T00:00:00.000Z",
-  "datasetVersion": "v11",
-  "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "datasetVersion": "v12",
+  "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
   "source": "Lacuna verified catalog + economic evidence ledger",
   "benchmarks": [],
   "withheld": [
@@ -13,7 +13,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -25,7 +25,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 49
+            "count": 62
           },
           {
             "reason": "value_undisclosed",
@@ -46,9 +46,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -59,7 +59,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -71,7 +71,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 49
+            "count": 62
           },
           {
             "reason": "value_undisclosed",
@@ -92,9 +92,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -105,7 +105,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -117,7 +117,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 49
+            "count": 62
           },
           {
             "reason": "value_undisclosed",
@@ -138,9 +138,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -151,7 +151,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -159,15 +159,25 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 70
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 4
+          }
+        ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -178,7 +188,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -186,15 +196,25 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 70
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 4
+          }
+        ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -205,7 +225,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -213,34 +233,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
-          }
-        ],
-        "missingness": [],
-        "contributors": [],
-        "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.median",
-      "scope": "Pelvic Health",
-      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.median",
-        "estimator": "gatedMedian",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "funding_unresearched",
-            "count": 2
-          },
-          {
-            "reason": "out_of_sector",
-            "count": 58
+            "count": 70
           },
           {
             "reason": "value_undisclosed",
@@ -251,7 +244,44 @@
           {
             "field": "dealValue",
             "missing": 1,
-            "total": 3
+            "total": 4
+          }
+        ],
+        "contributors": [],
+        "suppression": "n<10",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.median",
+      "scope": "Pelvic Health",
+      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.median",
+        "estimator": "gatedMedian",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "funding_unresearched",
+            "count": 2
+          },
+          {
+            "reason": "out_of_sector",
+            "count": 70
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 2
+          }
+        ],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 2,
+            "total": 4
           },
           {
             "field": "totalFunding",
@@ -261,9 +291,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -274,7 +304,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -282,18 +312,18 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 70
           },
           {
             "reason": "value_undisclosed",
-            "count": 1
+            "count": 2
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 1,
-            "total": 3
+            "missing": 2,
+            "total": 4
           },
           {
             "field": "totalFunding",
@@ -303,9 +333,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -316,7 +346,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -324,7 +354,126 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 70
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 2
+          }
+        ],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 2,
+            "total": 4
+          },
+          {
+            "field": "totalFunding",
+            "missing": 2,
+            "total": 2
+          }
+        ],
+        "contributors": [],
+        "suppression": "n<10",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.median",
+      "scope": "Mental Health",
+      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.median",
+        "estimator": "gatedMedian",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "funding_basis_inadmissible",
+            "count": 1
+          },
+          {
+            "reason": "out_of_sector",
+            "count": 73
+          }
+        ],
+        "missingness": [],
+        "contributors": [],
+        "suppression": "n<5",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.p25",
+      "scope": "Mental Health",
+      "reason": "n=0 below minimum 10 for 25th percentile exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.p25",
+        "estimator": "bcaP25",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "funding_basis_inadmissible",
+            "count": 1
+          },
+          {
+            "reason": "out_of_sector",
+            "count": 73
+          }
+        ],
+        "missingness": [],
+        "contributors": [],
+        "suppression": "n<10",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.p75",
+      "scope": "Mental Health",
+      "reason": "n=0 below minimum 10 for 75th percentile exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.p75",
+        "estimator": "bcaP75",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "funding_basis_inadmissible",
+            "count": 1
+          },
+          {
+            "reason": "out_of_sector",
+            "count": 73
+          }
+        ],
+        "missingness": [],
+        "contributors": [],
+        "suppression": "n<10",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.median",
+      "scope": "Wearables",
+      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.median",
+        "estimator": "gatedMedian",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "out_of_sector",
+            "count": 73
           },
           {
             "reason": "value_undisclosed",
@@ -335,123 +484,14 @@
           {
             "field": "dealValue",
             "missing": 1,
-            "total": 3
-          },
-          {
-            "field": "totalFunding",
-            "missing": 2,
-            "total": 2
+            "total": 1
           }
         ],
-        "contributors": [],
-        "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.median",
-      "scope": "Mental Health",
-      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.median",
-        "estimator": "gatedMedian",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "funding_basis_inadmissible",
-            "count": 1
-          },
-          {
-            "reason": "out_of_sector",
-            "count": 60
-          }
-        ],
-        "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.p25",
-      "scope": "Mental Health",
-      "reason": "n=0 below minimum 10 for 25th percentile exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.p25",
-        "estimator": "bcaP25",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "funding_basis_inadmissible",
-            "count": 1
-          },
-          {
-            "reason": "out_of_sector",
-            "count": 60
-          }
-        ],
-        "missingness": [],
-        "contributors": [],
-        "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.p75",
-      "scope": "Mental Health",
-      "reason": "n=0 below minimum 10 for 75th percentile exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.p75",
-        "estimator": "bcaP75",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "funding_basis_inadmissible",
-            "count": 1
-          },
-          {
-            "reason": "out_of_sector",
-            "count": 60
-          }
-        ],
-        "missingness": [],
-        "contributors": [],
-        "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.median",
-      "scope": "Wearables",
-      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.median",
-        "estimator": "gatedMedian",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "out_of_sector",
-            "count": 61
-          }
-        ],
-        "missingness": [],
-        "contributors": [],
-        "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -462,19 +502,29 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 73
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 1
+          }
+        ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -485,19 +535,29 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 73
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 1
+          }
+        ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -508,7 +568,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -516,10 +576,19 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 54
+            "count": 66
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
         "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 8
+          },
           {
             "field": "totalFunding",
             "missing": 7,
@@ -528,9 +597,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -541,7 +610,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -549,10 +618,19 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 54
+            "count": 66
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
         "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 8
+          },
           {
             "field": "totalFunding",
             "missing": 7,
@@ -561,9 +639,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -574,7 +652,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -582,10 +660,19 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 54
+            "count": 66
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
         "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 8
+          },
           {
             "field": "totalFunding",
             "missing": 7,
@@ -594,9 +681,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -607,7 +694,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -615,7 +702,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 56
+            "count": 69
           }
         ],
         "missingness": [
@@ -627,9 +714,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -640,7 +727,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -648,7 +735,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 56
+            "count": 69
           }
         ],
         "missingness": [
@@ -660,9 +747,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -673,7 +760,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -681,7 +768,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 56
+            "count": 69
           }
         ],
         "missingness": [
@@ -693,9 +780,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -706,7 +793,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -714,25 +801,34 @@
           },
           {
             "reason": "funding_unresearched",
-            "count": 3
+            "count": 4
           },
           {
             "reason": "out_of_sector",
-            "count": 57
+            "count": 67
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 2
           }
         ],
         "missingness": [
           {
+            "field": "dealValue",
+            "missing": 2,
+            "total": 7
+          },
+          {
             "field": "totalFunding",
-            "missing": 3,
-            "total": 4
+            "missing": 4,
+            "total": 5
           }
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -743,7 +839,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -751,25 +847,34 @@
           },
           {
             "reason": "funding_unresearched",
-            "count": 3
+            "count": 4
           },
           {
             "reason": "out_of_sector",
-            "count": 57
+            "count": 67
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 2
           }
         ],
         "missingness": [
           {
+            "field": "dealValue",
+            "missing": 2,
+            "total": 7
+          },
+          {
             "field": "totalFunding",
-            "missing": 3,
-            "total": 4
+            "missing": 4,
+            "total": 5
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -780,7 +885,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -788,99 +893,108 @@
           },
           {
             "reason": "funding_unresearched",
-            "count": 3
+            "count": 4
           },
           {
             "reason": "out_of_sector",
-            "count": 57
+            "count": 67
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 2
           }
         ],
         "missingness": [
           {
+            "field": "dealValue",
+            "missing": 2,
+            "total": 7
+          },
+          {
             "field": "totalFunding",
+            "missing": 4,
+            "total": 5
+          }
+        ],
+        "contributors": [],
+        "suppression": "n<10",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.median",
+      "scope": "Maternal Health",
+      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.median",
+        "estimator": "gatedMedian",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "funding_basis_inadmissible",
+            "count": 1
+          },
+          {
+            "reason": "out_of_sector",
+            "count": 70
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 3
+          }
+        ],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 3,
+            "total": 4
+          }
+        ],
+        "contributors": [],
+        "suppression": "n<5",
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
+      }
+    },
+    {
+      "metricId": "sector.moic.p25",
+      "scope": "Maternal Health",
+      "reason": "n=0 below minimum 10 for 25th percentile exit-value / capital-raised ratio",
+      "lineage": {
+        "metricId": "sector.moic.p25",
+        "estimator": "bcaP25",
+        "n": 0,
+        "originalInputCount": 74,
+        "excluded": [
+          {
+            "reason": "funding_basis_inadmissible",
+            "count": 1
+          },
+          {
+            "reason": "out_of_sector",
+            "count": 70
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 3
+          }
+        ],
+        "missingness": [
+          {
+            "field": "dealValue",
             "missing": 3,
             "total": 4
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.median",
-      "scope": "Maternal Health",
-      "reason": "n=0 below minimum 5 for Median exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.median",
-        "estimator": "gatedMedian",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "funding_basis_inadmissible",
-            "count": 1
-          },
-          {
-            "reason": "out_of_sector",
-            "count": 59
-          },
-          {
-            "reason": "value_undisclosed",
-            "count": 1
-          }
-        ],
-        "missingness": [
-          {
-            "field": "dealValue",
-            "missing": 1,
-            "total": 2
-          }
-        ],
-        "contributors": [],
-        "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "sector.moic.p25",
-      "scope": "Maternal Health",
-      "reason": "n=0 below minimum 10 for 25th percentile exit-value / capital-raised ratio",
-      "lineage": {
-        "metricId": "sector.moic.p25",
-        "estimator": "bcaP25",
-        "n": 0,
-        "originalInputCount": 61,
-        "excluded": [
-          {
-            "reason": "funding_basis_inadmissible",
-            "count": 1
-          },
-          {
-            "reason": "out_of_sector",
-            "count": 59
-          },
-          {
-            "reason": "value_undisclosed",
-            "count": 1
-          }
-        ],
-        "missingness": [
-          {
-            "field": "dealValue",
-            "missing": 1,
-            "total": 2
-          }
-        ],
-        "contributors": [],
-        "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -891,7 +1005,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -899,25 +1013,25 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 59
+            "count": 70
           },
           {
             "reason": "value_undisclosed",
-            "count": 1
+            "count": 3
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 1,
-            "total": 2
+            "missing": 3,
+            "total": 4
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -928,29 +1042,29 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
-            "count": 13
+            "count": 14
           },
           {
             "reason": "out_of_sector",
-            "count": 48
+            "count": 60
           }
         ],
         "missingness": [
           {
             "field": "totalFunding",
-            "missing": 13,
-            "total": 13
+            "missing": 14,
+            "total": 14
           }
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -961,29 +1075,29 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
-            "count": 13
+            "count": 14
           },
           {
             "reason": "out_of_sector",
-            "count": 48
+            "count": 60
           }
         ],
         "missingness": [
           {
             "field": "totalFunding",
-            "missing": 13,
-            "total": 13
+            "missing": 14,
+            "total": 14
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -994,29 +1108,29 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
-            "count": 13
+            "count": 14
           },
           {
             "reason": "out_of_sector",
-            "count": 48
+            "count": 60
           }
         ],
         "missingness": [
           {
             "field": "totalFunding",
-            "missing": 13,
-            "total": 13
+            "missing": 14,
+            "total": 14
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1027,7 +1141,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1035,7 +1149,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 60
+            "count": 73
           }
         ],
         "missingness": [
@@ -1047,9 +1161,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1060,7 +1174,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1068,7 +1182,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 60
+            "count": 73
           }
         ],
         "missingness": [
@@ -1080,9 +1194,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1093,7 +1207,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1101,7 +1215,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 60
+            "count": 73
           }
         ],
         "missingness": [
@@ -1113,9 +1227,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1126,7 +1240,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1134,7 +1248,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 55
+            "count": 68
           }
         ],
         "missingness": [
@@ -1146,9 +1260,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1159,7 +1273,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1167,7 +1281,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 55
+            "count": 68
           }
         ],
         "missingness": [
@@ -1179,9 +1293,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1192,7 +1306,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1200,7 +1314,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 55
+            "count": 68
           }
         ],
         "missingness": [
@@ -1212,9 +1326,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1225,7 +1339,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1233,18 +1347,18 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 69
           },
           {
             "reason": "value_undisclosed",
-            "count": 1
+            "count": 3
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 1,
-            "total": 3
+            "missing": 3,
+            "total": 5
           },
           {
             "field": "totalFunding",
@@ -1254,9 +1368,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1267,7 +1381,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1275,18 +1389,18 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 69
           },
           {
             "reason": "value_undisclosed",
-            "count": 1
+            "count": 3
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 1,
-            "total": 3
+            "missing": 3,
+            "total": 5
           },
           {
             "field": "totalFunding",
@@ -1296,9 +1410,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1309,7 +1423,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1317,18 +1431,18 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 58
+            "count": 69
           },
           {
             "reason": "value_undisclosed",
-            "count": 1
+            "count": 3
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 1,
-            "total": 3
+            "missing": 3,
+            "total": 5
           },
           {
             "field": "totalFunding",
@@ -1338,9 +1452,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1351,7 +1465,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1359,7 +1473,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 60
+            "count": 73
           }
         ],
         "missingness": [
@@ -1371,9 +1485,9 @@
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1384,7 +1498,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1392,7 +1506,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 60
+            "count": 73
           }
         ],
         "missingness": [
@@ -1404,9 +1518,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1417,7 +1531,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_unresearched",
@@ -1425,7 +1539,7 @@
           },
           {
             "reason": "out_of_sector",
-            "count": 60
+            "count": 73
           }
         ],
         "missingness": [
@@ -1437,9 +1551,9 @@
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1450,19 +1564,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1473,19 +1587,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1496,19 +1610,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1519,19 +1633,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1542,19 +1656,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1565,19 +1679,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1588,19 +1702,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1611,19 +1725,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1634,19 +1748,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1657,19 +1771,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1680,19 +1794,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1703,19 +1817,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1726,19 +1840,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1749,19 +1863,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1772,19 +1886,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1795,19 +1909,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1818,19 +1932,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1841,19 +1955,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1864,19 +1978,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1887,19 +2001,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1910,19 +2024,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1933,19 +2047,29 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 73
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 1
+          }
+        ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1956,19 +2080,29 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 73
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 1
+          }
+        ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -1979,19 +2113,29 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 73
+          },
+          {
+            "reason": "value_undisclosed",
+            "count": 1
           }
         ],
-        "missingness": [],
+        "missingness": [
+          {
+            "field": "dealValue",
+            "missing": 1,
+            "total": 1
+          }
+        ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2002,19 +2146,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2025,19 +2169,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2048,19 +2192,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2071,19 +2215,19 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2094,19 +2238,19 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2117,19 +2261,19 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "out_of_sector",
-            "count": 61
+            "count": 74
           }
         ],
         "missingness": [],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2140,7 +2284,7 @@
         "metricId": "sector.moic.median",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -2148,30 +2292,30 @@
           },
           {
             "reason": "funding_unresearched",
-            "count": 45
+            "count": 47
           },
           {
             "reason": "value_undisclosed",
-            "count": 9
+            "count": 20
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 9,
-            "total": 61
+            "missing": 20,
+            "total": 74
           },
           {
             "field": "totalFunding",
-            "missing": 45,
-            "total": 52
+            "missing": 47,
+            "total": 54
           }
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2182,7 +2326,7 @@
         "metricId": "sector.moic.p25",
         "estimator": "bcaP25",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -2190,30 +2334,30 @@
           },
           {
             "reason": "funding_unresearched",
-            "count": 45
+            "count": 47
           },
           {
             "reason": "value_undisclosed",
-            "count": 9
+            "count": 20
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 9,
-            "total": 61
+            "missing": 20,
+            "total": 74
           },
           {
             "field": "totalFunding",
-            "missing": 45,
-            "total": 52
+            "missing": 47,
+            "total": 54
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     },
     {
@@ -2224,7 +2368,7 @@
         "metricId": "sector.moic.p75",
         "estimator": "bcaP75",
         "n": 0,
-        "originalInputCount": 61,
+        "originalInputCount": 74,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
@@ -2232,30 +2376,30 @@
           },
           {
             "reason": "funding_unresearched",
-            "count": 45
+            "count": 47
           },
           {
             "reason": "value_undisclosed",
-            "count": 9
+            "count": 20
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 9,
-            "total": 61
+            "missing": 20,
+            "total": 74
           },
           {
             "field": "totalFunding",
-            "missing": 45,
-            "total": 52
+            "missing": 47,
+            "total": 54
           }
         ],
         "contributors": [],
         "suppression": "n<10",
-        "datasetVersion": "v11",
-        "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-        "computedAt": "2026-12-14T00:00:00.000Z"
+        "datasetVersion": "v12",
+        "datasetHash": "d5c66d1e21825884c0c8114152b09da8743d3eef1b22ed9b2dc8ecc26d3c04f2",
+        "computedAt": "2026-12-22T00:00:00.000Z"
       }
     }
   ]

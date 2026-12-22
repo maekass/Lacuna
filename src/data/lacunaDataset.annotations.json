@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "Sidecar annotations for lacunaDataset \u2014 scope, value provenance tier, date precision, and status history. Not a substitute for dataset.verified.json fields.",
+  "description": "Sidecar annotations for lacunaDataset — scope, value provenance tier, date precision, and status history. Not a substitute for dataset.verified.json fields.",
   "deals": {
     "deal1": {
       "valueTier": "sec_filing",
@@ -61,12 +61,12 @@
         {
           "status": "announced",
           "statusAsOf": "2021-10-22",
-          "statusSource": "SEC EDGAR EX-99.1 (23andMe\u2013Lemonaid merger agreement, Oct 22, 2021); Globe Newswire closing release (Nov 1, 2021)"
+          "statusSource": "SEC EDGAR EX-99.1 (23andMe–Lemonaid merger agreement, Oct 22, 2021); Globe Newswire closing release (Nov 1, 2021)"
         },
         {
           "status": "completed",
           "statusAsOf": "2021-11-01",
-          "statusSource": "SEC EDGAR EX-99.1 (23andMe\u2013Lemonaid merger agreement, Oct 22, 2021); Globe Newswire closing release (Nov 1, 2021)"
+          "statusSource": "SEC EDGAR EX-99.1 (23andMe–Lemonaid merger agreement, Oct 22, 2021); Globe Newswire closing release (Nov 1, 2021)"
         }
       ]
     },
@@ -153,12 +153,12 @@
         {
           "status": "announced",
           "statusAsOf": "2012-06-04",
-          "statusSource": "SEC EDGAR \u2014 CooperCompanies 10-K (FY2012); Oslo Stock Exchange tender offer (Jun 2012)"
+          "statusSource": "SEC EDGAR — CooperCompanies 10-K (FY2012); Oslo Stock Exchange tender offer (Jun 2012)"
         },
         {
           "status": "completed",
           "statusAsOf": "2012-07-11",
-          "statusSource": "SEC EDGAR \u2014 CooperCompanies 10-K (FY2012); Oslo Stock Exchange tender offer (Jun 2012)"
+          "statusSource": "SEC EDGAR — CooperCompanies 10-K (FY2012); Oslo Stock Exchange tender offer (Jun 2012)"
         }
       ]
     },
@@ -170,12 +170,12 @@
         {
           "status": "announced",
           "statusAsOf": "2021-11-10",
-          "statusSource": "CooperCompanies investor relations \u2014 Globe Newswire (Nov 10, 2021)"
+          "statusSource": "CooperCompanies investor relations — Globe Newswire (Nov 10, 2021)"
         },
         {
           "status": "completed",
           "statusAsOf": "2022-01-31",
-          "statusSource": "CooperCompanies investor relations \u2014 Globe Newswire (Nov 10, 2021)"
+          "statusSource": "CooperCompanies investor relations — Globe Newswire (Nov 10, 2021)"
         }
       ]
     },
@@ -301,12 +301,12 @@
         {
           "status": "announced",
           "statusAsOf": "2016-07-27",
-          "statusSource": "SEC EDGAR \u2014 LabCorp/Sequenom merger filing (Jul 27, 2016)"
+          "statusSource": "SEC EDGAR — LabCorp/Sequenom merger filing (Jul 27, 2016)"
         },
         {
           "status": "completed",
           "statusAsOf": "2016-09-06",
-          "statusSource": "SEC EDGAR \u2014 LabCorp/Sequenom merger filing (Jul 27, 2016)"
+          "statusSource": "SEC EDGAR — LabCorp/Sequenom merger filing (Jul 27, 2016)"
         }
       ]
     },
@@ -369,12 +369,12 @@
         {
           "status": "announced",
           "statusAsOf": "2020-08-25",
-          "statusSource": "Business Wire \u2014 Hologic press release (Aug 25, 2020)"
+          "statusSource": "Business Wire — Hologic press release (Aug 25, 2020)"
         },
         {
           "status": "completed",
           "statusAsOf": "2020-08-25",
-          "statusSource": "Business Wire \u2014 Hologic press release (Aug 25, 2020)"
+          "statusSource": "Business Wire — Hologic press release (Aug 25, 2020)"
         }
       ]
     },
@@ -386,12 +386,12 @@
         {
           "status": "announced",
           "statusAsOf": "2021-10-14",
-          "statusSource": "Nasdaq \u2014 Hologic press release (Oct 14, 2021); SEC 10-K FY2022"
+          "statusSource": "Nasdaq — Hologic press release (Oct 14, 2021); SEC 10-K FY2022"
         },
         {
           "status": "completed",
           "statusAsOf": "2021-11-29",
-          "statusSource": "Nasdaq \u2014 Hologic press release (Oct 14, 2021); SEC 10-K FY2022"
+          "statusSource": "Nasdaq — Hologic press release (Oct 14, 2021); SEC 10-K FY2022"
         }
       ]
     },
@@ -420,12 +420,12 @@
         {
           "status": "announced",
           "statusAsOf": "2024-08-01",
-          "statusSource": "CooperCompanies investor relations \u2014 Globe Newswire (Aug 1, 2024); SEC 10-K FY2024"
+          "statusSource": "CooperCompanies investor relations — Globe Newswire (Aug 1, 2024); SEC 10-K FY2024"
         },
         {
           "status": "completed",
           "statusAsOf": "2024-08-01",
-          "statusSource": "CooperCompanies investor relations \u2014 Globe Newswire (Aug 1, 2024); SEC 10-K FY2024"
+          "statusSource": "CooperCompanies investor relations — Globe Newswire (Aug 1, 2024); SEC 10-K FY2024"
         }
       ]
     },
@@ -437,12 +437,12 @@
         {
           "status": "announced",
           "statusAsOf": "2016-05-18",
-          "statusSource": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 \u2014 close confirmation)"
+          "statusSource": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 — close confirmation)"
         },
         {
           "status": "completed",
           "statusAsOf": "2016-08-08",
-          "statusSource": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 \u2014 close confirmation)"
+          "statusSource": "Medtronic press release (May 18, 2016); Smith & Nephew press release (Aug 8, 2016 — close confirmation)"
         }
       ]
     },
@@ -454,12 +454,12 @@
         {
           "status": "announced",
           "statusAsOf": "2018-04-16",
-          "statusSource": "PR Newswire \u2014 Boston Scientific press release (Apr 16, 2018); MassDevice deal coverage"
+          "statusSource": "PR Newswire — Boston Scientific press release (Apr 16, 2018); MassDevice deal coverage"
         },
         {
           "status": "completed",
           "statusAsOf": "2018-04-16",
-          "statusSource": "PR Newswire \u2014 Boston Scientific press release (Apr 16, 2018); MassDevice deal coverage"
+          "statusSource": "PR Newswire — Boston Scientific press release (Apr 16, 2018); MassDevice deal coverage"
         }
       ]
     },
@@ -488,12 +488,12 @@
         {
           "status": "announced",
           "statusAsOf": "2024-07-22",
-          "statusSource": "Business Wire \u2014 Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024)"
+          "statusSource": "Business Wire — Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024)"
         },
         {
           "status": "completed",
           "statusAsOf": "2024-12-02",
-          "statusSource": "Business Wire \u2014 Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024)"
+          "statusSource": "Business Wire — Astorg press release (Dec 2, 2024); Weil Gotshal advisory announcement (Jul 24, 2024)"
         }
       ]
     },
@@ -505,12 +505,12 @@
         {
           "status": "announced",
           "statusAsOf": "2024-05-02",
-          "statusSource": "Cision \u2014 Vitrolife press release (May 22, 2024)"
+          "statusSource": "Cision — Vitrolife press release (May 22, 2024)"
         },
         {
           "status": "completed",
           "statusAsOf": "2024-05-22",
-          "statusSource": "Cision \u2014 Vitrolife press release (May 22, 2024)"
+          "statusSource": "Cision — Vitrolife press release (May 22, 2024)"
         }
       ]
     },
@@ -522,12 +522,12 @@
         {
           "status": "announced",
           "statusAsOf": "2018-03-12",
-          "statusSource": "SEC EDGAR \u2014 Cogentix Medical merger filing (Mar 12, 2018); SEC EDGAR \u2014 Cogentix 8-K (Apr 24, 2018 \u2014 merger consummated Apr 23, 2018)"
+          "statusSource": "SEC EDGAR — Cogentix Medical merger filing (Mar 12, 2018); SEC EDGAR — Cogentix 8-K (Apr 24, 2018 — merger consummated Apr 23, 2018)"
         },
         {
           "status": "completed",
           "statusAsOf": "2018-04-23",
-          "statusSource": "SEC EDGAR \u2014 Cogentix Medical merger filing (Mar 12, 2018); SEC EDGAR \u2014 Cogentix 8-K (Apr 24, 2018 \u2014 merger consummated Apr 23, 2018)"
+          "statusSource": "SEC EDGAR — Cogentix Medical merger filing (Mar 12, 2018); SEC EDGAR — Cogentix 8-K (Apr 24, 2018 — merger consummated Apr 23, 2018)"
         }
       ]
     },
@@ -539,12 +539,12 @@
         {
           "status": "announced",
           "statusAsOf": "2020-11-03",
-          "statusSource": "Globe Newswire \u2014 Coloplast press release (Nov 3, 2020)"
+          "statusSource": "Globe Newswire — Coloplast press release (Nov 3, 2020)"
         },
         {
           "status": "completed",
           "statusAsOf": "2020-11-03",
-          "statusSource": "Globe Newswire \u2014 Coloplast press release (Nov 3, 2020)"
+          "statusSource": "Globe Newswire — Coloplast press release (Nov 3, 2020)"
         }
       ]
     },
@@ -556,12 +556,12 @@
         {
           "status": "announced",
           "statusAsOf": "2022-10-24",
-          "statusSource": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire \u2014 completion announcement (Mar 10, 2023)"
+          "statusSource": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire — completion announcement (Mar 10, 2023)"
         },
         {
           "status": "completed",
           "statusAsOf": "2023-03-10",
-          "statusSource": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire \u2014 completion announcement (Mar 10, 2023)"
+          "statusSource": "Sumitomo Pharma press release (Oct 24, 2022); Business Wire — completion announcement (Mar 10, 2023)"
         }
       ]
     },
@@ -573,12 +573,12 @@
         {
           "status": "announced",
           "statusAsOf": "2018-05-28",
-          "statusSource": "Globe Newswire \u2014 Myriad Genetics press release (May 28, 2018)"
+          "statusSource": "Globe Newswire — Myriad Genetics press release (May 28, 2018)"
         },
         {
           "status": "completed",
           "statusAsOf": "2018-08-01",
-          "statusSource": "Globe Newswire \u2014 Myriad Genetics press release (May 28, 2018)"
+          "statusSource": "Globe Newswire — Myriad Genetics press release (May 28, 2018)"
         }
       ]
     },
@@ -590,12 +590,12 @@
         {
           "status": "announced",
           "statusAsOf": "2022-11-01",
-          "statusSource": "Globe Newswire \u2014 Myriad Genetics press release (Nov 1, 2022)"
+          "statusSource": "Globe Newswire — Myriad Genetics press release (Nov 1, 2022)"
         },
         {
           "status": "completed",
           "statusAsOf": "2022-11-01",
-          "statusSource": "Globe Newswire \u2014 Myriad Genetics press release (Nov 1, 2022)"
+          "statusSource": "Globe Newswire — Myriad Genetics press release (Nov 1, 2022)"
         }
       ]
     },
@@ -607,12 +607,12 @@
         {
           "status": "announced",
           "statusAsOf": "2024-01-22",
-          "statusSource": "Business Wire \u2014 Natera press release (Jan 22, 2024)"
+          "statusSource": "Business Wire — Natera press release (Jan 22, 2024)"
         },
         {
           "status": "completed",
           "statusAsOf": "2024-01-22",
-          "statusSource": "Business Wire \u2014 Natera press release (Jan 22, 2024)"
+          "statusSource": "Business Wire — Natera press release (Jan 22, 2024)"
         }
       ]
     },
@@ -624,12 +624,12 @@
         {
           "status": "announced",
           "statusAsOf": "2022-12-04",
-          "statusSource": "SEC EDGAR \u2014 TherapeuticsMD 8-K EX-99.1 (Dec 4, 2022 \u2014 definitive agreements)"
+          "statusSource": "SEC EDGAR — TherapeuticsMD 8-K EX-99.1 (Dec 4, 2022 — definitive agreements)"
         },
         {
           "status": "completed",
           "statusAsOf": "2022-12-30",
-          "statusSource": "SEC EDGAR \u2014 TherapeuticsMD 8-K (Jan 3, 2023 \u2014 closing effective Dec 30, 2022)"
+          "statusSource": "SEC EDGAR — TherapeuticsMD 8-K (Jan 3, 2023 — closing effective Dec 30, 2022)"
         }
       ]
     },
@@ -641,12 +641,12 @@
         {
           "status": "announced",
           "statusAsOf": "2023-03-13",
-          "statusSource": "SEC EDGAR \u2014 Pfizer 8-K (Mar 13, 2023); Business Wire completion announcement (Dec 14, 2023)"
+          "statusSource": "SEC EDGAR — Pfizer 8-K (Mar 13, 2023); Business Wire completion announcement (Dec 14, 2023)"
         },
         {
           "status": "completed",
           "statusAsOf": "2023-12-14",
-          "statusSource": "SEC EDGAR \u2014 Pfizer 8-K (Mar 13, 2023); Business Wire completion announcement (Dec 14, 2023)"
+          "statusSource": "SEC EDGAR — Pfizer 8-K (Mar 13, 2023); Business Wire completion announcement (Dec 14, 2023)"
         }
       ]
     },
@@ -658,12 +658,12 @@
         {
           "status": "announced",
           "statusAsOf": "2020-08-02",
-          "statusSource": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire \u2014 Varian merger announcement"
+          "statusSource": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire — Varian merger announcement"
         },
         {
           "status": "completed",
           "statusAsOf": "2021-04-15",
-          "statusSource": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire \u2014 Varian merger announcement"
+          "statusSource": "Siemens Healthineers press release (Aug 2, 2020); PR Newswire — Varian merger announcement"
         }
       ]
     },
@@ -675,12 +675,12 @@
         {
           "status": "announced",
           "statusAsOf": "2020-09-13",
-          "statusSource": "Business Wire \u2014 Gilead/Immunomedics announcement (Sep 13, 2020); Gilead Sciences press release"
+          "statusSource": "Business Wire — Gilead/Immunomedics announcement (Sep 13, 2020); Gilead Sciences press release"
         },
         {
           "status": "completed",
           "statusAsOf": "2020-10-22",
-          "statusSource": "Business Wire \u2014 Gilead/Immunomedics announcement (Sep 13, 2020); Gilead Sciences press release"
+          "statusSource": "Business Wire — Gilead/Immunomedics announcement (Sep 13, 2020); Gilead Sciences press release"
         }
       ]
     },
@@ -692,12 +692,12 @@
         {
           "status": "announced",
           "statusAsOf": "2020-10-27",
-          "statusSource": "PR Newswire \u2014 Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021)"
+          "statusSource": "PR Newswire — Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021)"
         },
         {
           "status": "completed",
           "statusAsOf": "2021-01-05",
-          "statusSource": "PR Newswire \u2014 Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021)"
+          "statusSource": "PR Newswire — Exact Sciences announcement (Oct 27, 2020); completion (Jan 5, 2021)"
         }
       ]
     },
@@ -709,12 +709,12 @@
         {
           "status": "announced",
           "statusAsOf": "2022-01-09",
-          "statusSource": "PR Newswire \u2014 Exact Sciences press release (Jan 9, 2022); SEC EDGAR 8-K (Jan 10, 2022)"
+          "statusSource": "PR Newswire — Exact Sciences press release (Jan 9, 2022); SEC EDGAR 8-K (Jan 10, 2022)"
         },
         {
           "status": "completed",
           "statusAsOf": "2022-01-09",
-          "statusSource": "PR Newswire \u2014 Exact Sciences press release (Jan 9, 2022); SEC EDGAR 8-K (Jan 10, 2022)"
+          "statusSource": "PR Newswire — Exact Sciences press release (Jan 9, 2022); SEC EDGAR 8-K (Jan 10, 2022)"
         }
       ]
     },
@@ -726,12 +726,12 @@
         {
           "status": "announced",
           "statusAsOf": "2017-06-16",
-          "statusSource": "SEC EDGAR \u2014 PerkinElmer 8-K (Jun 16, 2017); Revvity investor relations \u2014 completion (Dec 19, 2017)"
+          "statusSource": "SEC EDGAR — PerkinElmer 8-K (Jun 16, 2017); Revvity investor relations — completion (Dec 19, 2017)"
         },
         {
           "status": "completed",
           "statusAsOf": "2017-12-19",
-          "statusSource": "SEC EDGAR \u2014 PerkinElmer 8-K (Jun 16, 2017); Revvity investor relations \u2014 completion (Dec 19, 2017)"
+          "statusSource": "SEC EDGAR — PerkinElmer 8-K (Jun 16, 2017); Revvity investor relations — completion (Dec 19, 2017)"
         }
       ]
     },
@@ -743,12 +743,12 @@
         {
           "status": "announced",
           "statusAsOf": "2018-07-31",
-          "statusSource": "PR Newswire \u2014 Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+          "statusSource": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
         },
         {
           "status": "completed",
           "statusAsOf": "2018-07-31",
-          "statusSource": "PR Newswire \u2014 Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+          "statusSource": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
         }
       ]
     },
@@ -760,12 +760,12 @@
         {
           "status": "announced",
           "statusAsOf": "2019-06-21",
-          "statusSource": "MassDevice \u2014 Hologic/SSI announcement (Jun 21, 2019); AuntMinnie \u2014 46% stake acquisition (Aug 4, 2019)"
+          "statusSource": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019)"
         },
         {
           "status": "completed",
           "statusAsOf": "2019-12-19",
-          "statusSource": "MassDevice \u2014 Hologic/SSI announcement (Jun 21, 2019); AuntMinnie \u2014 46% stake acquisition (Aug 4, 2019)"
+          "statusSource": "MassDevice — Hologic/SSI announcement (Jun 21, 2019); AuntMinnie — 46% stake acquisition (Aug 4, 2019)"
         }
       ]
     },
@@ -777,12 +777,12 @@
         {
           "status": "announced",
           "statusAsOf": "2021-08-12",
-          "statusSource": "Business Wire \u2014 LabCorp press release (Aug 12, 2021); LabCorp investor relations"
+          "statusSource": "Business Wire — LabCorp press release (Aug 12, 2021); LabCorp investor relations"
         },
         {
           "status": "completed",
           "statusAsOf": "2021-08-12",
-          "statusSource": "Business Wire \u2014 LabCorp press release (Aug 12, 2021); LabCorp investor relations"
+          "statusSource": "Business Wire — LabCorp press release (Aug 12, 2021); LabCorp investor relations"
         }
       ]
     },
@@ -794,12 +794,12 @@
         {
           "status": "announced",
           "statusAsOf": "2016-05-31",
-          "statusSource": "Globe Newswire \u2014 Myriad Genetics press release (May 31, 2016); SEC EDGAR \u2014 Myriad 8-K"
+          "statusSource": "Globe Newswire — Myriad Genetics press release (May 31, 2016); SEC EDGAR — Myriad 8-K"
         },
         {
           "status": "completed",
           "statusAsOf": "2016-05-31",
-          "statusSource": "Globe Newswire \u2014 Myriad Genetics press release (May 31, 2016); SEC EDGAR \u2014 Myriad 8-K"
+          "statusSource": "Globe Newswire — Myriad Genetics press release (May 31, 2016); SEC EDGAR — Myriad 8-K"
         }
       ]
     },
@@ -811,12 +811,12 @@
         {
           "status": "announced",
           "statusAsOf": "2016-02-01",
-          "statusSource": "SEC EDGAR \u2014 Abbott/Alere amended merger (Apr 14, 2017); Abbott Mediaroom \u2014 closing (Sep 29, 2017)"
+          "statusSource": "SEC EDGAR — Abbott/Alere amended merger (Apr 14, 2017); Abbott Mediaroom — closing (Sep 29, 2017)"
         },
         {
           "status": "completed",
           "statusAsOf": "2017-10-03",
-          "statusSource": "SEC EDGAR \u2014 Abbott/Alere amended merger (Apr 14, 2017); Abbott Mediaroom \u2014 closing (Sep 29, 2017)"
+          "statusSource": "SEC EDGAR — Abbott/Alere amended merger (Apr 14, 2017); Abbott Mediaroom — closing (Sep 29, 2017)"
         }
       ]
     },
@@ -828,12 +828,12 @@
         {
           "status": "announced",
           "statusAsOf": "2025-03-20",
-          "statusSource": "Business Wire \u2014 Caldera Medical press release (Mar 20, 2025)"
+          "statusSource": "Business Wire — Caldera Medical press release (Mar 20, 2025)"
         },
         {
           "status": "completed",
           "statusAsOf": "2025-03-20",
-          "statusSource": "Business Wire \u2014 Caldera Medical press release (Mar 20, 2025)"
+          "statusSource": "Business Wire — Caldera Medical press release (Mar 20, 2025)"
         }
       ]
     },
@@ -1021,6 +1021,222 @@
           "status": "completed",
           "statusAsOf": "2024-09-16",
           "statusSource": "OPKO Health 8-K Item 2.01 (Sep 16, 2024); Labcorp press release (Sep 16, 2024)"
+        }
+      ]
+    },
+    "deal62": {
+      "valueTier": "sec_filing",
+      "scope": "adjacency",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-04-26",
+          "statusSource": "Organon 8-K Item 1.01 (Apr 26, 2026); Organon 8-K EX-99.1 (EV US$11.75 billion)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2026-12-11",
+          "statusSource": "Organon 8-K (Dec 11, 2026; merger completed; US$14.00 per share); The Economic Times (Dec 11, 2026)"
+        }
+      ]
+    },
+    "deal63": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-10-27",
+          "statusSource": "Ferring press release (Oct 27, 2026); Gameto press release (Oct 27, 2026)"
+        },
+        {
+          "status": "pending_regulatory",
+          "statusAsOf": "2026-10-27",
+          "statusSource": "Ferring press release: completion remains subject to customary and other closing conditions"
+        }
+      ]
+    },
+    "deal64": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-11-03",
+          "statusSource": "Cinven press release (Nov 3, 2026); Carlyle press release (Nov 3, 2026)"
+        },
+        {
+          "status": "pending_regulatory",
+          "statusAsOf": "2026-11-03",
+          "statusSource": "Cinven press release: subject to customary regulatory approvals; Carlyle: expected close in the first half of 2027"
+        }
+      ]
+    },
+    "deal65": {
+      "valueTier": "trade_press",
+      "scope": "adjacency",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-11-16",
+          "statusSource": "Gedeon Richter announcement (Nov 16, 2026); Mayne Pharma ASX announcement (Nov 17, 2026)"
+        },
+        {
+          "status": "pending_regulatory",
+          "statusAsOf": "2026-11-16",
+          "statusSource": "Richter announcement: shareholder, court and regulatory approvals; International business sale to Evaris Pharma is a condition precedent"
+        }
+      ]
+    },
+    "deal66": {
+      "valueTier": "sec_filing",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-10-20",
+          "statusSource": "Myriad Genetics 8-K Item 1.01 (Oct 20, 2026; agreement dated Oct 19, 2026); Labcorp press release (Oct 20, 2026)"
+        },
+        {
+          "status": "pending_regulatory",
+          "statusAsOf": "2026-10-20",
+          "statusSource": "Myriad 8-K: HSR waiting period and other regulatory clearances; expected close by early 2027"
+        }
+      ]
+    },
+    "deal67": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-10-19",
+          "statusSource": "Hologic press release (Oct 19, 2026); Reveal Genomics press release (Oct 19, 2026)"
+        },
+        {
+          "status": "pending_regulatory",
+          "statusAsOf": "2026-10-19",
+          "statusSource": "Hologic press release: Spanish regulatory approval and other customary closing conditions"
+        }
+      ]
+    },
+    "deal68": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-12-03",
+          "statusSource": "Flo Health press release (Dec 3, 2026); TechCrunch (Dec 3, 2026); Healthcare Dive (Dec 3, 2026) reported an October 2026 close without a calendar day"
+        }
+      ]
+    },
+    "deal69": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-10-27",
+          "statusSource": "WWD (Oct 27, 2026); MedCity News (Oct 27, 2026)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2026-10-27",
+          "statusSource": "WWD: Willow has purchased Swehl and Momtech; MedCity News: Willow acquired Swehl and Momtech"
+        }
+      ]
+    },
+    "deal70": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-10-27",
+          "statusSource": "WWD (Oct 27, 2026); MedCity News (Oct 27, 2026)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2026-10-27",
+          "statusSource": "WWD: Willow has purchased Swehl and Momtech; MedCity News: Willow acquired Swehl and Momtech"
+        }
+      ]
+    },
+    "deal71": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-11-02",
+          "statusSource": "Aspen Pharmacare SENS (Nov 2, 2026); Ennogen deal announcement (Nov 3, 2026)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2026-11-03",
+          "statusSource": "Aspen Pharmacare SENS (Nov 5, 2026): consideration received and transaction completed on Nov 3, 2026"
+        }
+      ]
+    },
+    "deal72": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2025-03-28",
+          "statusSource": "Willow PR Newswire release (Mar 28, 2025)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2025-03-28",
+          "statusSource": "Elvie administrators' notice: sale of substantially all business and assets completed on Mar 28, 2025"
+        }
+      ]
+    },
+    "deal73": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-12-15",
+          "statusSource": "Lemme PR Newswire release (Dec 15, 2026); NutraIngredients (Dec 15, 2026)"
+        },
+        {
+          "status": "pending_regulatory",
+          "statusAsOf": "2026-12-15",
+          "statusSource": "Lemme release: closing subject to customary closing conditions, including regulatory approvals"
+        }
+      ]
+    },
+    "deal74": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2026-11-18",
+          "statusSource": "Therabody company announcement dated Nov 18, 2026; Femtech Insider (Nov 18, 2026)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2026-11-18",
+          "statusSource": "Therabody release: Therabody has acquired the intellectual property portfolio of Embr Labs"
         }
       ]
     }

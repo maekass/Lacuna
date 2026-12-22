@@ -18,11 +18,11 @@ ledger drifts from the catalog.
 
 <!-- FOUNDING_YEAR_STATS_BEGIN -->
 
-- Companies: **152**
-- With a founded year: **103** (67.8%)
-- Missing a founded year: **49** (32.2%)
+- Companies: **163**
+- With a founded year: **103** (63.2%)
+- Missing a founded year: **60** (36.8%)
 - Non-null founded span: **1948–2022**
-- Open founding-year review rows: **49**
+- Open founding-year review rows: **60**
 - Accepted founding-year review rows: **0**
 
 <!-- FOUNDING_YEAR_STATS_END -->
@@ -38,6 +38,9 @@ On 2026-10-19 (v11), c152 entered the catalog as a separate carve-out row for
 the BioReference Health business Labcorp bought in 2024. It has no founded year,
 and its `unresolved` ledger row is `distinct` from c151 (the 2026 asset bundle).
 Missing years are now 49.
+
+On 2026-12-22 (v12), c153–c163 entered the catalog with no founded year and open
+`unresolved` ledger rows. Missing years are now 60.
 
 The 103 stored years are listed in `grandfatheredCompanyIds`. They predate this
 gate. They are not field-certified by the ledger, and this workflow does not
@@ -141,5 +144,5 @@ integer.
 
 Kaplan-Meier curves and the acquisition-time hazard fit still exclude companies
 without a founding year. The survival curve also keeps only top sectors with a
-founding year after 1990. Neither surface is a company-year panel of all 152
+founding year after 1990. Neither surface is a company-year panel of all 163
 companies.

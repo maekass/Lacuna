@@ -637,7 +637,7 @@ describe("evidence ask prompt override", () => {
     };
     const request = {
       question: valueItem.question,
-      asOfDate: "2026-12-14",
+      asOfDate: "2026-12-22",
       lane: "research_draft" as const,
       topK: 5,
     };

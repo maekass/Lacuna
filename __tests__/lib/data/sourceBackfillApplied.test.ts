@@ -74,8 +74,9 @@ describe("applied SEC source backfill", () => {
     const withArchives = dataset.acquisitions.filter((d) =>
       sourceHasEdgarArchivesUrl(d.source)
     );
-    // deal60 (v10) and deal61 (v11) cited OPKO 8-Ks at entry, outside the backfill.
-    const nativeEdgarDeals = ["deal60", "deal61"];
+    // deal60 (v10), deal61 (v11), and deal62/deal66 (v12) cited SEC 8-Ks at
+    // entry, outside the backfill.
+    const nativeEdgarDeals = ["deal60", "deal61", "deal62", "deal66"];
     expect(withArchives).toHaveLength(
       19 + manual.records.length + nativeEdgarDeals.length,
     );

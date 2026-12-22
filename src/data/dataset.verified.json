@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "lastUpdated": "2026-12-14",
-    "datasetVersion": "v11",
+    "lastUpdated": "2026-12-22",
+    "datasetVersion": "v12",
     "sources": [
       "SEC EDGAR filings (acquisitions, 8-K/10-K)",
       "Crunchbase (funding rounds, where cited)",
@@ -38,7 +38,18 @@
       "Hims & Hers investor relations and Business Wire (Apostrophe acquisition, 2021)",
       "SEC EDGAR EX-99.1 and Globe Newswire (23andMe/Lemonaid Health acquisition, 2021)",
       "Business Wire and PitchBook (KKR IVI-RMA/Eugin Group North America acquisition, 2024)",
-      "OPKO Health SEC filings and Labcorp press release (BioReference select-asset purchase, Oct 2026)"
+      "OPKO Health SEC filings and Labcorp press release (BioReference select-asset purchase, Oct 2026)",
+      "Organon SEC filings and Sun Pharma closing release (Sun Pharma/Organon, 2026)",
+      "Ferring and Gameto press releases (Ferring/Gameto, Oct 2026)",
+      "Cinven, Carlyle and PAI press releases (Cinven/Theramex, Nov 2026)",
+      "Gedeon Richter and Mayne Pharma ASX announcements (Richter/Mayne Pharma, Nov 2026)",
+      "Myriad Genetics SEC filings and Labcorp press release (Myriad prenatal health testing business, Oct 2026)",
+      "Hologic and Reveal Genomics press releases (Hologic/Reveal Genomics, Oct 2026)",
+      "Flo Health press release, TechCrunch and Healthcare Dive (Flo/Elektra Health, Dec 2026)",
+      "Willow PR Newswire release, WWD and MedCity News (Willow/Swehl, Momtech and Elvie)",
+      "Aspen Pharmacare SENS and Ennogen announcement (Ovestin European rights, Nov 2026)",
+      "Lemme PR Newswire release and NutraIngredients (The Quality Group/Lemme, Dec 2026)",
+      "Therabody company announcement and Femtech Insider (Therabody/Embr Labs thermal IP, Nov 2026)"
     ],
     "notes": [
       "2026-12-14: Appended opened primary URLs (company IR, Cision, or SEC EDGAR) onto 22 deal source strings. Left deal3, deal5, and deal6 unchanged. Did not add press URLs whose pages returned a bot block. Did not change announced dates.",
@@ -65,7 +76,16 @@
       "2026-09-20: Appended 19 identity-checked SEC accession URLs from source backfill; corrected Teladoc/Livongo announcement to Aug 5, 2020 (close remains Oct 30, 2020); Hologic/Biotheranostics 8-K listed on the deal source; renamed portfolio sector Diagnostic → Diagnostic (portfolio). Pre-deal NASDAQ market-cap citations are not acquisition dual-source.",
       "2026-09-20: Added catalogEntryReason, catalogEntryDate, foundedPrecision, and outcomeType. Missing founding years stay absent (foundedPrecision=unknown). Non-acquired outcomes are unknown, not still-private. catalogEntryDate is null where add-date is not recoverable.",
       "2026-10-17: Added deal60 (Labcorp / BioReference Health select assets, announced 2026-10-15) and company c151. Inclusion exception: mixed-scope carve-out — the purchased Business spans clinical and women's health testing, urology, corrections and the 4Kscore prostate test; it is included because women's health testing is a named line of business in both the 8-K and the acquirer release, and dealValue covers the whole Business, not a women's-health-only slice. Pending at entry: no closedDate; outcomeType=acquired follows the deal-target convention (deriveOutcomeType), not a completed close. Asset carve-out of a subsidiary: no funding or valuation evidence, so no premium or MOIC denominator. Sidecar annotation scope=adjacency, so it does not enter women's-health-only totals.",
-      "2026-10-19: Added deal61 (Labcorp / BioReference Health select assets, announced 2024-03-28, closed 2024-09-16, $237.5M cash) on new catalog row c152. Per the dataset's carve-out convention (c34 Estetra (Mithra assets), c54 Invitae Reproductive Health, c67 Ethicon GYNECARE TVT Products), each asset bundle sold is its own catalog row named for the business sold with the seller's HQ; c151 is renamed to the 2026 asset bundle (deal60) and c152 is the 2024 bundle, so every target still has exactly one deal. deal61 is annotated scope adjacency, not womens_health: the price covers general clinical diagnostics together with reproductive and women's health testing and is not allocated by line, the same rule applied to deal60. c151 and c152 hq cite explicit headquarters statements (Labcorp Mar 28, 2024 release; BioReference contact page) instead of the 10-K main-laboratory property row. Labcorp's 2025 BioReference oncology carve-out remains out of scope."
+      "2026-10-19: Added deal61 (Labcorp / BioReference Health select assets, announced 2024-03-28, closed 2024-09-16, $237.5M cash) on new catalog row c152. Per the dataset's carve-out convention (c34 Estetra (Mithra assets), c54 Invitae Reproductive Health, c67 Ethicon GYNECARE TVT Products), each asset bundle sold is its own catalog row named for the business sold with the seller's HQ; c151 is renamed to the 2026 asset bundle (deal60) and c152 is the 2024 bundle, so every target still has exactly one deal. deal61 is annotated scope adjacency, not womens_health: the price covers general clinical diagnostics together with reproductive and women's health testing and is not allocated by line, the same rule applied to deal60. c151 and c152 hq cite explicit headquarters statements (Labcorp Mar 28, 2024 release; BioReference contact page) instead of the 10-K main-laboratory property row. Labcorp's 2025 BioReference oncology carve-out remains out of scope.",
+      "2026-12-22: v12. Added deal62-deal72 from FutureFemHealth discovery plus primary filings and releases. Discovery newsletters and trackers are not stored as deal sources. Founding years left blank with open ledger rows. No USD conversion was applied to AUD or EUR figures.",
+      "deal62 Organon / Sun Pharma is annotated scope adjacency: the US$11.75 billion enterprise value covers Women's Health and General Medicines, including biosimilars, and is not allocated by line. Organon remains acquirer-organon for its earlier catalog deals.",
+      "deal65 Mayne Pharma / Gedeon Richter is annotated scope adjacency: Mayne's disclosed business includes women's health, dermatology and contract manufacturing, and the AUD 604 million figure is equity value. Mayne remains acquirer-maynepharma for deal38.",
+      "deal63 stores no dealValue: the companies disclosed only an up-to $1.3825 billion ceiling and did not disclose the upfront. deal64 stores no dealValue: official releases say financial details are not disclosed.",
+      "deal66 is a prenatal-testing carve-out on new catalog row c156, following the c54 / c151 / c152 convention. deal71 is an Ovestin European-rights carve-out on c161, with seller headquarters from the Aspen SENS dateline.",
+      "deal69, deal70 and deal72 use acquirer-willow. Willow remains catalog company c131, following the Ro company-plus-acquirer convention. deal69 and deal70 store closedDate 2026-10-27 because WWD and MedCity News describe completed purchases on that date. deal72 records the 2025 Elvie sale that the catalog had still listed as private.",
+      "Pending at entry, with no closedDate: deal63, deal64, deal65, deal66, deal67, deal73. deal68 has no closedDate: Flo's Dec 3, 2026 release uses acquiring language, and Healthcare Dive reported a close in October 2026 without a calendar day.",
+      "deal73 The Quality Group / Lemme is a pending consumer-wellness acquisition announced 2026-12-15. Official terms were not disclosed; a reported $1 billion figure is not stored as dealValue. Lemme HQ New York, NY cites the company terms mailing address.",
+      "deal74 Therabody / Embr Labs thermal technology is an IP carve-out on new catalog row c163. Therabody and Femtech Insider describe a completed IP purchase on 2026-11-18; Embr Labs continues to sell and support Embr Wave 2. Terms undisclosed. HQ omitted: no sourced headquarters for the asset bundle."
     ],
     "purpose": "Educational demonstration dataset for portfolio project. Not for commercial investment decisions.",
     "disclaimer": "Data compiled from public sources for educational visualization. Verify independently before any commercial use."
@@ -114,19 +134,21 @@
       "evidenceClass": "consumer_wellness",
       "name": "Elvie",
       "sector": "Pelvic Health",
-      "stage": "Private (Series B)",
+      "stage": "Acquired by Willow (2025)",
       "founded": 2013,
       "hq": "London, UK",
       "description": "Connected pelvic floor trainer and breast pump",
       "sources": [
         "Elvie.com - company website",
         "TechCrunch - Series B (2019)",
-        "Crunchbase - crunchbase.com/organization/elvie"
+        "Crunchbase - crunchbase.com/organization/elvie",
+        "Willow press release (Mar 28, 2025) https://www.prnewswire.com/news-releases/femtech-leaders-willow-and-elvie-unite-to-advance-the-next-revolution-in-maternal-health-302414519.html",
+        "Elvie administrators' notice https://elvie.com/pages/appointment-of-administrators"
       ],
       "foundedPrecision": "year",
-      "catalogEntryReason": "press",
+      "catalogEntryReason": "deal-list",
       "catalogEntryDate": null,
-      "outcomeType": "unknown"
+      "outcomeType": "acquired"
     },
     {
       "id": "c4",
@@ -2096,23 +2118,28 @@
       "evidenceClass": "portfolio_investment",
       "name": "Gameto",
       "sector": "Biotech",
-      "stage": "Private (Series C)",
+      "stage": "Under agreement to Ferring (announced 2026-10-27; pending close)",
       "portfolioInitialInvestment": "2025-07-21",
       "portfolioFunds": [
         "FT3",
         "WH4"
       ],
-      "description": "Biotech advancing IVF and infertility treatment through cell technology",
+      "description": "Biotechnology company using cell engineering to develop treatment solutions for women's reproductive health, starting with infertility",
       "sources": [
         "Fund portfolio listing (as of 5/31/26)",
         "Crunchbase - crunchbase.com/organization/gameto",
         "Endpoints News - IVF biotech coverage, 2023",
-        "Company website - gameto.com"
+        "Company website - gametogen.com",
+        "Ferring press release (Oct 27, 2026) https://www.ferring.com/ferring-pharmaceuticals-and-gameto-sign-agreement-for-proposed-acquisition/",
+        "Gameto press release (Oct 27, 2026) https://www.gametogen.com/news/ferring-pharmaceuticals-and-gameto-sign-agreement-for-proposed-acquisition/",
+        "SEC Form D business address, Bee Cave, TX https://www.sec.gov/Archives/edgar/data/1901628/0001901628-25-000003.txt",
+        "BioPharma Dive (Oct 27, 2026) https://www.biopharmadive.com/news/ferring-gameto-acquire-ivf-fertilo-womens-health/872904/"
       ],
       "foundedPrecision": "unknown",
-      "catalogEntryReason": "unknown",
+      "catalogEntryReason": "deal-list",
       "catalogEntryDate": null,
-      "outcomeType": "unknown"
+      "outcomeType": "acquired",
+      "hq": "Bee Cave, TX"
     },
     {
       "id": "c105",
@@ -2712,12 +2739,16 @@
         "Fund portfolio listing (as of 5/31/26)",
         "Crunchbase - crunchbase.com/organization/willow-pump",
         "TechCrunch - breast pump startup coverage, 2021",
-        "Company website - willowpump.com"
+        "Company website - onewillow.com",
+        "Willow press release (Mar 28, 2025; San Francisco dateline) https://www.prnewswire.com/news-releases/femtech-leaders-willow-and-elvie-unite-to-advance-the-next-revolution-in-maternal-health-302414519.html",
+        "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/",
+        "MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/"
       ],
       "foundedPrecision": "unknown",
       "catalogEntryReason": "press",
       "catalogEntryDate": null,
-      "outcomeType": "unknown"
+      "outcomeType": "unknown",
+      "hq": "San Francisco, CA"
     },
     {
       "id": "c132",
@@ -3134,6 +3165,205 @@
       "catalogEntryReason": "deal-list",
       "catalogEntryDate": "2026-10-19",
       "outcomeType": "acquired"
+    },
+    {
+      "id": "c153",
+      "evidenceClass": "clinical_therapeutic",
+      "name": "Organon",
+      "sector": "Reproductive Health",
+      "stage": "Acquired by Sun Pharma (2026)",
+      "hq": "Jersey City, NJ",
+      "description": "Global healthcare company with a portfolio of more than 70 products across Women's Health and General Medicines, including biosimilars, commercialized across 140 countries",
+      "sources": [
+        "Organon 8-K Item 1.01 (Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652d8k.htm",
+        "Organon 8-K EX-99.1 (Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm",
+        "Organon 8-K (Dec 11, 2026; merger completed) https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm",
+        "Organon newsroom (Apr 26, 2026) https://www.organon.com/news/sun-pharma-signs-definitive-agreement-to-acquire-organon/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c154",
+      "evidenceClass": "clinical_therapeutic",
+      "name": "Theramex",
+      "sector": "Reproductive Health",
+      "stage": "Under agreement to Cinven (announced 2026-11-03; pending close)",
+      "hq": "London, UK",
+      "description": "Specialty pharmaceutical company that develops, in-licenses and commercialises treatments across menopause, osteoporosis, contraception and fertility",
+      "sources": [
+        "Cinven press release (Nov 3, 2026) https://www.cinven.com/news-insights/cinven-to-acquire-theramex/",
+        "Carlyle press release (Nov 3, 2026) https://www.carlyle.com/media-room/news-release-archive/carlyle-and-pai-partners-agree-sell-theramex",
+        "PAI Partners press release (Nov 3, 2026) https://www.paipartners.com/mediaitem/pai-partners-and-carlyle-agree-to-sell-theramex/",
+        "Private Equity Professional (Nov 7, 2026) https://peprofessional.com/2026/11/cinven-to-acquire-theramex-from-carlyle-and-pai-partners/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c155",
+      "evidenceClass": "clinical_therapeutic",
+      "name": "Mayne Pharma",
+      "sector": "Reproductive Health",
+      "stage": "Under scheme of arrangement with Gedeon Richter (announced 2026-11-16; pending close)",
+      "hq": "Adelaide, Australia",
+      "description": "ASX-listed specialty pharmaceutical company focused on commercialising novel pharmaceuticals, with US women's health and dermatology operations and a contract development and manufacturing business",
+      "sources": [
+        "Gedeon Richter company announcement (Nov 16, 2026) https://www.gedeonrichter.com/en/news/261116_2",
+        "Mayne Pharma ASX company announcement (Nov 17, 2026) https://investors.maynepharma.com/announcements/AOoOJX-myx-enters-scheme-implementation-deed-with-gedeon-richter",
+        "Mayne Pharma about page https://www.maynepharma.com/about-us/about-mayne-pharma/",
+        "Mayne Pharma investor hub (Adelaide headquarters) https://investors.maynepharma.com/",
+        "Reuters via SRN News (Nov 17, 2026) https://srnnews.com/australias-mayne-pharma-jumps-to-1-year-high-on-408-million-gedeon-richter-takeover/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c156",
+      "evidenceClass": "diagnostic_genomic",
+      "name": "Myriad Genetics Prenatal Health testing business",
+      "sector": "Diagnostics",
+      "stage": "Select assets under agreement to Labcorp (announced 2026-10-20; pending close)",
+      "hq": "Salt Lake City, UT",
+      "description": "Myriad Genetics prenatal health testing business comprising the Foresight Carrier Screen, Prequel Prenatal Screen, FirstGene 4-in-1 Prenatal Screen and SneakPeek Early Gender Test",
+      "sources": [
+        "SEC EDGAR 8-K Item 1.01 (Myriad Genetics, Oct 20, 2026; Asset Purchase Agreement dated Oct 19, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/mygn-20261019.htm",
+        "Myriad Genetics EX-99.1 (Oct 20, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/ex991pressreleaseofmyriadg.htm",
+        "Labcorp press release (Oct 20, 2026) https://www.labcorp.com/education-events/press-releases/myriad-genetics-and-labcorp-announce-definitive-agreement-myriad",
+        "MedTech Dive (Oct 22, 2026) https://www.medtechdive.com/news/labcorp-to-buy-myriads-prenatal-health-testing-unit-for-210m/833683/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c157",
+      "evidenceClass": "diagnostic_genomic",
+      "name": "Reveal Genomics",
+      "sector": "Breast Health",
+      "stage": "Under agreement to Hologic (announced 2026-10-19; pending close)",
+      "hq": "Barcelona, Spain",
+      "description": "Precision oncology company developing genomic diagnostic tests to personalize breast cancer treatment, including the HER2DX test for HER2-positive breast cancer",
+      "sources": [
+        "Hologic press release (Oct 19, 2026) https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics",
+        "Reveal Genomics press release (Oct 19, 2026) https://www.reveal-genomics.com/press-releases/reveal-genomics-enters-into-an-agreement-to-be-acquired-by-hologic-to-advance-precision-medicine-in-breast-cancer",
+        "Fierce Biotech (Oct 21, 2026) https://www.fiercebiotech.com/medtech/hologic-snaps-reveal-genomics-boost-genomic-diagnostic-reach"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c158",
+      "evidenceClass": "care_delivery",
+      "name": "Elektra Health",
+      "sector": "Menopause",
+      "stage": "Acquired by Flo Health (2026)",
+      "hq": "New York, NY",
+      "description": "Virtual care platform for midlife women combining evidence-based clinical care, education and community support, with affiliated physician-owned practices holding commercial, Medicaid and Medicare contracts",
+      "sources": [
+        "Flo Health press release (Dec 3, 2026) https://flo.health/newsroom/flo-health-acquires-elektra-health-as-the-company-expands-into-telemedicine",
+        "TechCrunch (Dec 3, 2026) https://techcrunch.com/2026/12/03/flo-expands-into-telehealth-with-flo-clinic-acquisition-of-elektra-health/",
+        "Healthcare Dive (Dec 3, 2026) https://www.healthcaredive.com/news/period-pregnancy-tracker-flo-health-pushes-into-telehealth-with-elektra-ac/876295/",
+        "Elektra Health terms of use (mailing address, New York, NY) https://www.elektrahealth.com/terms-of-use/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c159",
+      "evidenceClass": "consumer_wellness",
+      "name": "Swehl",
+      "sector": "Maternal Health",
+      "stage": "Acquired by Willow (2026)",
+      "description": "Maternal wellness and breastfeeding platform offering education, community programming and lactation support",
+      "sources": [
+        "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/",
+        "MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c160",
+      "evidenceClass": "consumer_wellness",
+      "name": "Momtech",
+      "sector": "Maternal Health",
+      "stage": "Acquired by Willow (2026)",
+      "description": "Company behind momi patented feeding technology designed to more closely replicate the mechanics of breastfeeding and help babies transition between breast and bottle",
+      "sources": [
+        "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/",
+        "MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c161",
+      "evidenceClass": "clinical_therapeutic",
+      "name": "Ovestin (European commercialisation rights)",
+      "sector": "Menopause",
+      "stage": "European rights acquired by Ennogen (2026)",
+      "hq": "Durban, South Africa",
+      "description": "European commercialisation rights, related intellectual property, product registrations and inventory for Aspen Pharmacare's Ovestin women's health product",
+      "sources": [
+        "Aspen Pharmacare SENS company announcement (Nov 2, 2026) https://www.moneyweb.co.za/mny_sens/aspen-pharmacare-holdings-limited-divestment-of-a-womens-health-product-in-europe-to-ennogen/",
+        "Aspen Pharmacare SENS completion notice (Nov 5, 2026) https://www.moneyweb.co.za/mny_sens/aspen-pharmacare-holdings-limited-update-on-the-divestment-of-a-womens-health-product-in-europe-to-ennogen/",
+        "Ennogen company announcement (Nov 3, 2026) https://ennogen.com/news/deal-announcement-2",
+        "Business Day (Nov 5, 2026) https://www.businessday.co.za/companies/2026-11-05-aspen-completes-sale-of-ovestins-european-rights-to-ennogen/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c162",
+      "evidenceClass": "consumer_wellness",
+      "name": "Lemme",
+      "sector": "General Wellness",
+      "stage": "Under agreement to The Quality Group (announced 2026-12-15; pending close)",
+      "hq": "New York, NY",
+      "description": "Women's wellness brand selling gummy vitamins and supplements, including a vaginal probiotic gummy, for everyday routines",
+      "sources": [
+        "Lemme PR Newswire release (Dec 15, 2026) https://www.prnewswire.com/news-releases/kourtney-kardashian-barkers-lemme-to-be-acquired-by-the-quality-group-302967773.html",
+        "NutraIngredients (Dec 15, 2026) https://www.nutraingredients.com/Article/2026/12/15/lemme-to-be-acquired-by-the-quality-group/",
+        "Lemme terms of service (mailing address, New York, NY) https://lemmelive.com/pages/terms-of-conditions-of-service-and-sale"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c163",
+      "evidenceClass": "consumer_wellness",
+      "name": "Embr Labs thermal technology and intellectual property",
+      "sector": "Wearables",
+      "stage": "IP acquired by Therabody (2026)",
+      "description": "Patented thermal technology, research and intellectual property of Embr Labs, creator of the Embr Wave wrist-worn device used to manage menopausal hot flashes and sleep disruption",
+      "sources": [
+        "Therabody company announcement (Nov 18, 2026; published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health",
+        "Femtech Insider (Nov 18, 2026) https://femtechinsider.com/therabody-acquires-embr-labs-thermal-technology-expands-womens-health-investment/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-22",
+      "outcomeType": "acquired"
     }
   ],
   "acquirers": [
@@ -3398,6 +3628,55 @@
       "name": "Ro",
       "sector": "Digital Health",
       "hq": "New York, NY"
+    },
+    {
+      "id": "acquirer-sunpharma",
+      "name": "Sun Pharma",
+      "ticker": "SUNPHARMA",
+      "sector": "Reproductive Health",
+      "hq": "Mumbai, India"
+    },
+    {
+      "id": "acquirer-ferring",
+      "name": "Ferring Pharmaceuticals",
+      "sector": "Fertility",
+      "hq": "Saint-Prex, Switzerland"
+    },
+    {
+      "id": "acquirer-cinven",
+      "name": "Cinven",
+      "sector": "Reproductive Health",
+      "hq": "London, UK"
+    },
+    {
+      "id": "acquirer-flo",
+      "name": "Flo Health",
+      "sector": "Menopause",
+      "hq": "London, UK"
+    },
+    {
+      "id": "acquirer-ennogen",
+      "name": "Ennogen Healthcare International",
+      "sector": "Reproductive Health",
+      "hq": "Dubai, UAE"
+    },
+    {
+      "id": "acquirer-tqg",
+      "name": "The Quality Group",
+      "sector": "General Wellness",
+      "hq": "Elmshorn, Germany"
+    },
+    {
+      "id": "acquirer-therabody",
+      "name": "Therabody",
+      "sector": "General Wellness",
+      "hq": "Los Angeles, CA"
+    },
+    {
+      "id": "acquirer-willow",
+      "name": "Willow",
+      "sector": "Maternal Health",
+      "hq": "San Francisco, CA"
     }
   ],
   "acquisitions": [
@@ -4572,6 +4851,176 @@
       "dealStructure": "Cash",
       "source": "SEC EDGAR 8-K Item 1.01 (OPKO Health, Mar 28, 2024) https://www.sec.gov/Archives/edgar/data/944809/000143774924009695/opk20240311_8k.htm; SEC EDGAR 8-K Item 2.01 (OPKO Health, Sep 16, 2024 — completed) https://www.sec.gov/Archives/edgar/data/944809/000143774924029310/opk20240903_8k.htm; Labcorp press release (Mar 28, 2024) https://ir.labcorp.com/news-releases/news-release-details/labcorp-announces-acquisition-select-assets-bioreference-healths; Labcorp press release (Sep 16, 2024 — completed) https://ir.labcorp.com/news-releases/news-release-details/labcorp-completes-acquisition-select-assets-bioreference-healths; MedTech Dive coverage (Mar 29, 2024) https://www.medtechdive.com/news/labcorp-buys-bioreference-reproductive-women-health-assets/711713/",
       "strategicRationale": "Labcorp acquires BioReference Health's laboratory testing businesses focused on clinical diagnostics and reproductive and women's health outside New York and New Jersey, including patient service centers, customer contracts and operating assets, to enhance its laboratory services network and expand access to its clinical laboratory services"
+    },
+    {
+      "id": "deal62",
+      "targetId": "c153",
+      "acquirerId": "acquirer-sunpharma",
+      "targetName": "Organon",
+      "acquirerName": "Sun Pharma",
+      "announcedDate": "2026-04-26",
+      "closedDate": "2026-12-11",
+      "dealValue": 11750,
+      "dealValueNote": "Enterprise valuation of US$11.75 billion; Organon stockholders received US$14.00 per share in cash per the Apr 26, 2026 merger agreement and the Dec 11, 2026 closing 8-K. The EV covers Organon's Women's Health and General Medicines portfolios, including biosimilars, and is not allocated by line.",
+      "dealType": "Acquisition",
+      "dealStructure": "Cash",
+      "source": "SEC EDGAR 8-K Item 1.01 (Organon, Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652d8k.htm; SEC EDGAR 8-K EX-99.1 (Organon, Apr 26, 2026; EV US$11.75 billion) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm; SEC EDGAR 8-K (Organon, Dec 11, 2026; merger completed) https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm; Organon newsroom (Apr 26, 2026) https://www.organon.com/news/sun-pharma-signs-definitive-agreement-to-acquire-organon/; Organon newsroom (Dec 11, 2026; acquisition completed) https://www.organon.com/news/sun-pharma-completes-acquisition-of-organon-creating-a-top-25-global-pharmaceutical-company/; The Economic Times (Dec 11, 2026) https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/sun-pharmaceutical-completes-acquisition-of-us-based-organon-co/articleshow/136658976.cms",
+      "strategicRationale": "Sun Pharma will acquire all outstanding shares of Organon, a global leader in women's health whose portfolio includes more than 70 products across Women's Health and General Medicines, including biosimilars, commercialized across 140 countries"
+    },
+    {
+      "id": "deal63",
+      "targetId": "c104",
+      "acquirerId": "acquirer-ferring",
+      "targetName": "Gameto",
+      "acquirerName": "Ferring Pharmaceuticals",
+      "announcedDate": "2026-10-27",
+      "dealValueNote": "Proposed transaction has a deal value of up to $1.3825 billion, subject to development, regulatory and commercial milestones; upfront payment not disclosed. No closedDate: completion remains subject to customary and other closing conditions.",
+      "dealType": "Acquisition",
+      "dealStructure": "Upfront plus milestones",
+      "earnoutComponent": "Deal value of up to $1.3825 billion, subject to development, regulatory and commercial milestones",
+      "source": "Ferring press release (Oct 27, 2026) https://www.ferring.com/ferring-pharmaceuticals-and-gameto-sign-agreement-for-proposed-acquisition/; Gameto press release (Oct 27, 2026) https://www.gametogen.com/news/ferring-pharmaceuticals-and-gameto-sign-agreement-for-proposed-acquisition/; BioPharma Dive (Oct 27, 2026) https://www.biopharmadive.com/news/ferring-gameto-acquire-ivf-fertilo-womens-health/872904/",
+      "strategicRationale": "Ferring would acquire Gameto, combining Gameto's reproductive-health innovation and cell-engineering platform with Ferring's longstanding expertise and global presence in reproductive medicine"
+    },
+    {
+      "id": "deal64",
+      "targetId": "c154",
+      "acquirerId": "acquirer-cinven",
+      "targetName": "Theramex",
+      "acquirerName": "Cinven",
+      "announcedDate": "2026-11-03",
+      "dealValueNote": "Financial details of the transaction are not disclosed in the Cinven, Carlyle or PAI releases. A euro figure reported by trade press is unofficial and is not stored as dealValue. Pending: subject to customary regulatory approvals; expected close in the first half of 2027.",
+      "dealType": "Acquisition",
+      "source": "Cinven press release (Nov 3, 2026) https://www.cinven.com/news-insights/cinven-to-acquire-theramex/; Carlyle press release (Nov 3, 2026) https://www.carlyle.com/media-room/news-release-archive/carlyle-and-pai-partners-agree-sell-theramex; PAI Partners press release (Nov 3, 2026) https://www.paipartners.com/mediaitem/pai-partners-and-carlyle-agree-to-sell-theramex/; Private Equity Professional (Nov 7, 2026) https://peprofessional.com/2026/11/cinven-to-acquire-theramex-from-carlyle-and-pai-partners/",
+      "strategicRationale": "Cinven reached an agreement to acquire Theramex, a specialty pharmaceutical company focused on women's health that develops, in-licenses and commercialises treatments across menopause, osteoporosis, contraception and fertility"
+    },
+    {
+      "id": "deal65",
+      "targetId": "c155",
+      "acquirerId": "acquirer-gedeonrichter",
+      "targetName": "Mayne Pharma",
+      "acquirerName": "Gedeon Richter",
+      "announcedDate": "2026-11-16",
+      "dealValueNote": "Scheme Consideration of AUD 6.40 per share values Mayne Pharma's equity at approximately AUD 604 million. No USD conversion is stored. Reuters reported a contemporaneous USD equivalent; that converted figure is not stored as dealValue. The figure is equity value, not enterprise value. Pending: shareholder, court and regulatory approvals; also conditional on completion of Mayne Pharma's International business sale to Evaris Pharma. Implementation expected mid-to-late March 2027.",
+      "dealType": "Acquisition",
+      "dealStructure": "Cash",
+      "source": "Gedeon Richter company announcement (Nov 16, 2026) https://www.gedeonrichter.com/en/news/261116_2; Mayne Pharma ASX company announcement (Nov 17, 2026) https://investors.maynepharma.com/announcements/AOoOJX-myx-enters-scheme-implementation-deed-with-gedeon-richter; Reuters via SRN News (Nov 17, 2026) https://srnnews.com/australias-mayne-pharma-jumps-to-1-year-high-on-408-million-gedeon-richter-takeover/",
+      "strategicRationale": "Richter has agreed to acquire 100% of shares in Mayne Pharma by way of a Scheme of Arrangement at AUD 6.40 per share, expanding Richter's women's health presence, including in the United States"
+    },
+    {
+      "id": "deal66",
+      "targetId": "c156",
+      "acquirerId": "acquirer-labcorp",
+      "targetName": "Myriad Genetics Prenatal Health testing business",
+      "acquirerName": "LabCorp",
+      "announcedDate": "2026-10-20",
+      "dealValue": 210,
+      "dealValueNote": "$210 million in cash, plus the value of the inventory of the Prenatal Health testing business at closing, per Myriad 8-K Item 1.01 and the joint release. Select-asset purchase (Asset Purchase Agreement dated Oct 19, 2026), not a whole-company acquisition. Pending: regulatory clearance; expected close by early 2027; outside date Feb 19, 2027, with automatic extension to Oct 19, 2027 if regulatory conditions remain open.",
+      "dealType": "Asset Acquisition",
+      "dealStructure": "Cash plus inventory",
+      "source": "SEC EDGAR 8-K Item 1.01 (Myriad Genetics, Oct 20, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/mygn-20261019.htm; Myriad Genetics EX-99.1 (Oct 20, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/ex991pressreleaseofmyriadg.htm; Labcorp press release (Oct 20, 2026) https://www.labcorp.com/education-events/press-releases/myriad-genetics-and-labcorp-announce-definitive-agreement-myriad; MedTech Dive (Oct 22, 2026) https://www.medtechdive.com/news/labcorp-to-buy-myriads-prenatal-health-testing-unit-for-210m/833683/",
+      "strategicRationale": "Labcorp agreed to acquire Myriad's Prenatal Health testing business, including the Prequel, Foresight, SneakPeek and FirstGene tests, to expand access to Labcorp's laboratory services and women's health portfolio"
+    },
+    {
+      "id": "deal67",
+      "targetId": "c157",
+      "acquirerId": "acquirer-hologic",
+      "targetName": "Reveal Genomics",
+      "acquirerName": "Hologic",
+      "announcedDate": "2026-10-19",
+      "dealValueNote": "Terms not disclosed in the Hologic or Reveal Genomics releases. Pending: Spanish regulatory approval and other customary closing conditions.",
+      "dealType": "Acquisition",
+      "source": "Hologic press release (Oct 19, 2026) https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics; Reveal Genomics press release (Oct 19, 2026) https://www.reveal-genomics.com/press-releases/reveal-genomics-enters-into-an-agreement-to-be-acquired-by-hologic-to-advance-precision-medicine-in-breast-cancer; Fierce Biotech (Oct 21, 2026) https://www.fiercebiotech.com/medtech/hologic-snaps-reveal-genomics-boost-genomic-diagnostic-reach",
+      "strategicRationale": "Hologic signed a definitive agreement to acquire Reveal Genomics, whose genomic diagnostic tests, including HER2DX, are complementary to Hologic's existing oncology diagnostics such as the Breast Cancer Index test"
+    },
+    {
+      "id": "deal68",
+      "targetId": "c158",
+      "acquirerId": "acquirer-flo",
+      "targetName": "Elektra Health",
+      "acquirerName": "Flo Health",
+      "announcedDate": "2026-12-03",
+      "dealValueNote": "Terms of the acquisition were not disclosed. Flo's Dec 3, 2026 press release states that Flo is acquiring Elektra Health. Healthcare Dive reported that the acquisition closed in October 2026; no calendar day was published, so closedDate is omitted.",
+      "dealType": "Acquisition",
+      "source": "Flo Health press release (Dec 3, 2026) https://flo.health/newsroom/flo-health-acquires-elektra-health-as-the-company-expands-into-telemedicine; TechCrunch (Dec 3, 2026) https://techcrunch.com/2026/12/03/flo-expands-into-telehealth-with-flo-clinic-acquisition-of-elektra-health/; Healthcare Dive (Dec 3, 2026) https://www.healthcaredive.com/news/period-pregnancy-tracker-flo-health-pushes-into-telehealth-with-elektra-ac/876295/",
+      "strategicRationale": "Flo is acquiring Elektra Health, a virtual care platform for midlife women, so Elektra's clinical team and care model can form the foundation of Flo Clinic, starting with perimenopause"
+    },
+    {
+      "id": "deal69",
+      "targetId": "c159",
+      "acquirerId": "acquirer-willow",
+      "targetName": "Swehl",
+      "acquirerName": "Willow",
+      "announcedDate": "2026-10-27",
+      "dealValueNote": "Terms not disclosed. Willow remains catalog company c131 and is recorded here as acquirer-willow, following the Ro company-plus-acquirer convention. Same announcement also covered Momtech (deal70).",
+      "dealType": "Acquisition",
+      "source": "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/; MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/",
+      "strategicRationale": "Willow acquired Swehl, a maternal wellness and breastfeeding platform, adding education and community to its maternal health offering and anchoring Willow World",
+      "closedDate": "2026-10-27"
+    },
+    {
+      "id": "deal70",
+      "targetId": "c160",
+      "acquirerId": "acquirer-willow",
+      "targetName": "Momtech",
+      "acquirerName": "Willow",
+      "announcedDate": "2026-10-27",
+      "dealValueNote": "Terms not disclosed. Willow remains catalog company c131 and is recorded here as acquirer-willow, following the Ro company-plus-acquirer convention. Same announcement also covered Swehl (deal69).",
+      "dealType": "Acquisition",
+      "source": "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/; MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/",
+      "strategicRationale": "Willow acquired Momtech, the company behind momi patented feeding technology designed to more closely replicate the mechanics of breastfeeding and help babies transition between breast and bottle",
+      "closedDate": "2026-10-27"
+    },
+    {
+      "id": "deal71",
+      "targetId": "c161",
+      "acquirerId": "acquirer-ennogen",
+      "targetName": "Ovestin (European commercialisation rights)",
+      "acquirerName": "Ennogen Healthcare International",
+      "announcedDate": "2026-11-02",
+      "closedDate": "2026-11-03",
+      "dealValueNote": "Purchase consideration of EUR 197 million, plus the cost of related inventory currently estimated at EUR 4 million, per Aspen SENS. No USD conversion is stored. Asset purchase of European commercialisation rights and related IP, not a whole-company acquisition. Completed Nov 3, 2026 when the EUR 197 million consideration was received.",
+      "dealType": "Asset Acquisition",
+      "dealStructure": "Cash",
+      "source": "Aspen Pharmacare SENS company announcement (Nov 2, 2026) https://www.moneyweb.co.za/mny_sens/aspen-pharmacare-holdings-limited-divestment-of-a-womens-health-product-in-europe-to-ennogen/; Aspen Pharmacare SENS completion notice (Nov 5, 2026) https://www.moneyweb.co.za/mny_sens/aspen-pharmacare-holdings-limited-update-on-the-divestment-of-a-womens-health-product-in-europe-to-ennogen/; Ennogen company announcement (Nov 3, 2026) https://ennogen.com/news/deal-announcement-2; Business Day (Nov 5, 2026) https://www.businessday.co.za/companies/2026-11-05-aspen-completes-sale-of-ovestins-european-rights-to-ennogen/",
+      "strategicRationale": "Ennogen acquired the commercialisation rights and related intellectual property relating to Aspen's product Ovestin in Europe, which Aspen described as a well-recognised brand in women's health"
+    },
+    {
+      "id": "deal72",
+      "targetId": "c3",
+      "acquirerId": "acquirer-willow",
+      "targetName": "Elvie",
+      "acquirerName": "Willow",
+      "announcedDate": "2025-03-28",
+      "closedDate": "2025-03-28",
+      "dealValueNote": "Terms not disclosed. Willow remains catalog company c131 and is recorded here as acquirer-willow, following the Ro company-plus-acquirer convention. Elvie's administrators completed a sale of substantially all of Elvie's business and assets to Willow Blossom Holdco Limited on Mar 28, 2025.",
+      "dealType": "Asset Acquisition",
+      "source": "Willow PR Newswire release (Mar 28, 2025) https://www.prnewswire.com/news-releases/femtech-leaders-willow-and-elvie-unite-to-advance-the-next-revolution-in-maternal-health-302414519.html; Elvie administrators' notice https://elvie.com/pages/appointment-of-administrators; Willow site release https://onewillow.com/blogs/press-release/willow-acquires-elvie",
+      "strategicRationale": "Willow acquired Elvie, uniting Willow's wearable breast pump portfolio with Elvie's breast pumps, smart pelvic tools and sleep solutions to create a scaled maternal health platform"
+    },
+    {
+      "id": "deal73",
+      "targetId": "c162",
+      "acquirerId": "acquirer-tqg",
+      "targetName": "Lemme",
+      "acquirerName": "The Quality Group",
+      "announcedDate": "2026-12-15",
+      "dealValueNote": "Terms not disclosed in the Lemme release or NutraIngredients coverage. A reported $1 billion figure is unofficial and is not stored as dealValue. Pending: customary closing conditions, including regulatory approvals.",
+      "dealType": "Acquisition",
+      "source": "Lemme PR Newswire release (Dec 15, 2026) https://www.prnewswire.com/news-releases/kourtney-kardashian-barkers-lemme-to-be-acquired-by-the-quality-group-302967773.html; NutraIngredients (Dec 15, 2026) https://www.nutraingredients.com/Article/2026/12/15/lemme-to-be-acquired-by-the-quality-group/",
+      "strategicRationale": "The Quality Group agreed to acquire Lemme, a women's wellness brand whose lineup includes Lemme Purr, described as the top-selling vaginal probiotic gummy in the U.S., to scale product innovation and expand distribution"
+    },
+    {
+      "id": "deal74",
+      "targetId": "c163",
+      "acquirerId": "acquirer-therabody",
+      "targetName": "Embr Labs thermal technology and intellectual property",
+      "acquirerName": "Therabody",
+      "announcedDate": "2026-11-18",
+      "closedDate": "2026-11-18",
+      "dealValueNote": "Terms not disclosed. IP purchase of Embr Labs' patented thermal technology and research, not a whole-company acquisition. Embr Wave 2 customers continue to contact Embr Labs for orders and support. Therabody's Nov 18, 2026 release, published Nov 25, 2026, states that Therabody has acquired the intellectual property portfolio.",
+      "dealType": "Asset Acquisition",
+      "source": "Therabody company announcement (Nov 18, 2026; published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health; Femtech Insider (Nov 18, 2026) https://femtechinsider.com/therabody-acquires-embr-labs-thermal-technology-expands-womens-health-investment/",
+      "strategicRationale": "Therabody acquired Embr Labs' intellectual property portfolio, including patented thermal technology used in the Embr Wave device to help manage menopausal hot flashes and sleep disruption, to advance Therabody's women's health work beginning with menopause"
     }
   ]
 }
