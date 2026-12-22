@@ -37,6 +37,15 @@ describe("deal dossier titles and consideration captions", () => {
     expect(dealMetadataTitle(deal("deal2"))).toBe(
       "Ro Acquires Modern Fertility: Deal Analysis",
     );
+    expect(dealMetadataTitle(deal("deal50"))).toBe(
+      "Ethicon GYNECARE TVT Products Asset Acquisition by Caldera Medical",
+    );
+    expect(dealMetadataTitle(deal("deal38"))).toBe(
+      "TherapeuticsMD License and Asset Acquisition by Mayne Pharma",
+    );
+    expect(dealMetadataTitle(deal("deal5"))).toBe(
+      "Teladoc Strategic Investment in Maven Clinic",
+    );
     const meta = dealPageMetadata(deal("deal2"));
     expect(meta.title).toBe("Ro Acquires Modern Fertility: Deal Analysis");
     expect(meta.openGraph).toMatchObject({
@@ -44,6 +53,12 @@ describe("deal dossier titles and consideration captions", () => {
       type: "article",
     });
     expect(String(meta.title)).not.toContain("| Lacuna");
+    expect(dealPageMetadata(deal("deal5")).title).toBe(
+      "Teladoc Strategic Investment in Maven Clinic",
+    );
+    expect(dealPageMetadata(deal("deal38")).title).toBe(
+      "TherapeuticsMD License and Asset Acquisition by Mayne Pharma",
+    );
   });
 
   it("falls back to the existing title when a party name is missing", () => {
