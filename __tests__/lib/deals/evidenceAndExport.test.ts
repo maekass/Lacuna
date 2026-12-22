@@ -178,6 +178,40 @@ describe("evidence ladder", () => {
     ).toBe(false);
   });
 
+  it("keeps Organon closing-filing and Therabody release URLs on their citation cards", () => {
+    const organon = getDealById(dataset, "deal62");
+    expect(organon).not.toBeNull();
+    const organonLadder = buildEvidenceLadder(organon!);
+    const closing = organonLadder.runs.find((run) =>
+      run.citation.includes("d269449d8k.htm")
+    );
+    expect(closing?.tier).toBe("primary");
+    expect(closing?.url).toContain(
+      "https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm",
+    );
+    expect(closing?.urlKind).toBe("direct");
+    expect(
+      organonLadder.runs.some((run) =>
+        run.url?.includes("browse-edgar") &&
+        /SUNPHARMA|Sun Pharma/i.test(run.url)
+      ),
+    ).toBe(false);
+    const exhibit = organonLadder.runs.find((run) =>
+      run.citation.includes("d38652dex991.htm")
+    );
+    expect(exhibit?.url).toContain("d38652dex991.htm");
+
+    const therabody = getDealById(dataset, "deal74");
+    expect(therabody).not.toBeNull();
+    const therabodyLadder = buildEvidenceLadder(therabody!);
+    const release = therabodyLadder.runs.find((run) =>
+      /Therabody company announcement/.test(run.citation)
+    );
+    expect(release?.url).toContain(
+      "https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health",
+    );
+  });
+
   it("labels buyer and target filings as transaction parties, not one issuer", () => {
     for (const id of ["deal51", "deal20"]) {
       const deal = getDealById(dataset, id);

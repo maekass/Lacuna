@@ -1037,7 +1037,7 @@
         {
           "status": "completed",
           "statusAsOf": "2026-12-11",
-          "statusSource": "Organon 8-K (Dec 11, 2026; merger completed; US$14.00 per share); The Economic Times (Dec 11, 2026)"
+          "statusSource": "Organon 8-K (Dec 11, 2026, merger completed, US$14.00 per share); The Economic Times (Dec 11, 2026)"
         }
       ]
     },
@@ -1100,7 +1100,7 @@
         {
           "status": "announced",
           "statusAsOf": "2026-10-20",
-          "statusSource": "Myriad Genetics 8-K Item 1.01 (Oct 20, 2026; agreement dated Oct 19, 2026); Labcorp press release (Oct 20, 2026)"
+          "statusSource": "Myriad Genetics 8-K Item 1.01 (Oct 20, 2026, agreement dated Oct 19, 2026); Labcorp press release (Oct 20, 2026)"
         },
         {
           "status": "pending_regulatory",
@@ -1134,7 +1134,12 @@
         {
           "status": "announced",
           "statusAsOf": "2026-12-03",
-          "statusSource": "Flo Health press release (Dec 3, 2026); TechCrunch (Dec 3, 2026); Healthcare Dive (Dec 3, 2026) reported an October 2026 close without a calendar day"
+          "statusSource": "Flo Health press release (Dec 3, 2026); TechCrunch (Dec 3, 2026); Healthcare Dive (Dec 3, 2026)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2026-12-03",
+          "statusSource": "Flo Health press release title (Dec 3, 2026): Flo Health Acquires Elektra Health; Healthcare Dive (Dec 3, 2026): has acquired Elektra Health and closed in October, with no calendar day published"
         }
       ]
     },
@@ -1146,7 +1151,7 @@
         {
           "status": "announced",
           "statusAsOf": "2026-10-27",
-          "statusSource": "WWD (Oct 27, 2026); MedCity News (Oct 27, 2026)"
+          "statusSource": "Willow Business Wire release via Yahoo Finance (Oct 27, 2026); WWD (Oct 27, 2026); MedCity News (Oct 27, 2026)"
         },
         {
           "status": "completed",
@@ -1163,7 +1168,7 @@
         {
           "status": "announced",
           "statusAsOf": "2026-10-27",
-          "statusSource": "WWD (Oct 27, 2026); MedCity News (Oct 27, 2026)"
+          "statusSource": "Willow Business Wire release via Yahoo Finance (Oct 27, 2026); WWD (Oct 27, 2026); MedCity News (Oct 27, 2026)"
         },
         {
           "status": "completed",

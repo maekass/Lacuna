@@ -24,7 +24,7 @@ deals. Non-disclosure is missing-not-at-random (MNAR).
   (`130137.5` USD millions)
 - SEC-filing share of WH disclosed value: **25.4%**
 - Trade-press share of WH disclosed value: **57.1%**
-- Completed WH deals in filter (disclosed count): **48** deals (**39** with
+- Completed WH deals in filter (disclosed count): **49** deals (**39** with
   disclosed price)
 
 <!-- LACUNA_LIVE_STATS_END -->

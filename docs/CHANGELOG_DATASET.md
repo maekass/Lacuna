@@ -39,11 +39,12 @@ Quality Group, Therabody, Willow. Willow remains catalog company `c131` and is
   2026-10-20, pending, $210 million cash plus inventory. Carve-out row `c156`.
 - `deal67` Hologic / Reveal Genomics, announced 2026-10-19, pending. Terms
   undisclosed.
-- `deal68` Flo Health / Elektra Health, announced 2026-12-03. Terms undisclosed.
-  No `closedDate`: Healthcare Dive reported an October 2026 close without a
-  calendar day.
+- `deal68` Flo Health / Elektra Health, announced 2026-12-03 and completed as of
+  that reporting date. Terms undisclosed. No `closedDate`: Healthcare Dive
+  reported an October 2026 close without a calendar day.
 - `deal69` and `deal70` Willow / Swehl and Momtech, announced and closed
-  2026-10-27. Terms undisclosed.
+  2026-10-27. Terms undisclosed. Primary citation is Willow's Business Wire
+  release as syndicated on Yahoo Finance; WWD and MedCity News corroborate.
 - `deal71` Ennogen / Ovestin European commercialisation rights, announced
   2026-11-02, closed 2026-11-03. EUR 197 million plus inventory. No USD
   conversion stored. Carve-out row `c161`.
@@ -56,8 +57,10 @@ Quality Group, Therabody, Willow. Willow remains catalog company `c131` and is
 
 Founding years for new rows stay blank, with open ledger rows. Companies 152 →
 163; acquirers 38 → 46; deals 61 → 74. Women's-health completed disclosed total
-stays $22.1B because the new priced rows are pending, adjacency, or non-USD. AOA
-Dx 2000–2024 coverage stays 58/272: the new deals are outside that frame.
+stays $22.1B because the new priced rows are pending, adjacency, or non-USD.
+Completed women's-health deals in that filter are 49, including `deal68`, which
+has no stored price. AOA Dx 2000–2024 coverage stays 58/272: the new deals are
+outside that frame.
 
 Left out after review: reported Lemme price, Oura/Counsel, Essity consumer
 brands, clinic roll-ups, the earlier Hologic take-private, Fertifa/Tuune, EMD

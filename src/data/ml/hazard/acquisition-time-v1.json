@@ -4,9 +4,9 @@
   "modelType": "cox_ph_breslow",
   "task": "time_to_verified_acquisition",
   "claimClass": "descriptive",
-  "fittedAt": "2026-12-22T17:15:20Z",
+  "fittedAt": "2026-12-22T17:33:38Z",
   "datasetVersion": "v12",
-  "datasetSha256": "4429030f74627d53ab461b6ef3e8c80736f1b6dbadd5181a1387948e533148d5",
+  "datasetSha256": "6537428b224cb8bbab909f4493aa5bae3891af44ef331e698ce3a39557ccf7e2",
   "disclaimer": "Descriptive time-to-acquisition baseline on Lacuna's curated verified catalog. Not a forecast, not an acquisition probability, not investment advice.",
   "allowedClaims": [
     "Breslow / Nelson\u2013Aalen baseline of time to a verified acquisition in this curated sample.",

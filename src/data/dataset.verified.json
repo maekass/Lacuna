@@ -46,7 +46,7 @@
       "Myriad Genetics SEC filings and Labcorp press release (Myriad prenatal health testing business, Oct 2026)",
       "Hologic and Reveal Genomics press releases (Hologic/Reveal Genomics, Oct 2026)",
       "Flo Health press release, TechCrunch and Healthcare Dive (Flo/Elektra Health, Dec 2026)",
-      "Willow PR Newswire release, WWD and MedCity News (Willow/Swehl, Momtech and Elvie)",
+      "Willow Business Wire release via Yahoo Finance, WWD and MedCity News (Willow/Swehl and Momtech); Willow PR Newswire release (Willow/Elvie)",
       "Aspen Pharmacare SENS and Ennogen announcement (Ovestin European rights, Nov 2026)",
       "Lemme PR Newswire release and NutraIngredients (The Quality Group/Lemme, Dec 2026)",
       "Therabody company announcement and Femtech Insider (Therabody/Embr Labs thermal IP, Nov 2026)"
@@ -82,8 +82,8 @@
       "deal65 Mayne Pharma / Gedeon Richter is annotated scope adjacency: Mayne's disclosed business includes women's health, dermatology and contract manufacturing, and the AUD 604 million figure is equity value. Mayne remains acquirer-maynepharma for deal38.",
       "deal63 stores no dealValue: the companies disclosed only an up-to $1.3825 billion ceiling and did not disclose the upfront. deal64 stores no dealValue: official releases say financial details are not disclosed.",
       "deal66 is a prenatal-testing carve-out on new catalog row c156, following the c54 / c151 / c152 convention. deal71 is an Ovestin European-rights carve-out on c161, with seller headquarters from the Aspen SENS dateline.",
-      "deal69, deal70 and deal72 use acquirer-willow. Willow remains catalog company c131, following the Ro company-plus-acquirer convention. deal69 and deal70 store closedDate 2026-10-27 because WWD and MedCity News describe completed purchases on that date. deal72 records the 2025 Elvie sale that the catalog had still listed as private.",
-      "Pending at entry, with no closedDate: deal63, deal64, deal65, deal66, deal67, deal73. deal68 has no closedDate: Flo's Dec 3, 2026 release uses acquiring language, and Healthcare Dive reported a close in October 2026 without a calendar day.",
+      "deal69, deal70 and deal72 use acquirer-willow. Willow remains catalog company c131, following the Ro company-plus-acquirer convention. deal69 and deal70 cite Willow's Oct 27, 2026 Business Wire release as syndicated on Yahoo Finance, plus WWD and MedCity News. They store closedDate 2026-10-27 because WWD and MedCity News describe completed purchases on that date. deal72 records the 2025 Elvie sale that the catalog had still listed as private.",
+      "Pending at entry, with no closedDate: deal63, deal64, deal65, deal66, deal67, deal73. deal68 is completed as of the Dec 3, 2026 reporting date and has no closedDate: Flo's Dec 3 release title says Flo Health Acquires Elektra Health, the body uses acquiring language, and Healthcare Dive reported a close in October 2026 without a calendar day.",
       "deal73 The Quality Group / Lemme is a pending consumer-wellness acquisition announced 2026-12-15. Official terms were not disclosed; a reported $1 billion figure is not stored as dealValue. Lemme HQ New York, NY cites the company terms mailing address.",
       "deal74 Therabody / Embr Labs thermal technology is an IP carve-out on new catalog row c163. Therabody and Femtech Insider describe a completed IP purchase on 2026-11-18; Embr Labs continues to sell and support Embr Wave 2. Terms undisclosed. HQ omitted: no sourced headquarters for the asset bundle."
     ],
@@ -3177,7 +3177,7 @@
       "sources": [
         "Organon 8-K Item 1.01 (Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652d8k.htm",
         "Organon 8-K EX-99.1 (Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm",
-        "Organon 8-K (Dec 11, 2026; merger completed) https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm",
+        "Organon 8-K (Dec 11, 2026, merger completed) https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm",
         "Organon newsroom (Apr 26, 2026) https://www.organon.com/news/sun-pharma-signs-definitive-agreement-to-acquire-organon/"
       ],
       "foundedPrecision": "unknown",
@@ -3233,7 +3233,7 @@
       "hq": "Salt Lake City, UT",
       "description": "Myriad Genetics prenatal health testing business comprising the Foresight Carrier Screen, Prequel Prenatal Screen, FirstGene 4-in-1 Prenatal Screen and SneakPeek Early Gender Test",
       "sources": [
-        "SEC EDGAR 8-K Item 1.01 (Myriad Genetics, Oct 20, 2026; Asset Purchase Agreement dated Oct 19, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/mygn-20261019.htm",
+        "SEC EDGAR 8-K Item 1.01 (Myriad Genetics, Oct 20, 2026, Asset Purchase Agreement dated Oct 19, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/mygn-20261019.htm",
         "Myriad Genetics EX-99.1 (Oct 20, 2026) https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/ex991pressreleaseofmyriadg.htm",
         "Labcorp press release (Oct 20, 2026) https://www.labcorp.com/education-events/press-releases/myriad-genetics-and-labcorp-announce-definitive-agreement-myriad",
         "MedTech Dive (Oct 22, 2026) https://www.medtechdive.com/news/labcorp-to-buy-myriads-prenatal-health-testing-unit-for-210m/833683/"
@@ -3288,6 +3288,7 @@
       "stage": "Acquired by Willow (2026)",
       "description": "Maternal wellness and breastfeeding platform offering education, community programming and lactation support",
       "sources": [
+        "Willow Business Wire release via Yahoo Finance (Oct 27, 2026) https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html",
         "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/",
         "MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/"
       ],
@@ -3304,6 +3305,7 @@
       "stage": "Acquired by Willow (2026)",
       "description": "Company behind momi patented feeding technology designed to more closely replicate the mechanics of breastfeeding and help babies transition between breast and bottle",
       "sources": [
+        "Willow Business Wire release via Yahoo Finance (Oct 27, 2026) https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html",
         "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/",
         "MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/"
       ],
@@ -3357,7 +3359,7 @@
       "stage": "IP acquired by Therabody (2026)",
       "description": "Patented thermal technology, research and intellectual property of Embr Labs, creator of the Embr Wave wrist-worn device used to manage menopausal hot flashes and sleep disruption",
       "sources": [
-        "Therabody company announcement (Nov 18, 2026; published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health",
+        "Therabody company announcement (Nov 18, 2026, published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health",
         "Femtech Insider (Nov 18, 2026) https://femtechinsider.com/therabody-acquires-embr-labs-thermal-technology-expands-womens-health-investment/"
       ],
       "foundedPrecision": "unknown",
@@ -4864,7 +4866,7 @@
       "dealValueNote": "Enterprise valuation of US$11.75 billion; Organon stockholders received US$14.00 per share in cash per the Apr 26, 2026 merger agreement and the Dec 11, 2026 closing 8-K. The EV covers Organon's Women's Health and General Medicines portfolios, including biosimilars, and is not allocated by line.",
       "dealType": "Acquisition",
       "dealStructure": "Cash",
-      "source": "SEC EDGAR 8-K Item 1.01 (Organon, Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652d8k.htm; SEC EDGAR 8-K EX-99.1 (Organon, Apr 26, 2026; EV US$11.75 billion) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm; SEC EDGAR 8-K (Organon, Dec 11, 2026; merger completed) https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm; Organon newsroom (Apr 26, 2026) https://www.organon.com/news/sun-pharma-signs-definitive-agreement-to-acquire-organon/; Organon newsroom (Dec 11, 2026; acquisition completed) https://www.organon.com/news/sun-pharma-completes-acquisition-of-organon-creating-a-top-25-global-pharmaceutical-company/; The Economic Times (Dec 11, 2026) https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/sun-pharmaceutical-completes-acquisition-of-us-based-organon-co/articleshow/136658976.cms",
+      "source": "SEC EDGAR 8-K Item 1.01 (Organon, Apr 26, 2026) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652d8k.htm; SEC EDGAR 8-K EX-99.1 (Organon, Apr 26, 2026, EV US$11.75 billion) https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm; SEC EDGAR 8-K (Organon, Dec 11, 2026, merger completed) https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm; Organon newsroom (Apr 26, 2026) https://www.organon.com/news/sun-pharma-signs-definitive-agreement-to-acquire-organon/; Organon newsroom (Dec 11, 2026, acquisition completed) https://www.organon.com/news/sun-pharma-completes-acquisition-of-organon-creating-a-top-25-global-pharmaceutical-company/; The Economic Times (Dec 11, 2026) https://economictimes.indiatimes.com/industry/healthcare/biotech/pharmaceuticals/sun-pharmaceutical-completes-acquisition-of-us-based-organon-co/articleshow/136658976.cms",
       "strategicRationale": "Sun Pharma will acquire all outstanding shares of Organon, a global leader in women's health whose portfolio includes more than 70 products across Women's Health and General Medicines, including biosimilars, commercialized across 140 countries"
     },
     {
@@ -4939,7 +4941,7 @@
       "targetName": "Elektra Health",
       "acquirerName": "Flo Health",
       "announcedDate": "2026-12-03",
-      "dealValueNote": "Terms of the acquisition were not disclosed. Flo's Dec 3, 2026 press release states that Flo is acquiring Elektra Health. Healthcare Dive reported that the acquisition closed in October 2026; no calendar day was published, so closedDate is omitted.",
+      "dealValueNote": "Terms of the acquisition were not disclosed. Flo's Dec 3, 2026 press release title states that Flo Health acquires Elektra Health; the body uses acquiring language. Healthcare Dive reported that the acquisition closed in October 2026. Completion is recorded as of the Dec 3, 2026 reporting date. No calendar close day was published, so closedDate is omitted.",
       "dealType": "Acquisition",
       "source": "Flo Health press release (Dec 3, 2026) https://flo.health/newsroom/flo-health-acquires-elektra-health-as-the-company-expands-into-telemedicine; TechCrunch (Dec 3, 2026) https://techcrunch.com/2026/12/03/flo-expands-into-telehealth-with-flo-clinic-acquisition-of-elektra-health/; Healthcare Dive (Dec 3, 2026) https://www.healthcaredive.com/news/period-pregnancy-tracker-flo-health-pushes-into-telehealth-with-elektra-ac/876295/",
       "strategicRationale": "Flo is acquiring Elektra Health, a virtual care platform for midlife women, so Elektra's clinical team and care model can form the foundation of Flo Clinic, starting with perimenopause"
@@ -4953,7 +4955,7 @@
       "announcedDate": "2026-10-27",
       "dealValueNote": "Terms not disclosed. Willow remains catalog company c131 and is recorded here as acquirer-willow, following the Ro company-plus-acquirer convention. Same announcement also covered Momtech (deal70).",
       "dealType": "Acquisition",
-      "source": "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/; MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/",
+      "source": "Willow Business Wire release via Yahoo Finance (Oct 27, 2026) https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html; WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/; MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/",
       "strategicRationale": "Willow acquired Swehl, a maternal wellness and breastfeeding platform, adding education and community to its maternal health offering and anchoring Willow World",
       "closedDate": "2026-10-27"
     },
@@ -4966,7 +4968,7 @@
       "announcedDate": "2026-10-27",
       "dealValueNote": "Terms not disclosed. Willow remains catalog company c131 and is recorded here as acquirer-willow, following the Ro company-plus-acquirer convention. Same announcement also covered Swehl (deal69).",
       "dealType": "Acquisition",
-      "source": "WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/; MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/",
+      "source": "Willow Business Wire release via Yahoo Finance (Oct 27, 2026) https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html; WWD (Oct 27, 2026) https://wwd.com/beauty-industry-news/wellness/willow-acquires-swell-momi-breast-pump-care-1239381306/; MedCity News (Oct 27, 2026) https://medcitynews.com/2026/10/willow-acquires-2-womens-health-companies/",
       "strategicRationale": "Willow acquired Momtech, the company behind momi patented feeding technology designed to more closely replicate the mechanics of breastfeeding and help babies transition between breast and bottle",
       "closedDate": "2026-10-27"
     },
@@ -5019,7 +5021,7 @@
       "closedDate": "2026-11-18",
       "dealValueNote": "Terms not disclosed. IP purchase of Embr Labs' patented thermal technology and research, not a whole-company acquisition. Embr Wave 2 customers continue to contact Embr Labs for orders and support. Therabody's Nov 18, 2026 release, published Nov 25, 2026, states that Therabody has acquired the intellectual property portfolio.",
       "dealType": "Asset Acquisition",
-      "source": "Therabody company announcement (Nov 18, 2026; published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health; Femtech Insider (Nov 18, 2026) https://femtechinsider.com/therabody-acquires-embr-labs-thermal-technology-expands-womens-health-investment/",
+      "source": "Therabody company announcement (Nov 18, 2026, published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health; Femtech Insider (Nov 18, 2026) https://femtechinsider.com/therabody-acquires-embr-labs-thermal-technology-expands-womens-health-investment/",
       "strategicRationale": "Therabody acquired Embr Labs' intellectual property portfolio, including patented thermal technology used in the Embr Wave device to help manage menopausal hot flashes and sleep disruption, to advance Therabody's women's health work beginning with menopause"
     }
   ]
