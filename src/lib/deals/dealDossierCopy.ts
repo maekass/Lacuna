@@ -45,6 +45,20 @@ export function dealDocumentTitle(deal: DealDetail): string {
 }
 
 /**
+ * Search title topic for one verified dossier, without the Lacuna suffix.
+ * Uses recorded acquirer and target names. If either name is missing, the
+ * existing document title is kept. Names are not shortened.
+ */
+export function dealMetadataTitle(deal: DealDetail): string {
+  const acquirer = deal.acquisition.acquirerName.trim();
+  const target = deal.acquisition.targetName.trim();
+  if (acquirer.length === 0 || target.length === 0) {
+    return dealDocumentTitle(deal);
+  }
+  return `${acquirer} Acquires ${target}: Deal Analysis`;
+}
+
+/**
  * Whether the stored number is the record's disclosed consideration.
  * A missing number is not disclosed. A note that calls the figure an estimate
  * or not disclosed wins over the presence of the number.

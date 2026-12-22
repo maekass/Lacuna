@@ -1,6 +1,6 @@
 import { getRequestDatasetSnapshot } from "@/lib/data/requestDatasetSnapshot";
 import { getDealById } from "@/lib/deals";
-import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
+import { dealMetadataTitle } from "@/lib/deals/dealDossierCopy";
 import { formatDealDate } from "@/lib/deals/formatDealDate";
 import {
   OG_CONTENT_TYPE,
@@ -22,7 +22,7 @@ export default async function Image({ params }: OgProps) {
   const { full } = await getRequestDatasetSnapshot();
   const deal = getDealById(full, id);
   const acq = deal?.acquisition;
-  const title = deal ? dealDocumentTitle(deal) : "No verified deal";
+  const title = deal ? dealMetadataTitle(deal) : "No verified deal";
   const subtitle = acq
     ? `${acq.dealType} · Announced ${formatDealDate(acq.announcedDate)}`
     : "No verified acquisition is recorded at this address.";

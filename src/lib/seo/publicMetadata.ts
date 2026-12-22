@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
+import { dealMetadataTitle } from "@/lib/deals/dealDossierCopy";
 import type { DealDetail } from "@/lib/deals/dealTypes";
+import { SITE_BRAND } from "@/lib/site";
 import { SHARED_SOCIAL_IMAGE } from "./socialCards";
 import { absoluteUrl } from "./siteUrl";
 
@@ -30,6 +31,11 @@ export interface PublicPageMetadataInput {
   /** App path used as the canonical URL, such as `/deals`. */
   path: string;
   openGraphType?: "website" | "article";
+  /**
+   * When true, the title already includes the brand and must ignore
+   * `title.template`. Used by the homepage.
+   */
+  absoluteTitle?: boolean;
 }
 
 /**
@@ -44,21 +50,27 @@ export function publicPageMetadata(
 ): Metadata {
   const socialTitle = input.socialTitle ?? input.title;
   const url = absoluteUrl(input.path);
+  const documentTitle = input.absoluteTitle
+    ? { absolute: input.title }
+    : input.title;
+  const resolvedSocialTitle = input.absoluteTitle
+    ? { absolute: socialTitle }
+    : socialTitle;
   return {
-    title: input.title,
+    title: documentTitle,
     description: input.description,
     alternates: { canonical: url },
     openGraph: {
-      title: socialTitle,
+      title: resolvedSocialTitle,
       description: input.description,
       url,
-      siteName: "Lacuna",
+      siteName: SITE_BRAND,
       type: input.openGraphType ?? "website",
       locale: "en_US",
     },
     twitter: {
       card: "summary_large_image",
-      title: socialTitle,
+      title: resolvedSocialTitle,
       description: input.description,
     },
   };
@@ -121,7 +133,7 @@ export function noindexPageMetadata(input: {
       title: input.title,
       description: input.description,
       ...(url ? { url } : {}),
-      siteName: "Lacuna",
+      siteName: SITE_BRAND,
       type: "website",
       locale: "en_US",
       images: [SHARED_SOCIAL_IMAGE],
@@ -143,7 +155,7 @@ export function dealPageMetadata(deal: DealDetail | null): Metadata {
       description: "No verified acquisition is recorded at this address.",
     });
   }
-  const headline = dealDocumentTitle(deal);
+  const headline = dealMetadataTitle(deal);
   return publicPageMetadata({
     title: headline,
     socialTitle: headline,

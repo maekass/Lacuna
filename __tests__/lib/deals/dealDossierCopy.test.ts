@@ -5,6 +5,7 @@ import {
   considerationCaption,
   considerationLabel,
   dealDocumentTitle,
+  dealMetadataTitle,
   dealStatusSentence,
   missingConsiderationText,
   recordedConsiderationIsDisclosed,
@@ -33,13 +34,29 @@ describe("deal dossier titles and consideration captions", () => {
     expect(dealDocumentTitle(deal("deal5"))).toBe(
       "Teladoc Strategic Investment in Maven Clinic",
     );
+    expect(dealMetadataTitle(deal("deal2"))).toBe(
+      "Ro Acquires Modern Fertility: Deal Analysis",
+    );
     const meta = dealPageMetadata(deal("deal2"));
-    expect(meta.title).toBe("Modern Fertility Acquisition by Ro");
+    expect(meta.title).toBe("Ro Acquires Modern Fertility: Deal Analysis");
     expect(meta.openGraph).toMatchObject({
-      title: "Modern Fertility Acquisition by Ro",
+      title: "Ro Acquires Modern Fertility: Deal Analysis",
       type: "article",
     });
     expect(String(meta.title)).not.toContain("| Lacuna");
+  });
+
+  it("falls back to the existing title when a party name is missing", () => {
+    const missingTarget = structuredClone(deal("deal2"));
+    missingTarget.acquisition.targetName = "  ";
+    expect(dealMetadataTitle(missingTarget)).toBe(
+      dealDocumentTitle(missingTarget),
+    );
+    const missingAcquirer = structuredClone(deal("deal2"));
+    missingAcquirer.acquisition.acquirerName = "";
+    expect(dealMetadataTitle(missingAcquirer)).toBe(
+      dealDocumentTitle(missingAcquirer),
+    );
   });
 
   it("keeps a stored dollar figure's caption tied to the value note", () => {
