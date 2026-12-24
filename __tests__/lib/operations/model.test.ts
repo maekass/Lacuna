@@ -18,11 +18,13 @@ import {
 } from "@/lib/operations/model";
 import {
   COVERAGE_SQL,
+  noteBlocksDisclosureSql,
   operationsQueries,
   operationsSqlScript,
   pilotAcquirerSql,
   sectorSheetBacklogSql,
 } from "@/lib/operations/queries";
+import { recordedConsiderationIsDisclosed } from "@/lib/deals/dealDossierCopy";
 import { operationsSpreadsheet } from "@/lib/operations/spreadsheet";
 
 function num(value: unknown): number {
@@ -93,6 +95,9 @@ describe("operating picture", () => {
     expect(utcDaySpan("2024-01-01", "2024-01-02")).toBe(1);
     expect(utcDaySpan("2024-01-02", "2024-01-01")).toBe(-1);
     expect(utcDaySpan("January 1", "2024-01-02")).toBeNull();
+    expect(utcDaySpan("2024-02-31", "2024-03-01")).toBeNull();
+    expect(utcDaySpan("2023-02-29", "2023-03-01")).toBeNull();
+    expect(utcDaySpan("2024-02-29", "2024-03-01")).toBe(1);
   });
 
   it("uses the even-n median and leaves thin sector medians blank", () => {
@@ -281,6 +286,16 @@ describe("operating picture", () => {
     );
     expect(nurxAmount).toContain('"300"');
     expect(nurxAmount).toContain("not officially disclosed");
+    const ro = model.acquirers.find((row) => row.acquirerId === "acquirer-ro");
+    expect(ro).toBeDefined();
+    const roDisclosed = lines.find((line) =>
+      line.startsWith(`"acquirer","${ro!.acquirerName}","disclosed_prices"`)
+    );
+    const roCloses = lines.find((line) =>
+      line.startsWith(`"acquirer","${ro!.acquirerName}","close_dates"`)
+    );
+    expect(roDisclosed).toContain(`"${ro!.disclosed}"`);
+    expect(roCloses).toContain(`"${ro!.closeRecorded}"`);
   });
 });
 
@@ -307,6 +322,35 @@ describe("operating SQL matches the model", () => {
     }
     expect(script).toContain(COVERAGE_SQL);
     expect(() => pilotAcquirerSql(1.5)).toThrow(/integer/);
+  });
+
+  it("classifies estimated notes the same way as the catalog rule", async () => {
+    const notes = [
+      "Estimated",
+      "Estimated.",
+      "estimated-price",
+      "Estimated: ~$150M",
+      "The price is estimated;",
+      "estimatedly sourced cash",
+      "unestimated",
+      "Cash consideration",
+      "not officially disclosed",
+    ];
+    const values = notes.map((note) => `('${note.replace(/'/g, "''")}')`).join(
+      ", ",
+    );
+    const result = await pool.query(
+      `SELECT note, CASE WHEN ${
+        noteBlocksDisclosureSql("note")
+      } THEN 1 ELSE 0 END AS blocked
+       FROM (VALUES ${values}) AS notes(note)`,
+    );
+    const rows = result.rows as Array<{ note: string; blocked: unknown }>;
+    expect(rows).toHaveLength(notes.length);
+    for (const row of rows) {
+      const catalogBlocks = !recordedConsiderationIsDisclosed(1, row.note);
+      expect(num(row.blocked) === 1).toBe(catalogBlocks);
+    }
   });
 
   it("matches file counts", async () => {

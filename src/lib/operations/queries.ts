@@ -17,7 +17,8 @@ export interface OperationsQuery {
 /**
  * Note phrases that keep a stored number from counting as disclosed.
  * Same phrases as `recordedConsiderationIsDisclosed` in dealDossierCopy.
- * `estimated` is matched as a whole word with the separators value notes use.
+ * `estimated` is a whole word: a letter or digit on either side does not count.
+ * Underscore is a LIKE wildcard here, so `_estimated` is treated as a boundary.
  * `LIKE` is used so the parity database can run the same text as Postgres.
  */
 const BLOCKING_PHRASES = [
@@ -28,16 +29,7 @@ const BLOCKING_PHRASES = [
   "value not disclosed",
 ] as const;
 
-const ESTIMATED_WORD_PATTERNS = [
-  "estimated %",
-  "% estimated %",
-  "% estimated",
-  "%(estimated)%",
-  "%(estimated %",
-  "% estimated)",
-  "% estimated.%",
-  "% estimated,%",
-] as const;
+const WORD_CHARS = "abcdefghijklmnopqrstuvwxyz0123456789";
 
 function sqlColumn(column: string): string {
   if (!/^[a-z_]+(\.[a-z_]+)?$/.test(column)) {
@@ -50,16 +42,22 @@ function noteLike(column: string, pattern: string): string {
   return `LOWER(COALESCE(${column}, '')) LIKE '${pattern}'`;
 }
 
+function estimatedWordSql(column: string): string {
+  const note = `LOWER(COALESCE(${column}, ''))`;
+  const glued = [...WORD_CHARS].flatMap((ch) => [
+    `${note} LIKE '%${ch}estimated%'`,
+    `${note} LIKE '%estimated${ch}%'`,
+  ]);
+  return `(${note} LIKE '%estimated%' AND NOT (${glued.join(" OR ")}))`;
+}
+
 /** SQL for a note that blocks official disclosure. */
 export function noteBlocksDisclosureSql(noteColumn: string): string {
   const column = sqlColumn(noteColumn);
   const phrases = BLOCKING_PHRASES.map((phrase) =>
     noteLike(column, `%${phrase}%`)
   );
-  const estimated = ESTIMATED_WORD_PATTERNS.map((pattern) =>
-    noteLike(column, pattern)
-  );
-  return [...phrases, ...estimated].join(" OR ");
+  return [...phrases, estimatedWordSql(column)].join(" OR ");
 }
 
 /** SQL for a numeric amount the catalog treats as disclosed consideration. */

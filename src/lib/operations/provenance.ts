@@ -102,7 +102,8 @@ export const OPERATIONS_MODELS = {
   sectorDisclosed: {
     module: MODULE,
     exportName: "buildOperationsModel",
-    definition: "Deals in this sector with a numeric dealValue.",
+    definition:
+      "Deals in this sector whose stored amount passes the catalog disclosure rule. Estimates stay out.",
   },
   sectorClose: {
     module: MODULE,
@@ -123,7 +124,8 @@ export const OPERATIONS_MODELS = {
   acquirerDisclosed: {
     module: MODULE,
     exportName: "buildOperationsModel",
-    definition: "Deals for this acquirer id with a numeric dealValue.",
+    definition:
+      "Deals for this acquirer id whose stored amount passes the catalog disclosure rule. Estimates stay out.",
   },
   acquirerClose: {
     module: MODULE,

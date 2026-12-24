@@ -108,14 +108,23 @@ interface DealFact {
   lagDays: number | null;
 }
 
+function isCalendarDate(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const year = Number(value.slice(0, 4));
+  const month = Number(value.slice(5, 7));
+  const day = Number(value.slice(8, 10));
+  const utc = new Date(Date.UTC(year, month - 1, day));
+  return utc.getUTCFullYear() === year &&
+    utc.getUTCMonth() === month - 1 &&
+    utc.getUTCDate() === day;
+}
+
 /**
  * Whole days from announcement to close, using UTC dates.
- * Returns null when either string is not `YYYY-MM-DD`.
+ * Returns null when either string is not a real `YYYY-MM-DD` calendar date.
  */
 export function utcDaySpan(start: string, end: string): number | null {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(start) || !/^\d{4}-\d{2}-\d{2}$/.test(end)) {
-    return null;
-  }
+  if (!isCalendarDate(start) || !isCalendarDate(end)) return null;
   const announced = Date.parse(`${start}T00:00:00Z`);
   const closed = Date.parse(`${end}T00:00:00Z`);
   if (Number.isNaN(announced) || Number.isNaN(closed)) return null;

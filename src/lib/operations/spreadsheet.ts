@@ -179,6 +179,20 @@ export function operationsSheetRows(
         nameNote,
       ),
     );
+    rows.push(countRow(
+      "acquirer",
+      acquirer.acquirerName,
+      "disclosed_prices",
+      acquirer.disclosed,
+      nameNote,
+    ));
+    rows.push(countRow(
+      "acquirer",
+      acquirer.acquirerName,
+      "close_dates",
+      acquirer.closeRecorded,
+      nameNote,
+    ));
     rows.push(row(
       "acquirer",
       acquirer.acquirerName,
