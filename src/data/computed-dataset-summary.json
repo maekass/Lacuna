@@ -1,66 +1,66 @@
 {
-  "generatedAt": "2026-12-14T00:00:00.000Z",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
   "model": "computeHeadlineStats/v1",
   "provenance": {
-    "lastUpdated": "2026-12-14",
-    "datasetVersion": "v11",
-    "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261"
+    "lastUpdated": "2026-12-22",
+    "datasetVersion": "v12",
+    "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98"
   },
   "headline": {
-    "companiesInNetwork": 152,
-    "acquirerCount": 38,
-    "networkNodeCount": 190,
-    "verifiedDeals": 61,
-    "disclosedValueMillions": 141213.5,
-    "disclosedValueBillionsLabel": "$141.2B",
+    "companiesInNetwork": 163,
+    "acquirerCount": 46,
+    "networkNodeCount": 209,
+    "verifiedDeals": 74,
+    "disclosedValueMillions": 153173.5,
+    "disclosedValueBillionsLabel": "$153.2B",
     "disclosedValueMillionsWh": 22104,
     "disclosedValueBillionsLabelWh": "$22.1B",
-    "adjacencyExcludedMillions": 118387.5,
+    "adjacencyExcludedMillions": 130137.5,
     "estimand": "disclosed_only_observed_sum",
     "estimandNote": "disclosedOnlyTotal = Σ dealValueMillions over deals that disclosed a price after filters. Descriptive on the observed disclosed subsample; does not identify total transacted value under MNAR non-disclosure.",
     "coverageRate": 0.21323529411764705,
     "coverageNumerator": 58,
     "coverageDenominator": 272,
     "coverageReferenceName": "AOA Dx Follow the Exits (2000–2024)",
-    "uniqueSourceCitations": 482,
-    "lastUpdated": "2026-12-14",
-    "datasetVersion": "v11"
+    "uniqueSourceCitations": 537,
+    "lastUpdated": "2026-12-22",
+    "datasetVersion": "v12"
   },
   "disclosure": {
-    "dealsTotal": 61,
-    "dealsDisclosed": 52,
-    "dealsUndisclosed": 9,
-    "dealsWithValueNote": 61,
-    "disclosureRate": 0.8524590163934426,
+    "dealsTotal": 74,
+    "dealsDisclosed": 54,
+    "dealsUndisclosed": 20,
+    "dealsWithValueNote": 74,
+    "disclosureRate": 0.7297297297297297,
     "companiesWithValuation": 58,
-    "companiesTotal": 152,
-    "valuationRate": 0.3815789473684211
+    "companiesTotal": 163,
+    "valuationRate": 0.3558282208588957
   },
   "census": {
-    "datasetVersion": "v11",
-    "lastUpdated": "2026-12-14",
+    "datasetVersion": "v12",
+    "lastUpdated": "2026-12-22",
     "verificationDefinition": "Verified means a human-promoted Tier 1 row in the curated file. Staging and rejected candidates are not in that file and are not counted.",
     "companyDefinition": "Company count is companies.length in the named population. Rows are distinct by id. The same display name on two ids counts twice. Acquirers are a separate list and are not added to the company count.",
     "transactionDefinition": "Deal count is acquisitions.length in the named population. Repeat transactions stay separate. A workspace includes a deal only when its target company is in that workspace. Medicine & biotech and consumer health partition companies; do not add a workspace count to the curated total.",
     "curated": {
       "id": "curated",
       "label": "Curated file",
-      "companyCount": 152,
-      "acquisitionCount": 61
+      "companyCount": 163,
+      "acquisitionCount": 74
     },
     "medBiotech": {
       "id": "med_biotech",
       "label": "Medicine & biotech",
-      "companyCount": 101,
-      "acquisitionCount": 53
+      "companyCount": 108,
+      "acquisitionCount": 61
     },
     "consumerHealth": {
       "id": "consumer_health",
       "label": "Consumer health",
-      "companyCount": 51,
-      "acquisitionCount": 8
+      "companyCount": 55,
+      "acquisitionCount": 13
     },
-    "acquirerCount": 38,
+    "acquirerCount": 46,
     "acquirerDefinition": "Acquirer count is acquirers.length on the curated file. Workspace filters do not remove acquirers, and acquirer ids are not merged with company ids.",
     "unassignedAcquisitionCount": 0,
     "companiesPartition": true,

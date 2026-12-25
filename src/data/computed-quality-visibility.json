@@ -1,31 +1,31 @@
 {
-  "generatedAt": "2026-12-14T00:00:00.000Z",
-  "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
-  "computationLineageHash": "ad2a3a199ba8289ec8edf6bbc3f409b05838c43f3a54b5c0606ef3ea5ac55efd",
-  "datasetVersion": "v11",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
+  "computationLineageHash": "d4c05db12358be3160179b7a558a3e188a4c8c002f813cd071d986dc9e09d3d6",
+  "datasetVersion": "v12",
   "source": "Lacuna measurement-layer census (quality scores, gated metrics, vintage, display provenance)",
   "quality": {
     "companies": {
-      "total": 152,
+      "total": 163,
       "grades": {
         "A": 3,
         "B": 39,
-        "C": 44,
-        "D": 58,
+        "C": 47,
+        "D": 66,
         "F": 8
       },
-      "avgScore": 64
+      "avgScore": 63.7
     },
     "acquisitions": {
-      "total": 61,
+      "total": 74,
       "grades": {
-        "A": 35,
+        "A": 37,
         "B": 5,
-        "C": 18,
+        "C": 29,
         "D": 1,
         "F": 2
       },
-      "avgScore": 89.8
+      "avgScore": 86.5
     },
     "grading": {
       "A": "90-100: SEC filing or equivalent primary source, all fields populated",
@@ -288,6 +288,24 @@
         "score": 47
       },
       {
+        "id": "c161",
+        "label": "Ovestin (European commercialisation rights)",
+        "grade": "D",
+        "score": 52
+      },
+      {
+        "id": "c157",
+        "label": "Reveal Genomics",
+        "grade": "D",
+        "score": 52
+      },
+      {
+        "id": "c154",
+        "label": "Theramex",
+        "grade": "D",
+        "score": 52
+      },
+      {
         "id": "c88",
         "label": "Aunt Flow",
         "grade": "D",
@@ -330,6 +348,12 @@
         "score": 56
       },
       {
+        "id": "c163",
+        "label": "Embr Labs thermal technology and intellectual property",
+        "grade": "D",
+        "score": 56
+      },
+      {
         "id": "c100",
         "label": "Everly Health",
         "grade": "D",
@@ -338,12 +362,6 @@
       {
         "id": "c103",
         "label": "Future Family",
-        "grade": "D",
-        "score": 56
-      },
-      {
-        "id": "c104",
-        "label": "Gameto",
         "grade": "D",
         "score": 56
       },
@@ -378,6 +396,12 @@
         "score": 56
       },
       {
+        "id": "c160",
+        "label": "Momtech",
+        "grade": "D",
+        "score": 56
+      },
+      {
         "id": "c122",
         "label": "Rebundle",
         "grade": "D",
@@ -390,14 +414,14 @@
         "score": 56
       },
       {
-        "id": "c130",
-        "label": "Wellth",
+        "id": "c159",
+        "label": "Swehl",
         "grade": "D",
         "score": 56
       },
       {
-        "id": "c131",
-        "label": "Willow",
+        "id": "c130",
+        "label": "Wellth",
         "grade": "D",
         "score": 56
       },
@@ -406,6 +430,30 @@
         "label": "YourChoice Therapeutics",
         "grade": "D",
         "score": 56
+      },
+      {
+        "id": "c158",
+        "label": "Elektra Health",
+        "grade": "D",
+        "score": 59
+      },
+      {
+        "id": "c162",
+        "label": "Lemme",
+        "grade": "D",
+        "score": 59
+      },
+      {
+        "id": "c155",
+        "label": "Mayne Pharma",
+        "grade": "D",
+        "score": 59
+      },
+      {
+        "id": "c131",
+        "label": "Willow",
+        "grade": "D",
+        "score": 59
       },
       {
         "id": "c89",
@@ -504,18 +552,18 @@
   },
   "vintage": {
     "definition": "Dedicated as-of for the record's primary economic number. lastKnownValuation and totalFunding have no as-of field. dealValue's announcedDate is an event date, not a value vintage. Only preDealValuationDate counts when the primary number is preDealValuation.",
-    "recordsInScope": 213,
-    "primaryNumbers": 137,
+    "recordsInScope": 237,
+    "primaryNumbers": 139,
     "dedicatedAsOf": 69,
-    "missingDedicatedAsOf": 68,
-    "missingDedicatedAsOfRate": 0.49635036496350365,
+    "missingDedicatedAsOf": 70,
+    "missingDedicatedAsOfRate": 0.5035971223021583,
     "companyPrimary": {
       "total": 83,
       "withDedicatedAsOf": 67
     },
     "dealValues": {
-      "total": 52,
-      "withEventDate": 52,
+      "total": 54,
+      "withEventDate": 54,
       "withValueAsOf": 0
     },
     "preDealValuations": {

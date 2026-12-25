@@ -13,9 +13,12 @@ export const LIFT_EVAL_SET_VERSION = "lift-eval-set.v1" as const;
 export const LIFT_RESPONSE_SCHEMA = "lacuna.lift-eval.response/v1" as const;
 export const LIFT_REPORT_SCHEMA = "lacuna.lift-eval.report/v1" as const;
 
-/** Snapshot date used for every request so admissibility is fixed. */
-/** Must be on or after `provenance.lastUpdated`. Passages use that date, and a later catalog is excluded. */
-export const LIFT_AS_OF_DATE = "2026-12-14" as const;
+/**
+ * Snapshot date used for every request so admissibility is fixed.
+ * Must be on or after `provenance.lastUpdated`. Passages use that date, and a
+ * later catalog is excluded.
+ */
+export const LIFT_AS_OF_DATE = "2026-12-22" as const;
 export const LIFT_TOP_K = 5 as const;
 
 export const liftItemTypeSchema = z.enum(["answerable", "should_abstain"]);
