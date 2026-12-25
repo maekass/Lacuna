@@ -62,6 +62,14 @@ export const METHODS_EVALS_PAGE: PublicPageMetadataInput = {
   path: "/methods/evals",
 };
 
+export const OPERATIONS_PAGE: PublicPageMetadataInput = {
+  title: "Operating Picture of the Verified File",
+  socialTitle: "Operating Picture of the Verified File",
+  description:
+    "SQL coverage of the verified acquisition file, a repeat-acquirer pilot, a spreadsheet model, and a stakeholder brief. Counts and disclosed medians from that file.",
+  path: "/methods/operations",
+};
+
 export const INTELLIGENCE_PAGE: PublicPageMetadataInput = {
   title: "Reimbursement Context and Acquirer Overlap",
   socialTitle: "Reimbursement Context and Acquirer Overlap",
