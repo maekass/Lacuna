@@ -48,6 +48,10 @@ const ogRoutes = [
     "methods-evals",
     () => import("@/app/(product)/methods/evals/opengraph-image"),
   ],
+  [
+    "methods-operations",
+    () => import("@/app/(product)/methods/operations/opengraph-image"),
+  ],
 ] as const;
 
 describe("workspace Open Graph images", () => {
