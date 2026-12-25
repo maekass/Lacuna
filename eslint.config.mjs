@@ -13,6 +13,7 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "vendor/**",
+    "life-science-ma/**",
   ]),
   {
     files: ["src/lib/data/lacunaDataset/**/*.{ts,tsx}"],
