@@ -184,6 +184,7 @@ describe("product sitemap and robots", () => {
         "/research/oncology",
         "/payer-ops/coding-review",
         "/methods/evals",
+        "/methods/operations",
         "/research/biotheranostics/brief",
       ]
     ) {
