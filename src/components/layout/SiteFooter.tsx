@@ -4,6 +4,7 @@ import { QRCodeSVG } from "qrcode.react";
 import H20SignatoryNote from "@/components/H20SignatoryNote";
 import ReadingTools from "@/components/layout/ReadingTools";
 import { WORKSPACES } from "@/lib/navigation/workspaces";
+import { SITE_ATTRIBUTION } from "@/lib/site";
 
 const DEFAULT_MOBILE_APP_URL = "https://lacuna-maekass.vercel.app";
 
@@ -127,6 +128,7 @@ export default function SiteFooter() {
             © 2026 Lacuna · Made with care for women&apos;s health research ·
             BUSL 1.1 · Open source
           </p>
+          <p className="mt-1">{SITE_ATTRIBUTION}</p>
           <p className="mt-1">
             Deal rows are cited to SEC filings, company disclosures, and
             investor relations. Trial search is separate. A research file for

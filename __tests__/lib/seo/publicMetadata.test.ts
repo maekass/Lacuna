@@ -13,6 +13,7 @@ import {
   biotheranosticsPageInput,
   DEALS_PAGE,
   DEFAULT_TITLE,
+  HOME_TITLE,
   INDEXABLE_WORKSPACE_PAGES,
   SITE_DESCRIPTION,
   TITLE_TEMPLATE,
@@ -147,11 +148,17 @@ describe("public page metadata", () => {
   it("points each indexable workspace at its own canonical and social card", () => {
     for (const page of INDEXABLE_WORKSPACE_PAGES) {
       const meta = publicPageMetadata(page);
-      expect(meta.title).toBe(page.title);
+      const expectedTitle = page.absoluteTitle
+        ? { absolute: page.title }
+        : page.title;
+      const expectedSocialTitle = page.absoluteTitle
+        ? { absolute: page.socialTitle }
+        : page.socialTitle;
+      expect(meta.title).toEqual(expectedTitle);
       expect(meta.description).toBe(page.description);
       expect(meta.alternates).toEqual({ canonical: absoluteUrl(page.path) });
       expect(meta.openGraph).toMatchObject({
-        title: page.socialTitle,
+        title: expectedSocialTitle,
         description: page.description,
         url: absoluteUrl(page.path),
         siteName: "Lacuna",
@@ -159,14 +166,21 @@ describe("public page metadata", () => {
       });
       expect(meta.twitter).toMatchObject({
         card: "summary_large_image",
-        title: page.socialTitle,
+        title: expectedSocialTitle,
         description: page.description,
       });
       expect(meta.openGraph).not.toHaveProperty("images");
       expect(meta.twitter).not.toHaveProperty("images");
       expect(positioningProblems(page.description)).toEqual([]);
-      expect(page.title).not.toMatch(/lacuna/i);
-      expect(page.socialTitle).not.toMatch(/lacuna/i);
+      if (page.path === "/") {
+        expect(page.title).toBe(
+          "Lacuna | Women's Health M&A and Clinical Diligence",
+        );
+        expect(page.absoluteTitle).toBe(true);
+      } else {
+        expect(page.title).not.toMatch(/lacuna/i);
+        expect(page.socialTitle).not.toMatch(/lacuna/i);
+      }
       expect(meta.alternates).toEqual({ canonical: absoluteUrl(page.path) });
     }
   });
@@ -234,13 +248,16 @@ describe("public page metadata", () => {
   it("puts the title template and homepage canonical in the right segments", () => {
     const layout = readFileSync(path.join(ROOT, "src/app/layout.tsx"), "utf8");
     expect(layout).toContain(`template: TITLE_TEMPLATE`);
-    expect(layout).toContain(`default: DEFAULT_TITLE`);
+    expect(layout).toContain(`default: HOME_TITLE`);
     expect(layout).not.toMatch(/canonical/);
     expect(layout).toContain("buildSiteJsonLd");
     expect(layout).toContain("images: [SHARED_SOCIAL_IMAGE]");
     expect(SHARED_SOCIAL_IMAGE.url).toBe("/lacuna-og.png");
     expect(TITLE_TEMPLATE).toBe("%s | Lacuna");
-    expect(DEFAULT_TITLE).toBe("Healthcare Investment Research & Evidence");
+    expect(DEFAULT_TITLE).toBe(
+      "Lacuna | Women's Health M&A and Clinical Diligence",
+    );
+    expect(HOME_TITLE).toBe(DEFAULT_TITLE);
     const home = readFileSync(
       path.join(ROOT, "src/app/(product)/page.tsx"),
       "utf8",
@@ -370,14 +387,25 @@ describe("public structured data", () => {
     const app = nodes.find((node) => node["@type"] === "WebApplication");
     expect(app).toMatchObject({
       name: "Lacuna",
-      alternateName: DEFAULT_TITLE,
+      alternateName: "Lacuna: Women's Health M&A Intelligence",
       url: SITE_ORIGIN,
-      description: SITE_DESCRIPTION,
       applicationCategory: "EducationalApplication",
       isAccessibleForFree: true,
       license: SOURCE_LICENSE_URL,
-      creator: { "@id": `${SITE_ORIGIN}/#organization` },
+      creator: { "@id": `${SITE_ORIGIN}/#author` },
+      author: { "@id": `${SITE_ORIGIN}/#author` },
     });
+    expect(String(app?.description)).toContain(SITE_DESCRIPTION);
+    expect(String(app?.description)).toContain(
+      "An independently developed research platform by Mae Kass.",
+    );
+    const website = nodes.find((node) => node["@type"] === "WebSite");
+    expect(website).toMatchObject({
+      name: "Lacuna",
+      alternateName: "Lacuna: Women's Health M&A Intelligence",
+    });
+    const person = nodes.find((node) => node["@type"] === "Person");
+    expect(person).toMatchObject({ name: "Mae Kass" });
     expect(text).toContain(SITE_DESCRIPTION);
     expect(text).not.toContain("Precision Medicine");
     expect(text).not.toContain("BusinessApplication");
@@ -420,7 +448,7 @@ describe("public structured data", () => {
       source: "Issuer presentation, 2020",
     });
     const text = JSON.stringify(buildDealJsonLd(deal, "2026-01-01"));
-    expect(text).toContain("Target Co Acquisition by Acquirer Co");
+    expect(text).toContain("Acquirer Co Acquires Target Co: Deal Analysis");
     expect(text).toContain("2020-01-15");
     expect(text).toContain("2026-01-01");
     expect(text).toContain(absoluteUrl("/deals/deal-test"));
