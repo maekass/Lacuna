@@ -1,0 +1,487 @@
+{
+  "schema_version": 1,
+  "provenance": "cited_precision_2026",
+  "as_of": "2026-12-27",
+  "scope": "Biomarker-directed diagnostics with identifiable clinical validation, or precision therapeutics with registered Phase 1–3 or later evidence. Context never enters transaction statistics. No automatic promotion.",
+  "records": [
+    {
+      "id": "hologic-takeprivate-2025-2026",
+      "entities": [
+        "Hologic",
+        "Blackstone",
+        "TPG"
+      ],
+      "kind": "acquisition",
+      "scope": "ownership_context",
+      "event_date": "2025-10-21",
+      "closed_date": "2026-04-07",
+      "statement": "Change in control of a diversified women's health business.",
+      "sources": [
+        {
+          "url": "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share",
+          "kind": "issuer",
+          "public_date": "2025-10-21",
+          "locator": "Transaction terms; $76 cash and up to $3 CVR per share; maximum enterprise value"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/859737/000119312526144632/d135035d8k.htm",
+          "kind": "regulatory_filing",
+          "public_date": "2026-04-07",
+          "locator": "Item 2.01, merger completion and consideration"
+        },
+        {
+          "url": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic",
+          "kind": "issuer",
+          "public_date": "2026-04-07",
+          "locator": "Closing announcement; consideration and original announcement date"
+        }
+      ],
+      "limitations": "Maximum enterprise value includes contingent consideration; not a precision asset-only price or total cash paid.",
+      "metrics": [
+        {
+          "name": "cash_per_share",
+          "value": 76,
+          "unit": "USD/share",
+          "basis": "upfront_cash"
+        },
+        {
+          "name": "cvr_per_share_max",
+          "value": 3,
+          "unit": "USD/share",
+          "basis": "contingent_maximum"
+        },
+        {
+          "name": "enterprise_value_max",
+          "value": 18300,
+          "unit": "USD_M",
+          "basis": "up_to_enterprise_value"
+        }
+      ],
+      "clinical": null,
+      "catalog_refs": [
+        "acquirer-hologic"
+      ],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "hologic-reveal-2026",
+      "entities": [
+        "Hologic",
+        "Reveal Genomics"
+      ],
+      "kind": "acquisition",
+      "scope": "precision_core",
+      "event_date": "2026-10-19",
+      "closed_date": null,
+      "statement": "Definitive agreement for breast oncology diagnostics; HER2DX combines gene expression and clinical variables to estimate recurrence risk and likelihood of pathological complete response.",
+      "sources": [
+        {
+          "url": "https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics",
+          "kind": "issuer",
+          "public_date": "2026-10-19",
+          "locator": "Definitive agreement, HER2DX product and closing conditions"
+        },
+        {
+          "url": "https://www.reveal-genomics.com/press-releases/reveal-genomics-enters-into-an-agreement-to-be-acquired-by-hologic-to-advance-precision-medicine-in-breast-cancer",
+          "kind": "transaction_participant",
+          "public_date": "2026-10-19",
+          "locator": "Target-side announcement; closing remains subject to conditions"
+        },
+        {
+          "url": "https://www.moneymakers.com/articles/news/hologic-agrees-acquire-reveal-genomics-her2dx",
+          "kind": "reported",
+          "public_date": "2026-10-19",
+          "locator": "Independent coverage of announcement"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8741424/",
+          "kind": "peer_reviewed",
+          "public_date": null,
+          "locator": "Methods: Short-HER training cohort and independent validation cohorts"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38452436/",
+          "kind": "peer_reviewed",
+          "public_date": "2024-03-06",
+          "locator": "Abstract and analytical validation; DOI 10.1016/j.esmoop.2024.102903"
+        }
+      ],
+      "limitations": "Terms undisclosed in announcement; no subsequent closing confirmation found as of review. HER2-positive early breast cancer; not TNBC. Analytical/clinical validation is not FDA marketing authorization or evidence of improved patient outcomes.",
+      "metrics": [],
+      "clinical": {
+        "asset": "HER2DX",
+        "modality": "diagnostic",
+        "maturity": "clinical_and_analytical_validation",
+        "trial_phase": null,
+        "regulatory_status": "US_marketing_authorization_unverified",
+        "evidence_locator": "PMC8741424, PMID 38452436"
+      },
+      "catalog_refs": [
+        "acquirer-hologic"
+      ],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "gilead-tubulis-2026",
+      "entities": [
+        "Gilead Sciences",
+        "Tubulis"
+      ],
+      "kind": "acquisition",
+      "scope": "precision_core",
+      "event_date": "2026-04-07",
+      "closed_date": "2026-05-21",
+      "statement": "Gilead acquired a clinical-stage ADC platform; TUB-040 targets NaPi2b and is being studied in ovarian and non-small cell lung cancer.",
+      "sources": [
+        {
+          "url": "https://investors.gilead.com/news/news-details/2026/Gilead-to-Acquire-Tubulis-Adding-Potentially-Best-in-Class-Antibody-Drug-Conjugate-and-Next-Generation-Platform-to-Further-Strengthen-Oncology-Pipeline/default.aspx",
+          "kind": "issuer",
+          "public_date": "2026-04-07",
+          "locator": "Agreement and upfront/contingent split"
+        },
+        {
+          "url": "https://investors.gilead.com/news/news-details/2026/Gilead-Sciences-Completes-Acquisition-of-Tubulis-Further-Strengthening-Oncology-Portfolio/default.aspx",
+          "kind": "issuer",
+          "public_date": "2026-05-21",
+          "locator": "Completion and consideration"
+        },
+        {
+          "url": "https://eqtgroup.com/news/eqt-life-sciences-to-exit-minority-stake-in-tubulis-via-sale-to-gilead-sciences-for-up-to-usd-50-billion-2026-04-07",
+          "kind": "transaction_participant",
+          "public_date": "2026-04-07",
+          "locator": "Seller-side investor confirms agreement and upfront versus contingent terms; use acquirer May release for close"
+        },
+        {
+          "url": "https://clinicaltrials.gov/api/v2/studies/NCT06303505",
+          "kind": "trial_registry",
+          "public_date": "2026-12-22",
+          "locator": "protocolSection.statusModule, designModule.phases, conditionsModule"
+        }
+      ],
+      "limitations": "Whole-platform acquisition; mixed oncology adjacency, no women's-health-only price. Investigational; no marketing approval or realized clinical benefit established.",
+      "metrics": [
+        {
+          "name": "upfront_cash",
+          "value": 3150,
+          "unit": "USD_M",
+          "basis": "cash_free_debt_free_upfront"
+        },
+        {
+          "name": "contingent_milestones_max",
+          "value": 1850,
+          "unit": "USD_M",
+          "basis": "contingent_maximum"
+        }
+      ],
+      "clinical": {
+        "asset": "TUB-040",
+        "modality": "therapeutic",
+        "maturity": "registered_phase_1_2",
+        "trial_phase": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "trial_id": "NCT06303505",
+        "trial_status": "RECRUITING",
+        "trial_last_updated": "2026-12-22",
+        "regulatory_status": "investigational",
+        "evidence_locator": "NCT06303505; recruiting per registry, not efficacy proof"
+      },
+      "catalog_refs": [
+        "acquirer-gilead"
+      ],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "kymathera-series-b-2026",
+      "entities": [
+        "KymaThera"
+      ],
+      "kind": "financing",
+      "scope": "precision_core",
+      "event_date": "2026-10-06",
+      "closed_date": null,
+      "statement": "Series B financing of a mutant-selective PI3K-alpha program intended for genetically defined cancer and vascular malformations; K-1728 entered a registered first-in-human study.",
+      "sources": [
+        {
+          "url": "https://www.prnewswire.com/news-releases/kymathera-announces-80-million-series-b-financing-to-advance-k-1728-a-next-generation-pan-mutant-selective-pi3k-inhibitor-for-cancer-and-vascular-malformations-302899716.html",
+          "kind": "issuer",
+          "public_date": "2026-10-06",
+          "locator": "Closed Series B; investigational asset and intended indications"
+        },
+        {
+          "url": "https://clinicaltrials.gov/api/v2/studies/NCT07861932",
+          "kind": "trial_registry",
+          "public_date": "2026-11-17",
+          "locator": "protocolSection.statusModule, designModule.phases, conditionsModule"
+        }
+      ],
+      "limitations": "The $80M is round size, not cumulative funding, equity valuation or acquisition consideration. Breast indication is HR+/HER2-negative as announced, not TNBC. Recruiting study is not approval or demonstrated efficacy.",
+      "metrics": [
+        {
+          "name": "series_b_round",
+          "value": 80,
+          "unit": "USD_M",
+          "basis": "disclosed_round_size"
+        }
+      ],
+      "clinical": {
+        "asset": "K-1728",
+        "modality": "therapeutic",
+        "maturity": "registered_phase_1_2",
+        "trial_phase": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "trial_id": "NCT07861932",
+        "trial_status": "RECRUITING",
+        "trial_last_updated": "2026-11-17",
+        "regulatory_status": "investigational",
+        "evidence_locator": "NCT07861932; actual start 2026-10-14 per registry"
+      },
+      "catalog_refs": [],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "fda-rwe-device-guidance-2025",
+      "entities": [
+        "FDA"
+      ],
+      "kind": "policy",
+      "scope": "regulatory_context",
+      "event_date": null,
+      "closed_date": null,
+      "statement": "December 2025 final guidance clarifies how real-world data quality is evaluated for medical-device submissions.",
+      "sources": [
+        {
+          "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-real-world-evidence-support-regulatory-decision-making-medical-devices",
+          "kind": "regulator",
+          "public_date": null,
+          "locator": "Final guidance dated December 2025; supersedes August 2017 guidance"
+        }
+      ],
+      "limitations": "Guidance is not approval, a certification, proof of shorter approval time, or a rule that data always substitute for trials. Month precision only.",
+      "metrics": [],
+      "clinical": null,
+      "catalog_refs": [],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "us-pharma-section232-2026",
+      "entities": [
+        "US Commerce",
+        "CBP"
+      ],
+      "kind": "policy",
+      "scope": "regulatory_context",
+      "event_date": "2026-04-02",
+      "closed_date": null,
+      "statement": "Proclamation 11020 sets conditional pharmaceutical import duty tiers; CBP updated implementation guidance in September.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/presidential-actions/2026/04/adjusting-imports-of-pharmaceuticals-and-pharmaceutical-ingredients-into-the-united-states/",
+          "kind": "regulator",
+          "public_date": "2026-04-02",
+          "locator": "Proclamation 11020, clauses 3(a)–(d)"
+        },
+        {
+          "url": "https://content.govdelivery.com/bulletins/gd/USDHSCBP-42cf077",
+          "kind": "regulator",
+          "public_date": null,
+          "locator": "CBP CSMS 70054007; headings 9903.04.60–70 and implementation dates"
+        }
+      ],
+      "limitations": "CBP identifies July 31 for Annex III and September 29 for other companies. Applicability depends on HTS, origin, commercial purpose, agreement and product exclusions. Noncommercial research, eligible ADCs/fertility products and generics can have zero rates under stated conditions. Domicile alone is not origin.",
+      "metrics": [
+        {
+          "name": "general_rate",
+          "value": 100,
+          "unit": "percent",
+          "basis": "conditional_policy_rate"
+        },
+        {
+          "name": "certain_jurisdictions_rate",
+          "value": 15,
+          "unit": "percent",
+          "basis": "conditional_policy_rate"
+        },
+        {
+          "name": "qualifying_onshore_rate",
+          "value": 20,
+          "unit": "percent",
+          "basis": "conditional_policy_rate"
+        },
+        {
+          "name": "qualified_zero",
+          "value": 0,
+          "unit": "percent",
+          "basis": "conditional_policy_rate"
+        }
+      ],
+      "clinical": null,
+      "catalog_refs": [],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "us-mfn-2026",
+      "entities": [
+        "HHS",
+        "US Administration"
+      ],
+      "kind": "policy",
+      "scope": "regulatory_context",
+      "event_date": "2026-05-05",
+      "closed_date": null,
+      "statement": "A government report describes voluntary MFN price agreements distinguishing new launches and existing drugs.",
+      "sources": [
+        {
+          "url": "https://www.whitehouse.gov/research/2026/05/savings-from-most-favored-nation-drug-pricing-policy/",
+          "kind": "regulator",
+          "public_date": "2026-05-05",
+          "locator": "Prospective vs existing-drug voluntary MFN framework"
+        }
+      ],
+      "limitations": "Participation and relevant products must be checked; launch order or forecasted savings are not verified results. Separate from customs duty.",
+      "metrics": [],
+      "clinical": null,
+      "catalog_refs": [],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "wef-stage-context-2020-2025",
+      "entities": [
+        "WEF"
+      ],
+      "kind": "research",
+      "scope": "market_context",
+      "event_date": null,
+      "closed_date": null,
+      "statement": "2020–2025 identified private investment mix is more seed-weighted in women’s-health-specific companies than broader healthcare.",
+      "sources": [
+        {
+          "url": "https://reports.weforum.org/docs/WEF_Womens_Health_Investment_Outlook_2026.pdf#page=13",
+          "kind": "research_report",
+          "public_date": null,
+          "locator": "Section 2.1; identified private investment stage distribution, 2020–2025"
+        }
+      ],
+      "limitations": "Counts/shares from a scoped historical source, not the 2026 precision-medicine universe, cohort conversion or cause of underinvestment.",
+      "metrics": [
+        {
+          "name": "womens_health_pre_seed_seed_share",
+          "value": 50,
+          "unit": "percent",
+          "basis": "identified_deal_share"
+        },
+        {
+          "name": "broader_healthcare_pre_seed_seed_share",
+          "value": 32,
+          "unit": "percent",
+          "basis": "identified_deal_share"
+        }
+      ],
+      "clinical": null,
+      "catalog_refs": [],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "axia-familywell",
+      "entities": [
+        "Axia Women's Health",
+        "FamilyWell"
+      ],
+      "reason": "Practice network and behavioral care delivery partnership; no qualifying precision asset, not staged as acquisition.",
+      "catalog_refs": [],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://www.prnewswire.com/news-releases/axia-womens-health-partners-with-familywell-to-bring-specialized-mental-health-care-to-women-across-life-stages-302901187.html"
+    },
+    {
+      "id": "flo-google",
+      "entities": [
+        "Flo Health",
+        "Google/Alphabet"
+      ],
+      "reason": "Consumer cycle tracking and wearables investment/partnership, not precision therapeutic or clinically validated diagnostic acquisition.",
+      "catalog_refs": [
+        "acquirer-google"
+      ],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://flo.health/newsroom/flo-health-and-google-health-join-forces-to-put-women-s-health-at-the-center-of-wearable-tracking-and-personalized-coaching"
+    },
+    {
+      "id": "flo-elektra",
+      "entities": [
+        "Flo Health",
+        "Elektra Health"
+      ],
+      "reason": "Consumer app expansion into virtual care, not a precision medicine asset; closing date not separately confirmed. Both absent from canonical names.",
+      "catalog_refs": [],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://flo.health/newsroom/flo-health-acquires-elektra-health-as-the-company-expands-into-telemedicine"
+    },
+    {
+      "id": "midi",
+      "entities": [
+        "Midi Health"
+      ],
+      "reason": "Virtual menopause care, not precision asset.",
+      "catalog_refs": [],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://www.joinmidi.com/press-release/series-d-announcement"
+    },
+    {
+      "id": "pomelo",
+      "entities": [
+        "Pomelo Care"
+      ],
+      "reason": "Maternal/child service delivery, not precision asset.",
+      "catalog_refs": [],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://www.pomelocare.com/news/press-release-pomelo-care-raises-92-million-series-c-reaches-1-7-billion-valuation-to-expand-its-proven-model-beyond-maternity-set-a-new-national-standard-for-womens-and-childrens-healthcare"
+    },
+    {
+      "id": "teal",
+      "entities": [
+        "Teal Health"
+      ],
+      "reason": "FDA De Novo DEN240045 (2025-05-09) is an at-home specimen collection device for HPV screening; exclude from narrow biomarker-directed precision medicine lens, not a judgment on clinical value.",
+      "catalog_refs": [],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://www.accessdata.fda.gov/cdrh_docs/pdf24/DEN240045.pdf"
+    },
+    {
+      "id": "evvy",
+      "entities": [
+        "Evvy"
+      ],
+      "reason": "At-home consumer-facing microbiome testing/care; no new clinical-validation or FDA decision assessed for this review. Existing stage is Series A; Series B is a separate financing lead outside this scope.",
+      "catalog_refs": [
+        "c76"
+      ],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://techcrunch.com/2026/09/15/evvy-raises-40m-as-it-seeks-to-further-womens-health-research-with-vaginal-microbiome-data/"
+    },
+    {
+      "id": "alloy",
+      "entities": [
+        "Alloy"
+      ],
+      "reason": "Consumer virtual midlife care; existing stage is Series A; reported Series B outside this scope.",
+      "catalog_refs": [
+        "c80"
+      ],
+      "screen_status": "excluded_from_precision_2026_update",
+      "classification_source_url": "https://www.fiercehealthcare.com/finance/alloy-health-secures-13m-series-b"
+    }
+  ]
+}

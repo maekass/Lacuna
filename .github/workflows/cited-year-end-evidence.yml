@@ -1,0 +1,73 @@
+name: Precision medicine evidence checks
+
+on:
+  pull_request:
+    paths:
+      - "data/cited-year-end-2026/**"
+      - "scripts/cited_year_end_*.py"
+      - "scripts/test_cited_year_end.py"
+      - ".github/workflows/cited-year-end-evidence.yml"
+      - "src/data/dataset.verified.json"
+  schedule:
+    - cron: "37 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cited-year-end-evidence-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test evidence and scenario guards
+        run: python -m unittest discover -s scripts -p test_cited_year_end.py
+      - name: Reproduce checked-in tariff results
+        run: |
+          python scripts/cited_year_end_tariff.py --out /tmp/tariff_results.csv
+          diff -u data/cited-year-end-2026/tariff_results.csv /tmp/tariff_results.csv
+      - name: Validate and certify structure
+        if: github.event_name == 'pull_request'
+        run: python scripts/cited_year_end_evidence.py --out artifacts/cited-year-end-certificate.json
+      - name: Daily source availability and trial-status check
+        if: github.event_name != 'pull_request'
+        run: python scripts/cited_year_end_evidence.py --probe --out artifacts/cited-year-end-certificate.json
+      - name: Evidence status summary
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          p=Path("artifacts/cited-year-end-certificate.json")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              out.write("## Internal evidence attestation\n\n")
+              if not p.exists():
+                  out.write("Certificate not generated: validation failed or was skipped.\n")
+              else:
+                  d=json.loads(p.read_text())
+                  out.write(f"Structural: {d['structural_validation']}  \n")
+                  out.write(f"Source probes: {d['source_check']}  \n")
+                  out.write(f"Trial records requiring review: {len(d['trial_changes'])}  \n")
+                  out.write("No regulatory certification, semantic reapproval, or publication was performed.\n")
+          PY
+      - name: Upload certificate artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: precision-evidence-check
+          path: artifacts/cited-year-end-certificate.json
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Verify research did not mutate canonical data
+        if: always()
+        run: git diff --exit-code -- src/data/dataset.verified.json src/data/evidence.verified.json
