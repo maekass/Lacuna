@@ -88,8 +88,12 @@ describe("citation sidecar", () => {
     const before = buildEvidenceLadder(detail);
     const after = getDealDetailView(dataset, "deal45")!.ladder;
     expect(after.runs).toHaveLength(before.runs.length);
-    expect(after.runs.some((run) => run.url?.includes("prnewswire.com")))
-      .toBe(true);
+    expect(
+      after.runs.some((run) =>
+        run.url !== undefined &&
+        new URL(run.url).hostname === "www.prnewswire.com"
+      ),
+    ).toBe(true);
     expect(after.hasDualSource).toBe(before.hasDualSource);
   });
 
