@@ -74,7 +74,7 @@ describe("computeHeadlineStats", () => {
     expect(stats.disclosedValueMillions).toBe(allScopeMillions);
     expect(stats.disclosedValueMillions).toBe(153825.6);
     expect(stats.disclosedValueBillionsLabel).toBe("$153.8B");
-    expect(stats.disclosedValueMillionsWh).toBe(21801.1);
-    expect(stats.disclosedValueBillionsLabelWh).toBe("$21.8B");
+    expect(stats.disclosedValueMillionsWh).toBe(21881.1);
+    expect(stats.disclosedValueBillionsLabelWh).toBe("$21.9B");
   });
 });

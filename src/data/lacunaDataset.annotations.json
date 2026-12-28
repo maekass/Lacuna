@@ -368,8 +368,8 @@
         },
         {
           "status": "completed",
-          "statusAsOf": "2020-08-23",
-          "statusSource": "Hologic Form 10-K for the year ended Sep 26, 2020: completed the acquisition of Acessa Health on August 23, 2020"
+          "statusAsOf": "2020-08-25",
+          "statusSource": "Hologic Form 10-K for the year ended Sep 26, 2020: completed the acquisition of Acessa Health on August 23, 2020. MedTech Dive (Aug 26, 2020) reports that Hologic has bought Acessa. The 10-K close date is before the stored announcement date and is not stored as closedDate."
         }
       ]
     },

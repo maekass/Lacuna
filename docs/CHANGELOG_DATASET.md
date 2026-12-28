@@ -27,9 +27,11 @@ consideration of $875.0M; the agreement did not close.
 
 `deal23` headquarters corrected from Redwood City, CA to Austin, TX. The Hologic
 FY2020 10-K completion date is 2020-08-23, two days before the stored
-announcement date, so `closedDate` was removed. `dealValue` stays 80, the cash
-figure on the opened announcement coverage. The 10-K purchase price of $161.3
-million is recorded in the value note only.
+announcement date, so `closedDate` was removed. The lifecycle records completion
+on the announcement date 2020-08-25, the same treatment used when a filing close
+precedes the announcement. `dealValue` stays 80, the cash figure on the opened
+announcement coverage. The 10-K purchase price of $161.3 million is recorded in
+the value note only.
 
 `deal57` `dealValue` corrected from 190 to 131.6, the Sep 30, 2021 10-Q
 accounting purchase price. The announcement and close pages say financial
@@ -62,7 +64,7 @@ Citation backfill attached opened URLs on `deal45`, `deal53`, `deal57`,
 `deal58`, and `deal59`. `deal5` and `deal6` were left unchanged.
 
 Catalog: companies 163 → 169; acquirers 46 → 47; deals 74 → 80. Women's-health
-completed disclosed total is $21.8B. 2000–2024 AOA Dx frame: 64/272. The six new
+completed disclosed total is $21.9B. 2000–2024 AOA Dx frame: 64/272. The six new
 deals are inside that frame. Out-of-frame deals remain the 2025–2026 rows.
 
 2026-12-22 — v12. FutureFemHealth and other recent public reports were used only

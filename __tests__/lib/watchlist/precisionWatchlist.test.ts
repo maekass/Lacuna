@@ -50,7 +50,7 @@ describe("precision watchlist isolation", () => {
     expect(dataset.acquirers).toHaveLength(47);
     expect(dataset.acquisitions).toHaveLength(80);
     const stats = computeHeadlineStatsFromDataset(dataset);
-    expect(stats.disclosedValueBillionsLabelWh).toBe("$21.8B");
+    expect(stats.disclosedValueBillionsLabelWh).toBe("$21.9B");
     expect(stats.verifiedDeals).toBe(80);
     expect(stats.companiesInNetwork).toBe(169);
     expect(stats.acquirerCount).toBe(47);
