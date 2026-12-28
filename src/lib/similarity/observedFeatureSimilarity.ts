@@ -6,6 +6,20 @@
  * year-precision are omitted. They are not stored as zero.
  */
 
+import {
+  type FundingRoundStage,
+  fundingRoundStage,
+} from "@/lib/data/stageOutcome";
+
+const STAGE_ORDER: readonly FundingRoundStage[] = [
+  "pre_seed",
+  "seed",
+  "series_a",
+  "series_b",
+  "series_c",
+  "late_stage",
+];
+
 export interface ObservedFeature {
   readonly value: number;
   readonly observed: boolean;
@@ -18,6 +32,11 @@ export interface SimilarityCompanyInput {
   readonly totalFunding?: number;
   readonly founded?: number;
   readonly foundedPrecision: "year" | "estimated" | "unknown";
+  /**
+   * True when the company is a deal target. Its valuation, funding, and
+   * stage have no pre-deal date, so they are left unobserved.
+   */
+  readonly dealTarget?: boolean;
 }
 
 function finiteNumber(value: number | undefined): value is number {
@@ -25,12 +44,14 @@ function finiteNumber(value: number | undefined): value is number {
 }
 
 /**
- * Feature layout: one slot per sector, then valuation, funding, age,
- * late-stage, public, and acquired flags.
+ * Feature layout: one slot per sector, then valuation, funding, age, and
+ * funding stage.
  *
- * Stage flags are observed because the catalog stage string is present.
+ * Funding stage is observed only for a recognized funding round.
+ * Acquisition and listing outcomes are never features.
  * Age is whole years from a year-precision founding year to `asOfYear`.
  * That year is not a known calendar day, and it is not age at exit.
+ * Age, valuation, and funding use a base-10 log scale.
  */
 export function buildObservedFeatures(
   company: SimilarityCompanyInput,
@@ -41,22 +62,21 @@ export function buildObservedFeatures(
     value: company.sector === sector ? 1 : 0,
     observed: true,
   }));
-  const hasValuation = finiteNumber(company.lastKnownValuation);
-  const hasFunding = finiteNumber(company.totalFunding);
+  const pointInTime = company.dealTarget !== true;
+  const hasValuation = pointInTime && finiteNumber(company.lastKnownValuation);
+  const hasFunding = pointInTime && finiteNumber(company.totalFunding);
   const ageObserved = company.foundedPrecision === "year" &&
     Number.isInteger(company.founded) &&
     (company.founded as number) > 1900 &&
     (company.founded as number) <= asOfYear;
+  // Log scale without a cap, so long-established companies stay distinguishable.
   const ageNorm = ageObserved
-    ? Math.min(1, (asOfYear - (company.founded as number)) / 15)
+    ? Math.log10(asOfYear - (company.founded as number) + 1) / 2
     : 0;
-  const stage = company.stage;
-  const isLateStage =
-    /Series C|Series D|Series E|Series F|Series G|Late Stage|Pre-IPO/i.test(
-        stage,
-      )
-      ? 1
-      : 0;
+  const round = pointInTime ? fundingRoundStage(company.stage) : null;
+  const stageLevel = round === null
+    ? 0
+    : (Math.max(0, STAGE_ORDER.indexOf(round)) + 1) / STAGE_ORDER.length;
 
   return [
     ...sectorOneHot,
@@ -73,9 +93,7 @@ export function buildObservedFeatures(
       observed: hasFunding,
     },
     { value: ageNorm, observed: ageObserved },
-    { value: isLateStage, observed: true },
-    { value: /Public/i.test(stage) ? 1 : 0, observed: true },
-    { value: /Acquired/i.test(stage) ? 1 : 0, observed: true },
+    { value: stageLevel, observed: round !== null },
   ];
 }
 
@@ -107,6 +125,24 @@ export function pairwiseCosine(
   if (!(denom > 0)) return null;
   const similarity = dot / denom;
   return Number.isFinite(similarity) ? similarity : null;
+}
+
+/**
+ * Pairwise cosine that requires two shared features beyond sector.
+ * With fewer, a same-sector pair scores near 1 whatever its values, so
+ * that case returns null.
+ */
+export function observedSimilarity(
+  left: readonly ObservedFeature[],
+  right: readonly ObservedFeature[],
+  sectorCount: number,
+): number | null {
+  const beyondSector =
+    left.filter((feature, index) =>
+      index >= sectorCount && feature.observed &&
+      right[index]?.observed === true
+    ).length;
+  return beyondSector >= 2 ? pairwiseCosine(left, right) : null;
 }
 
 /**

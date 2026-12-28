@@ -68,7 +68,21 @@ describe("CI governance contract", () => {
     expect(workflow).toContain("npm run ci:governance");
     expect(workflow).toContain("ci-governance");
     expect(governanceWorkflow).toContain("pull_request:");
-    expect(governanceWorkflow).toContain("npm run ci:governance");
+    expect(governanceWorkflow).toContain(
+      "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/ci-governance.ts",
+    );
+    expect(governanceWorkflow).not.toContain("npm ci");
     expect(governanceWorkflow).toContain("CI Governance / contract");
+  });
+
+  it("caches Playwright and runs the full e2e suite with two installs", () => {
+    const workflow = readFileSync(
+      path.join(ROOT, ".github", "workflows", "deno.yml"),
+      "utf8",
+    );
+    expect(workflow.match(/run: npm ci/g)).toHaveLength(2);
+    expect(workflow).toContain("~/.cache/ms-playwright");
+    expect(workflow).toMatch(/run: npm run test:e2e\s*\n/);
+    expect(workflow).not.toContain("test:e2e:smoke");
   });
 });

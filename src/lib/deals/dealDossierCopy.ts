@@ -1,3 +1,4 @@
+import type { DealStatus } from "@/lib/data/lacunaDataset/types";
 import type { DealDetail } from "./dealTypes";
 
 /**
@@ -88,15 +89,18 @@ export function considerationLabel(
     : "Recorded amount";
 }
 
+/** Empty state for a deal with no recorded price. Never filled by a multiple. */
+export const INSUFFICIENT_DISCLOSED_DATA = "Insufficient disclosed data";
+
 /**
  * Visible caption for the consideration block.
- * A missing number stays "No numeric amount". The value note is shown separately.
+ * A missing number stays "Insufficient disclosed data". The value note is shown separately.
  */
 export function considerationCaption(
   hasNumericAmount: boolean,
   dealValueNote: string | undefined,
 ): string {
-  if (!hasNumericAmount) return "No numeric amount";
+  if (!hasNumericAmount) return INSUFFICIENT_DISCLOSED_DATA;
   return recordedConsiderationIsDisclosed(0, dealValueNote)
     ? "Disclosed consideration"
     : "Recorded amount";
@@ -111,14 +115,23 @@ export function missingConsiderationText(
 ): string {
   const note = dealValueNote?.trim();
   if (note) return note;
-  return "No numeric amount is recorded.";
+  return `${INSUFFICIENT_DISCLOSED_DATA}.`;
 }
 
 /** Announcement, and the close date only when the row has one. */
 export function dealStatusSentence(
   announcedLabel: string,
   closedLabel: string | null,
+  status?: DealStatus,
 ): string {
+  if (status === "terminated" || status === "abandoned") {
+    return `Announced ${announcedLabel}. ${
+      status === "terminated" ? "Terminated" : "Abandoned"
+    }.`;
+  }
+  if (status === "pending_regulatory") {
+    return `Announced ${announcedLabel}. Close is pending.`;
+  }
   if (closedLabel) {
     return `Announced ${announcedLabel}. Closed ${closedLabel}.`;
   }

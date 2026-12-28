@@ -5,6 +5,8 @@
  * enrichment — not verified M&A.
  */
 
+import { approvedRegulatoryKeys } from "./regulatoryKeyCandidates";
+
 export type RegulatoryCitationSource =
   | "clinicaltrials.gov"
   | "openfda"
@@ -89,7 +91,7 @@ export function isKeyedRegulatoryCitation(
  * GRAIL (c46) PATHFINDER / PATHFINDER 2 are the Galleri studies behind the
  * 23 Sep 2026 Molecular and Clinical Genetics Panel — not a live sponsor search.
  */
-export const KEYED_REGULATORY_CITATIONS: readonly KeyedRegulatoryCitation[] = [
+const CURATED_REGULATORY_CITATIONS: readonly KeyedRegulatoryCitation[] = [
   {
     targetId: "c46",
     source: "clinicaltrials.gov",
@@ -106,6 +108,12 @@ export const KEYED_REGULATORY_CITATIONS: readonly KeyedRegulatoryCitation[] = [
     citationUrl: "https://clinicaltrials.gov/study/NCT05155605",
     label: "PATHFINDER 2 — Galleri MCED confirmatory cohort",
   },
+];
+
+/** Curated rows plus candidates a reviewer approved in the candidate file. */
+export const KEYED_REGULATORY_CITATIONS: readonly KeyedRegulatoryCitation[] = [
+  ...CURATED_REGULATORY_CITATIONS,
+  ...approvedRegulatoryKeys(),
 ];
 
 /**

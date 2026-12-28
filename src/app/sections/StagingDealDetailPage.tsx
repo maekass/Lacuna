@@ -3,7 +3,6 @@ import ExternalLink from "@/components/ui/ExternalLink";
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import AssayReadinessCard from "@/components/AssayReadinessCard";
 import EvidenceLadder from "@/components/EvidenceLadder";
 import EnrichmentDiffPanel from "@/components/EnrichmentDiffPanel";
 import PromotionChecklist from "@/components/PromotionChecklist";
@@ -53,7 +52,7 @@ function initialReviewerFields(
 }
 
 function formatDealValue(millions: number | null): string {
-  if (millions === null) return "Undisclosed";
+  if (millions === null) return "Insufficient disclosed data";
   return withBasisLabel(
     `$${millions.toLocaleString()}M`,
     BASIS_NOT_RECORDED,
@@ -388,9 +387,6 @@ export default function StagingDealDetailPage(
         <div className="space-y-4">
           <h2 className="text-lg font-semibold text-lacuna-plum">Evidence</h2>
           {ladder ? <EvidenceLadder ladder={ladder} /> : null}
-          <AssayReadinessCard
-            companyIdentifier={deal.targetName ?? ""}
-          />
           {preview?.missingFields.length
             ? (
               <div className="rounded-xl border border-amber-200 bg-amber-50 p-3">

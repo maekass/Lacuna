@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "recordedOn": "2026-12-28",
+  "events": [
+    {
+      "dealId": "deal29",
+      "category": "integration",
+      "date": "2024-06-24",
+      "event": "Illumina completed the spin-off of GRAIL as an independent public company and kept a 14.5% minority stake.",
+      "sourceTitle": "Illumina completes the divestiture of GRAIL",
+      "url": "https://www.sec.gov/Archives/edgar/data/1110803/000119312524167025/d851030dex991.htm"
+    },
+    {
+      "dealId": "deal29",
+      "category": "later_financing",
+      "date": "2025-10-20",
+      "event": "GRAIL announced a private placement financing expected to raise approximately $325.0 million in gross proceeds.",
+      "sourceTitle": "GRAIL, Inc. Announces $325.0 Million Private Placement Financing",
+      "url": "https://www.sec.gov/Archives/edgar/data/1699031/000162828025045532/exhibit991-8xk.htm"
+    },
+    {
+      "dealId": "deal21",
+      "category": "integration",
+      "date": "2024-01-01",
+      "event": "Roche moved operational responsibility for Foundation Medicine from its Pharmaceuticals Division to its Diagnostics Division.",
+      "sourceTitle": "Roche Finance Report 2024, financial review",
+      "url": "https://assets.roche.com/f/176343/x/38d96ed8ec/fb24e.pdf"
+    },
+    {
+      "dealId": "deal34",
+      "category": "integration",
+      "date": "2023-07-01",
+      "event": "Sumitomo Pharma combined Myovant with six other U.S. subsidiaries into Sumitomo Pharma America.",
+      "sourceTitle": "Sumitomo Pharma Q1 FY2023 results presentation",
+      "url": "https://www.sumitomo-pharma.com/ir/library/presentation/assets/pdf/eir20230731.pdf"
+    },
+    {
+      "dealId": "deal1",
+      "category": "integration",
+      "date": "2022-04-27",
+      "event": "Teladoc reported a $6.6 billion non-cash goodwill impairment charge for Q1 2022, a write-down press coverage tied mainly to the Livongo acquisition.",
+      "sourceTitle": "Teladoc records $6.6B impairment charge on Livongo acquisition, spurring record net loss",
+      "url": "https://www.healthcaredive.com/news/teladoc-records-66b-impairment-charge-on-livongo-acquisition-spurring-re/622793/"
+    },
+    {
+      "dealId": "deal2",
+      "category": "product_continuity",
+      "date": "2027-01-20",
+      "event": "Ro says the Modern Fertility Hormone Test will be discontinued and will no longer be available for lab processing starting January 20, 2027.",
+      "sourceTitle": "Modern Fertility - At-Home Women's Fertility Hormone Test | Ro",
+      "url": "https://ro.co/testing/fertility-hormone-test/"
+    },
+    {
+      "dealId": "deal15",
+      "category": "product_continuity",
+      "date": "2025-07-02",
+      "event": "Organon said it plans to discontinue clinical development of OG-6219, the endometriosis candidate acquired with Forendo Pharma, after the Phase 2 ELENA study missed its primary endpoint.",
+      "sourceTitle": "Organon Provides Update on Phase 2 ELENA Proof-of-Concept Study Evaluating OG-6219 in Patients with Endometriosis-Related Pain",
+      "url": "https://www.organon.com/news/organon-provides-update-on-phase-2-elena-proof-of-concept-study-evaluating-og-6219-in-patients-with-endometriosis-related-pain/"
+    },
+    {
+      "dealId": "deal4",
+      "category": "integration",
+      "date": "2025-03-23",
+      "event": "Lemonaid Health, Inc. filed for Chapter 11 bankruptcy together with its parent 23andMe Holding Co.",
+      "sourceTitle": "23andMe Holding Co. Form 8-K and Exhibit 99.1 filing subsidiaries",
+      "url": "https://www.sec.gov/Archives/edgar/data/1804591/000119312525060817/0001193125-25-060817.txt"
+    }
+  ]
+}

@@ -181,3 +181,22 @@ Rules:
   warn when centroid overlap is thin (see `CompanySimilarity`).
 - Do not add portfolio companies to `companies[]` without the standard
   dual-source evidence checklist above.
+
+## Sidecars
+
+These files sit beside `dataset.verified.json`. Leave the verified file's
+contents alone when you add to them.
+
+- `src/data/citations.sidecar.json` holds public https URLs. Store the exact
+  citation text when a URL resolves an existing citation. A field URL needs the
+  stored value it was checked against, and that page must state the value. A
+  homepage supports only `name` and `description`. Use `discrepancies` when a
+  source disagrees and `unresolved` when no public source confirms the row.
+- `src/data/postCloseLedger.json` holds `integration`, `product_continuity`, and
+  `later_financing` events after close. Each needs a date and a public source.
+- `src/data/regulatoryKeyCandidates.json` holds NCT and CPT proposals. A dossier
+  shows one only after a reviewer sets `reviewStatus` to `approved` and fills
+  `reviewer` and `reviewedOn`.
+- `src/data/coverageGapFrames.ts` holds cited WOW Health, AOA Dx, and PitchBook
+  counts and candidates for review. Store aggregate WOW Health counts only. A
+  candidate enters the dataset only through the review console.

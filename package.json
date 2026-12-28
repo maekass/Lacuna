@@ -24,6 +24,7 @@
     "test:watch": "vitest",
     "validate:dataset": "tsx scripts/validate-dataset.ts",
     "meshic:gate": "tsx scripts/meshic-data-gate.ts --strict",
+    "report:coverage-gaps": "tsx scripts/report-coverage-gaps.ts",
     "report:selection-provenance": "tsx scripts/report-selection-provenance.ts",
     "report:founding-years": "tsx scripts/report-founding-year-review.ts",
     "validate:empowerment": "tsx scripts/validate-empowerment.ts",

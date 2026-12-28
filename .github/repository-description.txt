@@ -1,0 +1,1 @@
+Evidence layer for women's health M&A: the curated v13 dataset (80 deals, 169 companies) with deal dossiers, post-close events, and D3 networks. Descriptive scores only. Optional server LLM narratives run through Vercel AI Gateway.

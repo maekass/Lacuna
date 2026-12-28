@@ -742,7 +742,7 @@ export default function ForceNetwork(
                       <span className="text-lacuna-text-muted">
                         Valuation:
                       </span>{" "}
-                      Undisclosed
+                      Insufficient disclosed data
                     </p>
                   )
                   : null}

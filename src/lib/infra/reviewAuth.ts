@@ -4,6 +4,7 @@ import { isGitHubReviewOAuthConfigured } from "@/lib/infra/reviewGitHubOAuth";
 import { secureEquals } from "@/lib/infra/secureCompare";
 import {
   actorFromSession,
+  dedicatedReviewSecret,
   LEGACY_REVIEW_TOKEN_COOKIE,
   parseSessionFromCookie,
   REVIEW_SESSION_COOKIE,
@@ -23,9 +24,8 @@ export function isPublicReviewUiEnabled(): boolean {
 }
 
 function reviewSecrets(): string[] {
-  const reviewKey = process.env.LACUNA_REVIEW_API_KEY?.trim();
-  const cronSecret = process.env.CRON_SECRET?.trim();
-  return [reviewKey, cronSecret].filter((s): s is string => Boolean(s));
+  const reviewKey = dedicatedReviewSecret(process.env.LACUNA_REVIEW_API_KEY);
+  return reviewKey ? [reviewKey] : [];
 }
 
 function isProductionEnv(): boolean {
@@ -122,8 +122,7 @@ export function isDealReviewAuthorized(request: Request): boolean {
 export function isDealReviewAuthConfigured(): boolean {
   return Boolean(
     isPublicReviewUiEnabled() ||
-      process.env.LACUNA_REVIEW_API_KEY?.trim() ||
-      process.env.CRON_SECRET?.trim() ||
+      dedicatedReviewSecret(process.env.LACUNA_REVIEW_API_KEY) ||
       isGitHubReviewOAuthConfigured(),
   );
 }

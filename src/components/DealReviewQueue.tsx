@@ -35,7 +35,7 @@ function confidenceClass(confidence: string): string {
 }
 
 function formatDealValue(millions: number | null): string {
-  if (millions === null) return "Undisclosed";
+  if (millions === null) return "Insufficient disclosed data";
   return withBasisLabel(
     `$${millions.toLocaleString()}M`,
     BASIS_NOT_RECORDED,

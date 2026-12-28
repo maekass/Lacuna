@@ -41,7 +41,7 @@ describe("health API", () => {
     expect(body.checks.variantStore.ok).toBe(true);
   });
 
-  it("readiness stays 200 in static mode when optional database is down", async () => {
+  it("readiness returns 503 in static mode when a configured database is down", async () => {
     vi.stubEnv("LACUNA_DATA_MODE", "static");
     vi.stubEnv("DATABASE_URL", "postgresql://x@ep-stale.neon.tech/db");
     const { query } = await import("@/lib/data/dbClient");
@@ -52,8 +52,8 @@ describe("health API", () => {
     const response = await getReady();
     const body = await response.json();
 
-    expect(response.status).toBe(200);
-    expect(body.ok).toBe(true);
+    expect(response.status).toBe(503);
+    expect(body.ok).toBe(false);
     expect(body.checks.database.configured).toBe(true);
     expect(body.checks.database.ok).toBe(false);
     expect(body.checks.database.error).toContain("ENOTFOUND");

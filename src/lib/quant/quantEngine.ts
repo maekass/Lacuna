@@ -4,7 +4,7 @@
  * Implementation is split across:
  * - {@link ./types.ts} — shared shapes and QuantValue gating
  * - {@link ./estimators.ts} — BCa bootstrap, gated aggregates
- * - {@link ./priors.ts} — heuristic multiples and assumptions
+ * - {@link ./priors.ts} — classification helpers and driver weights
  * - {@link ./presentation.ts} — recommendations and caveats
  * - {@link ./valuationEngine.ts} — multi-method valuation
  * - {@link ./predictionEngines.ts} — acquisition, impact, portfolio

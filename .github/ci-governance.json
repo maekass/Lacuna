@@ -237,13 +237,13 @@
       ]
     },
     {
-      "id": "e2e-smoke",
-      "class": "smoke",
+      "id": "e2e-full",
+      "class": "full",
       "scope": "deployment",
       "required": true,
       "failurePolicy": "fail",
-      "command": "npm run test:e2e:smoke",
-      "claim": "The deployment smoke path executes.",
+      "command": "npm run test:e2e",
+      "claim": "The full Playwright suite passes against the production build.",
       "doesNotProve": [
         "full UI correctness",
         "analytical validity"

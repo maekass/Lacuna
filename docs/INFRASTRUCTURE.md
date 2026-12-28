@@ -280,15 +280,15 @@ Full behavior: [SEC_INGESTION.md](./SEC_INGESTION.md). Candidates land in
 
 ## Troubleshooting
 
-| Symptom                 | Check                                                                                                                                                           |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/api/health` 401       | Vercel Deployment Protection — bypass header or exempt liveness; see [MONITORING.md](./MONITORING.md)                                                           |
-| `/api/health/ready` 503 | Dataset invalid, or `LACUNA_DATA_MODE=db` with a down database. Static mode still reports a stale `DATABASE_URL` under `checks.database` without failing ready. |
-| Cron 401                | `CRON_SECRET` matches Vercel env                                                                                                                                |
-| Cron 503 SEC            | `SEC_EDGAR_USER_AGENT` set                                                                                                                                      |
-| Ingest status empty     | `DATABASE_URL` + migrations 003                                                                                                                                 |
-| `ENOTFOUND` on Neon     | Stale `DATABASE_URL` on Vercel — remove it if you are on static mode, or `npm run db:restore -- --url "…"` then update Vercel env                               |
-| DB SSL errors locally   | `PGSSLMODE=disable` in `.env.local` (remove for Neon)                                                                                                           |
+| Symptom                 | Check                                                                                                                                            |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/api/health` 401       | Vercel Deployment Protection — bypass header or exempt liveness; see [MONITORING.md](./MONITORING.md)                                            |
+| `/api/health/ready` 503 | Dataset invalid, variant store down, or any configured `DATABASE_URL` that fails its ping. Fix or unset the URL; see `docs/RESTORE_POSTGRES.md`. |
+| Cron 401                | `CRON_SECRET` matches Vercel env                                                                                                                 |
+| Cron 503 SEC            | `SEC_EDGAR_USER_AGENT` set and `DATABASE_URL` reachable                                                                                          |
+| Ingest status empty     | `DATABASE_URL` + migrations 003                                                                                                                  |
+| `ENOTFOUND` on Neon     | Stale `DATABASE_URL` on Vercel — remove it if you are on static mode, or `npm run db:restore -- --url "…"` then update Vercel env                |
+| DB SSL errors locally   | `PGSSLMODE=disable` in `.env.local` (remove for Neon)                                                                                            |
 
 ## Related docs
 

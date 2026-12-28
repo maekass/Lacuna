@@ -39,7 +39,7 @@ test.describe("Lacuna workspace navigation", () => {
     await expect(caption).toHaveCount(1);
     const captionText = (await caption.innerText()).replace(/\s+/g, " ");
     const counted = captionText.match(
-      /^(.*), announced .*, n = (\d+) dated deals\.$/,
+      /^(.*), announced .*, n = (\d+) dated deals\./,
     );
     expect(counted).not.toBeNull();
     const coverage = page.getByRole("button", {

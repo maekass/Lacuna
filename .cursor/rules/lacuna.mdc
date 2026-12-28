@@ -8,11 +8,12 @@ alwaysApply: true
 Educational demo visualizing verified acquisition data, network relationships, health equity focus areas, and descriptive analytics. Honest provenance — not live institutional data. Product on Vercel only; Framer (framer.com) is marketing/narrative with CTA to the app — see `docs/SITE_ARCHITECTURE.md`.
 
 ## Stack
-Next.js 16, React 19, TypeScript (strict: true), Tailwind CSS v4, D3.js v7, Framer Motion. Server LLM: Vercel AI Gateway (`src/lib/ai/inference.ts`). The TensorFlow.js experiment was removed.
+Next.js 16, React 19, TypeScript (strict: true), Tailwind CSS v4, D3.js v7, Framer Motion. Server LLM: Vercel AI Gateway (`src/lib/ai/inference.ts`), authenticated per request by Vercel OIDC in production. Slugs live in `src/data/ai-models.routes.json`; see `docs/INFERENCE.md`. The TensorFlow.js experiment was removed.
 
 ## Data
-Single source of truth: `getVerifiedDataset()` from `src/data/dataset.verified.json`.
-Three arrays: `companies` (150), `acquirers` (38), `acquisitions` (59 deals).
+Single source of truth: `getVerifiedDataset()` from `src/data/dataset.verified.json` (v13).
+Three arrays: `companies` (169), `acquirers` (47), `acquisitions` (80 deals).
+Sidecars: `evidence.verified.json`, `lacunaDataset.annotations.json`, `citations.sidecar.json`, `postCloseLedger.json`, `regulatoryKeyCandidates.json`. Keep field URLs and post-close events there.
 Every deal cites public sources (SEC filings, press releases, investor relations).
 Future DB toggle: `LACUNA_DATA_MODE=db` in `src/lib/data/datasetProvider.ts`. Ops: [docs/INFRASTRUCTURE.md](../../docs/INFRASTRUCTURE.md), `GET /api/health`, `docker compose`.
 
@@ -20,6 +21,8 @@ Future DB toggle: `LACUNA_DATA_MODE=db` in `src/lib/data/datasetProvider.ts`. Op
 `@/*` → `src/*`. PascalCase in `src/components/`. Logic in `src/lib/`. API in `src/app/api/`.
 
 ## Do
+- Show dossiers with scope, close status, and company-versus-asset kind from `src/lib/deals/dealClassification.ts`
+- Show trials, FDA, and CMS on a dossier only through reviewer-keyed NCT or CPT citations
 - `fetch` + `NextResponse`; verified dataset as source of truth
 - Fix Deno lint (`require-await`, `no-unused-vars`)
 - Read Next.js 16 docs in `node_modules/next/dist/docs/` before code changes

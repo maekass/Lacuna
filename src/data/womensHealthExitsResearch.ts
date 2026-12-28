@@ -9,7 +9,7 @@
  * for M&A vs IPO mix.
  *
  * Do not merge into dataset.verified.json — scope is 276 exits (2000–2025) vs
- * Lacuna's curated 59-deal educational subset.
+ * Lacuna's curated educational subset (80 deals in v13).
  */
 
 import type { ModelProvenance } from "@/lib/provenance/modelProvenance";

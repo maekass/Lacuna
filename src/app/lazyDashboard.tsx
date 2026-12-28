@@ -175,12 +175,6 @@ export const ImpactOpportunityCard = dynamic(
     loading: sectionFallback(),
   },
 );
-export const ValidationTracker = dynamic(
-  () => import("@/components/ValidationTracker"),
-  {
-    loading: sectionFallback(),
-  },
-);
 export const NetworkAnalysisHonest = dynamic(
   () => import("@/components/NetworkAnalysisHonest"),
   {

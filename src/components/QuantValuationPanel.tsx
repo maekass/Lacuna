@@ -67,7 +67,10 @@ export default function QuantValuationPanel() {
     );
     const engine = new ValuationEngine(empiricalPriors);
     const predictor = new AcquisitionPredictor(empiricalPriors);
-    const adapted = adaptQuantCompanies(verifiedCompanies);
+    const adapted = adaptQuantCompanies(
+      verifiedCompanies,
+      new Set(verifiedAcquisitions.map((deal) => deal.targetId)),
+    );
 
     const built: Row[] = adapted.map(
       ({ company, disclosedValuation, hasValuationInput }) => {
@@ -208,7 +211,7 @@ export default function QuantValuationPanel() {
                   {row.clinicalStageProxy ?? (
                     <span
                       className="text-xs text-lacuna-blue/40"
-                      title="Catalog stage is an acquisition outcome, not a clinical stage"
+                      title="No pre-deal funding round is recorded for this company"
                     >
                       withheld
                     </span>

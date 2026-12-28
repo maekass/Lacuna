@@ -35,11 +35,30 @@ describe("reviewAuth", () => {
   it("accepts review session cookie in production (success)", () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("VERCEL_ENV", "production");
-    vi.stubEnv("CRON_SECRET", "cron-secret");
+    vi.stubEnv("LACUNA_REVIEW_API_KEY", "review-key");
     const request = new Request("http://localhost/api/deals/pending", {
-      headers: { cookie: "lacuna_review_token=cron-secret" },
+      headers: { cookie: "lacuna_review_token=review-key" },
     });
     expect(isDealReviewAuthorized(request)).toBe(true);
+  });
+
+  it("never accepts CRON_SECRET for review access (error)", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("CRON_SECRET", "cron-secret");
+    vi.stubEnv("LACUNA_REVIEW_API_KEY", "");
+    vi.stubEnv("LACUNA_REVIEW_SESSION_SECRET", "");
+    const request = new Request("http://localhost/api/deals/pending", {
+      headers: { authorization: "Bearer cron-secret" },
+    });
+    expect(isReviewTokenAuthorized("cron-secret")).toBe(false);
+    expect(isDealReviewAuthorized(request)).toBe(false);
+    expect(signReviewSession({ sub: "maekass", method: "github" })).toBeNull();
+
+    vi.stubEnv("LACUNA_REVIEW_API_KEY", "cron-secret");
+    vi.stubEnv("LACUNA_REVIEW_SESSION_SECRET", "cron-secret");
+    expect(isReviewTokenAuthorized("cron-secret")).toBe(false);
+    expect(signReviewSession({ sub: "maekass", method: "github" })).toBeNull();
   });
 
   it("allows public review UI flag in production (success)", () => {

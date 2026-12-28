@@ -28,6 +28,17 @@ jobs:
       - name: Install deps
         run: npm ci
 
+      - name: Publish daily coverage-gap list
+        run: npm run report:coverage-gaps
+
+      - name: Upload coverage-gap list
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-gaps
+          path: artifacts/coverage-gaps.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Migrate Postgres
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}

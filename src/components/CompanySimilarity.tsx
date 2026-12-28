@@ -8,13 +8,14 @@ import Metric from "@/components/Metric";
 import { INVESTOR_PORTFOLIOS, type PortfolioKey } from "@/lib/data/portfolios";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import type { VerifiedCompanyView } from "@/lib/data/verifiedDataHelpers";
+import { fundingRoundStage } from "@/lib/data/stageOutcome";
 import { ledgerBasisLabel } from "@/lib/data/valueBasisLabel";
 import { sourcedLastKnownValuationForCompany } from "@/lib/deals/sourcedLastKnownValuation";
 import {
   buildObservedFeatures,
   observedCentroid,
   type ObservedFeature,
-  pairwiseCosine,
+  observedSimilarity,
   sharedObservedFactors,
 } from "@/lib/similarity/observedFeatureSimilarity";
 
@@ -42,15 +43,14 @@ function featureDimensionLabels(sectors: string[]): string[] {
     "Valuation profile",
     "Funding profile",
     "Company age",
-    "Late-stage profile",
-    "Public-market profile",
-    "Acquisition profile",
+    "Funding stage profile",
   ];
 }
 
 function compareSimilarity(a: SimilarityResult, b: SimilarityResult): number {
   if (a.similarity === null && b.similarity === null) {
-    return a.company.name.localeCompare(b.company.name);
+    return b.sharedFactors.length - a.sharedFactors.length ||
+      a.company.name.localeCompare(b.company.name);
   }
   if (a.similarity === null) return 1;
   if (b.similarity === null) return -1;
@@ -87,16 +87,24 @@ export default function CompanySimilarity() {
     [activePortfolio],
   );
   const asOfYear = new Date().getUTCFullYear();
-  const companyVectors = useMemo<CompanyVector[]>(
-    () =>
-      verifiedCompanies.map((company) => ({
+  const companyVectors = useMemo<CompanyVector[]>(() => {
+    const targets = new Set(verifiedAcquisitions.map((deal) => deal.targetId));
+    return verifiedCompanies.map((company) => {
+      const dealTarget = targets.has(company.id) ||
+        company.outcomeType === "acquired";
+      return {
         company,
-        features: buildObservedFeatures(company, sectors, asOfYear),
-        hasValuation: typeof company.lastKnownValuation === "number",
-        hasFunding: typeof company.totalFunding === "number",
-      })),
-    [asOfYear, verifiedCompanies, sectors],
-  );
+        features: buildObservedFeatures(
+          { ...company, dealTarget },
+          sectors,
+          asOfYear,
+        ),
+        hasValuation: !dealTarget &&
+          typeof company.lastKnownValuation === "number",
+        hasFunding: !dealTarget && typeof company.totalFunding === "number",
+      };
+    });
+  }, [asOfYear, verifiedCompanies, verifiedAcquisitions, sectors]);
   const companyVectorMap = useMemo(
     () => new Map(companyVectors.map((entry) => [entry.company.id, entry])),
     [companyVectors],
@@ -109,13 +117,23 @@ export default function CompanySimilarity() {
     return companyVectors
       .filter(({ company }) => company.id !== selectedCompany)
       .map(({ company, features, hasValuation, hasFunding }) => {
-        const similarity = pairwiseCosine(targetEntry.features, features);
+        const similarity = observedSimilarity(
+          targetEntry.features,
+          features,
+          sectors.length,
+        );
 
         const shared: string[] = [];
         if (company.sector === targetEntry.company.sector) {
           shared.push(`Same sector (${company.sector})`);
         }
-        if (company.stage === targetEntry.company.stage) {
+        const stageIndex = sectors.length + 3;
+        if (
+          company.stage === targetEntry.company.stage &&
+          features[stageIndex]?.observed &&
+          targetEntry.features[stageIndex]?.observed &&
+          fundingRoundStage(company.stage)
+        ) {
           shared.push(`Same stage`);
         }
         if (
@@ -146,7 +164,7 @@ export default function CompanySimilarity() {
       })
       .sort(compareSimilarity)
       .slice(0, 5);
-  }, [selectedCompany, companyVectorMap, companyVectors]);
+  }, [selectedCompany, companyVectorMap, companyVectors, sectors.length]);
 
   const portfolioMatches = useMemo(() => {
     const portfolioEntries = companyVectors.filter(({ company }) =>
@@ -169,7 +187,7 @@ export default function CompanySimilarity() {
       .filter(({ company }) => !portfolioNameSet.has(company.name))
       .map(({ company, features, hasValuation, hasFunding }) => ({
         company,
-        similarity: pairwiseCosine(features, centroid),
+        similarity: observedSimilarity(features, centroid, sectors.length),
         sharedFactors: sharedObservedFactors(features, centroid, labels),
         dataCompleteness: (hasValuation ? 1 : 0) + (hasFunding ? 1 : 0),
       }))
@@ -189,6 +207,9 @@ export default function CompanySimilarity() {
   const activeResults = mode === "single"
     ? similarities
     : portfolioMatches.matches;
+  const visibleResults = activeResults.filter((result) =>
+    result.similarity !== null || result.sharedFactors.length > 0
+  );
 
   return (
     <motion.div
@@ -206,7 +227,7 @@ export default function CompanySimilarity() {
             Descriptive similarity index over verified features (sector,
             valuation, funding, year-precision age, stage). This is{" "}
             {NOT_A_VALUATION_PEER_SET}, not a probability, not an investment
-            recommendation, and not a dual-source badge.
+            recommendation, not a dual-source badge, and not diligence.
           </p>
         </div>
         <div className="flex items-center gap-2 px-3 py-1 bg-blue-50 rounded-full">
@@ -328,7 +349,19 @@ export default function CompanySimilarity() {
             ? `Companies most similar to the ${activePortfolio.investorName} portfolio`
             : "Most Similar Companies"}
         </h4>
-        {activeResults.map((result, i) => (
+        {activeResults.length > 0 &&
+            activeResults.every((result) => result.similarity === null)
+          ? (
+            <p
+              role="note"
+              className="rounded-xl border border-border bg-muted p-3 text-sm text-foreground/80"
+            >
+              No score is shown. Each pair shares fewer than two features beyond
+              sector.
+            </p>
+          )
+          : null}
+        {visibleResults.map((result, i) => (
           <motion.div
             key={result.company.id}
             initial={{ opacity: 0, x: -20 }}
@@ -347,7 +380,7 @@ export default function CompanySimilarity() {
                 {result.dataCompleteness < 2 && (
                   <span
                     className="text-xs px-2 py-0.5 bg-amber-50 text-amber-700 rounded"
-                    title="Some financial fields not publicly disclosed"
+                    title="Some financial fields are undisclosed or withheld"
                   >
                     partial data
                   </span>
@@ -393,9 +426,9 @@ export default function CompanySimilarity() {
                         model: {
                           module:
                             "src/lib/similarity/observedFeatureSimilarity.ts",
-                          exportName: "pairwiseCosine",
+                          exportName: "observedSimilarity",
                           definition:
-                            "Cosine similarity over features observed by both companies, scaled to a unitless 0–100 index.",
+                            "Cosine similarity over features observed by both companies, scaled to a unitless 0–100 index. Withheld with fewer than two shared features beyond sector.",
                         },
                         caveat:
                           "Shared observed features only; not a probability or valuation peer set.",
@@ -424,8 +457,12 @@ export default function CompanySimilarity() {
           Undisclosed valuation, undisclosed funding, and founding years that
           are not year-precision are excluded — not filled with zero. Age is
           whole years in the current catalog view, not a known day and not age
-          at exit. The 0–100 index is not a probability. Partial data means a
-          financial field was left out of that comparison.
+          at exit. Acquisition and listing outcomes are never features. Deal
+          targets are compared on sector and age only, because their valuation,
+          funding, and stage have no pre-deal date. A score is withheld with
+          fewer than two shared features beyond sector. The 0–100 index is not a
+          probability. Partial data means a financial field was left out of that
+          comparison.
         </p>
       </div>
     </motion.div>

@@ -9,6 +9,11 @@
  * recorded in `proxiedFields` so the UI can disclose it.
  */
 
+import {
+  type FundingRoundStage,
+  fundingRoundStage,
+  isOutcomeStage,
+} from "@/lib/data/stageOutcome";
 import type { VerifiedCompanyView } from "@/lib/data/verifiedDataHelpers";
 import type {
   ClinicalStage,
@@ -28,37 +33,54 @@ export interface AdaptedQuantCompany {
 }
 
 /**
- * Strip acquisition-outcome phrases so they cannot be read as a clinical stage.
- * "Acquired by Ro (2021)" becomes empty; "Private (Series B)" is unchanged.
+ * Reduce a catalog stage string to its lowercase funding-stage text.
+ * Any deal or listing outcome label becomes empty.
+ * "Assets acquired by Natera (2024)" becomes empty.
  */
 export function stripAcquisitionOutcomeLabel(stage: string): string {
+  if (isOutcomeStage(stage)) return "";
   return stage
     .toLowerCase()
-    .replace(/acquired(?:\s+by\s+[^()]+)?(?:\s*\(\d{4}\))?/g, " ")
     .replace(/[()]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }
 
+const CLINICAL_STAGE_BY_ROUND: Readonly<
+  Record<FundingRoundStage, ClinicalStage>
+> = {
+  student: "preclinical",
+  pre_seed: "preclinical",
+  seed: "preclinical",
+  series_a: "phase2",
+  series_b: "phase3",
+  series_c: "phase3",
+  late_stage: "fda_approved",
+};
+
 /**
- * Proxy a clinical stage from a free-form funding-stage string. Funding stage
+ * Proxy a clinical stage from a recognized funding round. Funding stage
  * is NOT clinical stage; this is an explicit, coarse approximation.
  *
- * Returns null when the only signal is an acquisition outcome. Mapping
- * `"acquired"` → `fda_approved` was post-outcome leakage (D11).
+ * Returns null for outcome labels and unrecognized strings. There is no
+ * default stage, so leftover text cannot produce a score.
  */
 export function proxyClinicalStage(stage: string): ClinicalStage | null {
-  const s = stripAcquisitionOutcomeLabel(stage);
-  if (!s) return null;
-  if (s.includes("public")) return "fda_approved";
-  if (/series d|series e|series f|late stage|pre-ipo/.test(s)) {
-    return "fda_approved";
+  const round = fundingRoundStage(stage);
+  return round ? CLINICAL_STAGE_BY_ROUND[round] : null;
+}
+
+function withheldStageNote(
+  view: VerifiedCompanyView,
+  dealTarget: boolean,
+): string {
+  if (isOutcomeStage(view.stage)) {
+    return "clinical stage withheld — catalog stage is a deal or listing outcome";
   }
-  if (s.includes("series c")) return "phase3";
-  if (s.includes("series b")) return "phase3";
-  if (s.includes("series a")) return "phase2";
-  if (s.includes("seed") || s.includes("student")) return "preclinical";
-  return "phase2";
+  if (dealTarget) {
+    return "clinical stage withheld — the target's stage has no pre-deal date";
+  }
+  return "clinical stage withheld — no recognized funding round";
 }
 
 /**
@@ -110,14 +132,21 @@ function proxyCondition(sector: string): MaternalCondition {
   return "maternal_mortality";
 }
 
+/**
+ * Adapt one catalog company. A deal target gets no stage proxy because its
+ * stage string has no pre-deal date.
+ */
 export function adaptQuantCompany(
   view: VerifiedCompanyView,
+  options: { dealTarget?: boolean } = {},
 ): AdaptedQuantCompany {
   const raisedToDate = typeof view.totalFunding === "number"
     ? view.totalFunding
     : undefined;
 
-  const clinicalStage = proxyClinicalStage(view.stage);
+  const dealTarget = options.dealTarget === true ||
+    view.outcomeType === "acquired";
+  const clinicalStage = dealTarget ? null : proxyClinicalStage(view.stage);
   const geographicFocus = inferGeographicFocus(view.hq);
 
   const company: QuantCompany = {
@@ -137,7 +166,7 @@ export function adaptQuantCompany(
   const proxiedFields = [
     clinicalStage
       ? "clinical stage (proxied from funding stage)"
-      : "clinical stage withheld — catalog stage is an acquisition outcome",
+      : withheldStageNote(view, dealTarget),
     geographicFocus.length === 0
       ? "geographic focus withheld — no headquarters"
       : "geographic focus (inferred from HQ)",
@@ -155,8 +184,12 @@ export function adaptQuantCompany(
   };
 }
 
+/** Adapt many companies, withholding stage proxies for known deal targets. */
 export function adaptQuantCompanies(
   views: readonly VerifiedCompanyView[],
+  dealTargetIds: ReadonlySet<string> = new Set(),
 ): AdaptedQuantCompany[] {
-  return views.map(adaptQuantCompany);
+  return views.map((view) =>
+    adaptQuantCompany(view, { dealTarget: dealTargetIds.has(view.id) })
+  );
 }

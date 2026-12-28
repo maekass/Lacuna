@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import Card from "@/components/ui/SurfaceCard";
+import { readinessFailure } from "@/lib/infra/readinessSummary";
+
+const READINESS_ENDPOINT = "/api/health/ready";
 
 interface HealthCheck {
   name: string;
@@ -29,8 +32,8 @@ const INITIAL_CHECKS: HealthCheck[] = [
     lastChecked: null,
   },
   {
-    name: "Build Status",
-    endpoint: "__build_check__",
+    name: "Readiness",
+    endpoint: READINESS_ENDPOINT,
     status: "checking",
     latencyMs: null,
     lastChecked: null,
@@ -46,16 +49,19 @@ function useHealthChecks() {
       const start = performance.now();
 
       try {
-        if (check.endpoint === "__build_check__") {
-          const response = await fetch("/api/health", { method: "GET" });
-          if (!response.ok) {
-            throw new Error(`Health check failed: ${response.status}`);
-          }
+        if (check.endpoint === READINESS_ENDPOINT) {
+          const response = await fetch(READINESS_ENDPOINT, {
+            method: "GET",
+            cache: "no-store",
+          });
+          const body = await response.json().catch(() => null);
+          const failure = readinessFailure(response.status, body);
           return {
             ...check,
-            status: "healthy",
+            status: failure ? "down" : "healthy",
             latencyMs: Math.round(performance.now() - start),
             lastChecked: new Date(),
+            error: failure ?? undefined,
           };
         }
 
@@ -100,23 +106,30 @@ function useHealthChecks() {
     [],
   );
 
-  const runAllChecks = useCallback(async () => {
+  const runChecks = useCallback(async (includeReadiness: boolean) => {
     setIsRunning(true);
-    const results = await Promise.all(INITIAL_CHECKS.map(runCheck));
-    setChecks(results);
+    const due = INITIAL_CHECKS.filter((check) =>
+      includeReadiness || check.endpoint !== READINESS_ENDPOINT
+    );
+    const results = new Map(
+      (await Promise.all(due.map(runCheck))).map((c) => [c.name, c]),
+    );
+    setChecks((previous) => previous.map((c) => results.get(c.name) ?? c));
     setIsRunning(false);
   }, [runCheck]);
 
+  const runAllChecks = useCallback(() => runChecks(true), [runChecks]);
+
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      void runAllChecks();
+      void runChecks(true);
     }, 0);
-    const interval = setInterval(() => void runAllChecks(), 60000);
+    const interval = setInterval(() => void runChecks(false), 60000);
     return () => {
       clearTimeout(timer);
       clearInterval(interval);
     };
-  }, [runAllChecks]);
+  }, [runChecks]);
 
   return { checks, isRunning, runAllChecks };
 }
@@ -269,8 +282,9 @@ export default function SystemHealthDashboard(
         <div className="mt-4 p-3 bg-muted rounded-xl border border-border">
           <p className="text-xs text-muted-foreground">
             <strong>Developer Note:</strong>{" "}
-            Health checks run automatically every 60 seconds. ClinicalTrials.gov
-            has a rate limit of 10 requests/second.
+            Readiness checks the dataset and any configured database. It runs
+            when this panel opens and on Refresh. The other checks repeat every
+            60 seconds.
           </p>
         </div>
       </Card>

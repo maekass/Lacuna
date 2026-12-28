@@ -38,16 +38,6 @@ jobs:
         with:
           node-version: 24
 
-      - name: Install trusted dependencies
-        if: hashFiles('trusted/scripts/pr-intake-gate.ts') != ''
-        working-directory: trusted
-        run: npm ci
-
-      - name: Install bootstrap dependencies
-        if: hashFiles('trusted/scripts/pr-intake-gate.ts') == '' && github.event.pull_request.author_association == 'OWNER'
-        working-directory: pr
-        run: npm ci
-
       - name: Collect changed files and evaluate intake
         uses: actions/github-script@v7
         env:
@@ -97,7 +87,7 @@ jobs:
               }
               cwd = "pr";
             }
-            const result = spawnSync("npx", ["tsx", "scripts/pr-intake-gate.ts"], {
+            const result = spawnSync("node", ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/pr-intake-gate.ts"], {
               cwd,
               encoding: "utf8",
               env: {

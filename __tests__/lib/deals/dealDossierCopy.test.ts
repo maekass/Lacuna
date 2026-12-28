@@ -97,10 +97,10 @@ describe("deal dossier titles and consideration captions", () => {
       missing.dealValueNote,
     );
     expect(considerationCaption(false, missing.dealValueNote)).toBe(
-      "No numeric amount",
+      "Insufficient disclosed data",
     );
     expect(missingConsiderationText(undefined)).toBe(
-      "No numeric amount is recorded.",
+      "Insufficient disclosed data.",
     );
   });
 

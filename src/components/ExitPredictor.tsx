@@ -11,6 +11,7 @@ import {
   type PortfolioFit,
   portfolioFitsForCompany,
 } from "@/lib/data/portfolios";
+import { fundingRoundStage } from "@/lib/data/stageOutcome";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { getVerifiedCompaniesForAnalysis } from "@/lib/data/verifiedDatasetAdapters";
 import type {
@@ -80,6 +81,9 @@ export function buildPredictions(data: VerifiedDerivedData): PredictionRow[] {
   const acquiredCompanies = analysisCompanies.filter((company) =>
     acquiredIds.has(company.id)
   );
+  const catalogStage = new Map(
+    data.verifiedCompanies.map((c) => [c.id, c.stage]),
+  );
   const foundingPrecision = new Map(
     data.verifiedCompanies.map((c) => [c.id, c.foundedPrecision]),
   );
@@ -127,13 +131,10 @@ export function buildPredictions(data: VerifiedDerivedData): PredictionRow[] {
             company.founded !== undefined && company.founded <= CURRENT_YEAR
         ? CURRENT_YEAR - company.founded
         : null;
-      const isLateStage = [
-        "Series C",
-        "Series D",
-        "Series F",
-        "Late Stage",
-        "Pre-IPO",
-      ].includes(company.stage);
+      const round = acquiredIds.has(company.id)
+        ? null
+        : fundingRoundStage(catalogStage.get(company.id) ?? "");
+      const isLateStage = round === "series_c" || round === "late_stage";
       const peerAcquired = acquiredCompanies.filter((c) => c.id !== company.id);
       const peerValuationMedian = sampleMedian(
         peerAcquired.map((c) => c.valuation).filter((v): v is number =>
@@ -152,7 +153,6 @@ export function buildPredictions(data: VerifiedDerivedData): PredictionRow[] {
       const ageAvailable = age !== null && peerAgeMedian !== null;
       const ageNearPriorMedian = ageAvailable &&
         Math.abs(age - peerAgeMedian) <= 3;
-      const isPublic = company.stage === "Public";
       const similarPriorExits = peerAcquired.filter((c) =>
         c.sector === company.sector
       ).length;
@@ -167,6 +167,7 @@ export function buildPredictions(data: VerifiedDerivedData): PredictionRow[] {
           label: "Late stage funding (Series C+)",
           present: isLateStage,
           weight: 0.25,
+          available: round !== null,
         },
         {
           label: "Valuation ≥ median prior-exit valuation",
@@ -179,11 +180,6 @@ export function buildPredictions(data: VerifiedDerivedData): PredictionRow[] {
           present: ageNearPriorMedian,
           weight: 0.15,
           available: ageAvailable,
-        },
-        {
-          label: "Already public (acquisition less typical path)",
-          present: isPublic,
-          weight: -0.15,
         },
       ];
 
@@ -417,8 +413,8 @@ export default function ExitPredictor() {
               </>
             )}{" "}
           Weights are fixed and disclosed; there is no fitted model and no
-          randomness. Unavailable valuation or age adds no weight. It is not
-          filled in, not compared with an imputed median, and not shown as a
+          randomness. Unavailable stage, valuation, or age adds no weight. It is
+          not filled in, not compared with an imputed median, and not shown as a
           failed check.
         </p>
         <p className="mt-2 text-xs leading-relaxed text-amber-900" role="note">

@@ -5,31 +5,31 @@ funding panels.
 
 ## Auth models
 
-| Mode                         | When                       | How                                                                 |
-| ---------------------------- | -------------------------- | ------------------------------------------------------------------- |
-| **Local dev**                | `NODE_ENV !== production`  | Review APIs open (no sign-in)                                       |
-| **GitHub OAuth** (preferred) | Production + OAuth env set | Allowlisted GitHub logins → signed session cookie                   |
-| **API key**                  | Production fallback / CLI  | `LACUNA_REVIEW_API_KEY` or `CRON_SECRET` via Bearer or POST session |
-| **Public review UI**         | Demo only                  | `LACUNA_REVIEW_UI_PUBLIC=true` — read-only browsing, no sign-in     |
+| Mode                         | When                       | How                                                             |
+| ---------------------------- | -------------------------- | --------------------------------------------------------------- |
+| **Local dev**                | `NODE_ENV !== production`  | Review APIs open (no sign-in)                                   |
+| **GitHub OAuth** (preferred) | Production + OAuth env set | Allowlisted GitHub logins → signed session cookie               |
+| **API key**                  | Production fallback / CLI  | `LACUNA_REVIEW_API_KEY` via Bearer or POST session              |
+| **Public review UI**         | Demo only                  | `LACUNA_REVIEW_UI_PUBLIC=true` — read-only browsing, no sign-in |
 
 Signed session cookie: `lacuna_review_session` (httpOnly, 12h). Legacy
 `lacuna_review_token` (raw key) is cleared on sign-in.
 
 ## Environment matrix
 
-| Variable                             | Required           | Purpose                                              |
-| ------------------------------------ | ------------------ | ---------------------------------------------------- |
-| `DATABASE_URL`                       | Yes (review APIs)  | Staging queue + audit log                            |
-| `GITHUB_OAUTH_CLIENT_ID`             | For GitHub sign-in | OAuth app client ID                                  |
-| `GITHUB_OAUTH_CLIENT_SECRET`         | For GitHub sign-in | OAuth app secret                                     |
-| `LACUNA_REVIEW_GITHUB_ALLOWLIST`     | For GitHub sign-in | Comma-separated GitHub logins                        |
-| `LACUNA_REVIEW_OAUTH_REDIRECT_URI`   | Optional           | Default: `{origin}/api/deals/review/github/callback` |
-| `LACUNA_REVIEW_SESSION_SECRET`       | Recommended        | HMAC session signing (falls back to `CRON_SECRET`)   |
-| `LACUNA_REVIEW_API_KEY`              | Fallback           | API key for automation / emergency unlock            |
-| `CRON_SECRET`                        | Optional           | Also accepted as API key + session secret fallback   |
-| `LACUNA_REVIEW_UI_PUBLIC`            | Never in prod      | Read-only demo access (writes still return 403)      |
-| `LACUNA_FIELD_ENCRYPTION_KEYS`       | Yes (audit writes) | `keyId:base64Key` pairs; encrypts audit `actor_id`   |
-| `LACUNA_FIELD_ENCRYPTION_ACTIVE_KEY` | With 2+ keys       | Key ID used for new writes                           |
+| Variable                             | Required           | Purpose                                                                           |
+| ------------------------------------ | ------------------ | --------------------------------------------------------------------------------- |
+| `DATABASE_URL`                       | Yes (review APIs)  | Staging queue + audit log                                                         |
+| `GITHUB_OAUTH_CLIENT_ID`             | For GitHub sign-in | OAuth app client ID                                                               |
+| `GITHUB_OAUTH_CLIENT_SECRET`         | For GitHub sign-in | OAuth app secret                                                                  |
+| `LACUNA_REVIEW_GITHUB_ALLOWLIST`     | For GitHub sign-in | Comma-separated GitHub logins                                                     |
+| `LACUNA_REVIEW_OAUTH_REDIRECT_URI`   | Optional           | Default: `{origin}/api/deals/review/github/callback`                              |
+| `LACUNA_REVIEW_SESSION_SECRET`       | Recommended        | HMAC session signing (falls back to `LACUNA_REVIEW_API_KEY`)                      |
+| `LACUNA_REVIEW_API_KEY`              | Fallback           | API key for automation / emergency unlock                                         |
+| `CRON_SECRET`                        | Not used           | Cron only. Never grants review access, and a review secret equal to it is refused |
+| `LACUNA_REVIEW_UI_PUBLIC`            | Never in prod      | Read-only demo access (writes still return 403)                                   |
+| `LACUNA_FIELD_ENCRYPTION_KEYS`       | Yes (audit writes) | `keyId:base64Key` pairs; encrypts audit `actor_id`                                |
+| `LACUNA_FIELD_ENCRYPTION_ACTIVE_KEY` | With 2+ keys       | Key ID used for new writes                                                        |
 
 ### GitHub OAuth app setup
 
