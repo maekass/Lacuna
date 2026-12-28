@@ -41,11 +41,11 @@ function FieldTable(
   { caption, rows }: { caption: string; rows: readonly FieldCitationRow[] },
 ) {
   return (
-    <table className="w-full table-fixed border-collapse text-left text-sm">
-      <caption className="mb-2 text-left text-sm font-semibold text-primary">
+    <table className="block w-full border-collapse text-left text-sm sm:table sm:table-fixed">
+      <caption className="mb-2 block text-left text-sm font-semibold text-primary sm:table-caption">
         {caption}
       </caption>
-      <thead className="text-xs uppercase tracking-wide text-muted-foreground">
+      <thead className="hidden text-xs uppercase tracking-wide text-muted-foreground sm:table-header-group">
         <tr className="border-b border-border">
           <th scope="col" className="w-1/4 py-2 pr-3 font-medium">Field</th>
           <th scope="col" className="py-2 pr-3 font-medium">Recorded value</th>
@@ -54,19 +54,22 @@ function FieldTable(
           </th>
         </tr>
       </thead>
-      <tbody>
+      <tbody className="block sm:table-row-group">
         {rows.map((item) => (
-          <tr key={item.field} className="border-b border-border align-top">
+          <tr
+            key={item.field}
+            className="flex flex-col gap-0.5 border-b border-border py-3 align-top sm:table-row"
+          >
             <th
               scope="row"
-              className="break-words py-2 pr-3 font-medium text-foreground"
+              className="font-medium text-foreground sm:break-words sm:py-2 sm:pr-3"
             >
               {item.label}
             </th>
-            <td className="break-words py-2 pr-3 text-foreground/80">
+            <td className="break-words text-foreground/80 sm:py-2 sm:pr-3">
               {item.value}
             </td>
-            <td className="break-words py-2">
+            <td className="break-words sm:py-2">
               {item.link
                 ? (
                   <ExternalLink

@@ -137,8 +137,28 @@
         "dealValue": {
           "value": 310,
           "url": "https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
+        },
+        "closedDate": {
+          "value": "2024-07-25",
+          "url": "https://www.hologic.com/about/press-release/hologic-completes-acquisition-endomagnetics-ltd"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Hologic Completes Acquisition of Endomagnetics Ltd",
+          "url": "https://www.hologic.com/about/press-release/hologic-completes-acquisition-endomagnetics-ltd",
+          "kind": "document",
+          "citation": "Nasdaq press release (Jul 25, 2024)"
+        }
+      ],
+      "discrepancies": [
+        {
+          "field": "announcedDate",
+          "note": "The stored release is dated Apr 29, 2024.",
+          "url": "https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company",
+          "value": "2024-05-20"
+        }
+      ]
     },
     "deal9": {
       "fields": {
@@ -158,7 +178,15 @@
           "value": 350,
           "url": "https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "announcedDate",
+          "note": "The stored release is dated Oct 14, 2024.",
+          "url": "https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health",
+          "value": "2024-09-15"
+        }
+      ]
     },
     "deal10": {
       "fields": {
@@ -173,8 +201,19 @@
         "announcedDate": {
           "value": "2012-06-04",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312512257770/d362335d8k.htm"
+        },
+        "closedDate": {
+          "value": "2012-07-11",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312512299288/d377178d8k.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "CooperCompanies Form 8-K on the completed Origio purchase",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312512299288/d377178d8k.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal11": {
       "fields": {
@@ -190,7 +229,15 @@
           "value": "2021-11-10",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312521326207/d204711d8k.htm"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "note": "The Form 8-K says CooperCompanies completed the acquisition on Dec 17, 2021.",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312521361145/d272863d8k.htm",
+          "value": "2022-01-31"
+        }
+      ]
     },
     "deal12": {
       "fields": {
@@ -234,7 +281,15 @@
           "value": "Acquisition",
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312521180652/d49288dex992.htm"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "note": "Organon announced completion on Jun 16, 2021.",
+          "url": "https://www.organon.com/news/organon-completes-acquisition-of-alydia-health-a-medical-device-company-focused-on-postpartum-hemorrhage/",
+          "value": "2021-07-01"
+        }
+      ]
     },
     "deal15": {
       "fields": {
@@ -249,8 +304,24 @@
         "announcedDate": {
           "value": "2021-11-11",
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000110465921137472/tm2131080d1_ex99-1.htm"
+        },
+        "closedDate": {
+          "value": "2021-12-13",
+          "url": "https://www.organon.com/news/organon-completes-acquisition-of-forendo-pharma/"
+        },
+        "dealValue": {
+          "value": 75,
+          "url": "https://www.organon.com/news/organon-completes-acquisition-of-forendo-pharma/"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Organon Completes Acquisition of Forendo Pharma",
+          "url": "https://www.organon.com/news/organon-completes-acquisition-of-forendo-pharma/",
+          "kind": "document",
+          "citation": "Business Wire (Dec 13, 2021)"
+        }
+      ]
     },
     "deal16": {
       "fields": {
@@ -276,6 +347,10 @@
         },
         "dealType": {
           "value": "Acquisition",
+          "url": "https://www.gedeonrichter.com/en/news/240612"
+        },
+        "announcedDate": {
+          "value": "2024-06-12",
           "url": "https://www.gedeonrichter.com/en/news/240612"
         }
       }
@@ -358,7 +433,15 @@
           "value": 2400,
           "url": "https://www.sec.gov/Archives/edgar/data/1488613/000119312518197011/d207016dex991.htm"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "note": "Roche announced on Jul 31, 2018 that it had accepted tendered shares and would then complete the merger.",
+          "url": "https://www.roche.com/media/releases/med-cor-2018-07-31",
+          "value": "2018-07-18"
+        }
+      ]
     },
     "deal22": {
       "fields": {
@@ -369,8 +452,32 @@
         "dealType": {
           "value": "Acquisition",
           "url": "https://www.roche.com/media/releases/med-cor-2018-02-15"
+        },
+        "closedDate": {
+          "value": "2018-04-06",
+          "url": "https://www.roche.com/media/releases/med-cor-2018-04-06"
+        },
+        "dealValue": {
+          "value": 1900,
+          "url": "https://www.roche.com/media/releases/med-cor-2018-02-15"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Roche completes acquisition of Flatiron Health",
+          "url": "https://www.roche.com/media/releases/med-cor-2018-04-06",
+          "kind": "document",
+          "citation": "Roche media release (Apr 6, 2018)"
+        }
+      ],
+      "discrepancies": [
+        {
+          "field": "announcedDate",
+          "note": "Roche announced the acquisition on Feb 15, 2018.",
+          "url": "https://www.roche.com/media/releases/med-cor-2018-02-15",
+          "value": "2018-01-08"
+        }
+      ]
     },
     "deal23": {
       "sources": [
@@ -507,8 +614,39 @@
         "dealType": {
           "value": "Acquisition",
           "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015720001121/ex10-1.htm"
+        },
+        "closedDate": {
+          "value": "2021-08-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015721000850/form8-k.htm"
+        },
+        "announcedDate": {
+          "value": "2020-09-21",
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015720001121/ex99-1.htm"
+        },
+        "dealValue": {
+          "value": 8000,
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015720001121/ex99-1.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Illumina Form 8-K completing the GRAIL acquisition",
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015721000850/form8-k.htm",
+          "kind": "document"
+        },
+        {
+          "title": "Illumina to Acquire GRAIL to Launch New Era of Cancer Detection",
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015720001121/ex99-1.htm",
+          "kind": "document",
+          "citation": "Illumina press release (Sep 21, 2020)"
+        },
+        {
+          "title": "Illumina Acquires GRAIL",
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015721000850/ex99-1.htm",
+          "kind": "document",
+          "citation": "GRAIL completion announcement (Aug 18, 2021)"
+        }
+      ]
     },
     "deal30": {
       "fields": {
@@ -583,6 +721,10 @@
         "closedDate": {
           "value": "2020-11-03",
           "url": "https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/"
+        },
+        "dealValue": {
+          "value": 145,
+          "url": "https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/"
         }
       }
     },
@@ -599,8 +741,27 @@
         "dealValue": {
           "value": 2900,
           "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm"
+        },
+        "closedDate": {
+          "value": "2023-03-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036123011046/ny20008100x2_8k.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Myovant Form 8-K completing the Sumitovant merger",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036123011046/ny20008100x2_8k.htm",
+          "kind": "document"
+        }
+      ],
+      "discrepancies": [
+        {
+          "field": "announcedDate",
+          "note": "The release is dated Oct 23, 2022.",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm",
+          "value": "2022-10-24"
+        }
+      ]
     },
     "deal35": {
       "fields": {
@@ -620,7 +781,15 @@
           "value": 375,
           "url": "https://www.sec.gov/Archives/edgar/data/899923/000119312518175904/d568140d8k.htm"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "note": "The Form 8-K says Myriad completed the acquisition on Jul 31, 2018.",
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000119312518233611/d596171d8k.htm",
+          "value": "2018-08-01"
+        }
+      ]
     },
     "deal36": {
       "fields": {
@@ -639,8 +808,19 @@
         "closedDate": {
           "value": "2022-11-01",
           "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992322000137/mygn-20221101.htm"
+        },
+        "dealValue": {
+          "value": 67.5,
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992322000137/mygn-xq322earningsreleasex.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Myriad Genetics Q3 2022 earnings release",
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992322000137/mygn-xq322earningsreleasex.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal37": {
       "fields": {
@@ -695,8 +875,28 @@
         "announcedDate": {
           "value": "2023-03-13",
           "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312523068538/d408093d8k.htm"
+        },
+        "closedDate": {
+          "value": "2023-12-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1060736/000119312523294938/d557257d8k.htm"
+        },
+        "dealValue": {
+          "value": 43000,
+          "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312523068538/d408093dex991.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Seagen Form 8-K completing the Pfizer merger",
+          "url": "https://www.sec.gov/Archives/edgar/data/1060736/000119312523294938/d557257d8k.htm",
+          "kind": "document"
+        },
+        {
+          "title": "Pfizer Invests $43 Billion to Battle Cancer",
+          "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312523068538/d408093dex991.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal40": {
       "fields": {
@@ -715,8 +915,19 @@
         "dealValue": {
           "value": 16400,
           "url": "https://www.sec.gov/Archives/edgar/data/203527/000110465920089336/tm2026337d1_ex99-1.htm"
+        },
+        "closedDate": {
+          "value": "2021-04-15",
+          "url": "https://www.sec.gov/Archives/edgar/data/203527/000119312521117256/d171798d8k.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Varian Form 8-K completing the merger",
+          "url": "https://www.sec.gov/Archives/edgar/data/203527/000119312521117256/d171798d8k.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal41": {
       "fields": {
@@ -731,8 +942,27 @@
         "announcedDate": {
           "value": "2020-09-13",
           "url": "https://www.sec.gov/Archives/edgar/data/882095/000095010320017822/dp136480_8k.htm"
+        },
+        "dealValue": {
+          "value": 21000,
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000095010320017822/dp136480_ex9901.htm"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "note": "The Form 8-K says Gilead completed the acquisition on Oct 23, 2020.",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000110465920117765/tm2030810d13_8k.htm",
+          "value": "2020-10-22"
+        }
+      ],
+      "sources": [
+        {
+          "title": "Gilead Sciences announcement of the Immunomedics acquisition",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000095010320017822/dp136480_ex9901.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal42": {
       "fields": {
@@ -795,8 +1025,19 @@
         "announcedDate": {
           "value": "2017-06-16",
           "url": "https://www.sec.gov/Archives/edgar/data/31791/000119312517206411/d410886d8k.htm"
+        },
+        "closedDate": {
+          "value": "2017-12-19",
+          "url": "https://www.sec.gov/Archives/edgar/data/31791/000119312517374871/d512308d8k.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "PerkinElmer Form 8-K completing the EUROIMMUN acquisition",
+          "url": "https://www.sec.gov/Archives/edgar/data/31791/000119312517374871/d512308d8k.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal45": {
       "sources": [
@@ -895,8 +1136,19 @@
         "announcedDate": {
           "value": "2016-02-01",
           "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465916092968/a16-3252_18k.htm"
+        },
+        "closedDate": {
+          "value": "2017-10-03",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465917060403/a17-21092_38k.htm"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Abbott Form 8-K completing the Alere acquisition",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465917060403/a17-21092_38k.htm",
+          "kind": "document"
+        }
+      ]
     },
     "deal50": {
       "fields": {
@@ -955,6 +1207,10 @@
         "announcedDate": {
           "value": "2020-08-11",
           "url": "https://www.bayer.com/media/en-us/bayer-to-acquire-uk-based-biotech-kandy-therapeutics-ltd/"
+        },
+        "dealValue": {
+          "value": 425,
+          "url": "https://www.bayer.com/media/en-us/bayer-to-acquire-uk-based-biotech-kandy-therapeutics-ltd/"
         }
       }
     },
@@ -996,7 +1252,15 @@
           "value": 1200,
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000110465924102053/tm2424316d1_8k.htm"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "note": "Organon announced completion on Oct 28, 2024.",
+          "url": "https://www.organon.com/news/organon-completes-acquisition-of-dermavant-including-innovative-dermatologic-therapy-vtama-tapinarof-cream-1/",
+          "value": "2024-12-31"
+        }
+      ]
     },
     "deal55": {
       "fields": {
@@ -1241,6 +1505,10 @@
         },
         "dealType": {
           "value": "Acquisition",
+          "url": "https://www.cinven.com/news-insights/cinven-to-acquire-theramex/"
+        },
+        "announcedDate": {
+          "value": "2026-11-03",
           "url": "https://www.cinven.com/news-insights/cinven-to-acquire-theramex/"
         }
       }
@@ -1912,6 +2180,10 @@
         "lastKnownValuation": {
           "value": 13900,
           "url": "https://www.sec.gov/Archives/edgar/data/1477449/000155837021002118/tdoc-20201231x10k.htm"
+        },
+        "name": {
+          "value": "Livongo Health",
+          "url": "https://www.sec.gov/Archives/edgar/data/1477449/000110465920090575/tm2026658d1_8k.htm"
         }
       }
     },
@@ -1924,6 +2196,10 @@
         "stage": {
           "value": "Acquired by Hologic (2021)",
           "url": "https://www.sec.gov/Archives/edgar/data/859737/000085973721000012/holx-20210327.htm"
+        },
+        "name": {
+          "value": "Biotheranostics",
+          "url": "https://www.sec.gov/Archives/edgar/data/859737/000115752321000089/a52368387ex99_1.htm"
         }
       }
     },
@@ -1935,6 +2211,14 @@
         },
         "stage": {
           "value": "Acquired by Hologic (2024)",
+          "url": "https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
+        },
+        "name": {
+          "value": "Endomagnetics",
+          "url": "https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
+        },
+        "hq": {
+          "value": "Cambridge, UK",
           "url": "https://www.hologic.com/about/press-release/hologic-acquire-endomagnetics-ltd-breast-surgical-guidance-company"
         }
       }
@@ -1952,6 +2236,10 @@
         "hq": {
           "value": "Redwood City, CA",
           "url": "https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
+        },
+        "name": {
+          "value": "Gynesonics",
+          "url": "https://www.hologic.com/about/press-release/hologic-acquire-gynesonics-developer-minimally-invasive-solutions-womens-health"
         }
       }
     },
@@ -1959,6 +2247,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by CooperSurgical (2012)",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312512257770/d362335d8k.htm"
+        },
+        "name": {
+          "value": "ORIGIO a/s",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312512257770/d362335d8k.htm"
         }
       }
@@ -1968,6 +2260,10 @@
         "stage": {
           "value": "Acquired by CooperSurgical (2022)",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312521326207/d204711d8k.htm"
+        },
+        "name": {
+          "value": "Generate Life Sciences",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312521326207/d204711d8k.htm"
         }
       }
     },
@@ -1976,6 +2272,10 @@
         "stage": {
           "value": "Acquired by Organon (2021)",
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312521180652/d49288dex992.htm"
+        },
+        "name": {
+          "value": "Alydia Health",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312521180652/d49288dex992.htm"
         }
       }
     },
@@ -1983,6 +2283,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Organon (2021)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821825/000110465921137472/tm2131080d1_ex99-1.htm"
+        },
+        "name": {
+          "value": "Forendo Pharma",
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000110465921137472/tm2131080d1_ex99-1.htm"
         }
       }
@@ -1995,6 +2299,10 @@
         },
         "founded": {
           "value": 2011,
+          "url": "https://news.cision.com/vitrolife-ab--publ-/r/vitrolife-acquires-igenomix-and-creates-a-global-leader-in-reproductive-health,c3382442"
+        },
+        "name": {
+          "value": "Igenomix",
           "url": "https://news.cision.com/vitrolife-ab--publ-/r/vitrolife-acquires-igenomix-and-creates-a-global-leader-in-reproductive-health,c3382442"
         }
       }
@@ -2040,6 +2348,10 @@
         "stage": {
           "value": "Acquired by LabCorp (2016)",
           "url": "https://www.sec.gov/Archives/edgar/data/920148/000119312516660283/d200155d8k.htm"
+        },
+        "name": {
+          "value": "Sequenom",
+          "url": "https://www.sec.gov/Archives/edgar/data/920148/000119312516660283/d200155d8k.htm"
         }
       }
     },
@@ -2052,6 +2364,14 @@
         "stage": {
           "value": "Acquired by Exact Sciences (2019)",
           "url": "https://www.sec.gov/Archives/edgar/data/1131324/000110465919061746/tm1922359d1_8k.htm"
+        },
+        "name": {
+          "value": "Genomic Health",
+          "url": "https://www.sec.gov/Archives/edgar/data/1124140/000110465919042167/a19-15265_3ex99d1.htm"
+        },
+        "hq": {
+          "value": "Redwood City, CA",
+          "url": "https://www.sec.gov/Archives/edgar/data/1124140/000110465919042167/a19-15265_3ex99d1.htm"
         }
       }
     },
@@ -2104,6 +2424,10 @@
         "description": {
           "value": "Oncology-specific EHR and real-world evidence platform — 265+ community cancer clinics, data includes breast and ovarian cancer outcomes",
           "url": "https://flatiron.com/"
+        },
+        "hq": {
+          "value": "New York, NY",
+          "url": "https://www.roche.com/media/releases/med-cor-2018-02-15"
         }
       }
     },
@@ -2128,6 +2452,10 @@
         "stage": {
           "value": "Acquired by Hologic (2021)",
           "url": "https://www.sec.gov/Archives/edgar/data/859737/000085973722000004/holx-20211225.htm"
+        },
+        "name": {
+          "value": "Bolder Surgical",
+          "url": "https://www.sec.gov/Archives/edgar/data/859737/000115752321001297/a52518777_ex991.htm"
         }
       }
     },
@@ -2140,6 +2468,10 @@
         "stage": {
           "value": "Acquired by Hologic (2018)",
           "url": "https://www.sec.gov/Archives/edgar/data/859737/000085973718000016/a8-kxfocalclosing10118.htm"
+        },
+        "name": {
+          "value": "Focal Therapeutics",
+          "url": "https://www.sec.gov/Archives/edgar/data/859737/000085973718000016/a8-kxfocalclosing10118.htm"
         }
       }
     },
@@ -2147,6 +2479,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by CooperSurgical (2024)",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140425000010/cooperq12025pressrelease.htm"
+        },
+        "name": {
+          "value": "obp Surgical",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140425000010/cooperq12025pressrelease.htm"
         }
       }
@@ -2168,6 +2504,10 @@
         "stage": {
           "value": "Acquired by Boston Scientific (2018)",
           "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572518000019/q12018earningsrelease.htm"
+        },
+        "name": {
+          "value": "nVision Medical",
+          "url": "https://www.sec.gov/Archives/edgar/data/885725/000088572518000019/q12018earningsrelease.htm"
         }
       }
     },
@@ -2175,6 +2515,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Illumina (2021)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015720001121/ex10-1.htm"
+        },
+        "name": {
+          "value": "GRAIL",
           "url": "https://www.sec.gov/Archives/edgar/data/1110803/000095015720001121/ex10-1.htm"
         }
       }
@@ -2187,6 +2531,10 @@
         },
         "stage": {
           "value": "Acquired by Astorg (2024)",
+          "url": "https://www.weil.com/articles/weil-advises-astorg-in-take-private-acquisition-of-hamilton-thorne"
+        },
+        "name": {
+          "value": "Hamilton Thorne",
           "url": "https://www.weil.com/articles/weil-advises-astorg-in-take-private-acquisition-of-hamilton-thorne"
         }
       }
@@ -2220,6 +2568,10 @@
         "stage": {
           "value": "Acquired by Laborie Medical (2018)",
           "url": "https://www.sec.gov/Archives/edgar/data/894237/000119312518127561/d569300d8k.htm"
+        },
+        "name": {
+          "value": "Cogentix Medical",
+          "url": "https://www.sec.gov/Archives/edgar/data/894237/000114036118013088/form8k.htm"
         }
       }
     },
@@ -2231,6 +2583,10 @@
         },
         "founded": {
           "value": 2014,
+          "url": "https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/"
+        },
+        "name": {
+          "value": "Nine Continents Medical",
           "url": "https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/"
         }
       }
@@ -2248,6 +2604,10 @@
         "founded": {
           "value": 2016,
           "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm"
+        },
+        "name": {
+          "value": "Myovant Sciences",
+          "url": "https://www.sec.gov/Archives/edgar/data/1679082/000114036122038147/ny20005635x1_ex99-1.htm"
         }
       }
     },
@@ -2260,6 +2620,10 @@
         "stage": {
           "value": "Acquired by Myriad Genetics (2018)",
           "url": "https://www.sec.gov/Archives/edgar/data/899923/000119312518175904/d568140d8k.htm"
+        },
+        "name": {
+          "value": "Counsyl",
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000119312518175904/d568140d8k.htm"
         }
       }
     },
@@ -2268,6 +2632,10 @@
         "stage": {
           "value": "Acquired by Myriad Genetics (2022)",
           "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992322000137/mygn-20221101.htm"
+        },
+        "name": {
+          "value": "Gateway Genomics",
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992322000137/mygn-20221101.htm"
         }
       }
     },
@@ -2275,6 +2643,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Pfizer (2023)",
+          "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312523068538/d408093d8k.htm"
+        },
+        "name": {
+          "value": "Seagen",
           "url": "https://www.sec.gov/Archives/edgar/data/78003/000119312523068538/d408093d8k.htm"
         }
       }
@@ -2296,6 +2668,10 @@
         "stage": {
           "value": "Acquired by Gilead Sciences (2020)",
           "url": "https://www.sec.gov/Archives/edgar/data/882095/000095010320017822/dp136480_8k.htm"
+        },
+        "name": {
+          "value": "Immunomedics",
+          "url": "https://www.sec.gov/Archives/edgar/data/882095/000095010320017822/dp136480_8k.htm"
         }
       }
     },
@@ -2308,6 +2684,10 @@
         "stage": {
           "value": "Acquired by Exact Sciences (2021)",
           "url": "https://www.sec.gov/Archives/edgar/data/1124140/000110465921000628/tm211558d1_ex99-1.htm"
+        },
+        "name": {
+          "value": "Thrive Earlier Detection",
+          "url": "https://www.sec.gov/Archives/edgar/data/1124140/000110465920118372/tm2034190d2_ex99-1.htm"
         }
       }
     },
@@ -2324,6 +2704,10 @@
         "founded": {
           "value": 2004,
           "url": "https://www.sec.gov/Archives/edgar/data/1124140/000112414022000005/exas-20220110xexx992.htm"
+        },
+        "name": {
+          "value": "PreventionGenetics",
+          "url": "https://www.sec.gov/Archives/edgar/data/1124140/000112414022000005/exas-20220110xexx992.htm"
         }
       }
     },
@@ -2331,6 +2715,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by PerkinElmer (2017)",
+          "url": "https://www.sec.gov/Archives/edgar/data/31791/000119312517206411/d410886d8k.htm"
+        },
+        "name": {
+          "value": "EUROIMMUN",
           "url": "https://www.sec.gov/Archives/edgar/data/31791/000119312517206411/d410886d8k.htm"
         }
       }
@@ -2351,6 +2739,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Hologic (2019)",
+          "url": "https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm"
+        },
+        "name": {
+          "value": "SuperSonic Imagine",
           "url": "https://www.sec.gov/Archives/edgar/data/859737/000119312519235286/d795724d8k.htm"
         }
       }
@@ -2384,6 +2776,10 @@
         "stage": {
           "value": "Acquired by Myriad Genetics (2016)",
           "url": "https://www.sec.gov/Archives/edgar/data/899923/000119312516608366/d195219d8k.htm"
+        },
+        "name": {
+          "value": "Sividon Diagnostics",
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000119312516608366/d195219d8k.htm"
         }
       }
     },
@@ -2391,6 +2787,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Abbott (2017)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465916092968/a16-3252_18k.htm"
+        },
+        "name": {
+          "value": "Alere",
           "url": "https://www.sec.gov/Archives/edgar/data/1800/000110465916092968/a16-3252_18k.htm"
         }
       }
@@ -2416,6 +2816,10 @@
         "hq": {
           "value": "San Diego, CA",
           "url": "https://www.sec.gov/Archives/edgar/data/820237/000119312512193510/d343874dex991.htm"
+        },
+        "name": {
+          "value": "Gen-Probe",
+          "url": "https://www.sec.gov/Archives/edgar/data/820237/000119312512193510/d343874dex991.htm"
         }
       }
     },
@@ -2427,6 +2831,10 @@
         },
         "founded": {
           "value": 2017,
+          "url": "https://www.bayer.com/media/en-us/bayer-to-acquire-uk-based-biotech-kandy-therapeutics-ltd/"
+        },
+        "name": {
+          "value": "KaNDy Therapeutics",
           "url": "https://www.bayer.com/media/en-us/bayer-to-acquire-uk-based-biotech-kandy-therapeutics-ltd/"
         }
       }
@@ -2447,6 +2855,10 @@
         },
         "stage": {
           "value": "Acquired by Organon (2024)",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821825/000110465924102053/tm2424316d1_8k.htm"
+        },
+        "name": {
+          "value": "Dermavant Sciences",
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000110465924102053/tm2424316d1_8k.htm"
         }
       }
@@ -4649,6 +5061,14 @@
         "stage": {
           "value": "Acquired by Sun Pharma (2026)",
           "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526493929/d269449d8k.htm"
+        },
+        "name": {
+          "value": "Organon",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm"
+        },
+        "hq": {
+          "value": "Jersey City, NJ",
+          "url": "https://www.sec.gov/Archives/edgar/data/1821825/000119312526178718/d38652dex991.htm"
         }
       }
     },
@@ -4656,6 +5076,14 @@
       "fields": {
         "stage": {
           "value": "Under agreement to Cinven (announced 2026-11-03; pending close)",
+          "url": "https://www.cinven.com/news-insights/cinven-to-acquire-theramex/"
+        },
+        "name": {
+          "value": "Theramex",
+          "url": "https://www.cinven.com/news-insights/cinven-to-acquire-theramex/"
+        },
+        "hq": {
+          "value": "London, UK",
           "url": "https://www.cinven.com/news-insights/cinven-to-acquire-theramex/"
         }
       }
@@ -4669,6 +5097,10 @@
         "hq": {
           "value": "Adelaide, Australia",
           "url": "https://investors.maynepharma.com/"
+        },
+        "name": {
+          "value": "Mayne Pharma",
+          "url": "https://www.gedeonrichter.com/en/news/261116_2"
         }
       }
     },
@@ -4689,6 +5121,10 @@
         "hq": {
           "value": "Barcelona, Spain",
           "url": "https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics"
+        },
+        "name": {
+          "value": "Reveal Genomics",
+          "url": "https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics"
         }
       }
     },
@@ -4701,6 +5137,10 @@
         "hq": {
           "value": "New York, NY",
           "url": "https://www.elektrahealth.com/terms-of-use/"
+        },
+        "name": {
+          "value": "Elektra Health",
+          "url": "https://flo.health/newsroom/flo-health-acquires-elektra-health-as-the-company-expands-into-telemedicine"
         }
       }
     },
@@ -4709,6 +5149,10 @@
         "stage": {
           "value": "Acquired by Willow (2026)",
           "url": "https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html"
+        },
+        "name": {
+          "value": "Swehl",
+          "url": "https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html"
         }
       }
     },
@@ -4716,6 +5160,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Willow (2026)",
+          "url": "https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html"
+        },
+        "name": {
+          "value": "Momtech",
           "url": "https://finance.yahoo.com/healthcare/articles/willow-original-femtech-disruptor-acquires-130000361.html"
         }
       }
@@ -4729,6 +5177,42 @@
         "hq": {
           "value": "New York, NY",
           "url": "https://lemmelive.com/pages/terms-of-conditions-of-service-and-sale"
+        },
+        "name": {
+          "value": "Lemme",
+          "url": "https://www.nutraingredients.com/Article/2026/12/15/lemme-to-be-acquired-by-the-quality-group/"
+        }
+      }
+    },
+    "c29": {
+      "fields": {
+        "name": {
+          "value": "Cook Medical Reproductive Health",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312522029799/d310069dex992.htm"
+        }
+      }
+    },
+    "c30": {
+      "fields": {
+        "name": {
+          "value": "ZyMōt Fertility",
+          "url": "https://www.coopersurgical.com/press-release/coopersurgical-has-acquired-zymot-fertility/"
+        }
+      }
+    },
+    "c55": {
+      "fields": {
+        "name": {
+          "value": "TherapeuticsMD",
+          "url": "https://www.sec.gov/Archives/edgar/data/25743/000119312522298002/d409080dex991.htm"
+        }
+      }
+    },
+    "c73": {
+      "fields": {
+        "name": {
+          "value": "Indira IVF",
+          "url": "https://eqtgroup.com/news/bpea-eqt-to-acquire-a-majority-stake-in-indira-ivf-indias-largest-chain-of-fertility-clinics-2023-07-28"
         }
       }
     }

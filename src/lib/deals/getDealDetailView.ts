@@ -99,8 +99,16 @@ export function getDealDetailView(
     deal,
     dealCitations(deal.acquisition.id).sources,
   );
-  const classification = classifyDeal(deal.acquisition);
-  const closeDays = classification.status === "completed"
+  const unresolved = dealCitations(deal.acquisition.id).unresolved;
+  const recorded = classifyDeal(deal.acquisition);
+  const classification: DealClassification = unresolved
+    ? {
+      ...recorded,
+      statusLabel: `Recorded as ${recorded.statusLabel.toLowerCase()}`,
+      statusDetail: `${recorded.statusDetail} Unconfirmed by a public source.`,
+    }
+    : recorded;
+  const closeDays = classification.status === "completed" && !unresolved
     ? closeDurationDays(
       deal.acquisition.announcedDate,
       deal.acquisition.closedDate,

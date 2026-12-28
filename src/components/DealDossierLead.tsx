@@ -39,11 +39,14 @@ export default function DealDossierLead({ view }: { view: DealDetailView }) {
         {acq.dealType}
         {structure}
         {deal.acquirer.ticker ? ` · ${deal.acquirer.ticker}` : ""}
-        {sector ? `. Recorded sector: ${sector}.` : "."} {dealStatusSentence(
-          view.announcedLabel,
-          view.closedLabel,
-          view.classification.status,
-        )}
+        {sector ? `. Recorded sector: ${sector}.` : "."} {view.fieldCitations
+            .dealUnresolved
+          ? `Recorded announcement date ${view.announcedLabel}.`
+          : dealStatusSentence(
+            view.announcedLabel,
+            view.closedLabel,
+            view.classification.status,
+          )}
       </p>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
         {acq.id === FEATURED_DEAL_ID

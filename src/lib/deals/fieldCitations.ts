@@ -285,6 +285,12 @@ export function buildFieldCitationLedger(
   const companyFields = companyFieldCitations(target);
   const all = [...dealFields, ...companyFields];
   const linked = all.filter((item) => item.link).length;
+  const differing = all.filter((item) => item.discrepancy).length;
+  const differs = differing === 0
+    ? ""
+    : ` ${differing} ${
+      differing === 1 ? "field differs" : "fields differ"
+    } from a public source.`;
   return {
     dealLinks: dealLinks(acquisition),
     companyLinks: companyLinks(target, acquisitions),
@@ -292,6 +298,7 @@ export function buildFieldCitationLedger(
     companyFields,
     dealUnresolved: dealCitations(acquisition.id).unresolved,
     companyUnresolved: companyCitations(target.id).unresolved,
-    summary: `${linked} of ${all.length} fields have a direct source URL.`,
+    summary:
+      `${linked} of ${all.length} fields have a direct source URL.${differs}`,
   };
 }
