@@ -207,6 +207,9 @@ export default function CompanySimilarity() {
   const activeResults = mode === "single"
     ? similarities
     : portfolioMatches.matches;
+  const visibleResults = activeResults.filter((result) =>
+    result.similarity !== null || result.sharedFactors.length > 0
+  );
 
   return (
     <motion.div
@@ -358,7 +361,7 @@ export default function CompanySimilarity() {
             </p>
           )
           : null}
-        {activeResults.map((result, i) => (
+        {visibleResults.map((result, i) => (
           <motion.div
             key={result.company.id}
             initial={{ opacity: 0, x: -20 }}
