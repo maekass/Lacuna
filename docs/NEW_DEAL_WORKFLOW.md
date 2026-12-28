@@ -156,13 +156,13 @@ Omit `dealValue` entirely.
 
 ```json
 "provenance": {
-  "lastUpdated": "2026-12-22",
-  "datasetVersion": "v12",
+  "lastUpdated": "2026-12-28",
+  "datasetVersion": "v13",
   ...
 }
 ```
 
-The committed dataset is v12, last updated 2026-12-22. Bump `lastUpdated` on
+The committed dataset is v13, last updated 2026-12-28. Bump `lastUpdated` on
 every release; bump `datasetVersion` when shipping a curated release. Do not
 copy an older version string over the live file.
 

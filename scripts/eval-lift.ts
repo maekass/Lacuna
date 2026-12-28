@@ -55,7 +55,7 @@ import {
 } from "../src/lib/ai/evals/lift/types";
 
 const FIXTURES = "src/lib/ai/evals/fixtures";
-const EVAL_SET_PATH = `${FIXTURES}/lift-eval-set.v1.json`;
+const EVAL_SET_PATH = `${FIXTURES}/lift-eval-set.v2.json`;
 const THRESHOLDS_PATH = `${FIXTURES}/lift-gate.thresholds.json`;
 const BASELINE_PATH = `${FIXTURES}/lift-baseline.report.json`;
 

@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "lastUpdated": "2026-12-22",
-    "datasetVersion": "v12",
+    "lastUpdated": "2026-12-28",
+    "datasetVersion": "v13",
     "sources": [
       "SEC EDGAR filings (acquisitions, 8-K/10-K)",
       "Crunchbase (funding rounds, where cited)",
@@ -85,7 +85,12 @@
       "deal69, deal70 and deal72 use acquirer-willow. Willow remains catalog company c131, following the Ro company-plus-acquirer convention. deal69 and deal70 cite Willow's Oct 27, 2026 Business Wire release as syndicated on Yahoo Finance, plus WWD and MedCity News. They store closedDate 2026-10-27 because WWD and MedCity News describe completed purchases on that date. deal72 records the 2025 Elvie sale that the catalog had still listed as private.",
       "Pending at entry, with no closedDate: deal63, deal64, deal65, deal66, deal67, deal73. deal68 is completed as of the Dec 3, 2026 reporting date and has no closedDate: Flo's Dec 3 release title says Flo Health Acquires Elektra Health, the body uses acquiring language, and Healthcare Dive reported a close in October 2026 without a calendar day.",
       "deal73 The Quality Group / Lemme is a pending consumer-wellness acquisition announced 2026-12-15. Official terms were not disclosed; a reported $1 billion figure is not stored as dealValue. Lemme HQ New York, NY cites the company terms mailing address.",
-      "deal74 Therabody / Embr Labs thermal technology is an IP carve-out on new catalog row c163. Therabody and Femtech Insider describe a completed IP purchase on 2026-11-18; Embr Labs continues to sell and support Embr Wave 2. Terms undisclosed. HQ omitted: no sourced headquarters for the asset bundle."
+      "deal74 Therabody / Embr Labs thermal technology is an IP carve-out on new catalog row c163. Therabody and Femtech Insider describe a completed IP purchase on 2026-11-18; Embr Labs continues to sell and support Embr Wave 2. Terms undisclosed. HQ omitted: no sourced headquarters for the asset bundle.",
+      "2026-12-28: v13. Corrected deal3 from an unsourced Ro/Nurx acquisition to the Thirty Madison and Nurx merger announced 2022-02-09. Removed the stored $300M figure: the opened release uses $300M as expected 2022 revenue, and Healthcare IT News says the all-stock terms were not disclosed. deal12 closedDate removed: Cooper FY2023 10-K records a $45.0M termination fee paid 2023-08-09. deal12 stores the 10-K asset-purchase consideration of $875.0M; the agreement did not close. Added deal75-deal80 from opened CooperSurgical releases plus a filing or independent trade page. AOA Dx Follow the Exits remains a 2000-2024 coverage frame, not a deal list. Founding years for new rows stay blank. No USD conversion was applied to the Wallace sterling figure.",
+      "deal57 dealValue corrected from 190 to 131.6. Hims & Hers announcement and close pages say financial details were not disclosed. The Sep 30, 2021 10-Q states a $131.6 million accounting purchase price.",
+      "deal58 dealValue 534 removed. Fresenius states up to €500 million including earn-outs for the whole Eugin Group. Fertility Bridge says IVI RMA declined to break out North American terms. announcedDate corrected from 2023-11-01 to 2023-11-08, the date on the opened Fresenius announcement.",
+      "deal23 HQ corrected from Redwood City, CA to Austin, TX. Hologic FY2020 10-K says Acessa is located in Austin, Texas. The 10-K completion date is August 23, 2020, two days before the stored announcement date, so closedDate was removed. dealValue stays 80, the cash figure on the opened announcement coverage. The 10-K purchase price of $161.3 million includes contingent consideration and is recorded in the value note only.",
+      "deal5 and deal6 were left unchanged. Opened searches did not produce a page naming both Teladoc and the stored target."
     ],
     "purpose": "Educational demonstration dataset for portfolio project. Not for commercial investment decisions.",
     "disclaimer": "Data compiled from public sources for educational visualization. Verify independently before any commercial use."
@@ -310,14 +315,13 @@
       "evidenceClass": "consumer_wellness",
       "name": "Nurx",
       "sector": "General Wellness",
-      "stage": "Acquired by Ro (2021)",
+      "stage": "Merged with Thirty Madison (2022)",
       "founded": 2015,
       "hq": "San Francisco, CA",
       "description": "Telehealth for birth control and women's health",
       "sources": [
-        "Nurx.com - company website (now Ro)",
-        "TechCrunch - Ro acquisition (Dec 2021)",
-        "Crunchbase - crunchbase.com/organization/nurx"
+        "Thirty Madison PR Newswire release (Feb 9, 2022) https://www.prnewswire.com/news-releases/thirty-madison-and-nurx-to-merge-creating-the-leading-virtual-specialty-care-platform-301478752.html",
+        "Healthcare IT News (Feb 9, 2022) https://www.healthcareitnews.com/news/nurx-and-thirty-madison-merging-create-virtual-specialty-care-platform"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -631,15 +635,14 @@
       "evidenceClass": "fertility_science",
       "name": "Cook Medical Reproductive Health",
       "sector": "Fertility",
-      "stage": "Acquired by CooperSurgical (2022)",
+      "stage": "CooperSurgical agreement terminated (2023)",
       "founded": 1963,
       "hq": "Bloomington, IN",
       "description": "Reproductive health business unit of Cook Medical — IVF catheters, embryo transfer devices, and assisted reproduction products",
       "sources": [
         "CooperCompanies investor relations - press release (Feb 7, 2022)",
         "Cook Medical company website",
-        "Fierce Healthcare - Cook Medical divestiture to CooperSurgical, 2022",
-        "Cooper Companies 10-K filing, SEC EDGAR - coopercompanies.com/investors"
+        "CooperCompanies Form 10-K for the year ended Oct 31, 2023 https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -848,11 +851,12 @@
       "sector": "Gynecological Surgery",
       "stage": "Acquired by Hologic (2020)",
       "founded": 2005,
-      "hq": "Redwood City, CA",
+      "hq": "Austin, TX",
       "description": "Minimally invasive radiofrequency ablation system (Acessa ProVu) for treatment of symptomatic uterine fibroids — alternative to hysterectomy",
       "sources": [
-        "Business Wire — Hologic press release (Aug 25, 2020)",
-        "Hologic investor relations"
+        "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid",
+        "MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/",
+        "Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -1035,7 +1039,8 @@
       "hq": "Dayton, OH",
       "description": "Implantable tibial nerve stimulator (ITNS) for overactive bladder — miniaturized, self-powered device placed under local anesthesia; no patient activation or recharging required",
       "sources": [
-        "Globe Newswire — Coloplast press release (Nov 3, 2020)"
+        "Coloplast press release (Nov 3, 2020) https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/",
+        "MassDevice (Nov 3, 2020) https://www.massdevice.com/coloplast-sees-revenue-growth-accelerating-in-2021-acquires-nine-continents-medical/"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -1257,9 +1262,8 @@
       "hq": "Tucson, AZ",
       "description": "Digital specimen radiography, breast lesion localization (LOCalizer), and sentinel lymph node biopsy solutions — VisionCT first 3D breast specimen CT system",
       "sources": [
-        "PR Newswire — Hologic press release (Jul 31, 2018)",
-        "BioSpace — deal coverage (Jul 31, 2018)",
-        "Hologic investor relations — SEC 10-K FY2019"
+        "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html",
+        "Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -1415,9 +1419,9 @@
       "hq": "Gosselies, Belgium",
       "description": "Drug discovery company developing fezolinetant for menopausal vasomotor symptoms; formerly Euroscreen SA",
       "sources": [
-        "Astellas Pharma press release (May 17, 2017)",
-        "PR Newswire - Astellas completes acquisition (May 2017)",
-        "Astellas newsroom - newsroom.astellas.com"
+        "Astellas PR Newswire release (Apr 2, 2017) https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html",
+        "Fierce Biotech (Apr 3, 2017) https://www.fiercebiotech.com/biotech/astellas-to-buy-gpcr-specialist-ogeda-for-eu500m-upfront",
+        "Astellas PR Newswire completion release (May 16, 2017) https://www.prnewswire.com/news-releases/astellas-completes-acquisition-of-ogeda-sa-300458739.html"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -1491,12 +1495,9 @@
       "hq": "San Francisco, CA",
       "description": "Teledermatology platform with personalized treatment plans and compounding pharmacy; majority female user base",
       "sources": [
-        "Hims & Hers investor relations press release (June 24, 2021)",
-        "Business Wire - acquisition completion (July 7, 2021)",
-        "MobiHealthNews coverage (June 2021)",
-        "Crunchbase - crunchbase.com/organization/apostrophe",
-        "TechCrunch - Hims & Hers acquisition coverage, 2021",
-        "Company website - apostrophe.com"
+        "Hims & Hers investor relations announcement (Jun 24, 2021) https://investors.hims.com/news/news-details/2021/Hims--Hers-Deepens-Dermatology-Investment-Acquires-Apostrophe/default.aspx",
+        "Hims & Hers investor relations close release (Jul 7, 2021) https://investors.hims.com/news/news-details/2021/Hims--Hers-Completes-Acquisition-of-Apostrophe/default.aspx",
+        "Hims & Hers Form 10-Q acquisitions note for the nine months ended Sep 30, 2021 https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/R11.htm"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -1513,9 +1514,9 @@
       "hq": "Barcelona, Spain",
       "description": "Global fertility network including Boston IVF and TRIO (Toronto); 13 labs and 32 satellite offices in North America",
       "sources": [
-        "Business Wire - IVI RMA completion announcement (January 31, 2024)",
-        "PitchBook (November 2023) - deal reporting",
-        "Fresenius SE press release (divestiture)"
+        "Fresenius announcement (Nov 8, 2023) https://www.fresenius.com/Fresenius-sharpens-focus-and-sells-fertility-services-group-Eugin",
+        "Fresenius completion release (Jan 31, 2024) https://www.fresenius.com/node/6777",
+        "Fertility Bridge (Nov 16, 2023) https://www.fertilitybridge.com/news-articles/ivi-rma-acquisition-eugin-boston-ivf-trio-plans"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -1595,9 +1596,8 @@
       "hq": "Seattle, WA",
       "description": "Virtual menopause and perimenopause clinic with OB-GYN and dietitian network",
       "sources": [
-        "GeekWire - acquisition coverage (October 2022)",
-        "Business Wire - Unified Women's Healthcare acquisition announcement (October 2022)",
-        "Tracxn - funding history ($4.12M over 4 rounds)"
+        "Unified Women's Healthcare announcement (Oct 18, 2022) https://unifiedwomenshealthcare.com/unified-womens-healthcare-acquires-gennev-to-become-the-leader-in-menopause-care-in-the-u-s/",
+        "GeekWire (Oct 19, 2022) https://www.geekwire.com/2022/unified-womens-healthcare-acquires-seattle-menopause-health-startup-gennev/"
       ],
       "foundedPrecision": "year",
       "catalogEntryReason": "deal-list",
@@ -3366,6 +3366,109 @@
       "catalogEntryReason": "deal-list",
       "catalogEntryDate": "2026-12-22",
       "outcomeType": "acquired"
+    },
+    {
+      "id": "c164",
+      "evidenceClass": "clinical_therapeutic",
+      "name": "EndoSee",
+      "sector": "Gynecological Surgery",
+      "stage": "Acquired by CooperSurgical (2014)",
+      "hq": "Los Altos, CA",
+      "description": "Developer of an office-based disposable hysteroscopy system, the EndoSee Office Hysteroscope",
+      "sources": [
+        "CooperCompanies investor relations press release (Oct 8, 2014) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee",
+        "CooperCompanies fourth quarter and full year 2014 results press release (Dec 4, 2014) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-announces-fourth-quarter-and-full-year-2014",
+        "Medical Product Outsourcing https://www.mpo-mag.com/breaking-news/cooper-companies-buys-endosee-corporation/"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-28",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c165",
+      "evidenceClass": "fertility_science",
+      "name": "Reprogenetics",
+      "sector": "Fertility",
+      "stage": "Acquired by CooperSurgical (2015)",
+      "hq": "Livingston, NJ",
+      "description": "Genetics laboratory specializing in preimplantation genetic screening and preimplantation genetic diagnosis used during IVF",
+      "sources": [
+        "CooperCompanies investor relations press release (Aug 10, 2015) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics",
+        "MassDevice (Aug 17, 2015) https://www.massdevice.com/coopersurgical-pays-47m-for-ivf-screener-reprogenetics/",
+        "CooperCompanies Form 10-Q for the quarter ended Jan 31, 2016 https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-28",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c166",
+      "evidenceClass": "fertility_science",
+      "name": "Research Instruments",
+      "sector": "Fertility",
+      "stage": "Acquired by CooperSurgical (2015)",
+      "hq": "Cornwall, UK",
+      "description": "Manufacturer and supplier of IVF medical devices and systems, including micromanipulation technology",
+      "sources": [
+        "CooperCompanies investor relations press release (Dec 17, 2015) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research",
+        "CooperCompanies Form 10-Q for the quarter ended Jan 31, 2016 https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-28",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c167",
+      "evidenceClass": "fertility_science",
+      "name": "Genesis Genetics",
+      "sector": "Fertility",
+      "stage": "Acquired by CooperSurgical (2016)",
+      "hq": "Plymouth, MI",
+      "description": "Genetics laboratory specializing in preimplantation genetic screening and preimplantation genetic diagnosis used during IVF",
+      "sources": [
+        "CooperCompanies investor relations press release (Apr 4, 2016) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis",
+        "CooperCompanies Form 10-Q for the quarter ended Apr 30, 2016 https://www.sec.gov/Archives/edgar/data/711404/000071140416000030/coo_20160430-10qq22016.htm"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-28",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c168",
+      "evidenceClass": "fertility_science",
+      "name": "Wallace IVF segment of Smiths Medical",
+      "sector": "Fertility",
+      "stage": "Acquired by CooperSurgical (2016)",
+      "description": "IVF product line of Smiths Medical, including embryo transfer catheters and oocyte retrieval needles",
+      "sources": [
+        "CooperCompanies investor relations press release (Nov 7, 2016; body datelined Nov 6, 2016) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical",
+        "Smiths Group company announcement (Nov 7, 2016) https://www.smiths.com/news-and-insights/news/2016/smiths-group-divests-wallace-for-140-million"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-28",
+      "outcomeType": "acquired"
+    },
+    {
+      "id": "c169",
+      "evidenceClass": "clinical_therapeutic",
+      "name": "Cook Medical select obstetrics, Doppler, and gynecology surgery assets",
+      "sector": "Maternal Health",
+      "stage": "Acquired by CooperSurgical (2023)",
+      "description": "Select Cook Medical assets including the Bakri Postpartum Balloon, cervical ripening balloon, Doppler blood flow monitor portfolio, and select surgical products",
+      "sources": [
+        "CooperCompanies investor relations press release (Nov 1, 2023) https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio",
+        "MedTech Dive (Nov 2, 2023) https://www.medtechdive.com/news/cooper-buys-cook-reproductive-health-products/698610/",
+        "CooperCompanies Form 10-K for the year ended Oct 31, 2023 https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm"
+      ],
+      "foundedPrecision": "unknown",
+      "catalogEntryReason": "deal-list",
+      "catalogEntryDate": "2026-12-28",
+      "outcomeType": "acquired"
     }
   ],
   "acquirers": [
@@ -3679,6 +3782,13 @@
       "name": "Willow",
       "sector": "Maternal Health",
       "hq": "San Francisco, CA"
+    },
+    {
+      "id": "acquirer-thirtymadison",
+      "name": "Thirty Madison",
+      "sector": "Digital Health",
+      "hq": "New York, NY",
+      "description": "Specialty telehealth company; Feb 9, 2022 release datelined New York"
     }
   ],
   "acquisitions": [
@@ -3725,21 +3835,18 @@
     {
       "id": "deal3",
       "targetId": "c12",
-      "acquirerId": "acquirer-ro",
+      "acquirerId": "acquirer-thirtymadison",
       "targetName": "Nurx",
-      "acquirerName": "Ro",
-      "announcedDate": "2021-12-15",
-      "closedDate": "2022-02-28",
-      "dealValue": 300,
-      "dealValueNote": "Estimated acquisition price ~$300M (not officially disclosed)",
-      "dealType": "Acquisition",
-      "source": "Press reports (TechCrunch, December 2021)",
-      "strategicRationale": "Expanded women's health services with birth control delivery, creating comprehensive female health offering",
-      "dealStructure": "Cash",
+      "acquirerName": "Thirty Madison",
+      "announcedDate": "2022-02-09",
+      "dealValueNote": "All-stock merger terms not disclosed. The Feb 9, 2022 release says Thirty Madison expects $300M in 2022 revenue; that figure is not a purchase price. Close was expected in the first half of 2022; no opened page states a close date.",
+      "dealType": "Merger",
+      "source": "Thirty Madison PR Newswire release (Feb 9, 2022) https://www.prnewswire.com/news-releases/thirty-madison-and-nurx-to-merge-creating-the-leading-virtual-specialty-care-platform-301478752.html; Healthcare IT News (Feb 9, 2022) https://www.healthcareitnews.com/news/nurx-and-thirty-madison-merging-create-virtual-specialty-care-platform",
+      "strategicRationale": "Thirty Madison and Nurx agreed to merge under the Thirty Madison brand, combining Nurx's female-focused digital care with Thirty Madison's specialty-care platform",
+      "dealStructure": "All-stock merger",
       "preDealValuation": 250,
       "preDealValuationSource": "Axios — Nurx funding coverage, 2021",
       "preDealValuationDate": "2021-01-01",
-      "computedPremium": 1.2,
       "preDealValuationDatePrecision": "year"
     },
     {
@@ -3901,12 +4008,12 @@
       "targetName": "Cook Medical Reproductive Health",
       "acquirerName": "CooperSurgical (CooperCompanies)",
       "announcedDate": "2022-02-07",
-      "closedDate": "2022-06-01",
-      "dealValueNote": "Terms not publicly disclosed",
+      "dealValueNote": "Cooper FY2023 10-K: asset purchase agreement dated Apr 6, 2022 for $875.0 million cash. The agreement did not close. CooperSurgical paid a $45.0 million termination fee on Aug 9, 2023. A later select-asset purchase is deal80.",
       "dealType": "Acquisition",
-      "source": "CooperCompanies investor relations press release (Feb 7, 2022); SEC EDGAR 8-K https://www.sec.gov/Archives/edgar/data/711404/000119312522029799/d310069dex992.htm",
+      "source": "CooperCompanies investor relations press release (Feb 7, 2022); SEC EDGAR 8-K https://www.sec.gov/Archives/edgar/data/711404/000119312522029799/d310069dex992.htm; CooperCompanies Form 10-K for the year ended Oct 31, 2023 https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm",
       "strategicRationale": "Added IVF catheters, embryo transfer devices and assisted reproduction products to strengthen global fertility device market position",
-      "dealStructure": "Cash"
+      "dealStructure": "Cash",
+      "dealValue": 875
     },
     {
       "id": "deal13",
@@ -4100,11 +4207,10 @@
       "targetName": "Acessa Health",
       "acquirerName": "Hologic",
       "announcedDate": "2020-08-25",
-      "closedDate": "2020-08-25",
       "dealValue": 80,
-      "dealValueNote": "~$80M cash + contingent revenue milestone payments",
+      "dealValueNote": "Opened announcement coverage: approximately $80 million cash plus contingent payments. Hologic FY2020 10-K: completed 2020-08-23 for a purchase price of $161.3 million, including a $3.0 million hold-back and contingent consideration of $81.8 million. dealValue stores the cash announcement figure, not the accounting purchase price.",
       "dealType": "Acquisition",
-      "source": "Business Wire — Hologic press release (Aug 25, 2020)",
+      "source": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid; MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/; Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm; Hologic Q4 FY2020 EX-99.1 https://www.sec.gov/Archives/edgar/data/859737/000115752320001427/a52319874ex99_1.htm",
       "strategicRationale": "Acessa ProVu radiofrequency ablation system broadens fibroid treatment portfolio — minimally invasive alternative to hysterectomy with less blood loss and faster recovery",
       "dealStructure": "Cash",
       "preDealValuation": 55,
@@ -4548,7 +4654,7 @@
       "dealValue": 85,
       "dealValueNote": "~$85M (Hologic press release)",
       "dealType": "Acquisition",
-      "source": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage",
+      "source": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html; Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm",
       "strategicRationale": "Digital specimen radiography and LOCalizer breast lesion localization expand Hologic's role in breast conserving surgery — complements mammography with interventional solutions",
       "dealStructure": "Cash",
       "preDealValuation": 55,
@@ -4698,11 +4804,11 @@
       "announcedDate": "2017-04-03",
       "closedDate": "2017-05-17",
       "dealValue": 560,
-      "dealValueNote": "EUR 500M upfront + up to EUR 300M development milestones; ~$560M USD at 2017 exchange rates",
+      "dealValueNote": "EUR 500M upfront + up to EUR 300M development milestones. Stored dealValue 560 is the prior USD conversion and was left unchanged. Fierce Biotech states €500 million ($534 million) upfront. Stored announcedDate 2017-04-03 was left unchanged; the opened PR Newswire page is dated Apr 2, 2017.",
       "dealType": "Acquisition",
       "dealStructure": "Cash + milestone payments",
       "earnoutComponent": "Up to EUR 300M contingent on fezolinetant development progress",
-      "source": "Astellas Pharma press release (May 17, 2017); PR Newswire",
+      "source": "Astellas PR Newswire release (Apr 2, 2017) https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html; Fierce Biotech (Apr 3, 2017) https://www.fiercebiotech.com/biotech/astellas-to-buy-gpcr-specialist-ogeda-for-eu500m-upfront; Astellas completion release (May 16, 2017) https://www.prnewswire.com/news-releases/astellas-completes-acquisition-of-ogeda-sa-300458739.html",
       "strategicRationale": "Added fezolinetant (NK3 receptor antagonist) for menopausal vasomotor symptoms — later FDA-approved as VEOZAH in 2023",
       "preDealValuation": 400,
       "preDealValuationSource": "Astellas press release — Ogeda SA acquisition, 2017",
@@ -4783,11 +4889,11 @@
       "acquirerName": "Hims & Hers Health",
       "announcedDate": "2021-06-24",
       "closedDate": "2021-07-07",
-      "dealValue": 190,
-      "dealValueNote": "Up to ~$190M total: ~$150M upfront (~$50M cash plus 8.07M HIMS shares) plus up to $50M earnout on revenue targets (Hims & Hers investor relations, June–July 2021)",
+      "dealValue": 131.6,
+      "dealValueNote": "Hims & Hers announcement and close pages say financial details were not disclosed. The Sep 30, 2021 10-Q states the purchase price for accounting purposes was $131.6 million, including cash of $48.2 million, 8,074,935 Class A shares valued at $50.7 million, and contingent consideration of $32.7 million. The prior stored figure of 190 was not stated on those opened pages.",
       "dealType": "Acquisition",
-      "dealStructure": "Cash",
-      "source": "Hims & Hers investor relations (June 24, 2021); Business Wire (July 7, 2021)",
+      "dealStructure": "Cash and stock",
+      "source": "Hims & Hers investor relations announcement (Jun 24, 2021) https://investors.hims.com/news/news-details/2021/Hims--Hers-Deepens-Dermatology-Investment-Acquires-Apostrophe/default.aspx; Hims & Hers close release (Jul 7, 2021) https://investors.hims.com/news/news-details/2021/Hims--Hers-Completes-Acquisition-of-Apostrophe/default.aspx; Hims & Hers Form 10-Q acquisitions note https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/R11.htm",
       "strategicRationale": "Added teledermatology and compounding pharmacy capability to expand personalized women's skin health offerings"
     },
     {
@@ -4796,18 +4902,16 @@
       "acquirerId": "acquirer-kkr",
       "targetName": "Eugin Group (North American operations)",
       "acquirerName": "KKR (via IVI-RMA)",
-      "announcedDate": "2023-11-01",
+      "announcedDate": "2023-11-08",
       "closedDate": "2024-01-31",
-      "dealValue": 534,
-      "dealValueNote": "Part of KKR/GED Capital €494M (~$534M) acquisition of Eugin from Fresenius; this covers Boston IVF and TRIO",
+      "dealValueNote": "Fresenius: Eugin Group sold to IVI RMA and GED Capital for up to €500 million including earn-outs. Fertility Bridge: IVI RMA declined to break out terms for the North American portion. No North American price is stored. The prior stored USD figure of 534 was a whole-group conversion and was removed.",
       "dealType": "Acquisition",
       "dealStructure": "Cash",
-      "source": "Business Wire (January 31, 2024); PitchBook (November 2023)",
+      "source": "Fresenius announcement (Nov 8, 2023) https://www.fresenius.com/Fresenius-sharpens-focus-and-sells-fertility-services-group-Eugin; Fresenius completion release (Jan 31, 2024) https://www.fresenius.com/node/6777; Fertility Bridge (Nov 16, 2023) https://www.fertilitybridge.com/news-articles/ivi-rma-acquisition-eugin-boston-ivf-trio-plans",
       "strategicRationale": "Added Boston IVF (Harvard-affiliated, 13 labs) and TRIO (Toronto) to IVI-RMA network, consolidating North American fertility market leadership",
       "preDealValuation": 400,
       "preDealValuationSource": "IVI-RMA Global press release — Eugin Group acquisition, 2024",
       "preDealValuationDate": "2023-01-01",
-      "computedPremium": 1.33,
       "preDealValuationDatePrecision": "year",
       "preDealValuationRoundingGridM": 100
     },
@@ -4819,9 +4923,9 @@
       "acquirerName": "Unified Women's Healthcare",
       "announcedDate": "2022-10-17",
       "closedDate": "2022-10-17",
-      "dealValueNote": "Terms not disclosed",
+      "dealValueNote": "Terms not disclosed. Stored announcedDate 2022-10-17 was left unchanged; the opened Unified page is dated October 18, 2022.",
       "dealType": "Acquisition",
-      "source": "Business Wire press release (October 17, 2022); GeekWire coverage",
+      "source": "Unified Women's Healthcare announcement (Oct 18, 2022) https://unifiedwomenshealthcare.com/unified-womens-healthcare-acquires-gennev-to-become-the-leader-in-menopause-care-in-the-u-s/; GeekWire (Oct 19, 2022) https://www.geekwire.com/2022/unified-womens-healthcare-acquires-seattle-menopause-health-startup-gennev/",
       "strategicRationale": "Folded Gennev's virtual menopause clinic into Unified's national ob-gyn support platform to scale menopause care across its provider network"
     },
     {
@@ -5023,6 +5127,94 @@
       "dealType": "Asset Acquisition",
       "source": "Therabody company announcement (Nov 18, 2026, published Nov 25, 2026) https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health; Femtech Insider (Nov 18, 2026) https://femtechinsider.com/therabody-acquires-embr-labs-thermal-technology-expands-womens-health-investment/",
       "strategicRationale": "Therabody acquired Embr Labs' intellectual property portfolio, including patented thermal technology used in the Embr Wave device to help manage menopausal hot flashes and sleep disruption, to advance Therabody's women's health work beginning with menopause"
+    },
+    {
+      "id": "deal75",
+      "targetId": "c164",
+      "acquirerId": "acquirer-coopersurgical",
+      "targetName": "EndoSee",
+      "acquirerName": "CooperSurgical (CooperCompanies)",
+      "announcedDate": "2014-10-08",
+      "closedDate": "2014-10-08",
+      "dealValue": 44,
+      "dealValueNote": "Approximately $44 million. Cooper FY2014 results: completed October 8, 2014 for approximately $44 million.",
+      "dealType": "Acquisition",
+      "source": "CooperCompanies investor relations press release (Oct 8, 2014) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee; CooperCompanies fourth quarter and full year 2014 results press release https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-announces-fourth-quarter-and-full-year-2014; Medical Product Outsourcing https://www.mpo-mag.com/breaking-news/cooper-companies-buys-endosee-corporation/",
+      "strategicRationale": "CooperSurgical acquired EndoSee, a developer of an office-based disposable hysteroscopy system, to fit its office and surgical strategy for OB/GYN products",
+      "dealStructure": "Cash"
+    },
+    {
+      "id": "deal76",
+      "targetId": "c165",
+      "acquirerId": "acquirer-coopersurgical",
+      "targetName": "Reprogenetics",
+      "acquirerName": "CooperSurgical (CooperCompanies)",
+      "announcedDate": "2015-08-10",
+      "dealValue": 46.5,
+      "dealValueNote": "Approximately $46.5 million per the Aug 10, 2015 release. The Jan 31, 2016 10-Q says Cooper paid $46.8 million. No closedDate: the release says the company has acquired Reprogenetics, and no opened page states a close day on or after the announcement.",
+      "dealType": "Acquisition",
+      "source": "CooperCompanies investor relations press release (Aug 10, 2015) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics; MassDevice (Aug 17, 2015) https://www.massdevice.com/coopersurgical-pays-47m-for-ivf-screener-reprogenetics/; CooperCompanies Form 10-Q for the quarter ended Jan 31, 2016 https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm",
+      "strategicRationale": "CooperSurgical acquired Reprogenetics, a genetics laboratory specializing in preimplantation genetic screening and diagnosis used during IVF, to strengthen its IVF business",
+      "dealStructure": "Cash"
+    },
+    {
+      "id": "deal77",
+      "targetId": "c166",
+      "acquirerId": "acquirer-coopersurgical",
+      "targetName": "Research Instruments",
+      "acquirerName": "CooperSurgical (CooperCompanies)",
+      "announcedDate": "2015-12-17",
+      "closedDate": "2015-12-17",
+      "dealValue": 51,
+      "dealValueNote": "Approximately $51 million per the Dec 17, 2015 release. The Jan 31, 2016 10-Q says the acquisition was completed Dec 17, 2015 and consideration was approximately $53.1 million. dealValue stores the announcement figure.",
+      "dealType": "Acquisition",
+      "source": "CooperCompanies investor relations press release (Dec 17, 2015) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research; CooperCompanies Form 10-Q for the quarter ended Jan 31, 2016 https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm",
+      "strategicRationale": "CooperSurgical acquired Research Instruments, a UK manufacturer and supplier of IVF devices and systems, to add consumables, software, and hardware to its IVF portfolio",
+      "dealStructure": "Cash"
+    },
+    {
+      "id": "deal78",
+      "targetId": "c167",
+      "acquirerId": "acquirer-coopersurgical",
+      "targetName": "Genesis Genetics",
+      "acquirerName": "CooperSurgical (CooperCompanies)",
+      "announcedDate": "2016-04-04",
+      "dealValue": 60,
+      "dealValueNote": "Approximately $60 million. The Apr 30, 2016 10-Q says the acquisition was completed March 31, 2016 for approximately $60.0 million. No closedDate is stored because that completion date is before the announcement date.",
+      "dealType": "Acquisition",
+      "source": "CooperCompanies investor relations press release (Apr 4, 2016) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis; CooperCompanies Form 10-Q for the quarter ended Apr 30, 2016 https://www.sec.gov/Archives/edgar/data/711404/000071140416000030/coo_20160430-10qq22016.htm",
+      "strategicRationale": "CooperSurgical acquired Genesis Genetics, a Plymouth, Michigan genetics laboratory specializing in preimplantation genetic screening and diagnosis used during IVF",
+      "dealStructure": "Cash"
+    },
+    {
+      "id": "deal79",
+      "targetId": "c168",
+      "acquirerId": "acquirer-coopersurgical",
+      "targetName": "Wallace IVF segment of Smiths Medical",
+      "acquirerName": "CooperSurgical (CooperCompanies)",
+      "announcedDate": "2016-11-06",
+      "closedDate": "2016-11-07",
+      "dealValue": 168,
+      "dealValueNote": "Approximately $168 million per the Cooper release, subject to customary closing adjustments. Smiths Group states the sale completed on Nov 7, 2016 for £140 million. No USD conversion of the sterling figure is stored. HQ omitted: neither opened page states a headquarters for the Wallace product line.",
+      "dealType": "Asset Acquisition",
+      "source": "CooperCompanies investor relations press release (page date Nov 7, 2016; body datelined Nov 6, 2016) https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical; Smiths Group company announcement (Nov 7, 2016) https://www.smiths.com/news-and-insights/news/2016/smiths-group-divests-wallace-for-140-million",
+      "strategicRationale": "CooperSurgical acquired Wallace, the IVF segment of Smiths Medical, adding embryo transfer catheters and oocyte retrieval needles to its IVF portfolio",
+      "dealStructure": "Cash"
+    },
+    {
+      "id": "deal80",
+      "targetId": "c169",
+      "acquirerId": "acquirer-coopersurgical",
+      "targetName": "Cook Medical select obstetrics, Doppler, and gynecology surgery assets",
+      "acquirerName": "CooperSurgical (CooperCompanies)",
+      "announcedDate": "2023-11-01",
+      "closedDate": "2023-11-01",
+      "dealValue": 300,
+      "dealValueNote": "$300 million, with $200 million paid at closing and $100 million in two $50 million annual installments. Distinct from terminated deal12. HQ omitted: the opened Cooper release does not state a headquarters for the asset bundle. MedTech Dive's Bloomington caption is Cook Medical headquarters, not an asset-bundle HQ.",
+      "dealType": "Asset Acquisition",
+      "source": "CooperCompanies investor relations press release (Nov 1, 2023) https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio; MedTech Dive (Nov 2, 2023) https://www.medtechdive.com/news/cooper-buys-cook-reproductive-health-products/698610/; CooperCompanies Form 10-K for the year ended Oct 31, 2023 https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm",
+      "strategicRationale": "CooperCompanies closed the acquisition of select Cook Medical obstetrics, Doppler monitoring, and gynecology surgery assets for CooperSurgical, excluding the fertility products from the terminated 2022 agreement",
+      "dealStructure": "Cash, with deferred installments"
     }
   ]
 }

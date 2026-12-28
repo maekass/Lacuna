@@ -18,11 +18,11 @@ ledger drifts from the catalog.
 
 <!-- FOUNDING_YEAR_STATS_BEGIN -->
 
-- Companies: **163**
-- With a founded year: **103** (63.2%)
-- Missing a founded year: **60** (36.8%)
+- Companies: **169**
+- With a founded year: **103** (60.9%)
+- Missing a founded year: **66** (39.1%)
 - Non-null founded span: **1948–2022**
-- Open founding-year review rows: **60**
+- Open founding-year review rows: **66**
 - Accepted founding-year review rows: **0**
 
 <!-- FOUNDING_YEAR_STATS_END -->
@@ -41,6 +41,9 @@ Missing years are now 49.
 
 On 2026-12-22 (v12), c153–c163 entered the catalog with no founded year and open
 `unresolved` ledger rows. Missing years are now 60.
+
+On 2026-12-28 (v13), c164–c169 entered the catalog with no founded year and open
+`unresolved` ledger rows. Missing years are now 66. No stored year was filled.
 
 The 103 stored years are listed in `grandfatheredCompanyIds`. They predate this
 gate. They are not field-certified by the ledger, and this workflow does not
@@ -144,5 +147,5 @@ integer.
 
 Kaplan-Meier curves and the acquisition-time hazard fit still exclude companies
 without a founding year. The survival curve also keeps only top sectors with a
-founding year after 1990. Neither surface is a company-year panel of all 163
+founding year after 1990. Neither surface is a company-year panel of all 169
 companies.

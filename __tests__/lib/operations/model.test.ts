@@ -259,13 +259,13 @@ describe("operating picture", () => {
     expect(model.sectors[0]?.medianDisclosedUsdMillions).toBeNull();
   });
 
-  it("leaves the two catalog estimates out of the verified file median", () => {
+  it("leaves the catalog estimate out of the verified file median", () => {
     const file = getStaticVerifiedDataset();
     const model = buildOperationsModel(file);
     const unofficial = file.acquisitions
       .filter((item) => considerationState(item) === "unofficial")
       .map((item) => item.id);
-    expect(unofficial).toEqual(["deal2", "deal3"]);
+    expect(unofficial).toEqual(["deal2"]);
     const wellness = model.sectors.find((sector) =>
       sector.sector === "General Wellness"
     );
@@ -284,8 +284,8 @@ describe("operating picture", () => {
     const nurxAmount = lines.find((line) =>
       line.startsWith('"deal","deal3","recorded_amount"')
     );
-    expect(nurxAmount).toContain('"300"');
-    expect(nurxAmount).toContain("not officially disclosed");
+    expect(nurxAmount).toBeUndefined();
+    expect(nurxDisclosed).toContain("terms not disclosed");
     const ro = model.acquirers.find((row) => row.acquirerId === "acquirer-ro");
     expect(ro).toBeDefined();
     const roDisclosed = lines.find((line) =>

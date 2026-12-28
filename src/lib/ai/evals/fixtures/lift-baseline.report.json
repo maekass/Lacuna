@@ -3,13 +3,13 @@
   "status": "pending_live_run",
   "mode": "replay",
   "evalSet": {
-    "version": "lift-eval-set.v1",
-    "itemsSha256": "67ec3e97e31ca82152a7a1968c89087f7eca0b19ba771646b1ea1cde6cfc107c",
-    "items": 160
+    "version": "lift-eval-set.v2",
+    "itemsSha256": "030d950a3fe86d3ef5af91ff720e63c5d8bf7dd28c9203d928d637039c5c570f",
+    "items": 192
   },
   "corpus": {
-    "passages": 335,
-    "snapshotHash": "330b21d2d46c445429c17d66a0ef566305932eaf38f336a7ed02a0d4c3bbe47f"
+    "passages": 409,
+    "snapshotHash": "a87c2a82a690348617a71576d670f5eff2e1c18bb38c09594974afd998832f3c"
   },
   "bootstrap": {
     "resamples": 2000,
@@ -20,10 +20,10 @@
     "estimate": 1,
     "low": 1,
     "high": 1,
-    "n": 115,
+    "n": 123,
     "k": 5
   },
   "cells": [],
   "lift": [],
-  "generatedAt": "2026-10-19"
+  "generatedAt": "2026-12-28"
 }

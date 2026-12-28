@@ -41,13 +41,14 @@ test.describe("measurement layer visibility", () => {
     // acquirer.premium.totalFunding left the published set (7 -> 4).
     // Acquirers with no admitted denominator also dropped out of the
     // registry, so withheld moved 214 -> 205 (registered 221 -> 209).
+    // v13 catalog corrections moved withheld from 205 to 202.
     await expect(published).toContainText("4");
     const withheld = page.getByRole("button", {
-      name: "Why this number: 205. Withheld metrics",
+      name: "Why this number: 202. Withheld metrics",
       exact: true,
     });
     await expect(withheld).toHaveCount(1);
-    await expect(withheld).toContainText("205");
+    await expect(withheld).toContainText("202");
     const layerOpacity = await page
       .getByRole("heading", { name: /Measurement layer/i })
       .evaluate((el) => {
@@ -60,10 +61,10 @@ test.describe("measurement layer visibility", () => {
   test("methods leads with the weakest quality grades", async ({ page }) => {
     await page.goto("/methods#data-quality");
     // 111cda33 capped composite grades at source quality, moving D/F companies
-    // from 62 of 150 (41.3%) to 66 of 150. The v12 catalog has 163 companies;
-    // 74 of those are D or F, which is 45.4%.
+    // from 62 of 150 (41.3%) to 66 of 150. The v13 catalog has 169 companies;
+    // 78 of those are D or F, which is 46.2%.
     const lead = page.getByText(
-      /74 of 163 company records \(45\.4%\) are graded D or F/i,
+      /78 of 169 company records \(46\.2%\) are graded D or F/i,
     );
     await expect(lead).toHaveCount(1);
     await expect(lead).toBeVisible();
@@ -109,7 +110,7 @@ test.describe("measurement layer visibility", () => {
     };
     // Same census as the measurement-layer tiles. See 87d5739d.
     expect(body.metrics.published).toBe(4);
-    expect(body.metrics.withheld).toBe(205);
+    expect(body.metrics.withheld).toBe(202);
     expect(body.premiums.reproducible).toBe(body.premiums.computed);
   });
 });

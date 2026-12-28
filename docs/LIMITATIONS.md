@@ -19,12 +19,12 @@ deals. Non-disclosure is missing-not-at-random (MNAR).
 
 <!-- LACUNA_LIVE_STATS_BEGIN -->
 
-- Women's-health disclosed-only total: **$22.1B** (`22104` USD millions)
+- Women's-health disclosed-only total: **$21.8B** (`21801.1` USD millions)
 - Adjacency disclosed value excluded by `womensHealthOnly`: **$130.1B**
   (`130137.5` USD millions)
-- SEC-filing share of WH disclosed value: **25.4%**
-- Trade-press share of WH disclosed value: **57.1%**
-- Completed WH deals in filter (disclosed count): **49** deals (**39** with
+- SEC-filing share of WH disclosed value: **28.6%**
+- Trade-press share of WH disclosed value: **55.0%**
+- Completed WH deals in filter (disclosed count): **53** deals (**42** with
   disclosed price)
 
 <!-- LACUNA_LIVE_STATS_END -->

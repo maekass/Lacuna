@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T00:00:00.000Z",
-  "datasetVersion": "v12",
-  "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
+  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "datasetVersion": "v13",
+  "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
   "metrics": [
     {
       "metricId": "acquirer.premium.preDealValuation",
@@ -10,16 +10,16 @@
       "unit": "x",
       "estimate": {
         "kind": "sufficient",
-        "value": 1.3375,
-        "sampleSize": 47,
+        "value": 1.3529411764705883,
+        "sampleSize": 45,
         "disclosedFraction": 1,
         "confidenceInterval": [
           1.3181818181818181,
-          1.4
+          1.4166666666666667
         ],
-        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=47 sector deals). Selection bias may inflate medians; Heckman correction not applied. 46 of 49 cited pre-deal marks are year-precision as-of dates."
+        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=45 sector deals). Selection bias may inflate medians; Heckman correction not applied. 46 of 49 cited pre-deal marks are year-precision as-of dates."
       },
-      "n": 47
+      "n": 45
     },
     {
       "metricId": "acquirer.premium.lastKnownValuation",
@@ -29,15 +29,15 @@
       "estimate": {
         "kind": "sufficient",
         "value": 1,
-        "sampleSize": 39,
+        "sampleSize": 37,
         "disclosedFraction": 1,
         "confidenceInterval": [
           1,
           1
         ],
-        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=39 sector deals). Selection bias may inflate medians; Heckman correction not applied."
+        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=37 sector deals). Selection bias may inflate medians; Heckman correction not applied."
       },
-      "n": 39
+      "n": 37
     },
     {
       "metricId": "acquirer.premium.totalFunding",
@@ -60,8 +60,8 @@
       "label": "acquirer.premium.preDealValuation",
       "definition": "acquirer.premium.preDealValuation",
       "unit": "x",
-      "n": 2,
-      "withheldReason": "Acquirer Ro has n=2; aggregate withheld below the registry minimum"
+      "n": 1,
+      "withheldReason": "Acquirer Ro has n=1; aggregate withheld below the registry minimum"
     },
     {
       "metricId": "acquirer.premium.preDealValuation",
@@ -272,28 +272,12 @@
       "withheldReason": "Acquirer BPEA EQT has n=1; aggregate withheld below the registry minimum"
     },
     {
-      "metricId": "acquirer.premium.preDealValuation",
-      "label": "acquirer.premium.preDealValuation",
-      "definition": "acquirer.premium.preDealValuation",
-      "unit": "x",
-      "n": 1,
-      "withheldReason": "Acquirer KKR (via IVI-RMA) has n=1; aggregate withheld below the registry minimum"
-    },
-    {
       "metricId": "acquirer.premium.lastKnownValuation",
       "label": "acquirer.premium.lastKnownValuation",
       "definition": "acquirer.premium.lastKnownValuation",
       "unit": "x",
       "n": 1,
       "withheldReason": "Acquirer Teladoc has n=1; aggregate withheld below the registry minimum"
-    },
-    {
-      "metricId": "acquirer.premium.lastKnownValuation",
-      "label": "acquirer.premium.lastKnownValuation",
-      "definition": "acquirer.premium.lastKnownValuation",
-      "unit": "x",
-      "n": 1,
-      "withheldReason": "Acquirer Ro has n=1; aggregate withheld below the registry minimum"
     },
     {
       "metricId": "acquirer.premium.lastKnownValuation",
@@ -462,14 +446,6 @@
       "unit": "x",
       "n": 1,
       "withheldReason": "Acquirer BPEA EQT has n=1; aggregate withheld below the registry minimum"
-    },
-    {
-      "metricId": "acquirer.premium.lastKnownValuation",
-      "label": "acquirer.premium.lastKnownValuation",
-      "definition": "acquirer.premium.lastKnownValuation",
-      "unit": "x",
-      "n": 1,
-      "withheldReason": "Acquirer KKR (via IVI-RMA) has n=1; aggregate withheld below the registry minimum"
     }
   ]
 }

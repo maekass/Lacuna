@@ -72,17 +72,17 @@ describe("AOA Dx coverage frame", () => {
       "deal74",
     ]);
     expect(countInAoaDxFrame(deals)).toBe(dataset.acquisitions.length - 16);
-    expect(countInAoaDxFrame(deals)).toBe(58);
+    expect(countInAoaDxFrame(deals)).toBe(64);
   });
 
-  it("publishes 58/272 in the headline and the live stats", () => {
+  it("publishes 64/272 in the headline and the live stats", () => {
     const coverage = liveDisclosedStats(dataset).womensHealth.coverage;
-    expect(coverage.numerator).toBe(58);
+    expect(coverage.numerator).toBe(64);
     expect(coverage.denominator).toBe(272);
-    expect(coverage.rate).toBeCloseTo(58 / 272, 12);
-    expect(computedSummary.headline.coverageNumerator).toBe(58);
+    expect(coverage.rate).toBeCloseTo(64 / 272, 12);
+    expect(computedSummary.headline.coverageNumerator).toBe(64);
     expect(computedSummary.headline.coverageDenominator).toBe(272);
-    expect(computedSummary.headline.coverageRate).toBeCloseTo(58 / 272, 12);
+    expect(computedSummary.headline.coverageRate).toBeCloseTo(64 / 272, 12);
     expect(computedSummary.headline.coverageReferenceName).toBe(
       AOA_DX_FRAME.name,
     );
@@ -90,7 +90,7 @@ describe("AOA Dx coverage frame", () => {
 
   it("uses the same in-frame numerator for catalog coverage", () => {
     const { catalogCoverage } = observedCatalogComposition(dataset);
-    expect(catalogCoverage.successes).toBe(58);
+    expect(catalogCoverage.successes).toBe(64);
     expect(catalogCoverage.sampleSize).toBe(272);
   });
 

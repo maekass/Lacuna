@@ -8,9 +8,62 @@ Compared against `src/data/computed-dataset-summary.json`:
 
 | Field           | Baseline value |
 | --------------- | -------------- |
-| Verified deals  | 74             |
-| Last updated    | 2026-12-22     |
-| Dataset version | v12            |
+| Verified deals  | 80             |
+| Last updated    | 2026-12-28     |
+| Dataset version | v13            |
+
+2026-12-28 — v13. Opened CooperSurgical releases, filings, and independent trade
+pages were used to promote six in-frame deals. AOA Dx Follow the Exits stays a
+2000–2024 coverage frame, not a deal list. No founding year was filled.
+
+Corrected `deal3` from an unsourced Ro/Nurx acquisition to the Thirty Madison
+and Nurx merger announced 2022-02-09. The stored $300M figure was removed: the
+opened release uses $300M as expected 2022 revenue, and Healthcare IT News says
+the all-stock terms were not disclosed. Added `acquirer-thirtymadison`.
+
+`deal12` `closedDate` was removed. The Cooper FY2023 10-K records a $45.0M
+termination fee paid 2023-08-09. The row stores the 10-K asset-purchase
+consideration of $875.0M; the agreement did not close.
+
+`deal23` headquarters corrected from Redwood City, CA to Austin, TX. The Hologic
+FY2020 10-K completion date is 2020-08-23, two days before the stored
+announcement date, so `closedDate` was removed. `dealValue` stays 80, the cash
+figure on the opened announcement coverage. The 10-K purchase price of $161.3
+million is recorded in the value note only.
+
+`deal57` `dealValue` corrected from 190 to 131.6, the Sep 30, 2021 10-Q
+accounting purchase price. The announcement and close pages say financial
+details were not disclosed.
+
+`deal58` `dealValue` 534 was removed. Fresenius states up to €500 million
+including earn-outs for the whole Eugin Group. Fertility Bridge says IVI RMA
+declined to break out North American terms. `announcedDate` corrected from
+2023-11-01 to 2023-11-08.
+
+Added `deal75`–`deal80` and catalog rows `c164`–`c169`:
+
+- `deal75` CooperSurgical / EndoSee, announced and completed 2014-10-08,
+  approximately $44 million.
+- `deal76` CooperSurgical / Reprogenetics, announced 2015-08-10, approximately
+  $46.5 million. No `closedDate`.
+- `deal77` CooperSurgical / Research Instruments, announced and completed
+  2015-12-17, approximately $51 million.
+- `deal78` CooperSurgical / Genesis Genetics, announced 2016-04-04,
+  approximately $60 million. No `closedDate`: the 10-Q completion date is before
+  the announcement.
+- `deal79` CooperSurgical / Wallace IVF segment of Smiths Medical, announced
+  2016-11-06, closed 2016-11-07, approximately $168 million. No USD conversion
+  of the Smiths sterling figure. Headquarters omitted.
+- `deal80` CooperSurgical / Cook Medical select obstetrics, Doppler, and
+  gynecology surgery assets, announced and closed 2023-11-01, $300 million.
+  Distinct from terminated `deal12`. Headquarters omitted.
+
+Citation backfill attached opened URLs on `deal45`, `deal53`, `deal57`,
+`deal58`, and `deal59`. `deal5` and `deal6` were left unchanged.
+
+Catalog: companies 163 → 169; acquirers 46 → 47; deals 74 → 80. Women's-health
+completed disclosed total is $21.8B. 2000–2024 AOA Dx frame: 64/272. The six new
+deals are inside that frame. Out-of-frame deals remain the 2025–2026 rows.
 
 2026-12-22 — v12. FutureFemHealth and other recent public reports were used only
 to discover candidates. Each promoted row was checked against opened primary
