@@ -1,29 +1,32 @@
 # GitHub repository topics
 #
 # Source of truth for https://github.com/maekass/lacuna/topics
-# GitHub allows at most 20 topics (≤35 characters each). Apply in Settings →
-# General → Topics, or: gh repo edit --add-topic <name>
+# Description lives in .github/repository-description.txt.
+# GitHub allows at most 20 topics (≤50 characters each).
+# Preview with: bash scripts/sync-repo-metadata.sh
+# Apply with:   bash scripts/sync-repo-metadata.sh --apply
 #
-# Keep this list honest with MODEL_CARD.md: no TensorFlow.js in the app bundle,
-# and scores are descriptive — not a live predictive M&A product.
+# Keep this list honest with MODEL_CARD.md and docs/INFERENCE.md: no
+# TensorFlow.js in the app bundle, scores are descriptive, and LLM calls go
+# through Vercel AI Gateway.
 
+ai-sdk
 black-womens-health
-causal-inference
-clinical-trials
 d3js
+data-provenance
 digital-health
 fairness-audit
 femtech
-genetic-markers
-harvard-university
 health-equity
 health-informatics
 health-tech
-impact-investing
-machine-learning
+llm-evaluation
 mae-kass
+mergers-and-acquisitions
 network-visualization
 nextjs
+sec-edgar
 survival-analysis
+typescript
+vercel-ai-gateway
 womens-health
-mergers-and-acquisitions

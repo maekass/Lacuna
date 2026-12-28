@@ -1,6 +1,7 @@
 import process from "node:process";
 import { NextResponse } from "next/server";
 import { isCronAuthorized } from "@/lib/infra/cronAuth";
+import { isDatabaseUnreachable } from "@/lib/infra/databaseAvailability";
 import { runHandsOffPipeline } from "@/lib/ingestion/runHandsOffPipeline";
 import { runSecIngest } from "@/lib/ingestion/secIngestPipeline";
 
@@ -36,6 +37,12 @@ export async function GET(request: Request) {
     });
   } catch (error) {
     console.error("cron/sec-ingest:", error);
+    if (isDatabaseUnreachable(error)) {
+      return NextResponse.json(
+        { error: "SEC ingest database is unreachable" },
+        { status: 503 },
+      );
+    }
     const message = "SEC ingest failed";
     return NextResponse.json({ error: message }, { status: 500 });
   }

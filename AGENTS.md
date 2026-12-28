@@ -50,12 +50,16 @@ dataset, partial price disclosure, methodology in `docs/`).
 | Server LLM        | Vercel AI Gateway via `src/lib/ai/inference.ts` (AI SDK); see `docs/INFERENCE.md` |
 | Scoring / vectors | simple-statistics on **verified dataset only** — no invented fallbacks            |
 | HTTP              | Native **`fetch`** (no axios)                                                     |
-| Data              | `src/data/dataset.verified.json` via `getVerifiedDataset()`                       |
+| Data              | v13 `src/data/dataset.verified.json` via `getVerifiedDataset()`                   |
 | Future DB         | `LACUNA_DATA_MODE=db` in `src/lib/data/datasetProvider.ts`                        |
 
 ## Roadmap (not built — do not invent without request)
 
-PostgreSQL ingestion, SEC/ClinicalTrials/FDA/CMS connectors, Jest under
+Running production on PostgreSQL (`LACUNA_DATA_MODE=db`) and growing the
+reviewed deal, citation, and NCT/CPT coverage. SEC ingestion and the
+ClinicalTrials.gov, FDA, and CMS adapters exist; deal dossiers use only
+reviewer-keyed NCT or CPT citations
+(`src/lib/deals/keyedRegulatoryCitations.ts`). Tests use Vitest under
 `__tests__/`. Framer marketing site (separate from this repo) per
 [SITE_ARCHITECTURE.md](docs/SITE_ARCHITECTURE.md).
 

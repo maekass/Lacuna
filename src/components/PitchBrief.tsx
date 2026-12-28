@@ -21,7 +21,7 @@ export interface PitchBriefProps {
 }
 
 function formatDealValue(value?: number) {
-  if (typeof value !== "number") return "Undisclosed";
+  if (typeof value !== "number") return "Insufficient disclosed data";
   const formatted = value >= 1000
     ? `$${(value / 1000).toFixed(1)}B`
     : value >= 100

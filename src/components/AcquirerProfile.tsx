@@ -172,7 +172,7 @@ export default function AcquirerProfile(
                             `$${deal.dealValue}M`,
                             BASIS_NOT_RECORDED,
                           )
-                          : "Undisclosed"}
+                          : "Insufficient disclosed data"}
                       </p>
                     </div>
                   </div>

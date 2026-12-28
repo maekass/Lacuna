@@ -11,7 +11,6 @@ import {
   NetworkAnalysisHonest,
   QuantValuationPanel,
   SurvivalCurve,
-  ValidationTracker,
   ValuationMatrix,
   WhiteSpaceAnalysis,
 } from "@/app/lazyDashboard";
@@ -51,9 +50,17 @@ function DealsNetworkWithHighlight({
   );
 }
 
-export default function DealsPage(
-  { dealDirectory }: { dealDirectory?: ReactNode },
-) {
+export default function DealsPage({
+  dealDirectory,
+  citationCoverage,
+  coverageGaps,
+  postCloseLedger,
+}: {
+  dealDirectory?: ReactNode;
+  citationCoverage?: ReactNode;
+  coverageGaps?: ReactNode;
+  postCloseLedger?: ReactNode;
+}) {
   const { networkNodes, networkLinks, dealsByYear } = useDashboardData();
   const {
     verifiedCompanies,
@@ -111,6 +118,7 @@ export default function DealsPage(
         <div className="mt-4">
           <DataQualityVisibility compact />
         </div>
+        {citationCoverage}
         {featuredEmpowerment
           ? (
             <div className="mt-4">
@@ -135,6 +143,18 @@ export default function DealsPage(
           <ReviewConsole />
         </div>
       </MotionSection>
+
+      {coverageGaps
+        ? (
+          <MotionSection id="coverage-gaps" delay={0.04} className={SECTION}>
+            <SectionHeader
+              title="Daily coverage gaps"
+              description="Where the verified file falls short of three public reference frames, and the announcements waiting for a human reviewer."
+            />
+            {coverageGaps}
+          </MotionSection>
+        )
+        : null}
 
       <MotionSection id="network" delay={0.05} className={SECTION}>
         <SectionHeader
@@ -171,12 +191,25 @@ export default function DealsPage(
         <ValuationMatrix />
       </MotionSection>
 
+      {postCloseLedger
+        ? (
+          <MotionSection id="post-close-ledger" className={SECTION}>
+            <span id="validation-tracker" />
+            <SectionHeader
+              title="Post-close ledger"
+              description="Sourced events after close: integration, product continuity, and later financing. Each event links to its public source."
+            />
+            {postCloseLedger}
+          </MotionSection>
+        )
+        : null}
+
       <details className="mb-16 overflow-hidden rounded-xl border border-lacuna-border bg-white/80">
         <summary className="cursor-pointer list-none px-5 py-4 text-sm font-semibold text-lacuna-plum sm:px-6 sm:py-5">
           <span className="inline-flex items-center gap-2">
             Advanced deal analysis
             <span className="text-xs font-normal text-lacuna-text-muted">
-              comparables, network diagnostics, acquirer patterns, outcomes, and
+              comparables, network diagnostics, acquirer patterns, and
               historical context
             </span>
           </span>
@@ -185,7 +218,7 @@ export default function DealsPage(
           <MotionSection id="quant-valuation" className={SECTION}>
             <SectionHeader
               title="Comparable context & historical acquisition-pattern similarity"
-              description="Deterministic context engine. Heuristic comparable context and a unitless historical acquisition-pattern similarity. Not a calibrated probability and not a five-year forecast. Outcome-only stage labels are withheld."
+              description="Deterministic context engine. Heuristic comparable context and a unitless historical acquisition-pattern similarity. Not a calibrated probability and not a five-year forecast. Stage is withheld for deal targets and every deal or listing outcome label."
             />
             <QuantValuationPanel />
           </MotionSection>
@@ -208,18 +241,6 @@ export default function DealsPage(
               description="Who's been most active, what are they building, and how do their strategies compare?"
             />
             <CompetitiveAnalysisDashboard />
-          </MotionSection>
-
-          <MotionSection
-            id="validation-tracker"
-            delay={0.24}
-            className={SECTION}
-          >
-            <SectionHeader
-              title="Did the Deal Deliver?"
-              description="Checking in on what happened after the acquisition — did the outcomes match the promise?"
-            />
-            <ValidationTracker />
           </MotionSection>
 
           <MotionSection

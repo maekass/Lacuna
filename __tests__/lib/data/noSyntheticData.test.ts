@@ -16,6 +16,10 @@ const FORBIDDEN_IN_SRC = [
   /\bgenerateMarketSizing\b/,
   /\bfounder-pattern-analyzer\b/,
   /totalAddressableMarket:\s*base\.tam/,
+  /\bMARKET_MULTIPLES\b/,
+  /\bSTAGE_RD_MULTIPLES\b/,
+  /\bEXIT_MULTIPLE_BY_STAGE\b/,
+  /\bfunction (revenueMultiple|ebitdaMultiple)\b/,
 ];
 
 function walk(dir: string): string[] {
@@ -67,6 +71,7 @@ describe("no synthetic M&A demo data in src/", () => {
     ];
     const forbidden = [
       /\bclassifyEvidence\b/,
+      /quant\/priors/,
       /\bgenerateMarketSizing\b/,
       /\bCommercializationReadiness\b/,
       /\bSTRATEGIC_ACQUIRERS\b/,
@@ -117,6 +122,9 @@ describe("no synthetic M&A demo data in src/", () => {
       "utf8",
     );
     expect(view).toMatch(/keyedRegulatoryCitationsForTarget/);
+    expect(page).toMatch(
+      /regulatoryCitations\.length > 0 &&\s*getAssayRecord\(deal\.target\.id\)\s*\?/,
+    );
     expect(view).not.toMatch(/enrichCompanyFromPublicApis/);
   });
 
@@ -126,6 +134,8 @@ describe("no synthetic M&A demo data in src/", () => {
       "utf8",
     );
     expect(economics).not.toMatch(/lastKnownValuation/);
+    expect(economics).toMatch(/INSUFFICIENT_DISCLOSED_DATA/);
+    expect(economics).not.toMatch(/dealValue \?\?|dealValue \|\|/);
     const page = readFileSync(
       path.join(SRC_ROOT, "app/sections/DealDetailPage.tsx"),
       "utf8",

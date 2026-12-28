@@ -244,7 +244,7 @@ export default function InvestmentGradeReimbursementIntel() {
                                   `$${d.dealValue.toLocaleString()}M`,
                                   BASIS_NOT_RECORDED,
                                 )
-                                : "Undisclosed"}
+                                : "Insufficient disclosed data"}
                             </td>
                           </tr>
                         ))}

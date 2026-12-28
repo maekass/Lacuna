@@ -1,3 +1,4 @@
+import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { describe, expect, it } from "vitest";
 import { deriveEmpiricalPriors } from "@/lib/quant/empiricalPriors";
 import {
@@ -6,7 +7,10 @@ import {
   stripAcquisitionOutcomeLabel,
 } from "@/lib/quant/adaptQuantCompany";
 import { AcquisitionPredictor, isSufficient } from "@/lib/quant/quantEngine";
-import type { VerifiedCompanyView } from "@/lib/data/verifiedDataHelpers";
+import {
+  buildVerifiedDerivedData,
+  type VerifiedCompanyView,
+} from "@/lib/data/verifiedDataHelpers";
 
 function view(
   overrides: Partial<VerifiedCompanyView> & Pick<VerifiedCompanyView, "stage">,
@@ -37,7 +41,39 @@ describe("proxyClinicalStage", () => {
   it("still proxies a pre-outcome funding stage", () => {
     expect(proxyClinicalStage("Private (Series B)")).toBe("phase3");
     expect(proxyClinicalStage("Private (Seed)")).toBe("preclinical");
-    expect(proxyClinicalStage("Public (SPAC 2021)")).toBe("fda_approved");
+    expect(proxyClinicalStage("Private (Series G)")).toBe("fda_approved");
+  });
+
+  it("withholds every residual outcome label and unrecognized stage", () => {
+    for (
+      const stage of [
+        "Public (SPAC 2021)",
+        "Assets acquired by Natera (2024)",
+        "Products licensed to Mayne Pharma (2022)",
+        "Majority stake acquired by BPEA EQT (2023)",
+        "European rights acquired by Ennogen (2026)",
+        "IP acquired by Therabody (2026)",
+        "Under agreement to Ferring (announced 2026-10-27; pending close)",
+        "Select assets under agreement to Labcorp (pending close)",
+        "Under scheme of arrangement with Gedeon Richter (pending close)",
+        "Private",
+        "",
+      ]
+    ) {
+      expect(proxyClinicalStage(stage), stage).toBeNull();
+    }
+  });
+
+  it("gives no catalog deal target a stage proxy", () => {
+    const dataset = getStaticVerifiedDataset();
+    const targets = new Set(dataset.acquisitions.map((d) => d.targetId));
+    let scored = 0;
+    for (const company of buildVerifiedDerivedData(dataset).verifiedCompanies) {
+      const stage = adaptQuantCompany(company).company.clinicalStage;
+      if (targets.has(company.id)) expect(stage, company.id).toBeUndefined();
+      if (stage) scored += 1;
+    }
+    expect(scored).toBeGreaterThan(0);
   });
 });
 
@@ -53,7 +89,7 @@ describe("adaptQuantCompany leakage", () => {
     );
     expect(adapted.company.clinicalStage).toBeUndefined();
     expect(adapted.proxiedFields).toContain(
-      "clinical stage withheld — catalog stage is an acquisition outcome",
+      "clinical stage withheld — catalog stage is a deal or listing outcome",
     );
   });
 

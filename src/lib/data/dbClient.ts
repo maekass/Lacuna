@@ -68,6 +68,7 @@ function getPool(): Pool {
       connectionString: getDatabaseUrl(),
       max: Number(process.env.PG_POOL_MAX ?? 3),
       idleTimeoutMillis: 10_000,
+      connectionTimeoutMillis: 10_000,
       ssl: resolvePgSslConfig(),
     });
   }

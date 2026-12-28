@@ -50,6 +50,9 @@ next-env.d.ts
 !.cursor/rules/
 !.cursor/rules/**
 !.cursor/mcp.json
+!.cursor/skills/
+!.cursor/skills/**
+/.orchestra/
 
 # vscode / cursor (keep shared settings tracked)
 .vscode/*

@@ -291,7 +291,7 @@ These appear prominently in all OAIS outputs:
 - Initial framework with 3-tier confidence system
 - 6 conditions in epidemiology database
 - 4 example companies validated
-- ConfidenceLevelIndicator and ValidationTracker components
+- ConfidenceLevelIndicator component
 
 ### Planned Updates
 
@@ -334,8 +334,8 @@ These appear prominently in all OAIS outputs:
 
 - `src/components/ImpactOpportunityCard.tsx` — primary OAIS dashboard rendered
   on the home page (`#impact-assessment` anchor)
-- `src/components/ValidationTracker.tsx` — pre/post-acquisition
-  prediction-vs-reality calibration (`#validation-tracker` anchor)
+- `src/components/deals/PostCloseLedger.tsx` — sourced post-close events
+  (`#post-close-ledger` anchor)
 - `src/components/ConfidenceLevelIndicator.tsx` — sub-component: 🟢🟡🔴
   confidence-tier badges used throughout
 

@@ -27,6 +27,26 @@ const ENV_REQUIREMENTS: EnvRequirement[] = [
     required: false,
   },
   {
+    key: "LACUNA_REVIEW_SESSION_SECRET",
+    when: "review sign-in (must differ from CRON_SECRET)",
+    required: false,
+  },
+  {
+    key: "LACUNA_REVIEW_API_KEY",
+    when: "review CLI / automation (must differ from CRON_SECRET)",
+    required: false,
+  },
+  {
+    key: "LACUNA_FIELD_ENCRYPTION_KEYS",
+    when: "review audit writes",
+    required: false,
+  },
+  {
+    key: "AI_GATEWAY_API_KEY",
+    when: "AI inference outside Vercel Functions",
+    required: false,
+  },
+  {
     key: "SEC_EDGAR_USER_AGENT",
     when: "SEC ingest / cron / download:free-apis",
     required: false,
@@ -81,6 +101,12 @@ function printEnvChecklist(): void {
       ? " ← needed for your mode/workflow"
       : "";
     console.log(`  [${flag}] ${item.key} — ${item.when}${req}`);
+  }
+  const cron = process.env.CRON_SECRET?.trim();
+  for (const key of ["LACUNA_REVIEW_SESSION_SECRET", "LACUNA_REVIEW_API_KEY"]) {
+    if (cron && process.env[key]?.trim() === cron) {
+      console.log(`  [refused] ${key} equals CRON_SECRET`);
+    }
   }
   console.log("");
 }

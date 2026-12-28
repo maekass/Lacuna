@@ -172,7 +172,7 @@ export default function SortableDealTable<T extends ComparableDealSummary>({
                                     )}
                                 />
                               )
-                              : "Undisclosed"}
+                              : "Insufficient disclosed data"}
                           </td>
                           {extraHeader
                             ? (

@@ -22,6 +22,7 @@ export const LACUNA_AGENTS = {
   "sec-deal-classification": "SEC 8-K women's health acquisition classifier",
   "study-discovery": "Domestic women's health study catalog expansion",
   "evidence-ask": "Evidence-grounded reimbursement and policy research ask",
+  "orchestration": "Multimodal orchestrator, advisor, Dream keeper, and team",
   "lacuna-inference": "Lacuna inference call outside the named feature catalog",
 } as const;
 
@@ -39,6 +40,7 @@ const USER_LINES: Record<LacunaAgentId, string> = {
     "Extract women's health study candidates from public source text",
   "evidence-ask":
     "Answer a research question from retrieved public evidence passages",
+  "orchestration": "Run one role in a supervised orchestration mission",
   "lacuna-inference": "Run a Lacuna inference call",
 };
 

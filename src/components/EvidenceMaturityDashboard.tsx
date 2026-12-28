@@ -393,7 +393,7 @@ export default function EvidenceMaturityDashboard() {
                     )
                     : (
                       <span className="text-xs text-lacuna-blue/40">
-                        Not disclosed
+                        Insufficient disclosed data
                       </span>
                     )}
                 </div>

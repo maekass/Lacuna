@@ -7,6 +7,7 @@ import { pingClickHouse } from "@/lib/genomics/clickhouseClient";
 import { getDroppedAuditCount } from "@/lib/compliance/droppedAuditCounter";
 import type { VerifiedDataset } from "@/lib/data/datasetTypes";
 import { validateVerifiedDataset } from "@/lib/data/validateVerifiedDataset";
+import { isPlaceholderDatabaseUrl } from "@/lib/infra/databaseAvailability";
 
 export interface DatabaseHealth {
   configured: boolean;
@@ -77,6 +78,15 @@ async function pingDatabase(): Promise<DatabaseHealth> {
   const configured = Boolean(process.env.DATABASE_URL?.trim());
   if (!configured) {
     return { configured: false, ok: true };
+  }
+
+  if (isPlaceholderDatabaseUrl(process.env.DATABASE_URL ?? "")) {
+    return {
+      configured: true,
+      ok: false,
+      latencyMs: 0,
+      error: "configured database host is a placeholder",
+    };
   }
 
   const started = Date.now();
@@ -197,9 +207,8 @@ export async function runReadinessCheck(): Promise<ReadinessPayload> {
     pingDatabase(),
     pingVariantStore(),
   ]);
-  // Static mode serves the bundled dataset; a stale DATABASE_URL must not fail ready.
-  const ok = dataset.ok && (mode === "db" ? database.ok : true) &&
-    variantStore.ok;
+  // A configured database that cannot be reached fails readiness in either mode.
+  const ok = dataset.ok && database.ok && variantStore.ok;
 
   return {
     ok,

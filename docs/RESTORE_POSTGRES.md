@@ -1,7 +1,12 @@
 # Restore Postgres
 
-Use when production shows `getaddrinfo ENOTFOUND` on `/api/health/ready`, or
-after creating a new Neon / Vercel Postgres database.
+Use when production shows `getaddrinfo ENOTFOUND` or
+`configured database host is a placeholder` on `/api/health/ready`, or after
+creating a new Neon / Vercel Postgres database.
+
+A configured `DATABASE_URL` that fails its ping returns 503 from
+`/api/health/ready` in every data mode. When Postgres is not needed, delete the
+variable and redeploy.
 
 ## One-command restore (from this repo)
 
@@ -36,7 +41,7 @@ After `db:restore` succeeds against Neon:
 
 1. **Vercel** → Settings → Environment Variables → **Production** →
    `DATABASE_URL` (same pooled string as `.env.local`)
-2. **GitHub** → repo Secrets → `DATABASE_URL` (weekly deal pipeline)
+2. **GitHub** → repo Secrets → `DATABASE_URL` (daily deal discovery)
 3. **Redeploy** Vercel
 4. Verify:
 

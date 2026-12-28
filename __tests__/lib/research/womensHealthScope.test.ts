@@ -52,7 +52,7 @@ describe("womensHealthScope", () => {
 
   it("keeps the evidence-scope boundary sentences exact", () => {
     expect(DETERMINISTIC_COMPARISON_BOUNDARY).toBe(
-      "These outputs are deterministic, descriptive comparisons built from a curated public-source sample. They are not fitted predictive models, calibrated acquisition probabilities, company valuations, or investment recommendations.",
+      "These outputs are deterministic, descriptive comparisons built from a curated public-source sample. They are not fitted predictive models, calibrated acquisition probabilities, company valuations, diligence findings, or investment recommendations.",
     );
     expect(BURDEN_CAPITAL_OPPORTUNITY_DISCLOSURE).toBe(
       "This view compares sourced population-level burden and historical funding context. It is a transparent research heuristic for identifying diligence questions; it does not estimate enterprise value, clinical benefit, commercial success, investment returns, or probability of exit.",

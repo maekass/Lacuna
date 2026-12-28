@@ -4,6 +4,7 @@ import { TypeValidationError } from "ai";
 import {
   estimateLlmCostUsd,
   formatLlmCostHeader,
+  hasAiGatewayAuth,
   INSIGHTS_GATEWAY_MODEL,
   INSIGHTS_OPENAI_MODEL,
   isRetryableInferenceError,
@@ -100,5 +101,32 @@ describe("classification golden eval", () => {
     expect(report.metrics.precision).toBe(1);
     expect(report.metrics.recall).toBe(1);
     expect(report.mismatches).toHaveLength(0);
+  });
+});
+
+describe("hasAiGatewayAuth runtime OIDC", () => {
+  it("detects the per-request Vercel OIDC token", () => {
+    const key = Symbol.for("@vercel/request-context");
+    const host = globalThis as Record<symbol, unknown>;
+    const previousKey = process.env.AI_GATEWAY_API_KEY;
+    const previousOidc = process.env.VERCEL_OIDC_TOKEN;
+    delete process.env.AI_GATEWAY_API_KEY;
+    delete process.env.VERCEL_OIDC_TOKEN;
+    try {
+      expect(hasAiGatewayAuth()).toBe(false);
+      host[key] = { get: () => ({ headers: { "x-vercel-oidc-token": "t" } }) };
+      expect(hasAiGatewayAuth()).toBe(true);
+      process.env.LACUNA_AI_GATEWAY_OIDC = "off";
+      expect(hasAiGatewayAuth()).toBe(false);
+    } finally {
+      delete host[key];
+      delete process.env.LACUNA_AI_GATEWAY_OIDC;
+      if (previousKey !== undefined) {
+        process.env.AI_GATEWAY_API_KEY = previousKey;
+      }
+      if (previousOidc !== undefined) {
+        process.env.VERCEL_OIDC_TOKEN = previousOidc;
+      }
+    }
   });
 });

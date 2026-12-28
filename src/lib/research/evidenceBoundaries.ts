@@ -5,7 +5,7 @@
 
 /** Shown beside exit-similarity and acquirer-fit outputs. */
 export const DETERMINISTIC_COMPARISON_BOUNDARY =
-  "These outputs are deterministic, descriptive comparisons built from a curated public-source sample. They are not fitted predictive models, calibrated acquisition probabilities, company valuations, or investment recommendations.";
+  "These outputs are deterministic, descriptive comparisons built from a curated public-source sample. They are not fitted predictive models, calibrated acquisition probabilities, company valuations, diligence findings, or investment recommendations.";
 
 /** Shown on burden–capital opportunity context views. */
 export const BURDEN_CAPITAL_OPPORTUNITY_DISCLOSURE =
