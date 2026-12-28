@@ -55,6 +55,7 @@ next-env.d.ts
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+!.vscode/launch.json
 
 # staging outputs (templates in staging/*.template.csv are tracked)
 staging/deals_candidates.csv
