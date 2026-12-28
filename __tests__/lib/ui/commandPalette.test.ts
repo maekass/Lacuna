@@ -54,6 +54,11 @@ describe("command palette index", () => {
         item.href === "/methods/evals"
       ),
     ).toBe(true);
+    expect(
+      filterCommandItems(items, "spreadsheet").some((item) =>
+        item.href === "/methods/operations"
+      ),
+    ).toBe(true);
   });
 
   it("prefers a label prefix over a keyword buried in the detail", () => {

@@ -54,7 +54,7 @@ function scoreSource(source?: string): SourceQuality {
   // Level A: Primary government filings
   if (
     lower.includes("sec") || lower.includes("edgar") || lower.includes("8-k") ||
-    lower.includes("10-k") || lower.includes("s-4") || lower.includes("s-1")
+    lower.includes("10-k") || /\bs-4\b/.test(lower) || /\bs-1\b/.test(lower)
   ) {
     return {
       level: "A",
@@ -70,7 +70,11 @@ function scoreSource(source?: string): SourceQuality {
     lower.includes("bloomberg") || lower.includes("wsj") ||
     citationHostnameMatches(source, "ft.com") ||
     lower.includes("endpoints") ||
-    lower.includes("axios")
+    lower.includes("axios") ||
+    citationHostnameMatches(source, "wwd.com") ||
+    citationHostnameMatches(source, "medcitynews.com") ||
+    citationHostnameMatches(source, "femtechinsider.com") ||
+    citationHostnameMatches(source, "nutraingredients.com")
   ) {
     return {
       level: "B",

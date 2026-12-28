@@ -93,23 +93,25 @@ describe("MODEL_CARD.md stays true of the current tree", () => {
       .filter(([, count]) => count === 1)
       .map(([sector]) => sector)
       .sort();
-    expect(dealsBySector.size).toBe(13);
+    expect(dealsBySector.size).toBe(15);
     expect(new Set(dataset.companies.map((company) => company.sector)).size)
       .toBe(24);
     expect(singleEventSectors).toEqual([
+      "Biotech",
       "Contraception",
       "Dermatology",
       "Mental Health",
+      "Wearables",
     ]);
     expect(card).toContain(
-      "Mental Health, Contraception, Dermatology",
+      "Biotech, Contraception, Dermatology, Mental Health, Wearables",
     );
     expect(card).toContain("The company catalog has 24 sectors");
     expect(
       dataset.companies.filter((company) => company.founded == null).length,
-    ).toBe(49);
-    expect(summary.disclosure.dealsDisclosed).toBe(52);
-    expect(card).toMatch(/Deals with a numeric price\s+\|\s+52\s+\|/);
+    ).toBe(60);
+    expect(summary.disclosure.dealsDisclosed).toBe(54);
+    expect(card).toMatch(/Deals with a numeric price\s+\|\s+54\s+\|/);
   });
 
   it("records the raw file hash and the hazard export hash", () => {

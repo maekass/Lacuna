@@ -8,9 +8,64 @@ Compared against `src/data/computed-dataset-summary.json`:
 
 | Field           | Baseline value |
 | --------------- | -------------- |
-| Verified deals  | 61             |
-| Last updated    | 2026-12-14     |
-| Dataset version | v11            |
+| Verified deals  | 74             |
+| Last updated    | 2026-12-22     |
+| Dataset version | v12            |
+
+2026-12-22 — v12. FutureFemHealth and other recent public reports were used only
+to discover candidates. Each promoted row was checked against opened primary
+filings or company releases plus an independent secondary source. Newsletter
+pages are not stored as deal citations.
+
+Added `deal62`–`deal74` and catalog rows `c153`–`c163`. Updated `c3` Elvie,
+`c104` Gameto, and `c131` Willow. New acquirers: Sun Pharma, Ferring
+Pharmaceuticals, Cinven, Flo Health, Ennogen Healthcare International, The
+Quality Group, Therabody, Willow. Willow remains catalog company `c131` and is
+`acquirer-willow` on `deal69`, `deal70`, and `deal72`.
+
+- `deal62` Sun Pharma / Organon, announced 2026-04-26, closed 2026-12-11,
+  enterprise value US$11.75 billion. Scope `adjacency`: the EV covers Women's
+  Health and General Medicines, including biosimilars, and is not allocated by
+  line. Organon remains `acquirer-organon` for its earlier catalog deals.
+- `deal63` Ferring / Gameto, announced 2026-10-27, pending. No `dealValue`: the
+  companies disclosed only an up-to $1.3825 billion ceiling.
+- `deal64` Cinven / Theramex, announced 2026-11-03, pending. Terms undisclosed.
+  An unofficial euro figure was not stored.
+- `deal65` Gedeon Richter / Mayne Pharma, announced 2026-11-16, pending. Equity
+  value AUD 604 million. No USD conversion stored. Scope `adjacency` because
+  Mayne's disclosed business includes women's health, dermatology and contract
+  manufacturing. Mayne remains `acquirer-maynepharma` for `deal38`.
+- `deal66` Labcorp / Myriad prenatal health testing business, announced
+  2026-10-20, pending, $210 million cash plus inventory. Carve-out row `c156`.
+- `deal67` Hologic / Reveal Genomics, announced 2026-10-19, pending. Terms
+  undisclosed.
+- `deal68` Flo Health / Elektra Health, announced 2026-12-03 and completed as of
+  that reporting date. Terms undisclosed. No `closedDate`: Healthcare Dive
+  reported an October 2026 close without a calendar day.
+- `deal69` and `deal70` Willow / Swehl and Momtech, announced and closed
+  2026-10-27. Terms undisclosed. Primary citation is Willow's Business Wire
+  release as syndicated on Yahoo Finance; WWD and MedCity News corroborate.
+- `deal71` Ennogen / Ovestin European commercialisation rights, announced
+  2026-11-02, closed 2026-11-03. EUR 197 million plus inventory. No USD
+  conversion stored. Carve-out row `c161`.
+- `deal72` Willow / Elvie, announced and closed 2025-03-28. Terms undisclosed.
+  The catalog had still listed Elvie as private.
+- `deal73` The Quality Group / Lemme, announced 2026-12-15, pending. Terms
+  undisclosed. A reported $1 billion figure was not stored as `dealValue`.
+- `deal74` Therabody / Embr Labs thermal technology, announced and completed
+  2026-11-18. IP carve-out row `c163`. Terms undisclosed.
+
+Founding years for new rows stay blank, with open ledger rows. Companies 152 →
+163; acquirers 38 → 46; deals 61 → 74. Women's-health completed disclosed total
+stays $22.1B because the new priced rows are pending, adjacency, or non-USD.
+Completed women's-health deals in that filter are 49, including `deal68`, which
+has no stored price. AOA Dx 2000–2024 coverage stays 58/272: the new deals are
+outside that frame.
+
+Left out after review: reported Lemme price, Oura/Counsel, Essity consumer
+brands, clinic roll-ups, the earlier Hologic take-private, Fertifa/Tuune, EMD
+Serono/PostEra, and Ivy/Kindbody clinic deals. Those lacked a dual-attested
+women's-health acquisition row, an official price, or both.
 
 2026-12-14 — citation locators on 22 existing deals. No new deals and no
 announced-date edits. Each URL below was opened and names the buyer and the

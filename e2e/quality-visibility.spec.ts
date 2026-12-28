@@ -60,10 +60,10 @@ test.describe("measurement layer visibility", () => {
   test("methods leads with the weakest quality grades", async ({ page }) => {
     await page.goto("/methods#data-quality");
     // 111cda33 capped composite grades at source quality, moving D/F companies
-    // from 62 of 150 (41.3%) to 66 of 150. e18bfa50 brought the file to 152
-    // companies; 66 of those are still D or F, which is 43.4%.
+    // from 62 of 150 (41.3%) to 66 of 150. The v12 catalog has 163 companies;
+    // 74 of those are D or F, which is 45.4%.
     const lead = page.getByText(
-      /66 of 152 company records \(43\.4%\) are graded D or F/i,
+      /74 of 163 company records \(45\.4%\) are graded D or F/i,
     );
     await expect(lead).toHaveCount(1);
     await expect(lead).toBeVisible();
