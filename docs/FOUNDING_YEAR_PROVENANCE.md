@@ -112,12 +112,19 @@ citation.
 
 `c44` Smith & Nephew Gynecology (Truclear) is the deal27 divestiture of a
 product line, not a second Smith & Nephew company row. Leave it unresolved
-unless a source states a founding year for this catalog entity. `c2` Ro is also
-`acquirer-ro`; that overlap does not add a missing founding year.
+unless a source states a founding year for this catalog entity. The same rule
+applies to `c156` Myriad Genetics Prenatal Health testing business, `c161`
+Ovestin (European commercialisation rights), and `c163` Embr Labs thermal
+technology and intellectual property: do not copy a parent-company or brand year
+onto the sold business, rights bundle, or asset row.
+
+`c2` Ro is also `acquirer-ro`; that overlap does not add a missing founding
+year. `c153` Organon is also `acquirer-organon`, and `c155` Mayne Pharma is also
+`acquirer-maynepharma`. Those overlaps do not supply a founding year.
 
 No company id is duplicated. These two name collisions are the entity issue that
 affects backfill. The backlog still has one row for every company that lacks
-`founded` (47 rows).
+`founded` (66 rows).
 
 ## How to record a year
 
