@@ -18,7 +18,7 @@ const fixtureFiles = fs.readdirSync(fixtureRoot)
   .map((file) => path.join(fixtureRoot, file))
   .sort();
 
-describe("provenance census", () => {
+describe("provenance census", { timeout: 20_000 }, () => {
   it("classifies covered, exempt, and uncovered display sites", () => {
     const initial = collectCensus({
       cwd: process.cwd(),

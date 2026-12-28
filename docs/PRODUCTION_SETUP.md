@@ -42,8 +42,9 @@ See [SEC_INGESTION.md](./SEC_INGESTION.md) for ingest behavior and bounds.
 
 ## 3. GitHub branch protection
 
-Require the **build**, **ci**, and **e2e** workflows
-(`.github/workflows/deno.yml`) before merging to `main`:
+Require the **build**, **ci**, **e2e**, and **intake** checks
+(`.github/workflows/deno.yml` and `.github/workflows/pr-intake.yml`) before
+merging to `main`:
 
 ```bash
 ./scripts/configure-branch-protection.sh
@@ -51,7 +52,7 @@ Require the **build**, **ci**, and **e2e** workflows
 
 Requires `gh` CLI and admin access on `maekass/Lacuna`. Manual alternative:
 Repository → Settings → Branches → Add rule for `main` → Require status checks →
-select **build**, **ci**, and **e2e**.
+select **build**, **ci**, **e2e**, and **intake**.
 
 Direct pushes to `main` bypass PR review but still need both checks green once
 protection is enabled. Pair with Vercel **Deployment Checks** (below) so
