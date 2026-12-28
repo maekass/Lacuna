@@ -17,6 +17,9 @@ describe("quality visibility CI wiring", () => {
     expect(ci).toContain("report:quality");
     expect(ci).toContain("actions/upload-artifact@v4");
     expect(ci).toContain("Comment quality census on PR");
+    expect(ci).toContain(
+      "github.event.pull_request.head.repo.full_name == github.repository",
+    );
     expect(daily).toContain("report:quality");
     expect(daily).toContain("actions/upload-artifact@v4");
     expect(daily.indexOf("payer-ops:benchmarks:fetch")).toBeLessThan(

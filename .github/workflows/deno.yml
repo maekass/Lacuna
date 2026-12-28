@@ -8,6 +8,7 @@ on:
     branches: ["main"]
   pull_request:
     branches: ["main"]
+    types: [opened, edited, synchronize, reopened]
   workflow_dispatch:
 
 concurrency:
@@ -131,11 +132,17 @@ jobs:
           script: |
             const fs = require("fs");
             const { spawnSync } = require("child_process");
-            const author = context.payload.pull_request.user.login;
+            const pullNumber = context.payload.pull_request.number;
+            const live = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: pullNumber,
+            });
+            const author = live.data.user.login;
             const files = await github.paginate(github.rest.pulls.listFiles, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              pull_number: context.payload.pull_request.number,
+              pull_number: pullNumber,
               per_page: 100,
             });
             const changed = [];
@@ -151,7 +158,7 @@ jobs:
             });
             const openCount = pulls.filter((pull) => pull.user && pull.user.login === author).length;
             const trustedGate = "trusted-intake/scripts/pr-intake-gate.ts";
-            const association = context.payload.pull_request.author_association;
+            const association = live.data.author_association;
             let commandCwd = ".";
             if (fs.existsSync(trustedGate)) {
               commandCwd = "trusted-intake";
@@ -169,7 +176,14 @@ jobs:
               encoding: "utf8",
               env: {
                 ...process.env,
+                PR_TITLE: live.data.title ?? "",
+                PR_BODY: live.data.body ?? "",
+                PR_AUTHOR: author,
+                PR_ASSOCIATION: association,
+                PR_ADDITIONS: String(live.data.additions ?? 0),
+                PR_DELETIONS: String(live.data.deletions ?? 0),
                 PR_CHANGED_FILES: changed.join("\n"),
+                PR_CHANGED_FILE_COUNT: String(files.length),
                 PR_OPEN_COUNT: String(openCount),
               },
             });
@@ -230,7 +244,9 @@ jobs:
           if-no-files-found: warn
 
       - name: Comment quality census on PR
-        if: github.event_name == 'pull_request'
+        # Fork pull_request tokens are read-only, so a comment write would fail
+        # the required ci job after a title or body edit.
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
         uses: actions/github-script@v7
         with:
           retries: 3
