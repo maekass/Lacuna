@@ -105,9 +105,39 @@
           "kind": "peer_reviewed",
           "public_date": "2024-03-06",
           "locator": "Abstract and analytical validation; DOI 10.1016/j.esmoop.2024.102903"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42623567/",
+          "kind": "peer_reviewed",
+          "public_date": "2026-08-20",
+          "locator": "EA1181/CompassHER2 secondary analysis abstract; adjusted association in the 569-patient HER2DX subset"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42962156/",
+          "kind": "peer_reviewed",
+          "public_date": "2026-10-30",
+          "locator": "Erratum; linked correction to taxane categories in Table 1"
+        },
+        {
+          "url": "https://clinicaltrials.gov/api/v2/studies/NCT06446882",
+          "kind": "trial_registry",
+          "public_date": "2026-02-20",
+          "locator": "DEFINITIVE, protocolSection statusModule and designModule; randomized clinical utility trial, registry phase NA"
+        },
+        {
+          "url": "https://www.thedefinitivetrial.eu/",
+          "kind": "study_sponsor",
+          "public_date": null,
+          "locator": "Study design and endpoints; sponsor describes Phase III study, not diagnostic drug approval"
+        },
+        {
+          "url": "https://www.providencehealthplan.com/-/media/providence/website/pdfs/providers/medical-policy-and-provider-information/medical-policies/mp317.pdf?hash=AD70BEBB127772F75CC4A38085AC7D7F&rev=37561dcd029141dda2bc91f0d5d6b2ec&sc_lang=en",
+          "kind": "payer_policy",
+          "public_date": null,
+          "locator": "MP317 effective 2026-11-01, page 34, HER2DX row; payer-cited DEX status"
         }
       ],
-      "limitations": "Terms undisclosed in announcement; no subsequent closing confirmation found as of review. HER2-positive early breast cancer; not TNBC. Analytical/clinical validation is not FDA marketing authorization or evidence of improved patient outcomes.",
+      "limitations": "Terms undisclosed in announcement; no subsequent closing confirmation found as of review. HER2-positive early breast cancer; not TNBC. Analytical/clinical validation is not FDA marketing authorization or evidence of improved patient outcomes. EA1181 secondary analysis supports response-score association, not a randomized test-guided treatment effect. DEFINITIVE is recruiting with no results posted as of review. Payer coverage lead requires direct registry verification.",
       "metrics": [],
       "clinical": {
         "asset": "HER2DX",
@@ -115,7 +145,22 @@
         "maturity": "clinical_and_analytical_validation",
         "trial_phase": null,
         "regulatory_status": "US_marketing_authorization_unverified",
-        "evidence_locator": "PMC8741424, PMID 38452436"
+        "evidence_locator": "PMC8741424, PMID 38452436; PMID 42623567 (569-patient subset); NCT06446882 randomized test-guided study",
+        "clinical_utility_trial": {
+          "trial_id": "NCT06446882",
+          "trial_status": "RECRUITING",
+          "trial_phase": [
+            "NA"
+          ],
+          "trial_last_updated": "2026-02-20",
+          "has_results": false
+        },
+        "coverage_lead": {
+          "policy": "Providence Medicare MP317",
+          "effective_date": "2026-11-01",
+          "reported_status": "Payer policy cites DEX registry as not covered by MolDX; apply LCD L35025",
+          "limitations": "Not verified directly in DEX; not a national denial, claim outcome, or proof of changed payment."
+        }
       },
       "catalog_refs": [
         "acquirer-hologic"

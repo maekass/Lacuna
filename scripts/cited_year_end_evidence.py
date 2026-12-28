@@ -6,6 +6,8 @@ verification. This job cannot promote data or claim external certification.
 import argparse
 import csv
 import hashlib
+import math
+from http.client import HTTPException
 import json
 import re
 import urllib.error
@@ -26,6 +28,7 @@ ALLOWED_HOSTS = {
     "www.clinicaltrials.gov", "www.prnewswire.com", "prnewswire.com",
     "www.fda.gov", "fda.gov", "www.whitehouse.gov", "whitehouse.gov",
     "content.govdelivery.com", "reports.weforum.org",
+    "www.thedefinitivetrial.eu", "thedefinitivetrial.eu", "www.providencehealthplan.com",
 }
 SCOPES = {"precision_core", "ownership_context", "regulatory_context", "market_context"}
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
@@ -87,7 +90,7 @@ def validate(ledger, dataset, candidate_rows):
     all_rows = ledger["records"] + ledger["exclusions"]
     keys = [r["id"] for r in all_rows]
     require(len(keys) == len(set(keys)) and all(SAFE_ID.fullmatch(x) for x in keys), "duplicate or bad IDs")
-    expected_candidates = set()
+    expected_candidates = {}
     for r in ledger["records"]:
         scope = r["scope"]
         require(scope in SCOPES, f"invalid scope: {r['id']}")
@@ -103,7 +106,7 @@ def validate(ledger, dataset, candidate_rows):
             validate_date(s["public_date"], cutoff)
         for m in r["metrics"]:
             require(isinstance(m["value"], (int,float)) and not isinstance(m["value"],bool)
-                    and m["value"] >= 0 and m["unit"] and m["basis"], "invalid numeric observation")
+                    and math.isfinite(m["value"]) and m["value"] >= 0 and m["unit"] and m["basis"], "invalid numeric observation")
         if scope == "precision_core":
             c = r["clinical"]
             require(c and c["asset"] and c["evidence_locator"], "precision record needs asset evidence")
@@ -115,10 +118,29 @@ def validate(ledger, dataset, candidate_rows):
                 validate_date(c["trial_last_updated"], cutoff)
             elif c["modality"] == "diagnostic":
                 require(c["trial_phase"] is None and any(s["kind"] == "peer_reviewed" for s in r["sources"]), "diagnostic evidence")
+                u = c.get("clinical_utility_trial")
+                if u:
+                    require(re.fullmatch(r"NCT\d{8}", u["trial_id"]) and
+                            any(s["kind"] == "trial_registry" and s["url"].endswith(u["trial_id"])
+                                for s in r["sources"]), "clinical utility trial evidence missing")
+                    require(u["trial_phase"] == ["NA"] and isinstance(u["has_results"], bool),
+                            "diagnostic clinical utility registry phase/results")
+                    validate_date(u["trial_last_updated"], cutoff)
+                if c.get("coverage_lead"):
+                    validate_date(c["coverage_lead"]["effective_date"], cutoff)
+                    require(any(s["kind"] == "payer_policy" for s in r["sources"]), "payer policy source missing")
             else:
                 raise ValueError("non-precision clinical modality")
             if r["kind"] == "acquisition":
-                expected_candidates.add((r["entities"][1], r["entities"][0], r["event_date"]))
+                key = (r["entities"][1], r["entities"][0], r["event_date"])
+                require(key not in expected_candidates, "duplicate evidence acquisition")
+                upfront = [m for m in r["metrics"] if m["name"] == "upfront_cash"]
+                require(len(upfront) <= 1, "ambiguous upfront consideration")
+                if upfront:
+                    require(upfront[0]["unit"] == "USD_M" and
+                            upfront[0]["basis"] == "cash_free_debt_free_upfront",
+                            "unsupported upfront consideration basis")
+                expected_candidates[key] = (r["closed_date"], upfront[0]["value"] if upfront else None)
         else:
             require(r["clinical"] is None, "context cannot masquerade as core asset")
     for r in ledger["exclusions"]:
@@ -131,9 +153,20 @@ def validate(ledger, dataset, candidate_rows):
         key = (r["target_name"], r["acquirer_name"], r["announced_date"])
         require(key not in found, "duplicate candidate")
         found.add(key)
+        require(key in expected_candidates, "unexpected candidate")
+        expected_close, expected_price = expected_candidates[key]
+        require((r["closed_date"] or None) == expected_close, "candidate close date mismatch")
+        raw_price = r["deal_value_millions"]
+        if expected_price is None:
+            require(raw_price == "", "undisclosed consideration must be blank")
+        else:
+            require(raw_price != "", "missing upfront consideration")
+            actual_price = float(raw_price)
+            require(math.isfinite(actual_price) and actual_price == expected_price,
+                    "candidate upfront consideration mismatch")
         require(allowed_url(r["primary_source_url"]) and allowed_url(r["secondary_source_url"]), "invalid candidate URL")
         require(r["deal_value_note"], "missing consideration qualification")
-    require(found == expected_candidates, "candidate and evidence ledgers disagree")
+    require(found == set(expected_candidates), "candidate and evidence ledgers disagree")
     return crossref(ledger, dataset)
 
 
@@ -168,7 +201,7 @@ def probe(url):
                     "last_updated":p["statusModule"]["lastUpdatePostDateStruct"]["date"],
                     "has_results":d.get("hasResults")}
             return result
-    except (OSError, ValueError, KeyError, TypeError) as exc:
+    except (HTTPException, OSError, ValueError, KeyError, TypeError) as exc:
         return {"url":url, "status":"review_required_fetch", "error_type":type(exc).__name__,
                 "http":getattr(exc,"code",None)}
 
@@ -208,12 +241,13 @@ def main():
         live = {s["trial"]["id"]:s["trial"] for s in report["sources"] if "trial" in s}
         for r in ledger["records"]:
             c = r.get("clinical") or {}
+            c = c.get("clinical_utility_trial", c)
             if "trial_id" not in c:
                 continue
             t = live.get(c["trial_id"])
             if not t or (t["status"], sorted(t["phases"]), t["last_updated"]) != (
                 c["trial_status"], sorted(c["trial_phase"]), c["trial_last_updated"]
-            ) or t["has_results"]:
+            ) or t["has_results"] != c.get("has_results", False):
                 report["trial_changes"].append({"id":r["id"],"live":t,"action":"review_required"})
         baseline_path = DIR / "internal-evidence-attestation-2026-12-27.json"
         if baseline_path.exists():

@@ -2,8 +2,10 @@ import copy
 import csv
 import json
 import unittest
+from http.client import IncompleteRead
+from unittest.mock import MagicMock, patch
 
-from cited_year_end_evidence import DIR, DATA, validate, allowed_url
+from cited_year_end_evidence import DIR, DATA, validate, allowed_url, probe
 from cited_year_end_tariff import INPUT, simulate, outcome
 
 
@@ -52,6 +54,45 @@ class EvidenceTests(unittest.TestCase):
     def test_undisclosed_not_zero(self):
         self.assertEqual(self.csv[0]["deal_value_millions"], "")
         self.assertEqual(self.csv[0]["closed_date"], "")
+
+
+    def test_stale_close_date_rejected(self):
+        self.ledger["records"][1]["closed_date"] = "2026-12-22"
+        with self.assertRaisesRegex(ValueError, "close date mismatch"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_wrong_upfront_price_rejected(self):
+        for value in ("", "5000", "1850", "nan", "inf"):
+            with self.subTest(value=value):
+                self.csv[1]["deal_value_millions"] = value
+                with self.assertRaises(ValueError):
+                    validate(self.ledger,self.dataset,self.csv)
+
+    def test_undisclosed_price_cannot_be_zero(self):
+        self.csv[0]["deal_value_millions"] = "0"
+        with self.assertRaisesRegex(ValueError, "undisclosed consideration"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_diagnostic_utility_trial_needs_registry(self):
+        self.ledger["records"][1]["clinical"]["clinical_utility_trial"]["trial_id"] = "NCT00000000"
+        with self.assertRaisesRegex(ValueError, "clinical utility trial evidence missing"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_changed_ledger_upfront_price_rejected(self):
+        self.ledger["records"][2]["metrics"][0]["value"] = 3100
+        with self.assertRaisesRegex(ValueError, "upfront consideration mismatch"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_incomplete_response_isolated(self):
+        response = MagicMock(status=200)
+        response.__enter__.return_value = response
+        response.read.side_effect = IncompleteRead(b"truncated")
+        opener = MagicMock()
+        opener.open.return_value = response
+        with patch("cited_year_end_evidence.urllib.request.build_opener", return_value=opener):
+            result = probe("https://www.hologic.com/about")
+        self.assertEqual(result["status"], "review_required_fetch")
+        self.assertEqual(result["error_type"], "IncompleteRead")
 
 
 class TariffTests(unittest.TestCase):

@@ -8,15 +8,21 @@
   "baseline_cogs": 30,
   "fixed_operating_cost": 45,
   "tariff_scenarios": [
-    {"name": "conditional_zero", "rate": 0},
-    {"name": "eligible_origin", "rate": 0.15},
-    {"name": "qualifying_onshoring", "rate": 0.20},
-    {"name": "general_patented", "rate": 1.0}
+    { "name": "conditional_zero", "rate": 0 },
+    { "name": "eligible_origin", "rate": 0.15 },
+    { "name": "qualifying_onshoring", "rate": 0.20 },
+    { "name": "general_patented", "rate": 1.0 }
   ],
   "policy_source_ids": ["us-pharma-section232-2026"],
   "archetypes": [
-    {"name": "low_import_commercial", "customs_value_share_of_cogs": [0.05, 0.15, 0.30]},
-    {"name": "import_dependent_commercial", "customs_value_share_of_cogs": [0.30, 0.60, 0.90]}
+    {
+      "name": "low_import_commercial",
+      "customs_value_share_of_cogs": [0.05, 0.15, 0.30]
+    },
+    {
+      "name": "import_dependent_commercial",
+      "customs_value_share_of_cogs": [0.30, 0.60, 0.90]
+    }
   ],
   "duty_pass_through_fraction": [0, 0.25, 0.70],
   "price_elasticity_magnitude": [0.1, 0.5, 1.2],
