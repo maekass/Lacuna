@@ -194,6 +194,9 @@ describe("PR intake gate", () => {
     );
     expect(workflow).toContain("pulls.get");
     expect(workflow).toContain("PR_CHANGED_FILE_COUNT");
+    expect(workflow).toContain(
+      "github.event.pull_request.head.repo.full_name == github.repository",
+    );
     expect(protection).toContain('"intake"');
   });
 });
