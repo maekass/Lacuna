@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-27T20:52:16.237026+00:00",
+  "scope": "internal_structural_attestation_not_external_certification",
+  "structural_validation": "PASS",
+  "evidence_status": "human_review_required",
+  "public_dataset_mutated": false,
+  "verified_dataset_sha256": "68a46ae528dfb838334acf1d291c9c20a89a31456d3c8d6a641edc7c62db2843",
+  "evidence_sha256": "334d7d8cbfa8036b39ac001a83ee8cfc8ebd3036dfad601605309e0b8dc5f52e",
+  "candidate_csv_sha256": "ccaa54c8fc2b08138d998157b15a5397806cd21d459bc72dfc8d1a69bba736af",
+  "verification_as_of": "2026-12-27",
+  "canonical_counts": {
+    "companies": 152,
+    "acquirers": 38,
+    "acquisitions": 61
+  },
+  "cross_reference": [
+    {
+      "id": "hologic-takeprivate-2025-2026",
+      "explicit_prior_refs": [
+        "acquirer-hologic"
+      ],
+      "exact_name_matches": [
+        {
+          "table": "acquirers",
+          "id": "acquirer-hologic",
+          "name": "Hologic",
+          "acquirerName": ""
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal7",
+          "name": "Biotheranostics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal8",
+          "name": "Endomagnetics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal9",
+          "name": "Gynesonics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal23",
+          "name": "Acessa Health",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal24",
+          "name": "Bolder Surgical",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal25",
+          "name": "Focal Therapeutics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal45",
+          "name": "Faxitron Bioptics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal46",
+          "name": "SuperSonic Imagine",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal51",
+          "name": "Gen-Probe",
+          "acquirerName": "Hologic"
+        }
+      ],
+      "requires_entity_review": true
+    },
+    {
+      "id": "hologic-reveal-2026",
+      "explicit_prior_refs": [
+        "acquirer-hologic"
+      ],
+      "exact_name_matches": [
+        {
+          "table": "acquirers",
+          "id": "acquirer-hologic",
+          "name": "Hologic",
+          "acquirerName": ""
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal7",
+          "name": "Biotheranostics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal8",
+          "name": "Endomagnetics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal9",
+          "name": "Gynesonics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal23",
+          "name": "Acessa Health",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal24",
+          "name": "Bolder Surgical",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal25",
+          "name": "Focal Therapeutics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal45",
+          "name": "Faxitron Bioptics",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal46",
+          "name": "SuperSonic Imagine",
+          "acquirerName": "Hologic"
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal51",
+          "name": "Gen-Probe",
+          "acquirerName": "Hologic"
+        }
+      ],
+      "requires_entity_review": true
+    },
+    {
+      "id": "gilead-tubulis-2026",
+      "explicit_prior_refs": [
+        "acquirer-gilead"
+      ],
+      "exact_name_matches": [
+        {
+          "table": "acquirers",
+          "id": "acquirer-gilead",
+          "name": "Gilead Sciences",
+          "acquirerName": ""
+        },
+        {
+          "table": "acquisitions",
+          "id": "deal41",
+          "name": "Immunomedics",
+          "acquirerName": "Gilead Sciences"
+        }
+      ],
+      "requires_entity_review": true
+    },
+    {
+      "id": "kymathera-series-b-2026",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "fda-rwe-device-guidance-2025",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "us-pharma-section232-2026",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "us-mfn-2026",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "wef-stage-context-2020-2025",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "axia-familywell",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "flo-google",
+      "explicit_prior_refs": [
+        "acquirer-google"
+      ],
+      "exact_name_matches": [
+        {
+          "table": "acquirers",
+          "id": "acquirer-google",
+          "name": "Google/Alphabet",
+          "acquirerName": ""
+        }
+      ],
+      "requires_entity_review": true
+    },
+    {
+      "id": "flo-elektra",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "midi",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "pomelo",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "teal",
+      "explicit_prior_refs": [],
+      "exact_name_matches": [],
+      "requires_entity_review": true
+    },
+    {
+      "id": "evvy",
+      "explicit_prior_refs": [
+        "c76"
+      ],
+      "exact_name_matches": [
+        {
+          "table": "companies",
+          "id": "c76",
+          "name": "Evvy",
+          "acquirerName": ""
+        }
+      ],
+      "requires_entity_review": true
+    },
+    {
+      "id": "alloy",
+      "explicit_prior_refs": [
+        "c80"
+      ],
+      "exact_name_matches": [
+        {
+          "table": "companies",
+          "id": "c80",
+          "name": "Alloy",
+          "acquirerName": ""
+        }
+      ],
+      "requires_entity_review": true
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT06303505",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 23319,
+      "sha256": "82a512dcc126616fbe8e858466bfe3ec204f1d9e95c595dbb90a16844cd89fa1",
+      "trial": {
+        "id": "NCT06303505",
+        "status": "RECRUITING",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "last_updated": "2026-12-22",
+        "has_results": false
+      }
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies/NCT07861932",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 9272,
+      "sha256": "864a062a5980981faf1df97f6a0578c9c1b25585c9bfd99699f3cee22f0f315a",
+      "trial": {
+        "id": "NCT07861932",
+        "status": "RECRUITING",
+        "phases": [
+          "PHASE1",
+          "PHASE2"
+        ],
+        "last_updated": "2026-11-17",
+        "has_results": false
+      }
+    },
+    {
+      "url": "https://content.govdelivery.com/bulletins/gd/USDHSCBP-42cf077",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 33117,
+      "sha256": "762153fd444623dccd9d22b9252584577b8104f9fc5376ea7a66788e517941b1"
+    },
+    {
+      "url": "https://eqtgroup.com/news/eqt-life-sciences-to-exit-minority-stake-in-tubulis-via-sale-to-gilead-sciences-for-up-to-usd-50-billion-2026-04-07",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 256365,
+      "sha256": "5fefa7b149229af584678ecd37d94116acf3be5c35f6a0dfb2710d96f9cdbe29"
+    },
+    {
+      "url": "https://investors.gilead.com/news/news-details/2026/Gilead-Sciences-Completes-Acquisition-of-Tubulis-Further-Strengthening-Oncology-Portfolio/default.aspx",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 96087,
+      "sha256": "d7e28a2fc73f29045a27c07c1e756e73cabbc58eba32c61bd04e83b4cbba1dcc"
+    },
+    {
+      "url": "https://investors.gilead.com/news/news-details/2026/Gilead-to-Acquire-Tubulis-Adding-Potentially-Best-in-Class-Antibody-Drug-Conjugate-and-Next-Generation-Platform-to-Further-Strengthen-Oncology-Pipeline/default.aspx",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 112125,
+      "sha256": "ca5aeb43fc25682e6c7ca3ea2118b5031d437aaea01e23350b0b604b22d85dfb"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8741424/",
+      "status": "review_required_http",
+      "http": 203
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38452436/",
+      "status": "review_required_http",
+      "http": 203
+    },
+    {
+      "url": "https://reports.weforum.org/docs/WEF_Womens_Health_Investment_Outlook_2026.pdf#page=13",
+      "status": "review_required_size_limit",
+      "http": 200
+    },
+    {
+      "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/use-real-world-evidence-support-regulatory-decision-making-medical-devices",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 35347,
+      "sha256": "2d8b939ea2ce994a5082e23461e68f6a3cc5307c828068a0ace3c2c980e3f0ef"
+    },
+    {
+      "url": "https://www.hologic.com/about/press-release/blackstone-and-tpg-complete-acquisition-hologic",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 139237,
+      "sha256": "8dd82e1bd255ad1a58518156d239e414e18847f21e0d8aaf2ad103f381851370"
+    },
+    {
+      "url": "https://www.hologic.com/about/press-release/hologic-be-acquired-blackstone-and-tpg-79-share",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 159677,
+      "sha256": "06d86a9587b157805c5f40848d03e522491435ebf61c504866ba9387f2dec12e"
+    },
+    {
+      "url": "https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 135568,
+      "sha256": "1af3dc86e305f6deb31266c020a23dc52dbf54cc7d87450e80454d55f1e40a29"
+    },
+    {
+      "url": "https://www.moneymakers.com/articles/news/hologic-agrees-acquire-reveal-genomics-her2dx",
+      "status": "review_required_fetch",
+      "error_type": "HTTPError",
+      "http": 429
+    },
+    {
+      "url": "https://www.prnewswire.com/news-releases/kymathera-announces-80-million-series-b-financing-to-advance-k-1728-a-next-generation-pan-mutant-selective-pi3k-inhibitor-for-cancer-and-vascular-malformations-302899716.html",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 178479,
+      "sha256": "4e19bfc30777d863b10e0c86a97febc33975b4ca8ed20180cd6d0c05b656a460"
+    },
+    {
+      "url": "https://www.reveal-genomics.com/press-releases/reveal-genomics-enters-into-an-agreement-to-be-acquired-by-hologic-to-advance-precision-medicine-in-breast-cancer",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 23187,
+      "sha256": "bc568e0f4ec70870fc741b046065479e9fbf4d86b8002cb18b8ee209ce022e89"
+    },
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/859737/000119312526144632/d135035d8k.htm",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 55874,
+      "sha256": "deb468ee01d8999deb853309472ffa88238d439d9cd6f589c5781c61ddb87a11"
+    },
+    {
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/04/adjusting-imports-of-pharmaceuticals-and-pharmaceutical-ingredients-into-the-united-states/",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 315870,
+      "sha256": "37e596d7a428ffa6d74171d59c047f086935a49168d78b8c983661b90a3a32ce"
+    },
+    {
+      "url": "https://www.whitehouse.gov/research/2026/05/savings-from-most-favored-nation-drug-pricing-policy/",
+      "status": "reachable_unreviewed",
+      "http": 200,
+      "bytes": 270127,
+      "sha256": "2ac52cec0199ae76f8ac45584f661782b181255bb7e3827b3e29d40d1d06012f"
+    }
+  ],
+  "trial_changes": [],
+  "source_check": "REVIEW_REQUIRED"
+}

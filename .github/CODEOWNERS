@@ -1,0 +1,6 @@
+# Maintainers review repository controls, security policy, and the verified file.
+.github/ @maekass
+SECURITY.md @maekass
+CONTRIBUTING.md @maekass
+src/data/dataset.verified.json @maekass
+scripts/pr-intake-gate.ts @maekass

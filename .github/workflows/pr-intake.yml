@@ -1,0 +1,107 @@
+# Intake gate for spam and low-quality pull requests.
+# Evaluates with the base-branch script and the GitHub file list so a pull
+# request cannot replace the gate. It fails the check; it does not close the PR.
+
+name: PR intake
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-intake-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  intake:
+    name: intake
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted base
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: trusted
+
+      - name: Checkout pull request for bootstrap only
+        if: github.event.pull_request.author_association == 'OWNER'
+        uses: actions/checkout@v4
+        with:
+          path: pr
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install trusted dependencies
+        if: hashFiles('trusted/scripts/pr-intake-gate.ts') != ''
+        working-directory: trusted
+        run: npm ci
+
+      - name: Install bootstrap dependencies
+        if: hashFiles('trusted/scripts/pr-intake-gate.ts') == '' && github.event.pull_request.author_association == 'OWNER'
+        working-directory: pr
+        run: npm ci
+
+      - name: Collect changed files and evaluate intake
+        uses: actions/github-script@v7
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          PR_ADDITIONS: ${{ github.event.pull_request.additions }}
+          PR_DELETIONS: ${{ github.event.pull_request.deletions }}
+        with:
+          script: |
+            const fs = require("fs");
+            const { spawnSync } = require("child_process");
+            const author = context.payload.pull_request.user.login;
+            const files = await github.paginate(github.rest.pulls.listFiles, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.payload.pull_request.number,
+              per_page: 100,
+            });
+            const changed = [];
+            for (const file of files) {
+              changed.push(file.filename);
+              if (file.previous_filename) changed.push(file.previous_filename);
+            }
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const openCount = pulls.filter((pull) => pull.user && pull.user.login === author).length;
+            const trustedGate = "trusted/scripts/pr-intake-gate.ts";
+            const bootstrapGate = "pr/scripts/pr-intake-gate.ts";
+            const association = context.payload.pull_request.author_association;
+            let cwd = "trusted";
+            if (!fs.existsSync(trustedGate)) {
+              if (association !== "OWNER" || !fs.existsSync(bootstrapGate)) {
+                core.setFailed("Trusted intake gate is missing on the base branch.");
+                return;
+              }
+              cwd = "pr";
+            }
+            const result = spawnSync("npx", ["tsx", "scripts/pr-intake-gate.ts"], {
+              cwd,
+              encoding: "utf8",
+              env: {
+                ...process.env,
+                PR_CHANGED_FILES: changed.join("\n"),
+                PR_OPEN_COUNT: String(openCount),
+              },
+            });
+            if (result.stdout) process.stdout.write(result.stdout);
+            if (result.stderr) process.stderr.write(result.stderr);
+            if (result.status !== 0) {
+              core.setFailed("PR intake gate failed.");
+            }
