@@ -1221,6 +1221,17 @@
           "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html",
           "kind": "document",
           "citation": "PR Newswire"
+        },
+        {
+          "title": "Astellas to Acquire Ogeda SA (Tokyo filing)",
+          "url": "https://fs2.magicalir.net/tdnet/2017/4503/20170403433532.pdf",
+          "kind": "document"
+        },
+        {
+          "title": "Astellas Completes Acquisition of Ogeda SA",
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA",
+          "kind": "document",
+          "citation": "Astellas Pharma press release (May 17, 2017)"
         }
       ],
       "fields": {
@@ -1234,9 +1245,25 @@
         },
         "announcedDate": {
           "value": "2017-04-03",
-          "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
+          "url": "https://fs2.magicalir.net/tdnet/2017/4503/20170403433532.pdf"
+        },
+        "dealStructure": {
+          "value": "Cash + milestone payments",
+          "url": "https://jp.newsroom.astellas.com/2017-04-03-Ogeda"
+        },
+        "earnoutComponent": {
+          "value": "Up to EUR 300M contingent on fezolinetant development progress",
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA"
         }
-      }
+      },
+      "discrepancies": [
+        {
+          "field": "closedDate",
+          "value": "2017-05-17",
+          "note": "Astellas says Ogeda became wholly owned as of May 16, 2017 (CET).",
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA"
+        }
+      ]
     },
     "deal54": {
       "fields": {
@@ -2863,13 +2890,37 @@
       "fields": {
         "stage": {
           "value": "Acquired by Astellas (2017)",
-          "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA"
         },
         "name": {
           "value": "Ogeda SA",
           "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
+        },
+        "hq": {
+          "value": "Gosselies, Belgium",
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA"
+        },
+        "description": {
+          "value": "Drug discovery company developing fezolinetant for menopausal vasomotor symptoms; formerly Euroscreen SA",
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA"
         }
-      }
+      },
+      "sources": [
+        {
+          "title": "Astellas Completes Acquisition of Ogeda SA",
+          "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA",
+          "kind": "document",
+          "citation": "Astellas Pharma press release (May 17, 2017)"
+        }
+      ],
+      "discrepancies": [
+        {
+          "field": "founded",
+          "value": 1999,
+          "note": "The announcement lists Ogeda's founding year as 1994.",
+          "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
+        }
+      ]
     },
     "c71": {
       "fields": {
