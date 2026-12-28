@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T00:00:00.000Z",
-  "datasetVersion": "v12",
-  "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
+  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "datasetVersion": "v13",
+  "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
   "source": "Lacuna verified catalog + economic evidence ledger",
   "premiumMetrics": {
     "acquirer.premium.preDealValuation": {
@@ -11,14 +11,14 @@
       "unit": "x",
       "estimate": {
         "kind": "sufficient",
-        "value": 1.3375,
-        "sampleSize": 47,
+        "value": 1.3529411764705883,
+        "sampleSize": 45,
         "disclosedFraction": 1,
         "confidenceInterval": [
           1.3181818181818181,
-          1.4
+          1.4166666666666667
         ],
-        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=47 sector deals). Selection bias may inflate medians; Heckman correction not applied. 46 of 49 cited pre-deal marks are year-precision as-of dates.",
+        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=45 sector deals). Selection bias may inflate medians; Heckman correction not applied. 46 of 49 cited pre-deal marks are year-precision as-of dates.",
         "lineage": {
           "metricId": "acquirer.premium.preDealValuation",
           "estimator": "gatedMedian",
@@ -30,10 +30,6 @@
             {
               "table": "acquisitions",
               "id": "deal2"
-            },
-            {
-              "table": "acquisitions",
-              "id": "deal3"
             },
             {
               "table": "acquisitions",
@@ -206,10 +202,6 @@
             {
               "table": "acquisitions",
               "id": "deal56"
-            },
-            {
-              "table": "acquisitions",
-              "id": "deal58"
             }
           ],
           "supporting": [
@@ -220,10 +212,6 @@
             {
               "table": "companies",
               "id": "c1"
-            },
-            {
-              "table": "companies",
-              "id": "c12"
             },
             {
               "table": "companies",
@@ -396,10 +384,6 @@
             {
               "table": "companies",
               "id": "c73"
-            },
-            {
-              "table": "companies",
-              "id": "c75"
             }
           ],
           "sources": [
@@ -434,22 +418,6 @@
             {
               "kind": "prose",
               "rawCitation": "Company website - modernfertility.com"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Press reports (TechCrunch, December 2021)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Nurx.com - company website (now Ro)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "TechCrunch - Ro acquisition (Dec 2021)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Crunchbase - crunchbase.com/organization/nurx"
             },
             {
               "kind": "prose",
@@ -625,11 +593,19 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire — Hologic press release (Aug 25, 2020)"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid; MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/; Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm; Hologic Q4 FY2020 EX-99.1 https://www.sec.gov/Archives/edgar/data/859737/000115752320001427/a52319874ex99_1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "Hologic investor relations"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm"
             },
             {
               "kind": "prose",
@@ -745,7 +721,11 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Globe Newswire — Coloplast press release (Nov 3, 2020)"
+              "rawCitation": "Coloplast press release (Nov 3, 2020) https://www.coloplast.com/news-and-media/press-releases/2020/coloplast-acquires-nine-continents-medical-inc/"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "MassDevice (Nov 3, 2020) https://www.massdevice.com/coloplast-sees-revenue-growth-accelerating-in-2021-acquires-nine-continents-medical/"
             },
             {
               "kind": "prose",
@@ -905,19 +885,15 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html; Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018)"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "BioSpace — deal coverage (Jul 31, 2018)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Hologic investor relations — SEC 10-K FY2019"
+              "rawCitation": "Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -1009,19 +985,19 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Astellas Pharma press release (May 17, 2017); PR Newswire"
+              "rawCitation": "Astellas PR Newswire release (Apr 2, 2017) https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html; Fierce Biotech (Apr 3, 2017) https://www.fiercebiotech.com/biotech/astellas-to-buy-gpcr-specialist-ogeda-for-eu500m-upfront; Astellas completion release (May 16, 2017) https://www.prnewswire.com/news-releases/astellas-completes-acquisition-of-ogeda-sa-300458739.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "Astellas Pharma press release (May 17, 2017)"
+              "rawCitation": "Astellas PR Newswire release (Apr 2, 2017) https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire - Astellas completes acquisition (May 2017)"
+              "rawCitation": "Fierce Biotech (Apr 3, 2017) https://www.fiercebiotech.com/biotech/astellas-to-buy-gpcr-specialist-ogeda-for-eu500m-upfront"
             },
             {
               "kind": "prose",
-              "rawCitation": "Astellas newsroom - newsroom.astellas.com"
+              "rawCitation": "Astellas PR Newswire completion release (May 16, 2017) https://www.prnewswire.com/news-releases/astellas-completes-acquisition-of-ogeda-sa-300458739.html"
             },
             {
               "kind": "prose",
@@ -1070,22 +1046,6 @@
             {
               "kind": "prose",
               "rawCitation": "Economic Times (July 29, 2023)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Business Wire (January 31, 2024); PitchBook (November 2023)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Business Wire - IVI RMA completion announcement (January 31, 2024)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "PitchBook (November 2023) - deal reporting"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Fresenius SE press release (divestiture)"
             }
           ],
           "contributors": [
@@ -1136,31 +1096,6 @@
                   },
                   "field": "preDealValuation",
                   "value": 150
-                }
-              ]
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal3"
-              },
-              "value": 1.2,
-              "reads": [
-                {
-                  "ref": {
-                    "table": "acquisitions",
-                    "id": "deal3"
-                  },
-                  "field": "dealValue",
-                  "value": 300
-                },
-                {
-                  "ref": {
-                    "table": "acquisitions",
-                    "id": "deal3"
-                  },
-                  "field": "preDealValuation",
-                  "value": 250
                 }
               ]
             },
@@ -2238,36 +2173,20 @@
                   "value": 500
                 }
               ]
-            },
+            }
+          ],
+          "n": 45,
+          "originalInputCount": 80,
+          "excluded": [
             {
               "ref": {
                 "table": "acquisitions",
-                "id": "deal58"
+                "id": "deal3"
               },
-              "value": 1.335,
-              "reads": [
-                {
-                  "ref": {
-                    "table": "acquisitions",
-                    "id": "deal58"
-                  },
-                  "field": "dealValue",
-                  "value": 534
-                },
-                {
-                  "ref": {
-                    "table": "acquisitions",
-                    "id": "deal58"
-                  },
-                  "field": "preDealValuation",
-                  "value": 400
-                }
-              ]
-            }
-          ],
-          "n": 47,
-          "originalInputCount": 74,
-          "excluded": [
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
+            },
             {
               "ref": {
                 "table": "acquisitions",
@@ -2275,7 +2194,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2284,16 +2203,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal12"
-              },
-              "reason": "value_undisclosed",
-              "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2302,7 +2212,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2311,7 +2221,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2320,7 +2230,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2329,7 +2239,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2338,7 +2248,16 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal58"
+              },
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2347,7 +2266,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2356,7 +2275,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2365,7 +2284,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2374,7 +2293,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2383,7 +2302,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2392,7 +2311,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2401,7 +2320,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2410,7 +2329,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2419,7 +2338,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2428,7 +2347,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2437,7 +2356,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2446,7 +2365,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -2455,7 +2374,16 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal12"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -2464,7 +2392,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -2473,7 +2401,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -2482,7 +2410,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -2491,7 +2419,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -2500,7 +2428,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -2509,24 +2437,78 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal75"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal76"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal77"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal78"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal79"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal80"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
             }
           ],
           "missingness": [
             {
               "field": "dealValue",
-              "missing": 20,
-              "total": 74
+              "missing": 21,
+              "total": 80
             },
             {
               "field": "preDealValuation",
-              "missing": 7,
-              "total": 54
+              "missing": 14,
+              "total": 59
             }
           ],
-          "datasetVersion": "v12",
-          "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-          "computedAt": "2026-12-22T00:00:00.000Z"
+          "datasetVersion": "v13",
+          "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+          "computedAt": "2026-12-28T00:00:00.000Z"
         }
       }
     },
@@ -2538,13 +2520,13 @@
       "estimate": {
         "kind": "sufficient",
         "value": 1,
-        "sampleSize": 39,
+        "sampleSize": 37,
         "disclosedFraction": 1,
         "confidenceInterval": [
           1,
           1
         ],
-        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=39 sector deals). Selection bias may inflate medians; Heckman correction not applied.",
+        "selectionCaveat": "Disclosed-price deals are a non-random subsample (100% of n=37 sector deals). Selection bias may inflate medians; Heckman correction not applied.",
         "lineage": {
           "metricId": "acquirer.premium.lastKnownValuation",
           "estimator": "gatedMedian",
@@ -2552,10 +2534,6 @@
             {
               "table": "acquisitions",
               "id": "deal1"
-            },
-            {
-              "table": "acquisitions",
-              "id": "deal3"
             },
             {
               "table": "acquisitions",
@@ -2700,20 +2678,12 @@
             {
               "table": "acquisitions",
               "id": "deal56"
-            },
-            {
-              "table": "acquisitions",
-              "id": "deal58"
             }
           ],
           "supporting": [
             {
               "table": "companies",
               "id": "c23"
-            },
-            {
-              "table": "companies",
-              "id": "c12"
             },
             {
               "table": "companies",
@@ -2858,10 +2828,6 @@
             {
               "table": "companies",
               "id": "c73"
-            },
-            {
-              "table": "companies",
-              "id": "c75"
             }
           ],
           "sources": [
@@ -2880,22 +2846,6 @@
             {
               "kind": "prose",
               "rawCitation": "Crunchbase - crunchbase.com/organization/livongo-health"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Press reports (TechCrunch, December 2021)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Nurx.com - company website (now Ro)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "TechCrunch - Ro acquisition (Dec 2021)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Crunchbase - crunchbase.com/organization/nurx"
             },
             {
               "kind": "prose",
@@ -3079,11 +3029,19 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire — Hologic press release (Aug 25, 2020)"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid; MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/; Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm; Hologic Q4 FY2020 EX-99.1 https://www.sec.gov/Archives/edgar/data/859737/000115752320001427/a52319874ex99_1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "Hologic investor relations"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm"
             },
             {
               "kind": "prose",
@@ -3327,19 +3285,15 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html; Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018)"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "BioSpace — deal coverage (Jul 31, 2018)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Hologic investor relations — SEC 10-K FY2019"
+              "rawCitation": "Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -3399,19 +3353,19 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Astellas Pharma press release (May 17, 2017); PR Newswire"
+              "rawCitation": "Astellas PR Newswire release (Apr 2, 2017) https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html; Fierce Biotech (Apr 3, 2017) https://www.fiercebiotech.com/biotech/astellas-to-buy-gpcr-specialist-ogeda-for-eu500m-upfront; Astellas completion release (May 16, 2017) https://www.prnewswire.com/news-releases/astellas-completes-acquisition-of-ogeda-sa-300458739.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "Astellas Pharma press release (May 17, 2017)"
+              "rawCitation": "Astellas PR Newswire release (Apr 2, 2017) https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire - Astellas completes acquisition (May 2017)"
+              "rawCitation": "Fierce Biotech (Apr 3, 2017) https://www.fiercebiotech.com/biotech/astellas-to-buy-gpcr-specialist-ogeda-for-eu500m-upfront"
             },
             {
               "kind": "prose",
-              "rawCitation": "Astellas newsroom - newsroom.astellas.com"
+              "rawCitation": "Astellas PR Newswire completion release (May 16, 2017) https://www.prnewswire.com/news-releases/astellas-completes-acquisition-of-ogeda-sa-300458739.html"
             },
             {
               "kind": "prose",
@@ -3428,22 +3382,6 @@
             {
               "kind": "prose",
               "rawCitation": "Economic Times (July 29, 2023)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Business Wire (January 31, 2024); PitchBook (November 2023)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Business Wire - IVI RMA completion announcement (January 31, 2024)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "PitchBook (November 2023) - deal reporting"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Fresenius SE press release (divestiture)"
             }
           ],
           "contributors": [
@@ -3469,31 +3407,6 @@
                   },
                   "field": "lastKnownValuation",
                   "value": 13900
-                }
-              ]
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal3"
-              },
-              "value": 1,
-              "reads": [
-                {
-                  "ref": {
-                    "table": "acquisitions",
-                    "id": "deal3"
-                  },
-                  "field": "dealValue",
-                  "value": 300
-                },
-                {
-                  "ref": {
-                    "table": "companies",
-                    "id": "c12"
-                  },
-                  "field": "lastKnownValuation",
-                  "value": 300
                 }
               ]
             },
@@ -4396,36 +4309,20 @@
                   "value": 1100
                 }
               ]
-            },
+            }
+          ],
+          "n": 37,
+          "originalInputCount": 80,
+          "excluded": [
             {
               "ref": {
                 "table": "acquisitions",
-                "id": "deal58"
+                "id": "deal3"
               },
-              "value": 1,
-              "reads": [
-                {
-                  "ref": {
-                    "table": "acquisitions",
-                    "id": "deal58"
-                  },
-                  "field": "dealValue",
-                  "value": 534
-                },
-                {
-                  "ref": {
-                    "table": "companies",
-                    "id": "c75"
-                  },
-                  "field": "lastKnownValuation",
-                  "value": 534
-                }
-              ]
-            }
-          ],
-          "n": 39,
-          "originalInputCount": 74,
-          "excluded": [
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
+            },
             {
               "ref": {
                 "table": "acquisitions",
@@ -4433,7 +4330,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4442,16 +4339,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal12"
-              },
-              "reason": "value_undisclosed",
-              "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4460,7 +4348,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4469,7 +4357,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4478,7 +4366,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4487,7 +4375,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4496,7 +4384,16 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal58"
+              },
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4505,7 +4402,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4514,7 +4411,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4523,7 +4420,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4532,7 +4429,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4541,7 +4438,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4550,7 +4447,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4559,7 +4456,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4568,7 +4465,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4577,7 +4474,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4586,7 +4483,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4595,7 +4492,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -4604,7 +4501,16 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal12"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4613,7 +4519,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4622,7 +4528,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4631,7 +4537,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4640,7 +4546,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4649,7 +4555,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4658,7 +4564,61 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal75"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal76"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal77"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal78"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal79"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal80"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -4666,7 +4626,7 @@
                 "id": "deal2"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4674,7 +4634,7 @@
                 "id": "deal15"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4682,7 +4642,7 @@
                 "id": "deal28"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4690,7 +4650,7 @@
                 "id": "deal33"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4698,7 +4658,7 @@
                 "id": "deal37"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4706,7 +4666,7 @@
                 "id": "deal48"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4714,7 +4674,7 @@
                 "id": "deal52"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4722,7 +4682,7 @@
                 "id": "deal54"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -4730,24 +4690,24 @@
                 "id": "deal55"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             }
           ],
           "missingness": [
             {
               "field": "dealValue",
-              "missing": 20,
-              "total": 74
+              "missing": 21,
+              "total": 80
             },
             {
               "field": "lastKnownValuation",
-              "missing": 6,
-              "total": 54
+              "missing": 13,
+              "total": 59
             }
           ],
-          "datasetVersion": "v12",
-          "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-          "computedAt": "2026-12-22T00:00:00.000Z"
+          "datasetVersion": "v13",
+          "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+          "computedAt": "2026-12-28T00:00:00.000Z"
         }
       }
     }
@@ -4884,11 +4844,19 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire — Hologic press release (Aug 25, 2020)"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid; MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/; Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm; Hologic Q4 FY2020 EX-99.1 https://www.sec.gov/Archives/edgar/data/859737/000115752320001427/a52319874ex99_1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "Hologic investor relations"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm"
             },
             {
               "kind": "prose",
@@ -4916,19 +4884,15 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html; Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018)"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "BioSpace — deal coverage (Jul 31, 2018)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Hologic investor relations — SEC 10-K FY2019"
+              "rawCitation": "Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -5199,8 +5163,17 @@
             }
           ],
           "n": 9,
-          "originalInputCount": 74,
+          "originalInputCount": 80,
           "excluded": [
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal3"
+              },
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
+            },
             {
               "ref": {
                 "table": "acquisitions",
@@ -5208,7 +5181,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5217,16 +5190,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal12"
-              },
-              "reason": "value_undisclosed",
-              "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5235,7 +5199,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5244,7 +5208,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5253,7 +5217,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5262,7 +5226,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5271,7 +5235,16 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal58"
+              },
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5280,7 +5253,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5289,7 +5262,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5298,7 +5271,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5307,7 +5280,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5316,7 +5289,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5325,7 +5298,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5334,7 +5307,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5343,7 +5316,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5352,7 +5325,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5361,7 +5334,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5370,7 +5343,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5379,7 +5352,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -5388,7 +5361,16 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal12"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5397,7 +5379,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5406,7 +5388,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5415,7 +5397,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5424,7 +5406,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5433,7 +5415,7 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5442,7 +5424,61 @@
               },
               "reason": "pre_deal_valuation_unresearched",
               "field": "preDealValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal75"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal76"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal77"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal78"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal79"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal80"
+              },
+              "reason": "pre_deal_valuation_unresearched",
+              "field": "preDealValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -5450,7 +5486,7 @@
                 "id": "deal1"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5458,15 +5494,7 @@
                 "id": "deal2"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal3"
-              },
-              "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5474,7 +5502,7 @@
                 "id": "deal10"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5482,7 +5510,7 @@
                 "id": "deal11"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5490,7 +5518,7 @@
                 "id": "deal15"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5498,7 +5526,7 @@
                 "id": "deal16"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5506,7 +5534,7 @@
                 "id": "deal17"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5514,7 +5542,7 @@
                 "id": "deal19"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5522,7 +5550,7 @@
                 "id": "deal20"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5530,7 +5558,7 @@
                 "id": "deal21"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5538,7 +5566,7 @@
                 "id": "deal22"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5546,7 +5574,7 @@
                 "id": "deal26"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5554,7 +5582,7 @@
                 "id": "deal27"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5562,7 +5590,7 @@
                 "id": "deal28"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5570,7 +5598,7 @@
                 "id": "deal29"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5578,7 +5606,7 @@
                 "id": "deal30"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5586,7 +5614,7 @@
                 "id": "deal32"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5594,7 +5622,7 @@
                 "id": "deal33"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5602,7 +5630,7 @@
                 "id": "deal34"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5610,7 +5638,7 @@
                 "id": "deal35"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5618,7 +5646,7 @@
                 "id": "deal36"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5626,7 +5654,7 @@
                 "id": "deal37"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5634,7 +5662,7 @@
                 "id": "deal38"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5642,7 +5670,7 @@
                 "id": "deal39"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5650,7 +5678,7 @@
                 "id": "deal40"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5658,7 +5686,7 @@
                 "id": "deal41"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5666,7 +5694,7 @@
                 "id": "deal42"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5674,7 +5702,7 @@
                 "id": "deal43"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5682,7 +5710,7 @@
                 "id": "deal44"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5690,7 +5718,7 @@
                 "id": "deal48"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5698,7 +5726,7 @@
                 "id": "deal49"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5706,7 +5734,7 @@
                 "id": "deal52"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5714,7 +5742,7 @@
                 "id": "deal53"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5722,7 +5750,7 @@
                 "id": "deal54"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5730,7 +5758,7 @@
                 "id": "deal55"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             },
             {
               "ref": {
@@ -5738,32 +5766,24 @@
                 "id": "deal56"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 47
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal58"
-              },
-              "reason": "other_acquirer",
-              "evaluatedCount": 47
+              "evaluatedCount": 45
             }
           ],
           "missingness": [
             {
               "field": "dealValue",
-              "missing": 20,
-              "total": 74
+              "missing": 21,
+              "total": 80
             },
             {
               "field": "preDealValuation",
-              "missing": 7,
-              "total": 54
+              "missing": 14,
+              "total": 59
             }
           ],
-          "datasetVersion": "v12",
-          "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-          "computedAt": "2026-12-22T00:00:00.000Z"
+          "datasetVersion": "v13",
+          "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+          "computedAt": "2026-12-28T00:00:00.000Z"
         }
       }
     },
@@ -5898,11 +5918,19 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "Business Wire — Hologic press release (Aug 25, 2020)"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid; MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/; Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm; Hologic Q4 FY2020 EX-99.1 https://www.sec.gov/Archives/edgar/data/859737/000115752320001427/a52319874ex99_1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "Hologic investor relations"
+              "rawCitation": "Radiology Business (Aug 25, 2020) https://radiologybusiness.com/topics/healthcare-management/healthcare-economics/hologic-acessa-health-acquisition-80m-fibroid"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "MedTech Dive (August 2020) https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/"
+            },
+            {
+              "kind": "prose",
+              "rawCitation": "Hologic Form 10-K for the year ended Sep 26, 2020 https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm"
             },
             {
               "kind": "prose",
@@ -5930,19 +5958,15 @@
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html; Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
-              "rawCitation": "PR Newswire — Hologic press release (Jul 31, 2018)"
+              "rawCitation": "Hologic PR Newswire release (Jul 31, 2018) https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html"
             },
             {
               "kind": "prose",
-              "rawCitation": "BioSpace — deal coverage (Jul 31, 2018)"
-            },
-            {
-              "kind": "prose",
-              "rawCitation": "Hologic investor relations — SEC 10-K FY2019"
+              "rawCitation": "Hologic SEC EX-99.1 (Jul 31, 2018) https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm"
             },
             {
               "kind": "prose",
@@ -6213,8 +6237,17 @@
             }
           ],
           "n": 9,
-          "originalInputCount": 74,
+          "originalInputCount": 80,
           "excluded": [
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal3"
+              },
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
+            },
             {
               "ref": {
                 "table": "acquisitions",
@@ -6222,7 +6255,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6231,16 +6264,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal12"
-              },
-              "reason": "value_undisclosed",
-              "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6249,7 +6273,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6258,7 +6282,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6267,7 +6291,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6276,7 +6300,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6285,7 +6309,16 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal58"
+              },
+              "reason": "value_undisclosed",
+              "field": "dealValue",
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6294,7 +6327,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6303,7 +6336,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6312,7 +6345,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6321,7 +6354,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6330,7 +6363,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6339,7 +6372,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6348,7 +6381,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6357,7 +6390,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6366,7 +6399,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6375,7 +6408,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6384,7 +6417,7 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
             },
             {
               "ref": {
@@ -6393,7 +6426,16 @@
               },
               "reason": "value_undisclosed",
               "field": "dealValue",
-              "evaluatedCount": 74
+              "evaluatedCount": 80
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal12"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6402,7 +6444,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6411,7 +6453,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6420,7 +6462,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6429,7 +6471,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6438,7 +6480,7 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6447,7 +6489,61 @@
               },
               "reason": "last_known_valuation_unresearched",
               "field": "lastKnownValuation",
-              "evaluatedCount": 54
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal75"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal76"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal77"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal78"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal79"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
+            },
+            {
+              "ref": {
+                "table": "acquisitions",
+                "id": "deal80"
+              },
+              "reason": "last_known_valuation_unresearched",
+              "field": "lastKnownValuation",
+              "evaluatedCount": 59
             },
             {
               "ref": {
@@ -6455,7 +6551,7 @@
                 "id": "deal2"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6463,7 +6559,7 @@
                 "id": "deal15"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6471,7 +6567,7 @@
                 "id": "deal28"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6479,7 +6575,7 @@
                 "id": "deal33"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6487,7 +6583,7 @@
                 "id": "deal37"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6495,7 +6591,7 @@
                 "id": "deal48"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6503,7 +6599,7 @@
                 "id": "deal52"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6511,7 +6607,7 @@
                 "id": "deal54"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6519,7 +6615,7 @@
                 "id": "deal55"
               },
               "reason": "valuation_basis_inadmissible",
-              "evaluatedCount": 48
+              "evaluatedCount": 46
             },
             {
               "ref": {
@@ -6527,15 +6623,7 @@
                 "id": "deal1"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal3"
-              },
-              "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6543,7 +6631,7 @@
                 "id": "deal4"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6551,7 +6639,7 @@
                 "id": "deal10"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6559,7 +6647,7 @@
                 "id": "deal11"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6567,7 +6655,7 @@
                 "id": "deal16"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6575,7 +6663,7 @@
                 "id": "deal17"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6583,7 +6671,7 @@
                 "id": "deal19"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6591,7 +6679,7 @@
                 "id": "deal20"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6599,7 +6687,7 @@
                 "id": "deal21"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6607,7 +6695,7 @@
                 "id": "deal22"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6615,7 +6703,7 @@
                 "id": "deal26"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6623,7 +6711,7 @@
                 "id": "deal27"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6631,7 +6719,7 @@
                 "id": "deal29"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6639,7 +6727,7 @@
                 "id": "deal30"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6647,7 +6735,7 @@
                 "id": "deal32"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6655,7 +6743,7 @@
                 "id": "deal34"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6663,7 +6751,7 @@
                 "id": "deal35"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6671,7 +6759,7 @@
                 "id": "deal36"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6679,7 +6767,7 @@
                 "id": "deal38"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6687,7 +6775,7 @@
                 "id": "deal39"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6695,7 +6783,7 @@
                 "id": "deal40"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6703,7 +6791,7 @@
                 "id": "deal41"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6711,7 +6799,7 @@
                 "id": "deal42"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6719,7 +6807,7 @@
                 "id": "deal43"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6727,7 +6815,7 @@
                 "id": "deal44"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6735,7 +6823,7 @@
                 "id": "deal49"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6743,7 +6831,7 @@
                 "id": "deal53"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             },
             {
               "ref": {
@@ -6751,32 +6839,24 @@
                 "id": "deal56"
               },
               "reason": "other_acquirer",
-              "evaluatedCount": 39
-            },
-            {
-              "ref": {
-                "table": "acquisitions",
-                "id": "deal58"
-              },
-              "reason": "other_acquirer",
-              "evaluatedCount": 39
+              "evaluatedCount": 37
             }
           ],
           "missingness": [
             {
               "field": "dealValue",
-              "missing": 20,
-              "total": 74
+              "missing": 21,
+              "total": 80
             },
             {
               "field": "lastKnownValuation",
-              "missing": 6,
-              "total": 54
+              "missing": 13,
+              "total": 59
             }
           ],
-          "datasetVersion": "v12",
-          "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-          "computedAt": "2026-12-22T00:00:00.000Z"
+          "datasetVersion": "v13",
+          "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+          "computedAt": "2026-12-28T00:00:00.000Z"
         }
       }
     }
@@ -6789,38 +6869,38 @@
         "metricId": "acquirer.premium.totalFunding",
         "estimator": "gatedMedian",
         "n": 0,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
-            "count": 7
+            "count": 6
           },
           {
             "reason": "funding_unresearched",
-            "count": 47
+            "count": 53
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "totalFunding",
-            "missing": 47,
-            "total": 54
+            "missing": 53,
+            "total": 59
           }
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -6830,31 +6910,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -6885,43 +6965,43 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
       "metricId": "acquirer.premium.preDealValuation",
-      "reason": "Acquirer Ro has n=2; aggregate withheld below the registry minimum",
+      "reason": "Acquirer Ro has n=1; aggregate withheld below the registry minimum",
       "lineage": {
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
-        "n": 2,
-        "originalInputCount": 74,
+        "n": 1,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 45
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -6949,37 +7029,12 @@
                 "value": 150
               }
             ]
-          },
-          {
-            "ref": {
-              "table": "acquisitions",
-              "id": "deal3"
-            },
-            "value": 1.2,
-            "reads": [
-              {
-                "ref": {
-                  "table": "acquisitions",
-                  "id": "deal3"
-                },
-                "field": "dealValue",
-                "value": 300
-              },
-              {
-                "ref": {
-                  "table": "acquisitions",
-                  "id": "deal3"
-                },
-                "field": "preDealValuation",
-                "value": 250
-              }
-            ]
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -6989,31 +7044,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 3,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 44
+            "count": 42
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7094,9 +7149,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7106,31 +7161,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 2,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 45
+            "count": 43
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7186,9 +7241,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7198,31 +7253,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7253,9 +7308,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7265,31 +7320,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7320,9 +7375,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7332,31 +7387,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7387,9 +7442,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7399,31 +7454,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 3,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 44
+            "count": 42
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7504,9 +7559,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7516,31 +7571,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 2,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 45
+            "count": 43
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7596,9 +7651,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7608,31 +7663,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7663,9 +7718,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7675,31 +7730,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7730,9 +7785,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7742,31 +7797,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7797,9 +7852,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7809,31 +7864,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7864,9 +7919,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7876,31 +7931,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7931,9 +7986,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -7943,31 +7998,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -7998,9 +8053,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8010,31 +8065,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8065,9 +8120,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8077,31 +8132,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 3,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 44
+            "count": 42
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8182,9 +8237,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8194,31 +8249,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8249,9 +8304,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8261,31 +8316,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8316,9 +8371,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8328,31 +8383,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8383,9 +8438,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8395,31 +8450,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8450,9 +8505,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8462,31 +8517,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8517,9 +8572,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8529,31 +8584,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8584,9 +8639,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8596,31 +8651,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8651,9 +8706,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8663,31 +8718,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8718,9 +8773,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8730,31 +8785,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8785,9 +8840,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8797,31 +8852,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8852,9 +8907,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8864,31 +8919,31 @@
         "metricId": "acquirer.premium.preDealValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "other_acquirer",
-            "count": 46
+            "count": 44
           },
           {
             "reason": "pre_deal_valuation_unresearched",
-            "count": 7
+            "count": 14
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
+            "missing": 14,
+            "total": 59
           }
         ],
         "contributors": [
@@ -8919,76 +8974,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "acquirer.premium.preDealValuation",
-      "reason": "Acquirer KKR (via IVI-RMA) has n=1; aggregate withheld below the registry minimum",
-      "lineage": {
-        "metricId": "acquirer.premium.preDealValuation",
-        "estimator": "gatedMedian",
-        "n": 1,
-        "originalInputCount": 74,
-        "excluded": [
-          {
-            "reason": "other_acquirer",
-            "count": 46
-          },
-          {
-            "reason": "pre_deal_valuation_unresearched",
-            "count": 7
-          },
-          {
-            "reason": "value_undisclosed",
-            "count": 20
-          }
-        ],
-        "missingness": [
-          {
-            "field": "dealValue",
-            "missing": 20,
-            "total": 74
-          },
-          {
-            "field": "preDealValuation",
-            "missing": 7,
-            "total": 54
-          }
-        ],
-        "contributors": [
-          {
-            "ref": {
-              "table": "acquisitions",
-              "id": "deal58"
-            },
-            "value": 1.335,
-            "reads": [
-              {
-                "ref": {
-                  "table": "acquisitions",
-                  "id": "deal58"
-                },
-                "field": "dealValue",
-                "value": 534
-              },
-              {
-                "ref": {
-                  "table": "acquisitions",
-                  "id": "deal58"
-                },
-                "field": "preDealValuation",
-                "value": 400
-              }
-            ]
-          }
-        ],
-        "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -8998,15 +8986,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9014,19 +9002,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9057,80 +9045,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "acquirer.premium.lastKnownValuation",
-      "reason": "Acquirer Ro has n=1; aggregate withheld below the registry minimum",
-      "lineage": {
-        "metricId": "acquirer.premium.lastKnownValuation",
-        "estimator": "gatedMedian",
-        "n": 1,
-        "originalInputCount": 74,
-        "excluded": [
-          {
-            "reason": "last_known_valuation_unresearched",
-            "count": 6
-          },
-          {
-            "reason": "other_acquirer",
-            "count": 38
-          },
-          {
-            "reason": "valuation_basis_inadmissible",
-            "count": 9
-          },
-          {
-            "reason": "value_undisclosed",
-            "count": 20
-          }
-        ],
-        "missingness": [
-          {
-            "field": "dealValue",
-            "missing": 20,
-            "total": 74
-          },
-          {
-            "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
-          }
-        ],
-        "contributors": [
-          {
-            "ref": {
-              "table": "acquisitions",
-              "id": "deal3"
-            },
-            "value": 1,
-            "reads": [
-              {
-                "ref": {
-                  "table": "acquisitions",
-                  "id": "deal3"
-                },
-                "field": "dealValue",
-                "value": 300
-              },
-              {
-                "ref": {
-                  "table": "companies",
-                  "id": "c12"
-                },
-                "field": "lastKnownValuation",
-                "value": 300
-              }
-            ]
-          }
-        ],
-        "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9140,15 +9057,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9156,19 +9073,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9199,9 +9116,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9211,15 +9128,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 3,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 36
+            "count": 34
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9227,19 +9144,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9320,9 +9237,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9332,15 +9249,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9348,19 +9265,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9391,9 +9308,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9403,15 +9320,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9419,19 +9336,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9462,9 +9379,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9474,15 +9391,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9490,19 +9407,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9533,9 +9450,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9545,15 +9462,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 3,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 36
+            "count": 34
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9561,19 +9478,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9654,9 +9571,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9666,15 +9583,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 2,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 37
+            "count": 35
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9682,19 +9599,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9750,9 +9667,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9762,15 +9679,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9778,19 +9695,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9821,9 +9738,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9833,15 +9750,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9849,19 +9766,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9892,9 +9809,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9904,15 +9821,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9920,19 +9837,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -9963,9 +9880,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -9975,15 +9892,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -9991,19 +9908,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10034,9 +9951,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10046,15 +9963,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10062,19 +9979,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10105,9 +10022,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10117,15 +10034,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 2,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 37
+            "count": 35
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10133,19 +10050,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10201,9 +10118,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10213,15 +10130,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10229,19 +10146,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10272,9 +10189,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10284,15 +10201,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10300,19 +10217,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10343,9 +10260,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10355,15 +10272,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10371,19 +10288,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10414,9 +10331,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10426,15 +10343,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10442,19 +10359,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10485,9 +10402,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10497,15 +10414,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10513,19 +10430,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10556,9 +10473,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10568,15 +10485,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10584,19 +10501,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10627,9 +10544,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10639,15 +10556,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10655,19 +10572,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10698,9 +10615,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     },
     {
@@ -10710,15 +10627,15 @@
         "metricId": "acquirer.premium.lastKnownValuation",
         "estimator": "gatedMedian",
         "n": 1,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "last_known_valuation_unresearched",
-            "count": 6
+            "count": 13
           },
           {
             "reason": "other_acquirer",
-            "count": 38
+            "count": 36
           },
           {
             "reason": "valuation_basis_inadmissible",
@@ -10726,19 +10643,19 @@
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
+            "missing": 13,
+            "total": 59
           }
         ],
         "contributors": [
@@ -10769,80 +10686,9 @@
           }
         ],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
-      }
-    },
-    {
-      "metricId": "acquirer.premium.lastKnownValuation",
-      "reason": "Acquirer KKR (via IVI-RMA) has n=1; aggregate withheld below the registry minimum",
-      "lineage": {
-        "metricId": "acquirer.premium.lastKnownValuation",
-        "estimator": "gatedMedian",
-        "n": 1,
-        "originalInputCount": 74,
-        "excluded": [
-          {
-            "reason": "last_known_valuation_unresearched",
-            "count": 6
-          },
-          {
-            "reason": "other_acquirer",
-            "count": 38
-          },
-          {
-            "reason": "valuation_basis_inadmissible",
-            "count": 9
-          },
-          {
-            "reason": "value_undisclosed",
-            "count": 20
-          }
-        ],
-        "missingness": [
-          {
-            "field": "dealValue",
-            "missing": 20,
-            "total": 74
-          },
-          {
-            "field": "lastKnownValuation",
-            "missing": 6,
-            "total": 54
-          }
-        ],
-        "contributors": [
-          {
-            "ref": {
-              "table": "acquisitions",
-              "id": "deal58"
-            },
-            "value": 1,
-            "reads": [
-              {
-                "ref": {
-                  "table": "acquisitions",
-                  "id": "deal58"
-                },
-                "field": "dealValue",
-                "value": 534
-              },
-              {
-                "ref": {
-                  "table": "companies",
-                  "id": "c75"
-                },
-                "field": "lastKnownValuation",
-                "value": 534
-              }
-            ]
-          }
-        ],
-        "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     }
   ]

@@ -1,6 +1,6 @@
 # Driver-score leakage assessment
 
-## v12 update: stage-proxy fix (2026-12-28)
+## v13 update: stage-proxy fix (2026-12-28)
 
 The census in the rest of this file describes v9. Since that audit,
 `proxyClinicalStage` maps only recognized funding rounds from

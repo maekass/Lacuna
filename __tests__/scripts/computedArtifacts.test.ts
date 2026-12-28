@@ -82,13 +82,13 @@ describe("lineage-backed computed artifacts", () => {
     expect(
       artifact.premiumMetrics["acquirer.premium.preDealValuation"].estimate
         .lineage.n,
-    ).toBe(47);
-    // 48 sourced last-known valuations minus 9 bounds or partial figures
-    // (up_to, range_high, upfront, stake).
+    ).toBe(45);
+    // Last-known valuations that remain admissible after bounds, partial
+    // figures, and ledger conflicts (unstated_conflict, unquoted_fx).
     expect(
       artifact.premiumMetrics["acquirer.premium.lastKnownValuation"].estimate
         .lineage.n,
-    ).toBe(39);
+    ).toBe(37);
 
     const funding = artifact.withheld.find((entry) =>
       entry.metricId === "acquirer.premium.totalFunding"
@@ -96,13 +96,14 @@ describe("lineage-backed computed artifacts", () => {
     expect(funding?.lineage.n).toBe(0);
     expect(funding?.lineage.excluded).toContainEqual({
       reason: "funding_basis_inadmissible",
-      count: 7,
+      count: 6,
     });
-    // An inadmissible basis is not a missing value.
+    // An inadmissible basis is not a missing value. deal3 no longer stores a
+    // price, so Nurx leaves this denominator and the missing count is 53.
     expect(
       funding?.lineage.missingness.filter((m) => m.field === "totalFunding")
         .map((m) => m.missing),
-    ).toEqual([47]);
+    ).toEqual([53]);
   });
 
   it("produces byte-stable artifacts across consecutive computations", () => {

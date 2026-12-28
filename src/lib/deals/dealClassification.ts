@@ -11,7 +11,12 @@ import type {
 } from "@/lib/data/lacunaDataset/types";
 import { formatDealDate } from "./formatDealDate";
 
-export type TransactionKind = "company" | "asset" | "investment" | "other";
+export type TransactionKind =
+  | "company"
+  | "merger"
+  | "asset"
+  | "investment"
+  | "other";
 
 export interface DealClassificationInput extends VerifiedAcquisitionLike {
   readonly dealType: string;
@@ -46,6 +51,11 @@ const KINDS: Readonly<
     kind: "company",
     label: "Company acquisition",
     detail: "The buyer acquires the company itself.",
+  },
+  "Merger": {
+    kind: "merger",
+    label: "Merger",
+    detail: "The companies combine into one business.",
   },
   "Asset Acquisition": {
     kind: "asset",

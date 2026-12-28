@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "datasetVersion": "v12",
+  "datasetVersion": "v13",
   "checkedOn": "2026-12-28",
   "note": "Public URLs for cited deal and company rows. The verified dataset file is unchanged. A field URL means that page states the stored value. Homepages support identity and description only.",
   "deals": {
@@ -48,10 +48,23 @@
       }
     },
     "deal3": {
-      "unresolved": {
-        "note": "No public report of Ro acquiring Nurx was found. Nurx announced a merger with Thirty Madison on Feb 9, 2022.",
-        "relatedTitle": "Thirty Madison and Nurx to merge",
-        "relatedUrl": "https://www.prnewswire.com/news-releases/thirty-madison-and-nurx-to-merge-creating-the-leading-virtual-specialty-care-platform-301478752.html"
+      "fields": {
+        "parties": {
+          "value": "Thirty Madison / Nurx",
+          "url": "https://www.prnewswire.com/news-releases/thirty-madison-and-nurx-to-merge-creating-the-leading-virtual-specialty-care-platform-301478752.html"
+        },
+        "dealType": {
+          "value": "Merger",
+          "url": "https://www.prnewswire.com/news-releases/thirty-madison-and-nurx-to-merge-creating-the-leading-virtual-specialty-care-platform-301478752.html"
+        },
+        "announcedDate": {
+          "value": "2022-02-09",
+          "url": "https://www.prnewswire.com/news-releases/thirty-madison-and-nurx-to-merge-creating-the-leading-virtual-specialty-care-platform-301478752.html"
+        },
+        "dealStructure": {
+          "value": "All-stock merger",
+          "url": "https://www.healthcareitnews.com/news/nurx-and-thirty-madison-merging-create-virtual-specialty-care-platform"
+        }
       }
     },
     "deal4": {
@@ -252,6 +265,14 @@
         "announcedDate": {
           "value": "2022-02-07",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312522029799/d310069dex992.htm"
+        },
+        "dealValue": {
+          "value": 875,
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm"
+        },
+        "dealStructure": {
+          "value": "Cash",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm"
         }
       }
     },
@@ -462,14 +483,6 @@
           "url": "https://www.roche.com/media/releases/med-cor-2018-02-15"
         }
       },
-      "sources": [
-        {
-          "title": "Roche completes acquisition of Flatiron Health",
-          "url": "https://www.roche.com/media/releases/med-cor-2018-04-06",
-          "kind": "document",
-          "citation": "Roche media release (Apr 6, 2018)"
-        }
-      ],
       "discrepancies": [
         {
           "field": "announcedDate",
@@ -484,8 +497,7 @@
         {
           "title": "Hologic to Acquire Acessa Health",
           "url": "https://www.businesswire.com/news/home/20200825005855/en/Hologic-to-Acquire-Acessa-Health-Innovator-in-Minimally-Invasive-Solutions-for-Treatment-of-Fibroids",
-          "kind": "document",
-          "citation": "Business Wire — Hologic press release (Aug 25, 2020)"
+          "kind": "document"
         }
       ],
       "fields": {
@@ -507,12 +519,6 @@
         }
       },
       "discrepancies": [
-        {
-          "field": "closedDate",
-          "note": "Hologic's FY2020 10-K says the acquisition completed on Aug 23, 2020.",
-          "url": "https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm",
-          "value": "2020-08-25"
-        },
         {
           "field": "dealStructure",
           "note": "The release describes cash plus contingent payments. The stored structure is Cash only.",
@@ -1040,14 +1046,6 @@
       ]
     },
     "deal45": {
-      "sources": [
-        {
-          "title": "Hologic to Acquire Faxitron Bioptics for Approximately $85 Million",
-          "url": "https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html",
-          "kind": "document",
-          "citation": "PR Newswire — Hologic press release (Jul 31, 2018)"
-        }
-      ],
       "fields": {
         "parties": {
           "value": "Hologic / Faxitron Bioptics",
@@ -1217,12 +1215,6 @@
     "deal53": {
       "sources": [
         {
-          "title": "Astellas to Acquire Ogeda SA",
-          "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html",
-          "kind": "document",
-          "citation": "PR Newswire"
-        },
-        {
           "title": "Astellas to Acquire Ogeda SA (Tokyo filing)",
           "url": "https://fs2.magicalir.net/tdnet/2017/4503/20170403433532.pdf",
           "kind": "document"
@@ -1230,8 +1222,7 @@
         {
           "title": "Astellas Completes Acquisition of Ogeda SA",
           "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA",
-          "kind": "document",
-          "citation": "Astellas Pharma press release (May 17, 2017)"
+          "kind": "document"
         }
       ],
       "fields": {
@@ -1318,19 +1309,6 @@
       }
     },
     "deal57": {
-      "sources": [
-        {
-          "title": "Hims & Hers Acquires Apostrophe",
-          "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Deepens-Dermatology-Investment-Acquires-Apostrophe/default.aspx",
-          "kind": "document",
-          "citation": "Hims & Hers investor relations (June 24, 2021)"
-        },
-        {
-          "title": "Hims & Hers Completes Acquisition of Apostrophe",
-          "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Completes-Acquisition-of-Apostrophe/default.aspx",
-          "kind": "document"
-        }
-      ],
       "fields": {
         "parties": {
           "value": "Hims & Hers Health / Apostrophe",
@@ -1347,34 +1325,22 @@
         "closedDate": {
           "value": "2021-07-07",
           "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Completes-Acquisition-of-Apostrophe/default.aspx"
-        }
-      },
-      "discrepancies": [
-        {
-          "field": "dealValue",
-          "note": "The Q2 2021 10-Q states up to approximately $200M in cash and stock, with about $150M upfront and up to $50M more on revenue targets.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000039/hims-20210630.htm",
-          "value": 190
         },
-        {
-          "field": "dealStructure",
-          "note": "The Q2 2021 10-Q describes cash and stock consideration. The stored structure is Cash only.",
-          "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000039/hims-20210630.htm",
-          "value": "Cash"
+        "dealValue": {
+          "value": 131.6,
+          "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/R11.htm"
+        },
+        "dealStructure": {
+          "value": "Cash and stock",
+          "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/R11.htm"
         }
-      ]
+      }
     },
     "deal58": {
       "sources": [
         {
           "title": "IVI RMA Completes Acquisition of North American Operations of Eugin Group",
           "url": "https://www.businesswire.com/news/home/20240131263903/en/IVI-RMA-Completes-Acquisition-of-North-American-Operations-of-Eugin-Group-Including-Boston-IVF-and-TRIO",
-          "kind": "document",
-          "citation": "Business Wire (January 31, 2024)"
-        },
-        {
-          "title": "Fresenius sells fertility services group Eugin",
-          "url": "https://www.fresenius.com/Fresenius-sharpens-focus-and-sells-fertility-services-group-Eugin",
           "kind": "document"
         }
       ],
@@ -1390,34 +1356,18 @@
         "closedDate": {
           "value": "2024-01-31",
           "url": "https://www.businesswire.com/news/home/20240131263903/en/IVI-RMA-Completes-Acquisition-of-North-American-Operations-of-Eugin-Group-Including-Boston-IVF-and-TRIO"
-        }
-      },
-      "discrepancies": [
-        {
-          "field": "announcedDate",
-          "note": "Fresenius announced the sale on Nov 8, 2023.",
-          "url": "https://www.fresenius.com/Fresenius-sharpens-focus-and-sells-fertility-services-group-Eugin",
-          "value": "2023-11-01"
         },
-        {
-          "field": "dealValue",
-          "note": "Fresenius cites up to €500M including earn-outs for all of Eugin Group.",
-          "url": "https://www.fresenius.com/Fresenius-sharpens-focus-and-sells-fertility-services-group-Eugin",
-          "value": 534
+        "announcedDate": {
+          "value": "2023-11-08",
+          "url": "https://www.fresenius.com/Fresenius-sharpens-focus-and-sells-fertility-services-group-Eugin"
         }
-      ]
+      }
     },
     "deal59": {
       "sources": [
         {
           "title": "Unified Women's Healthcare acquires Gennev",
           "url": "https://www.businesswire.com/news/home/20221017006101/en/Unified-Womens-Healthcare-acquires-Gennev-to-become-the-leader-in-menopause-care-in-the-U.S.",
-          "kind": "document",
-          "citation": "Business Wire press release (October 17, 2022)"
-        },
-        {
-          "title": "Unified Women's Healthcare release",
-          "url": "https://unifiedwomenshealthcare.com/unified-womens-healthcare-acquires-gennev-to-become-the-leader-in-menopause-care-in-the-u-s/",
           "kind": "document"
         }
       ],
@@ -1711,6 +1661,150 @@
           "url": "https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health"
         }
       }
+    },
+    "deal75": {
+      "fields": {
+        "parties": {
+          "value": "CooperSurgical (CooperCompanies) / EndoSee",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "dealType": {
+          "value": "Acquisition",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "announcedDate": {
+          "value": "2014-10-08",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "dealValue": {
+          "value": 44,
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "closedDate": {
+          "value": "2014-10-08",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        }
+      }
+    },
+    "deal76": {
+      "fields": {
+        "parties": {
+          "value": "CooperSurgical (CooperCompanies) / Reprogenetics",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        },
+        "dealType": {
+          "value": "Acquisition",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        },
+        "announcedDate": {
+          "value": "2015-08-10",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        },
+        "dealValue": {
+          "value": 46.5,
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        }
+      }
+    },
+    "deal77": {
+      "fields": {
+        "parties": {
+          "value": "CooperSurgical (CooperCompanies) / Research Instruments",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "dealType": {
+          "value": "Acquisition",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "announcedDate": {
+          "value": "2015-12-17",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "dealValue": {
+          "value": 51,
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "closedDate": {
+          "value": "2015-12-17",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm"
+        },
+        "dealStructure": {
+          "value": "Cash",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm"
+        }
+      }
+    },
+    "deal78": {
+      "fields": {
+        "parties": {
+          "value": "CooperSurgical (CooperCompanies) / Genesis Genetics",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis"
+        },
+        "dealType": {
+          "value": "Acquisition",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis"
+        },
+        "announcedDate": {
+          "value": "2016-04-04",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis"
+        },
+        "dealValue": {
+          "value": 60,
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis"
+        },
+        "dealStructure": {
+          "value": "Cash",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140416000030/coo_20160430-10qq22016.htm"
+        }
+      }
+    },
+    "deal79": {
+      "fields": {
+        "parties": {
+          "value": "CooperSurgical (CooperCompanies) / Wallace IVF segment of Smiths Medical",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical"
+        },
+        "dealType": {
+          "value": "Asset Acquisition",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical"
+        },
+        "announcedDate": {
+          "value": "2016-11-06",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical"
+        },
+        "dealValue": {
+          "value": 168,
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical"
+        },
+        "closedDate": {
+          "value": "2016-11-07",
+          "url": "https://www.smiths.com/news-and-insights/news/2016/smiths-group-divests-wallace-for-140-million"
+        }
+      }
+    },
+    "deal80": {
+      "fields": {
+        "parties": {
+          "value": "CooperSurgical (CooperCompanies) / Cook Medical select obstetrics, Doppler, and gynecology surgery assets",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
+        },
+        "dealType": {
+          "value": "Asset Acquisition",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
+        },
+        "announcedDate": {
+          "value": "2023-11-01",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
+        },
+        "dealValue": {
+          "value": 300,
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
+        },
+        "closedDate": {
+          "value": "2023-11-01",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm"
+        }
+      }
     }
   },
   "companies": {
@@ -1973,12 +2067,11 @@
         "name": {
           "value": "Nurx",
           "url": "https://www.nurx.com/"
+        },
+        "description": {
+          "value": "Telehealth for birth control and women's health",
+          "url": "https://www.healthcareitnews.com/news/nurx-and-thirty-madison-merging-create-virtual-specialty-care-platform"
         }
-      },
-      "unresolved": {
-        "note": "Stored sources say Ro acquired Nurx. Nurx announced a merger with Thirty Madison on Feb 9, 2022.",
-        "relatedTitle": "Axios: Thirty Madison and Nurx merger",
-        "relatedUrl": "https://www.axios.com/2022/02/09/thirty-madison-nurx-merger"
       }
     },
     "c13": {
@@ -2475,6 +2568,10 @@
         "name": {
           "value": "Acessa Health",
           "url": "https://www.businesswire.com/news/home/20200825005855/en/Hologic-to-Acquire-Acessa-Health-Innovator-in-Minimally-Invasive-Solutions-for-Treatment-of-Fibroids"
+        },
+        "hq": {
+          "value": "Austin, TX",
+          "url": "https://www.medtechdive.com/news/hologic-inks-80m-acessa-buyout-to-grow-womens-health-business/584150/"
         }
       }
     },
@@ -2909,8 +3006,7 @@
         {
           "title": "Astellas Completes Acquisition of Ogeda SA",
           "url": "https://newsroom.astellas.com/2017-05-17-Astellas-Completes-Acquisition-of-Ogeda-SA",
-          "kind": "document",
-          "citation": "Astellas Pharma press release (May 17, 2017)"
+          "kind": "document"
         }
       ],
       "discrepancies": [
@@ -5292,6 +5388,10 @@
         "name": {
           "value": "Cook Medical Reproductive Health",
           "url": "https://www.sec.gov/Archives/edgar/data/711404/000119312522029799/d310069dex992.htm"
+        },
+        "stage": {
+          "value": "CooperSurgical agreement terminated (2023)",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140423000072/coo-20231031.htm"
         }
       }
     },
@@ -5340,6 +5440,118 @@
         "name": {
           "value": "Embr Labs thermal technology and intellectual property",
           "url": "https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health"
+        }
+      }
+    },
+    "c164": {
+      "fields": {
+        "name": {
+          "value": "EndoSee",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "stage": {
+          "value": "Acquired by CooperSurgical (2014)",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "hq": {
+          "value": "Los Altos, CA",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        },
+        "description": {
+          "value": "Developer of an office-based disposable hysteroscopy system, the EndoSee Office Hysteroscope",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-healthcare-unit-acquires-endosee"
+        }
+      }
+    },
+    "c165": {
+      "fields": {
+        "name": {
+          "value": "Reprogenetics",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        },
+        "stage": {
+          "value": "Acquired by CooperSurgical (2015)",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        },
+        "hq": {
+          "value": "Livingston, NJ",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        },
+        "description": {
+          "value": "Genetics laboratory specializing in preimplantation genetic screening and preimplantation genetic diagnosis used during IVF",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-reprogenetics"
+        }
+      }
+    },
+    "c166": {
+      "fields": {
+        "name": {
+          "value": "Research Instruments",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "stage": {
+          "value": "Acquired by CooperSurgical (2015)",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "description": {
+          "value": "Manufacturer and supplier of IVF medical devices and systems, including micromanipulation technology",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-research"
+        },
+        "hq": {
+          "value": "Cornwall, UK",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140416000026/coo_20160131-10qq12016.htm"
+        }
+      }
+    },
+    "c167": {
+      "fields": {
+        "name": {
+          "value": "Genesis Genetics",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis"
+        },
+        "stage": {
+          "value": "Acquired by CooperSurgical (2016)",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-womens-health-care-unit-acquires-genesis"
+        },
+        "hq": {
+          "value": "Plymouth, MI",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140416000030/coo_20160430-10qq22016.htm"
+        },
+        "description": {
+          "value": "Genetics laboratory specializing in preimplantation genetic screening and preimplantation genetic diagnosis used during IVF",
+          "url": "https://www.sec.gov/Archives/edgar/data/711404/000071140416000030/coo_20160430-10qq22016.htm"
+        }
+      }
+    },
+    "c168": {
+      "fields": {
+        "name": {
+          "value": "Wallace IVF segment of Smiths Medical",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical"
+        },
+        "description": {
+          "value": "IVF product line of Smiths Medical, including embryo transfer catheters and oocyte retrieval needles",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/cooper-companies-acquires-wallace-smiths-medical"
+        },
+        "stage": {
+          "value": "Acquired by CooperSurgical (2016)",
+          "url": "https://www.smiths.com/news-and-insights/news/2016/smiths-group-divests-wallace-for-140-million"
+        }
+      }
+    },
+    "c169": {
+      "fields": {
+        "name": {
+          "value": "Cook Medical select obstetrics, Doppler, and gynecology surgery assets",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
+        },
+        "stage": {
+          "value": "Acquired by CooperSurgical (2023)",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
+        },
+        "description": {
+          "value": "Select Cook Medical assets including the Bakri Postpartum Balloon, cervical ripening balloon, Doppler blood flow monitor portfolio, and select surgical products",
+          "url": "https://investor.coopercos.com/news-releases/news-release-details/coopercompanies-expands-coopersurgicals-medical-device-portfolio"
         }
       }
     }

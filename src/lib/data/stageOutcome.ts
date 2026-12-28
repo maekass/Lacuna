@@ -8,7 +8,7 @@ export type FundingRoundStage =
   | "late_stage";
 
 const OUTCOME =
-  /\b(?:acqui\w*|licen[cs]\w*|under agreement|scheme of arrangement|pending close|merge[dr]?|spac|ipo|public|listed|divest\w*|spin[- ]?off|spun off|take[- ]private|bankrupt\w*|shut ?down|wound down)\b/i;
+  /\b(?:acqui\w*|licen[cs]\w*|under agreement|scheme of arrangement|pending close|merge[dr]?|terminated|spac|ipo|public|listed|divest\w*|spin[- ]?off|spun off|take[- ]private|bankrupt\w*|shut ?down|wound down)\b/i;
 
 const ROUND_PATTERNS: readonly (readonly [FundingRoundStage, RegExp])[] = [
   ["late_stage", /\bseries\s+[d-h]\b|\blate[\s-]stage\b|\bpre-ipo\b/i],

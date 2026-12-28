@@ -50,7 +50,7 @@ dataset, partial price disclosure, methodology in `docs/`).
 | Server LLM        | Vercel AI Gateway via `src/lib/ai/inference.ts` (AI SDK); see `docs/INFERENCE.md` |
 | Scoring / vectors | simple-statistics on **verified dataset only** — no invented fallbacks            |
 | HTTP              | Native **`fetch`** (no axios)                                                     |
-| Data              | v12 `src/data/dataset.verified.json` via `getVerifiedDataset()`                   |
+| Data              | v13 `src/data/dataset.verified.json` via `getVerifiedDataset()`                   |
 | Future DB         | `LACUNA_DATA_MODE=db` in `src/lib/data/datasetProvider.ts`                        |
 
 ## Roadmap (not built — do not invent without request)

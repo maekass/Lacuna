@@ -27,6 +27,7 @@ import {
   rankMeasurements,
   timeSeries,
   toInterval,
+  validateStatusHistory,
 } from "@/lib/data/lacunaDataset";
 import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { aoaDxCoverage } from "@/lib/data/lacunaDataset/samplingFrame";
@@ -117,6 +118,24 @@ describe("deal lifecycle (prompt 3)", () => {
     const stats = liveDisclosedStats(getStaticVerifiedDataset());
     expect(stats.womensHealth.excludedDealIds).toContain("deal12");
   });
+
+  it("keeps every live deal on a valid status history", () => {
+    const deals = dealsFromVerifiedDataset(getStaticVerifiedDataset());
+    const invalid = deals.flatMap((deal) => {
+      const errors = validateStatusHistory(deal.statusHistory);
+      return errors.length === 0 ? [] : [`${deal.id}: ${errors.join("; ")}`];
+    });
+    expect(invalid).toEqual([]);
+  });
+
+  it("keeps deal23 in the completed women's-health disclosed total", () => {
+    const deals = dealsFromVerifiedDataset(getStaticVerifiedDataset());
+    const deal23 = deals.find((deal) => deal.id === "deal23");
+    expect(deal23).toBeDefined();
+    expect(asCompletedDeal(deal23!)).not.toBeNull();
+    const stats = liveDisclosedStats(getStaticVerifiedDataset());
+    expect(stats.womensHealth.excludedDealIds).not.toContain("deal23");
+  });
 });
 
 describe("estimand-named aggregation (prompt 1)", () => {
@@ -153,7 +172,7 @@ describe("estimand-named aggregation (prompt 1)", () => {
 
   it("live WH disclosed-only matches pinned millions", () => {
     const stats = liveDisclosedStats(getStaticVerifiedDataset());
-    expect(stats.womensHealth.disclosedOnlyTotalMillions).toBe(22104);
+    expect(stats.womensHealth.disclosedOnlyTotalMillions).toBe(21881.1);
     expect(stats.adjacencyExcludedMillions).toBe(130137.5);
   });
 });

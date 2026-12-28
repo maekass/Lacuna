@@ -12,6 +12,7 @@ import {
   generateText,
   type LanguageModel,
   TypeValidationError,
+  type UserContent,
 } from "ai";
 import { openai } from "@ai-sdk/openai";
 import type { z } from "zod";
@@ -74,6 +75,16 @@ export interface GenerateInferenceBaseParams {
   timeoutMs?: number;
   maxRetries?: number;
   abortSignal?: AbortSignal;
+  /** Binary inputs sent after the prompt. Each is preceded by its label. */
+  media?: readonly InferenceMedia[];
+}
+
+/** An image or document attached to a structured inference call. */
+export interface InferenceMedia {
+  kind: "image" | "file";
+  label: string;
+  mediaType: string;
+  data: Uint8Array;
 }
 
 export type GenerateInferenceTextParams = GenerateInferenceBaseParams;
@@ -176,6 +187,8 @@ export function createInferenceAbortSignal(
 ): AbortSignal {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  // A finished call should not keep a CLI process alive until its timeout.
+  timer.unref?.();
   if (parent) {
     if (parent.aborted) controller.abort();
     else {
@@ -387,6 +400,33 @@ export async function generateInferenceText(
   return data;
 }
 
+/** Build the user turn: a plain prompt, or the prompt followed by media. */
+export function buildInferencePrompt(
+  prompt: string,
+  media: readonly InferenceMedia[] = [],
+):
+  | { prompt: string }
+  | { messages: [{ role: "user"; content: UserContent }] } {
+  if (media.length === 0) return { prompt };
+  const content: Exclude<UserContent, string> = [
+    { type: "text", text: prompt },
+  ];
+  for (const item of media) {
+    content.push({ type: "text", text: `Attachment ${item.label}` });
+    content.push(
+      item.kind === "image"
+        ? { type: "image", image: item.data, mediaType: item.mediaType }
+        : {
+          type: "file",
+          data: item.data,
+          mediaType: item.mediaType,
+          filename: item.label,
+        },
+    );
+  }
+  return { messages: [{ role: "user", content }] };
+}
+
 /** Generate Zod-validated structured output — retries on 429/5xx and schema failures. */
 export function generateInferenceObject<T extends z.ZodTypeAny>(
   params: GenerateInferenceObjectParams<T>,
@@ -398,7 +438,7 @@ export function generateInferenceObject<T extends z.ZodTypeAny>(
       schemaName: params.schemaName,
       schemaDescription: params.schemaDescription,
       system: params.system,
-      prompt: params.prompt,
+      ...buildInferencePrompt(params.prompt, params.media),
       maxOutputTokens: params.maxOutputTokens ?? 1024,
       temperature: params.temperature ?? 0.2,
       abortSignal: signal,

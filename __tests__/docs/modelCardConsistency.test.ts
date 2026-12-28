@@ -109,9 +109,9 @@ describe("MODEL_CARD.md stays true of the current tree", () => {
     expect(card).toContain("The company catalog has 24 sectors");
     expect(
       dataset.companies.filter((company) => company.founded == null).length,
-    ).toBe(60);
-    expect(summary.disclosure.dealsDisclosed).toBe(54);
-    expect(card).toMatch(/Deals with a numeric price\s+\|\s+54\s+\|/);
+    ).toBe(66);
+    expect(summary.disclosure.dealsDisclosed).toBe(59);
+    expect(card).toMatch(/Deals with a numeric price\s+\|\s+59\s+\|/);
   });
 
   it("records the raw file hash and the hazard export hash", () => {

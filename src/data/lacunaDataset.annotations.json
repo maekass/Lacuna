@@ -37,19 +37,19 @@
       ]
     },
     "deal3": {
-      "valueTier": "market_research",
+      "valueTier": "trade_press",
       "scope": "womens_health",
       "announcedPrecision": "day",
       "statusHistory": [
         {
           "status": "announced",
-          "statusAsOf": "2021-12-15",
-          "statusSource": "Press reports (TechCrunch, December 2021)"
+          "statusAsOf": "2022-02-09",
+          "statusSource": "Thirty Madison PR Newswire release (Feb 9, 2022); Healthcare IT News (Feb 9, 2022)"
         },
         {
-          "status": "completed",
-          "statusAsOf": "2022-02-28",
-          "statusSource": "Press reports (TechCrunch, December 2021)"
+          "status": "pending_regulatory",
+          "statusAsOf": "2022-02-09",
+          "statusSource": "Release: subject to regulatory approval and customary closing conditions; expected to close in the first half of 2022"
         }
       ]
     },
@@ -180,7 +180,7 @@
       ]
     },
     "deal12": {
-      "valueTier": "trade_press",
+      "valueTier": "sec_filing",
       "scope": "womens_health",
       "announcedPrecision": "day",
       "statusHistory": [
@@ -190,14 +190,9 @@
           "statusSource": "CooperCompanies investor relations press release (Feb 7, 2022)"
         },
         {
-          "status": "pending_regulatory",
-          "statusAsOf": "2022-03-01",
-          "statusSource": "Customary closing conditions (IR coverage)"
-        },
-        {
           "status": "terminated",
-          "statusAsOf": "2024-07-01",
-          "statusSource": "Cook Medical RH subsequently acquired by Astorg; CooperSurgical transaction treated as terminated/restructured for completed-exit aggregates"
+          "statusAsOf": "2023-08-09",
+          "statusSource": "CooperCompanies Form 10-K for the year ended Oct 31, 2023: $45.0 million termination fee paid Aug 9, 2023"
         }
       ]
     },
@@ -362,19 +357,19 @@
       ]
     },
     "deal23": {
-      "valueTier": "trade_press",
+      "valueTier": "sec_filing",
       "scope": "womens_health",
       "announcedPrecision": "day",
       "statusHistory": [
         {
           "status": "announced",
           "statusAsOf": "2020-08-25",
-          "statusSource": "Business Wire — Hologic press release (Aug 25, 2020)"
+          "statusSource": "Radiology Business (Aug 25, 2020); MedTech Dive (Aug 26, 2020)"
         },
         {
           "status": "completed",
           "statusAsOf": "2020-08-25",
-          "statusSource": "Business Wire — Hologic press release (Aug 25, 2020)"
+          "statusSource": "Hologic Form 10-K for the year ended Sep 26, 2020: completed the acquisition of Acessa Health on August 23, 2020. MedTech Dive (Aug 26, 2020) reports that Hologic has bought Acessa. The 10-K close date is before the stored announcement date and is not stored as closedDate."
         }
       ]
     },
@@ -736,19 +731,19 @@
       ]
     },
     "deal45": {
-      "valueTier": "trade_press",
+      "valueTier": "sec_filing",
       "scope": "womens_health",
       "announcedPrecision": "day",
       "statusHistory": [
         {
           "status": "announced",
           "statusAsOf": "2018-07-31",
-          "statusSource": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+          "statusSource": "Hologic PR Newswire release (Jul 31, 2018); Hologic SEC EX-99.1 (Jul 31, 2018)"
         },
         {
           "status": "completed",
           "statusAsOf": "2018-07-31",
-          "statusSource": "PR Newswire — Hologic press release (Jul 31, 2018); BioSpace deal coverage"
+          "statusSource": "Hologic PR Newswire release: the transaction closed July 31, 2018"
         }
       ]
     },
@@ -879,7 +874,7 @@
         {
           "status": "announced",
           "statusAsOf": "2017-04-03",
-          "statusSource": "Astellas Pharma press release (May 17, 2017); PR Newswire"
+          "statusSource": "Astellas PR Newswire release (Apr 2, 2017); Fierce Biotech (Apr 3, 2017). Stored announcedDate remains 2017-04-03."
         },
         {
           "status": "completed",
@@ -940,19 +935,19 @@
       ]
     },
     "deal57": {
-      "valueTier": "trade_press",
+      "valueTier": "sec_filing",
       "scope": "womens_health",
       "announcedPrecision": "day",
       "statusHistory": [
         {
           "status": "announced",
           "statusAsOf": "2021-06-24",
-          "statusSource": "Hims & Hers investor relations (June 24, 2021); Business Wire (July 7, 2021)"
+          "statusSource": "Hims & Hers investor relations announcement (Jun 24, 2021)"
         },
         {
           "status": "completed",
           "statusAsOf": "2021-07-07",
-          "statusSource": "Hims & Hers investor relations (June 24, 2021); Business Wire (July 7, 2021)"
+          "statusSource": "Hims & Hers investor relations close release (Jul 7, 2021)"
         }
       ]
     },
@@ -963,13 +958,13 @@
       "statusHistory": [
         {
           "status": "announced",
-          "statusAsOf": "2023-11-01",
-          "statusSource": "Business Wire (January 31, 2024); PitchBook (November 2023)"
+          "statusAsOf": "2023-11-08",
+          "statusSource": "Fresenius announcement (Nov 8, 2023); Fertility Bridge (Nov 16, 2023)"
         },
         {
           "status": "completed",
           "statusAsOf": "2024-01-31",
-          "statusSource": "Business Wire (January 31, 2024); PitchBook (November 2023)"
+          "statusSource": "Fresenius completion release (Jan 31, 2024): divestment of Eugin completed"
         }
       ]
     },
@@ -981,12 +976,12 @@
         {
           "status": "announced",
           "statusAsOf": "2022-10-17",
-          "statusSource": "Business Wire press release (October 17, 2022); GeekWire coverage"
+          "statusSource": "Unified Women's Healthcare announcement (Oct 18, 2022); GeekWire (Oct 19, 2022). Stored announcedDate remains 2022-10-17."
         },
         {
           "status": "completed",
           "statusAsOf": "2022-10-17",
-          "statusSource": "Business Wire press release (October 17, 2022); GeekWire coverage"
+          "statusSource": "Unified Women's Healthcare announcement: today announced that it has acquired Gennev. Stored closedDate remains 2022-10-17."
         }
       ]
     },
@@ -1242,6 +1237,108 @@
           "status": "completed",
           "statusAsOf": "2026-11-18",
           "statusSource": "Therabody release: Therabody has acquired the intellectual property portfolio of Embr Labs"
+        }
+      ]
+    },
+    "deal75": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2014-10-08",
+          "statusSource": "CooperCompanies IR release (Oct 8, 2014); FY2014 results: completed October 8, 2014"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2014-10-08",
+          "statusSource": "CooperCompanies IR release (Oct 8, 2014); FY2014 results: completed October 8, 2014"
+        }
+      ]
+    },
+    "deal76": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2015-08-10",
+          "statusSource": "CooperCompanies IR release (Aug 10, 2015): has acquired Reprogenetics; MassDevice (Aug 17, 2015)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2015-08-10",
+          "statusSource": "CooperCompanies IR release dated Aug 10, 2015 states that CooperSurgical has acquired Reprogenetics. No separate close day is stored."
+        }
+      ]
+    },
+    "deal77": {
+      "valueTier": "sec_filing",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2015-12-17",
+          "statusSource": "CooperCompanies IR release (Dec 17, 2015); Jan 31, 2016 10-Q: completed December 17, 2015"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2015-12-17",
+          "statusSource": "CooperCompanies IR release (Dec 17, 2015); Jan 31, 2016 10-Q: completed December 17, 2015"
+        }
+      ]
+    },
+    "deal78": {
+      "valueTier": "sec_filing",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2016-04-04",
+          "statusSource": "CooperCompanies IR release (Apr 4, 2016): has acquired Genesis Genetics"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2016-04-04",
+          "statusSource": "IR release dated Apr 4, 2016 states that CooperSurgical has acquired Genesis Genetics. The 10-Q completion date of March 31, 2016 is before the announcement and is not stored as closedDate."
+        }
+      ]
+    },
+    "deal79": {
+      "valueTier": "trade_press",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2016-11-06",
+          "statusSource": "CooperCompanies IR release body datelined Nov 6, 2016; Smiths Group: completed Nov 7, 2016"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2016-11-07",
+          "statusSource": "CooperCompanies IR release body datelined Nov 6, 2016; Smiths Group: completed Nov 7, 2016"
+        }
+      ]
+    },
+    "deal80": {
+      "valueTier": "sec_filing",
+      "scope": "womens_health",
+      "announcedPrecision": "day",
+      "statusHistory": [
+        {
+          "status": "announced",
+          "statusAsOf": "2023-11-01",
+          "statusSource": "CooperCompanies IR release (Nov 1, 2023): closed the acquisition; MedTech Dive (Nov 2, 2023)"
+        },
+        {
+          "status": "completed",
+          "statusAsOf": "2023-11-01",
+          "statusSource": "CooperCompanies IR release (Nov 1, 2023): closed the acquisition; MedTech Dive (Nov 2, 2023)"
         }
       ]
     }

@@ -11,10 +11,10 @@ Model) integrations for its analytics systems.
 
 ### 1. Verified Dataset (`dataset.verified.json`)
 
-- **Version**: v12, last updated 2026-12-22
+- **Version**: v13, last updated 2026-12-28
 - **Source**: Manually curated from SEC EDGAR, press releases, and public
   filings
-- **Size**: 230,057 bytes. 163 companies, 46 acquirers, and 74 verified
+- **Size**: 250,977 bytes. 169 companies, 47 acquirers, and 80 verified
   acquisitions. See [MODEL_CARD.md](MODEL_CARD.md) for which counts are events,
   companies, and valuation disclosures.
 - **Contains**: Company names, sectors, stages, founding years when known, and
@@ -84,6 +84,9 @@ details, and `src/data/ai-models.routes.json` holds the live model slugs.
 | Evidence ask                 | `POST /api/research/evidence/ask`                                  | `evidenceAsk`    |
 | SEC candidate classification | `src/lib/ingestion/dealClassificationEngine.ts`                    | `classification` |
 | Domestic study discovery     | `src/lib/research/domesticStudyDiscoveryLlm.ts` (no route mounted) | `studyDiscovery` |
+
+The `npm run orchestra` CLI also calls models through `inference.ts`. See
+[ORCHESTRATION.md](ORCHESTRATION.md).
 
 `GET /api/ai/quality` reports whether inference is configured. Without a
 credential, insights return `503` and the other features fall back to a
@@ -194,7 +197,7 @@ Public filings and releases
 | ---------- | -------------------------------- | ------- |
 | 2026-06-02 | Initial documentation            | Cascade |
 | 2026-06-02 | Added MCP architecture           | Cascade |
-| 2026-12-28 | v12 counts and the live LLM path | Cursor  |
+| 2026-12-28 | v13 counts and the live LLM path | Cursor  |
 
 ---
 

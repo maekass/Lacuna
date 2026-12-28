@@ -49,7 +49,7 @@ const corpus = buildVerifiedDatasetCorpus(dataset);
 const corpusById = new Map(
   corpus.map((passage) => [passage.passageId, passage]),
 );
-const frozen = liftEvalSetSchema.parse(readJson("lift-eval-set.v1.json"));
+const frozen = liftEvalSetSchema.parse(readJson("lift-eval-set.v2.json"));
 
 function response(
   overrides: Partial<LiftResponseRecord> & Pick<LiftResponseRecord, "itemId">,
@@ -88,14 +88,30 @@ describe("lift eval set", () => {
     expect(hashLiftItems(frozen.items)).toBe(frozen.itemsSha256);
   });
 
-  it("has 100–200 items with 20–30% should-abstain", () => {
+  it("has 100–200 items and covers every missing price and close date", () => {
     const total = frozen.items.length;
     const abstain =
       frozen.items.filter((entry) => entry.type === "should_abstain").length;
     expect(total).toBeGreaterThanOrEqual(100);
     expect(total).toBeLessThanOrEqual(200);
-    expect(abstain / total).toBeGreaterThanOrEqual(0.2);
-    expect(abstain / total).toBeLessThanOrEqual(0.3);
+    // Uncapped abstain templates take every eligible record. v13 has 21
+    // deals with no stored price and 17 with no closedDate, so the
+    // should-abstain share is 69/192 rather than the v1 20–30% band.
+    expect(abstain).toBe(
+      frozen.counts.byTemplate.undisclosed_deal_value +
+        frozen.counts.byTemplate.pending_close_date +
+        frozen.counts.byTemplate.undisclosed_founded_year +
+        frozen.counts.byTemplate.out_of_scope_revenue +
+        frozen.counts.byTemplate.out_of_scope_headcount,
+    );
+    expect(frozen.counts.byTemplate.undisclosed_deal_value).toBe(
+      dataset.acquisitions.filter((deal) => deal.dealValue === undefined)
+        .length,
+    );
+    expect(frozen.counts.byTemplate.pending_close_date).toBe(
+      dataset.acquisitions.filter((deal) => deal.closedDate === undefined)
+        .length,
+    );
     expect(new Set(frozen.items.map((entry) => entry.id)).size).toBe(total);
   });
 
@@ -637,7 +653,7 @@ describe("evidence ask prompt override", () => {
     };
     const request = {
       question: valueItem.question,
-      asOfDate: "2026-12-22",
+      asOfDate: "2026-12-28",
       lane: "research_draft" as const,
       topK: 5,
     };

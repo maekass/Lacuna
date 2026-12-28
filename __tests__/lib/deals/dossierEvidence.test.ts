@@ -4,12 +4,18 @@ import { getStaticVerifiedDataset } from "@/lib/data/staticDataset";
 import { citationCoverage } from "@/lib/deals/citationCoverage";
 import {
   CITATION_SIDECAR,
+  type CitationEntry,
   dealCitations,
   fieldUrl,
 } from "@/lib/deals/citationSidecar";
 import { buildCoverageGapList } from "@/lib/deals/coverageGaps";
 import { classifyDeal } from "@/lib/deals/dealClassification";
 import { buildEvidenceLadder } from "@/lib/deals/evidenceLadder";
+import {
+  companyFieldCitations,
+  dealFieldCitations,
+  type FieldCitationRow,
+} from "@/lib/deals/fieldCitations";
 import { getDealById } from "@/lib/deals/getDealById";
 import { getDealDetailView } from "@/lib/deals/getDealDetailView";
 import {
@@ -67,6 +73,37 @@ describe("citation sidecar", () => {
     }
   });
 
+  it("records field URLs and conflicts only for current values", () => {
+    expect(CITATION_SIDECAR.datasetVersion).toBe(
+      dataset.provenance.datasetVersion,
+    );
+    const stale: string[] = [];
+    const check = (
+      id: string,
+      entry: CitationEntry | undefined,
+      rows: readonly FieldCitationRow[],
+    ) => {
+      const byField = new Map(rows.map((row) => [row.field, row]));
+      for (const field of Object.keys(entry?.fields ?? {})) {
+        if (!byField.get(field)?.link) stale.push(`${id}:${field}`);
+      }
+      for (const { field } of entry?.discrepancies ?? []) {
+        if (!byField.get(field)?.discrepancy) stale.push(`${id}:${field}`);
+      }
+    };
+    for (const row of dataset.acquisitions) {
+      check(row.id, CITATION_SIDECAR.deals[row.id], dealFieldCitations(row));
+    }
+    for (const row of dataset.companies) {
+      check(
+        row.id,
+        CITATION_SIDECAR.companies[row.id],
+        companyFieldCitations(row),
+      );
+    }
+    expect(stale).toEqual([]);
+  });
+
   it("links every deal and company except the unresolved rows", () => {
     const coverage = citationCoverage(dataset);
     expect(coverage.deals - coverage.linkedDeals).toBe(
@@ -84,21 +121,20 @@ describe("citation sidecar", () => {
   });
 
   it("adds URLs to the evidence ladder without adding citations", () => {
-    const detail = getDealById(dataset, "deal45")!;
+    const detail = getDealById(dataset, "deal29")!;
     const before = buildEvidenceLadder(detail);
-    const after = getDealDetailView(dataset, "deal45")!.ladder;
+    const after = getDealDetailView(dataset, "deal29")!.ladder;
     expect(after.runs).toHaveLength(before.runs.length);
-    expect(
-      after.runs.some((run) =>
-        run.url !== undefined &&
-        new URL(run.url).hostname === "www.prnewswire.com"
-      ),
-    ).toBe(true);
+    const added = dealCitations("deal29").sources.filter((row) => row.citation);
+    expect(added.length).toBeGreaterThan(0);
+    for (const source of added) {
+      expect(after.runs.map((run) => run.url)).toContain(source.url);
+    }
     expect(after.hasDualSource).toBe(before.hasDualSource);
   });
 
   it("marks unresolved deals and never attaches a deal URL to them", () => {
-    const ledger = getDealDetailView(dataset, "deal3")!.fieldCitations;
+    const ledger = getDealDetailView(dataset, "deal5")!.fieldCitations;
     expect(ledger.dealUnresolved).toBeDefined();
     expect(ledger.dealLinks).toEqual([]);
   });
@@ -112,7 +148,7 @@ describe("post-close ledger", () => {
       ),
     ).toEqual([...POST_CLOSE_CATEGORIES]);
     expect(postCloseLedgerForDeal(deal("deal63"))).toBeNull();
-    expect(postCloseLedgerForDeal(deal("deal3"))).toBeNull();
+    expect(postCloseLedgerForDeal(deal("deal5"))).toBeNull();
   });
 
   it("stores every event on a closed deal after its close", () => {

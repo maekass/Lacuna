@@ -113,6 +113,7 @@
     "eval:lift:set": "tsx scripts/build-lift-eval-set.ts",
     "eval:lift:check": "tsx scripts/build-lift-eval-set.ts --check",
     "ai:models:sync": "tsx scripts/sync-ai-models.ts",
+    "orchestra": "tsx scripts/orchestra.ts",
     "gate:provenance": "tsx scripts/provenance-gate.ts",
     "quality-history:append": "tsx scripts/append-quality-history.ts",
     "quality-history:backfill": "tsx scripts/backfill-quality-history.ts",

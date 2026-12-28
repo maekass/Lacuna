@@ -16,18 +16,18 @@ describe("observedCatalogComposition", () => {
     expect(composition.label).toBe(CATALOG_COMPOSITION_LABEL);
   });
 
-  it("reports 74/163 with Wilson bounds to 4dp", () => {
-    expect(composition.overall.successes).toBe(74);
-    expect(composition.overall.sampleSize).toBe(163);
+  it("reports 80/169 with Wilson bounds to 4dp", () => {
+    expect(composition.overall.successes).toBe(80);
+    expect(composition.overall.sampleSize).toBe(169);
     expect(isSufficient(composition.overall.share)).toBe(true);
     if (isSufficient(composition.overall.share)) {
-      expect(composition.overall.share.value).toBeCloseTo(74 / 163, 10);
+      expect(composition.overall.share.value).toBeCloseTo(80 / 169, 10);
       expect(composition.overall.share.confidenceInterval[0]).toBeCloseTo(
-        0.3795,
+        0.3995,
         4,
       );
       expect(composition.overall.share.confidenceInterval[1]).toBeCloseTo(
-        0.5306,
+        0.5484,
         4,
       );
     }

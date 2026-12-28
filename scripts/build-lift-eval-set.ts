@@ -2,7 +2,7 @@
 /**
  * Build or check the frozen cited-answer lift eval set.
  *
- *   npm run eval:lift:set     write src/lib/ai/evals/fixtures/lift-eval-set.v1.json
+ *   npm run eval:lift:set     write src/lib/ai/evals/fixtures/lift-eval-set.v2.json
  *   npm run eval:lift:check   verify the committed hash and that every gold
  *                             value still equals its verified-dataset field
  *
@@ -18,7 +18,10 @@ import {
   buildLiftEvalSet,
   checkFrozenLiftEvalSet,
 } from "../src/lib/ai/evals/lift/evalSet";
-import { liftEvalSetSchema } from "../src/lib/ai/evals/lift/types";
+import {
+  LIFT_EVAL_SET_VERSION,
+  liftEvalSetSchema,
+} from "../src/lib/ai/evals/lift/types";
 
 const LIFT_EVAL_SET_PATH = path.join(
   "src",
@@ -26,7 +29,7 @@ const LIFT_EVAL_SET_PATH = path.join(
   "ai",
   "evals",
   "fixtures",
-  "lift-eval-set.v1.json",
+  `${LIFT_EVAL_SET_VERSION}.json`,
 );
 
 async function main(): Promise<void> {

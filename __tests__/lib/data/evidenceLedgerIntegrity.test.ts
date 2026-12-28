@@ -239,9 +239,11 @@ describe("economic evidence ledger integrity", () => {
     expect(byId.get("c69:lastKnownValuation:v1")?.publicAsOfDate).toBe(
       "2020-08-11",
     );
-    expect(byId.get("c75:lastKnownValuation:v1")?.publicAsOfDate).toBe(
-      "2024-01-31",
-    );
+    expect(byId.get("c75:lastKnownValuation:v1")).toMatchObject({
+      value: 534,
+      valueBasis: "unquoted_fx",
+      publicAsOfDate: null,
+    });
   });
 
   it("rejects a dated funding locator that never quotes the total (error)", () => {
