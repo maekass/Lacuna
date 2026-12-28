@@ -67,7 +67,14 @@ export function renderReport(report: MissionReport): string {
     }
   }
   if (report.initialAdvice) {
-    lines.push("", "## Advisor", "", report.initialAdvice.summary);
+    lines.push("", "## Advisor", "", report.initialAdvice.summary, "");
+    for (const d of report.initialAdvice.decisions) {
+      lines.push(
+        `- Counsel ${
+          d.adopted ? "adopted" : "declined"
+        } (${d.kind} ${d.subject}): ${d.reason}`,
+      );
+    }
   }
   lines.push("", "## Rounds");
   for (const round of run.rounds) {

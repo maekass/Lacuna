@@ -166,6 +166,8 @@ export function createInferenceAbortSignal(
 ): AbortSignal {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  // A finished call should not keep a CLI process alive until its timeout.
+  timer.unref?.();
   if (parent) {
     if (parent.aborted) controller.abort();
     else {

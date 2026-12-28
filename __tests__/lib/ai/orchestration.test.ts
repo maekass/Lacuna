@@ -527,7 +527,7 @@ describe("persistence, Dream context, and runtime", () => {
             id: "x",
             model: "openai",
             modalities: [],
-            temperature: 0,
+
             strategy: "",
           },
           system,

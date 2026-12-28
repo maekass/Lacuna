@@ -274,6 +274,9 @@ async function main(): Promise<void> {
       requireIdle();
       const mission = readMission(needArg());
       const runtime = createInferenceRuntime();
+      // Some models ignore sampling settings; keep round output readable.
+      (globalThis as { AI_SDK_LOG_WARNINGS?: boolean }).AI_SDK_LOG_WARNINGS =
+        false;
       const controller = new AbortController();
       process.once("SIGINT", () => controller.abort());
       const report = await orchestrate(mission, {

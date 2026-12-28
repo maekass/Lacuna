@@ -100,7 +100,6 @@ export function createInferenceRuntime(options: {
         feature: "orchestration",
         gatewayTags: ["feature:orchestration", `role:${call.role}`],
         maxOutputTokens: MAX_OUTPUT[call.operation],
-        temperature: call.profile.temperature,
         timeoutMs: options.timeoutMs ?? 90_000,
         maxRetries: 1,
         abortSignal: call.signal,
@@ -138,7 +137,12 @@ export function classifyError(
       detail: "Output did not match the required schema",
     };
   }
-  const status = APICallError.isInstance(error) ? error.statusCode : undefined;
+  const status = APICallError.isInstance(error)
+    ? error.statusCode
+    : error instanceof Error && "statusCode" in error &&
+        typeof error.statusCode === "number"
+    ? error.statusCode
+    : undefined;
   if (
     status === 401 || status === 402 || status === 403 || SYSTEMIC.test(detail)
   ) {

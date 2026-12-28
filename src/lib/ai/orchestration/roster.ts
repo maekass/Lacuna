@@ -59,7 +59,6 @@ export interface AgentProfile {
   id: string;
   model: ModelKey;
   modalities: readonly Modality[];
-  temperature: number;
   strategy: string;
 }
 
@@ -71,35 +70,30 @@ export const PROFILES: readonly AgentProfile[] = [
     id: "openai-precise",
     model: "openai",
     modalities: ALL,
-    temperature: 0.1,
     strategy: "State only what the inputs show and cite each finding.",
   },
   {
     id: "anthropic-careful",
     model: "anthropic",
     modalities: ALL,
-    temperature: 0.1,
     strategy: "Read every input twice in effect: draft, then check each claim.",
   },
   {
     id: "xai-direct",
     model: "xai",
     modalities: NO_PDF,
-    temperature: 0.2,
     strategy: "Be direct and specific, and keep each finding to one fact.",
   },
   {
     id: "openai-fast-structured",
     model: "openaiFast",
     modalities: ALL,
-    temperature: 0.1,
     strategy: "Work through the inputs in order and report in that order.",
   },
   {
     id: "anthropic-skeptic",
     model: "anthropic",
     modalities: ALL,
-    temperature: 0.2,
     strategy:
       "Challenge your first reading and report the alternative as a gap when unsure.",
   },
@@ -107,7 +101,6 @@ export const PROFILES: readonly AgentProfile[] = [
     id: "economy-cautious",
     model: "economy",
     modalities: ALL,
-    temperature: 0,
     strategy:
       "Keep to a few well-supported findings and list the rest as gaps.",
   },
@@ -117,7 +110,6 @@ export const ORCHESTRATOR_PROFILE: AgentProfile = {
   id: "orchestrator",
   model: "anthropic",
   modalities: ALL,
-  temperature: 0.1,
   strategy: "Plan, review, and synthesize the team's work.",
 };
 
@@ -125,7 +117,6 @@ export const ADVISOR_PROFILE: AgentProfile = {
   id: "advisor",
   model: "openai",
   modalities: ALL,
-  temperature: 0.3,
   strategy: "Counsel the orchestrator independently.",
 };
 
@@ -133,7 +124,6 @@ export const DREAM_PROFILE: AgentProfile = {
   id: "dream",
   model: "anthropic",
   modalities: ALL,
-  temperature: 0,
   strategy: "Hold the mission intent and detect drift from it.",
 };
 
@@ -320,10 +310,11 @@ export function replaceAgent(
     stats: newStats(),
   };
   roster.agents[seat] = hired;
-  roster.released[specialty] = [
-    ...(roster.released[specialty] ?? []),
-    agent.profileId,
-  ];
+  if (context.round > 0) {
+    roster.released[specialty] = [
+      ...new Set([...(roster.released[specialty] ?? []), agent.profileId]),
+    ];
+  }
   const event: StaffingEvent = {
     missionId: context.missionId,
     round: context.round,
