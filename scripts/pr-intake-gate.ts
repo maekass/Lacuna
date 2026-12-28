@@ -56,8 +56,26 @@ const SPAM_PHRASES =
 const SECRET_FILE =
   /(^|\/)(\.env(\..+)?|id_rsa|id_ed25519|credentials\.json|.+\.pem|.+\.p12|.+\.pfx)$/i;
 
+const PUBLIC_ENV_TEMPLATE = /(^|\/)\.env\.example$/i;
+
 const SENSITIVE_PATH =
-  /(^|\/)(\.github\/|CODEOWNERS$|SECURITY\.md$|src\/data\/dataset\.verified\.json$)/;
+  /(^|\/)(\.github\/|CODEOWNERS$|SECURITY\.md$|scripts\/pr-intake-gate\.ts$|scripts\/configure-branch-protection\.sh$|src\/data\/dataset\.verified\.json$)/;
+
+const TEMPLATE_LINES = new Set([
+  "## Summary",
+  "What does this pull request change?",
+  "## Why",
+  "Why is this change needed?",
+  "## Test plan",
+  "How did you verify it? Name the commands or pages you checked.",
+  "## Checklist",
+  "- [ ] The change uses the verified dataset and does not invent figures.",
+  "- [ ] I did not commit secrets, credentials, or local environment files.",
+  "- [ ] This is not a README-only, contributor-list, or other drive-by edit.",
+  "- [x] The change uses the verified dataset and does not invent figures.",
+  "- [x] I did not commit secrets, credentials, or local environment files.",
+  "- [x] This is not a README-only, contributor-list, or other drive-by edit.",
+]);
 
 const README_ONLY = /^(README\.md|CONTRIBUTORS\.md|CONTRIBUTORS)$/i;
 
@@ -80,6 +98,20 @@ function normalizeFiles(files: string[]): string[] {
   return files.map((file) => file.trim()).filter((file) => file.length > 0);
 }
 
+function isSecretFile(file: string): boolean {
+  return !PUBLIC_ENV_TEMPLATE.test(file) && SECRET_FILE.test(file);
+}
+
+/** Body text with the stock pull request template removed. */
+export function contributorAuthoredBody(body: string): string {
+  return body
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0 && !TEMPLATE_LINES.has(line))
+    .join("\n")
+    .trim();
+}
+
 /**
  * Evaluate one pull request against the intake layers.
  * An empty finding list means the PR may proceed to the rest of CI.
@@ -100,7 +132,7 @@ export function evaluatePrIntake(input: PrIntakeInput): PrIntakeFinding[] {
     });
   }
 
-  const secretFiles = files.filter((file) => SECRET_FILE.test(file));
+  const secretFiles = files.filter((file) => isSecretFile(file));
   if (secretFiles.length > 0) {
     findings.push({
       layer: "secret-files",
@@ -118,11 +150,11 @@ export function evaluatePrIntake(input: PrIntakeInput): PrIntakeFinding[] {
       });
     }
 
-    if (body.length < MIN_BODY_LENGTH) {
+    if (contributorAuthoredBody(body).length < MIN_BODY_LENGTH) {
       findings.push({
         layer: "body",
         message:
-          "Describe the change, the reason, and how it was tested. The body must be at least 80 characters.",
+          "Describe the change, the reason, and how it was tested. Stock template text does not count.",
       });
     }
 

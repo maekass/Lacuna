@@ -53,6 +53,16 @@ describe("PR intake gate", () => {
     expect(findings.map((finding) => finding.layer)).toContain("secret-files");
   });
 
+  it("allows updates to the tracked public environment template", () => {
+    const findings = evaluatePrIntake(baseInput({
+      association: "OWNER",
+      changedFiles: [".env.example"],
+    }));
+    expect(findings.map((finding) => finding.layer)).not.toContain(
+      "secret-files",
+    );
+  });
+
   it("rejects placeholder titles from outside contributors", () => {
     const findings = evaluatePrIntake(baseInput({ title: "update" }));
     expect(findings.map((finding) => finding.layer)).toContain("title");
@@ -60,6 +70,15 @@ describe("PR intake gate", () => {
 
   it("rejects short bodies from outside contributors", () => {
     const findings = evaluatePrIntake(baseInput({ body: "please review" }));
+    expect(findings.map((finding) => finding.layer)).toContain("body");
+  });
+
+  it("rejects an unanswered pull request template", () => {
+    const template = readFileSync(
+      path.join(ROOT, ".github", "PULL_REQUEST_TEMPLATE.md"),
+      "utf8",
+    );
+    const findings = evaluatePrIntake(baseInput({ body: template }));
     expect(findings.map((finding) => finding.layer)).toContain("body");
   });
 
@@ -120,7 +139,24 @@ describe("PR intake gate", () => {
     expect(workflow).not.toContain("pull_request_target");
     expect(workflow).toContain("contents: read");
     expect(workflow).toContain("pull-requests: read");
-    expect(workflow).toContain("npm run pr:intake");
+    expect(workflow).toContain("github.event.pull_request.base.sha");
+    expect(workflow).toContain("pulls.listFiles");
+    expect(workflow).toContain("previous_filename");
+    expect(workflow).toContain("scripts/pr-intake-gate.ts");
     expect(workflow).toContain("cancel-in-progress: true");
+  });
+
+  it("runs intake inside the required ci job", () => {
+    const workflow = readFileSync(
+      path.join(ROOT, ".github", "workflows", "deno.yml"),
+      "utf8",
+    );
+    const protection = readFileSync(
+      path.join(ROOT, "scripts", "configure-branch-protection.sh"),
+      "utf8",
+    );
+    expect(workflow).toContain("PR intake gate");
+    expect(workflow).toContain("trusted-intake/scripts/pr-intake-gate.ts");
+    expect(protection).toContain('"intake"');
   });
 });

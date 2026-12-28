@@ -9,7 +9,8 @@ intake gate.
 1. Open an issue if the change is large or touches the verified dataset.
 2. Use the pull request template.
 3. Keep the title specific.
-4. Describe the change, the reason, and the test plan.
+4. Describe the change, the reason, and the test plan. Leaving the template
+   unanswered fails intake.
 5. Do not commit secrets, `.env` files, or credentials.
 
 ## Intake layers
