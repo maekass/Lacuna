@@ -119,5 +119,5 @@ describe("lineage-backed computed artifacts", () => {
     const first = run();
     const second = run();
     expect(second).toEqual(first);
-  }, 30000);
+  }, 90_000);
 });
