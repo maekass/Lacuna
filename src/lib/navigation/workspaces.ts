@@ -113,12 +113,25 @@ export const WORKSPACES: Workspace[] = [
   },
 ];
 
+/**
+ * Duplicate section ids keep the bookmark destinations used before the
+ * workspace list was reordered. Navigation order must not retarget them.
+ */
+const LEGACY_HASH_PREFERRED: Readonly<Record<string, string>> = {
+  network: "/deals#network",
+  matrix: "/deals#matrix",
+  "heart-diligence": "/research#heart-diligence",
+};
+
 /** Legacy monolith hash → workspace route (for bookmarks). */
-export const LEGACY_HASH_REDIRECTS: Record<string, string> = Object.fromEntries(
-  WORKSPACES.flatMap((ws) =>
-    ws.sections.map((s) => [s.id, `${ws.href}#${s.id}`] as const)
+export const LEGACY_HASH_REDIRECTS: Record<string, string> = {
+  ...Object.fromEntries(
+    WORKSPACES.flatMap((ws) =>
+      ws.sections.map((s) => [s.id, `${ws.href}#${s.id}`] as const)
+    ),
   ),
-);
+  ...LEGACY_HASH_PREFERRED,
+};
 
 export function workspaceForPath(pathname: string): Workspace | undefined {
   const slug = pathname.replace(/^\//, "").split("/")[0];
