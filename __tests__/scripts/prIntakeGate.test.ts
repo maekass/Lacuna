@@ -144,6 +144,7 @@ describe("PR intake gate", () => {
     expect(workflow).toContain("previous_filename");
     expect(workflow).toContain("scripts/pr-intake-gate.ts");
     expect(workflow).toContain("cancel-in-progress: true");
+    expect(workflow).not.toContain("npm ci");
   });
 
   it("runs intake inside the required ci job", () => {
@@ -157,6 +158,8 @@ describe("PR intake gate", () => {
     );
     expect(workflow).toContain("PR intake gate");
     expect(workflow).toContain("trusted-intake/scripts/pr-intake-gate.ts");
+    expect(workflow).not.toContain('["ci"]');
+    expect(workflow).toContain('fs.rmSync("trusted-intake"');
     expect(protection).toContain('"intake"');
   });
 });

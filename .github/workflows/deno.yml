@@ -173,16 +173,11 @@ jobs:
             let commandCwd = ".";
             if (fs.existsSync(trustedGate)) {
               commandCwd = "trusted-intake";
-              const install = spawnSync("npm", ["ci"], { cwd: commandCwd, encoding: "utf8" });
-              if (install.status !== 0) {
-                core.setFailed("Trusted intake dependency install failed.");
-                return;
-              }
             } else if (association !== "OWNER") {
               core.setFailed("Trusted intake gate is missing on the base branch.");
               return;
             }
-            const result = spawnSync("npx", ["tsx", "scripts/pr-intake-gate.ts"], {
+            const result = spawnSync("node", ["--disable-warning=MODULE_TYPELESS_PACKAGE_JSON", "scripts/pr-intake-gate.ts"], {
               cwd: commandCwd,
               encoding: "utf8",
               env: {
@@ -193,6 +188,8 @@ jobs:
             });
             if (result.stdout) process.stdout.write(result.stdout);
             if (result.stderr) process.stderr.write(result.stderr);
+            // Later checks scan the workspace, so drop the base-branch copy.
+            fs.rmSync("trusted-intake", { recursive: true, force: true });
             if (result.status !== 0) {
               core.setFailed("PR intake gate failed.");
             }
