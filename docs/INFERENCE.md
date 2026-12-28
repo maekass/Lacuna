@@ -12,6 +12,7 @@ local dev only.
 | Space WH gap analyst           | `POST /api/research/space-wh-pipeline/ask`         | `spacexai/grok-4.3`           | `gpt-4o-mini` or deterministic     |
 | Domestic study discovery       | `POST /api/research/studies/discover`              | `spacexai/grok-4.5`           | deterministic NIH/CT.gov parse     |
 | SEC deal classification (cron) | `dealClassificationEngine.ts`                      | `openai/gpt-5.6-terra`        | keyword-only                       |
+| Orchestration (CLI)            | `npm run orchestra` → `src/lib/ai/orchestration/`  | per-profile tracked models    | `gpt-5.4-mini` or `gpt-4o-mini`    |
 | Evidence ask                   | `POST /api/research/evidence/ask`                  | `openai/gpt-4o-mini`          | abstain; no ungrounded answer      |
 
 The daily model-directory sync reads the public Vercel directory without sending
@@ -165,3 +166,7 @@ Evidence ask is the exception to step 3. It calls `generateInferenceObject` with
 a citation schema, then deterministic citation checks and `assessLlmOutput`.
 `generateQualifiedInference` only emits a narrative string and cannot carry
 passage ids.
+
+Orchestration follows the same pattern. Its prompts live in
+`src/lib/ai/orchestration/prompts.ts`, and `generateInferenceObject` accepts
+images and PDFs through `media`. See [ORCHESTRATION.md](ORCHESTRATION.md).
