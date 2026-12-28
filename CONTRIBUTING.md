@@ -23,7 +23,8 @@ Outside contributors are checked for:
 4. A body that explains the change and the test plan
 5. No contribution-farming phrases
 6. No edits to workflows, security policy, or `dataset.verified.json`
-7. A size cap for first-time contributors
+7. A size cap for first-time contributors: 25 files and 800 changed lines. A
+   rename counts as one file.
 8. A cap on open pull requests from the same author
 9. No README-only or contributor-list drive-by edits
 
@@ -42,4 +43,4 @@ npm run pr:intake
 ```
 
 `npm run pr:intake` reads `PR_*` environment variables. CI sets those from the
-pull request event.
+live pull request, including the unique changed-file count.
