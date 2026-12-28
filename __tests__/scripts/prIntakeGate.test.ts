@@ -114,6 +114,36 @@ describe("PR intake gate", () => {
     );
   });
 
+  it("counts a rename once toward the first-time file cap", () => {
+    const changedFiles = Array.from({ length: 13 }, (_, index) => [
+      `src/lib/n${index}.ts`,
+      `src/lib/old-n${index}.ts`,
+    ]).flat();
+    const findings = evaluatePrIntake(baseInput({
+      association: "FIRST_TIME_CONTRIBUTOR",
+      changedFiles,
+      changedFileCount: 13,
+      additions: 0,
+      deletions: 0,
+    }));
+    expect(findings.map((finding) => finding.layer)).not.toContain(
+      "first-timer-size",
+    );
+  });
+
+  it("still blocks a rename away from a sensitive path", () => {
+    const findings = evaluatePrIntake(baseInput({
+      changedFiles: [
+        "docs/deno.yml",
+        ".github/workflows/deno.yml",
+      ],
+      changedFileCount: 1,
+    }));
+    expect(findings.map((finding) => finding.layer)).toContain(
+      "sensitive-paths",
+    );
+  });
+
   it("caps how many open pull requests one outside author may hold", () => {
     const findings = evaluatePrIntake(baseInput({ openPrCountForAuthor: 4 }));
     expect(findings.map((finding) => finding.layer)).toContain("open-pr-flood");
@@ -141,7 +171,9 @@ describe("PR intake gate", () => {
     expect(workflow).toContain("pull-requests: read");
     expect(workflow).toContain("github.event.pull_request.base.sha");
     expect(workflow).toContain("pulls.listFiles");
+    expect(workflow).toContain("pulls.get");
     expect(workflow).toContain("previous_filename");
+    expect(workflow).toContain("PR_CHANGED_FILE_COUNT");
     expect(workflow).toContain("scripts/pr-intake-gate.ts");
     expect(workflow).toContain("cancel-in-progress: true");
   });
@@ -157,6 +189,14 @@ describe("PR intake gate", () => {
     );
     expect(workflow).toContain("PR intake gate");
     expect(workflow).toContain("trusted-intake/scripts/pr-intake-gate.ts");
+    expect(workflow).toContain(
+      "types: [opened, edited, synchronize, reopened]",
+    );
+    expect(workflow).toContain("pulls.get");
+    expect(workflow).toContain("PR_CHANGED_FILE_COUNT");
+    expect(workflow).toContain(
+      "github.event.pull_request.head.repo.full_name == github.repository",
+    );
     expect(protection).toContain('"intake"');
   });
 });

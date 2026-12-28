@@ -196,8 +196,8 @@ describe("buildSectorDealIntel on verified dataset", () => {
       scoped.companies,
       scoped.acquisitions,
     );
-    expect(fullFertility.dealCount).toBe(12);
-    expect(scopedFertility.dealCount).toBe(9);
+    expect(fullFertility.dealCount).toBe(16);
+    expect(scopedFertility.dealCount).toBe(13);
     expect(
       scopedFertility.deals.some((d) => d.targetName.includes("Maven")),
     ).toBe(false);

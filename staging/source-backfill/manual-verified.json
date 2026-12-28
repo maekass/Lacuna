@@ -1,5 +1,5 @@
 {
-  "verifiedAt": "2026-10-14",
+  "verifiedAt": "2026-12-28",
   "method": "Manual read of the EDGAR archive document. These deals were rejected by the automated backfill in results.json (acquirer_not_a_filer / no_hit) even though the filer is on EDGAR.",
   "records": [
     {
@@ -113,6 +113,27 @@
       "accession": "0001193125-19-235286",
       "filedAt": "2019-08-30",
       "quote": "Hologic acquired approximately 46% of the outstanding shares of SuperSonic Imagine for a price per share of €1.50."
+    },
+    {
+      "dealId": "deal23",
+      "url": "https://www.sec.gov/Archives/edgar/data/859737/000085973720000039/holx-20200926.htm",
+      "accession": "0000859737-20-000039",
+      "filedAt": "2020-11-17",
+      "quote": "On August 23, 2020, we completed the acquisition of Acessa Health, Inc., or Acessa for a purchase price of $161.3 million"
+    },
+    {
+      "dealId": "deal45",
+      "url": "https://www.sec.gov/Archives/edgar/data/859737/000114420418041082/tv499697_ex99-1.htm",
+      "accession": "0001144204-18-041082",
+      "filedAt": "2018-07-31",
+      "quote": "Completed today the acquisition of Faxitron Bioptics, a privately-held leader in digital specimen radiography, for approximately $85 million."
+    },
+    {
+      "dealId": "deal57",
+      "url": "https://www.sec.gov/Archives/edgar/data/1773751/000177375121000057/R11.htm",
+      "accession": "0001773751-21-000057",
+      "filedAt": "2021-11-10",
+      "quote": "The purchase price for accounting purposes was $131.6 million, including cash payment of $48.2 million, an aggregate of 8,074,935 shares of the Company’s Class A common stock valued at $50.7 million, and contingent consideration of $32.7 million."
     }
   ]
 }

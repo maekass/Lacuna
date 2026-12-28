@@ -39,17 +39,17 @@ describe("medBiotechFilters", () => {
   it("partitions the full catalog without overlap", () => {
     const med = applyMedBiotechScope(full);
     const consumer = applyConsumerHealthScope(full);
-    expect(med.companies).toHaveLength(108);
+    expect(med.companies).toHaveLength(114);
     expect(consumer.companies).toHaveLength(55);
     expect(med.companies.length + consumer.companies.length).toBe(
       full.companies.length,
     );
-    expect(med.acquisitions).toHaveLength(61);
+    expect(med.acquisitions).toHaveLength(67);
     expect(consumer.acquisitions).toHaveLength(13);
   });
 
   it("applyDatasetScope matches dedicated helpers", () => {
-    expect(applyDatasetScope(full, "med_biotech").companies.length).toBe(108);
+    expect(applyDatasetScope(full, "med_biotech").companies.length).toBe(114);
     expect(applyDatasetScope(full, "consumer_health").companies.length).toBe(
       55,
     );

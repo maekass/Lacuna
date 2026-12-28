@@ -25,6 +25,8 @@ export interface PrIntakeInput {
   author: string;
   association: string;
   changedFiles: string[];
+  /** Unique changed files. Rename sources stay in `changedFiles` for path checks. */
+  changedFileCount?: number;
   additions: number;
   deletions: number;
   openPrCountForAuthor: number;
@@ -124,6 +126,7 @@ export function evaluatePrIntake(input: PrIntakeInput): PrIntakeFinding[] {
   const body = input.body.trim();
   const changedLines = Math.max(0, input.additions) +
     Math.max(0, input.deletions);
+  const fileCount = input.changedFileCount ?? files.length;
 
   if (files.length === 0) {
     findings.push({
@@ -178,7 +181,7 @@ export function evaluatePrIntake(input: PrIntakeInput): PrIntakeFinding[] {
 
     if (isFirstTimer(input.association)) {
       if (
-        files.length > FIRST_TIMER_MAX_FILES ||
+        fileCount > FIRST_TIMER_MAX_FILES ||
         changedLines > FIRST_TIMER_MAX_LINES
       ) {
         findings.push({
@@ -226,6 +229,13 @@ function readCount(name: string): number {
   return Number.isFinite(value) ? value : 0;
 }
 
+function readOptionalCount(name: string): number | undefined {
+  const raw = readEnv(name);
+  if (raw.length === 0) return undefined;
+  const value = Number.parseInt(raw, 10);
+  return Number.isFinite(value) ? value : undefined;
+}
+
 /** CLI entry used by the PR intake workflow. */
 export function main(): number {
   const findings = evaluatePrIntake({
@@ -234,6 +244,7 @@ export function main(): number {
     author: readEnv("PR_AUTHOR"),
     association: readEnv("PR_ASSOCIATION"),
     changedFiles: readChangedFiles(),
+    changedFileCount: readOptionalCount("PR_CHANGED_FILE_COUNT"),
     additions: readCount("PR_ADDITIONS"),
     deletions: readCount("PR_DELETIONS"),
     openPrCountForAuthor: readCount("PR_OPEN_COUNT"),

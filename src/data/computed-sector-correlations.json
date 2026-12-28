@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-22T00:00:00.000Z",
-  "datasetVersion": "v12",
-  "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
+  "generatedAt": "2026-12-28T00:00:00.000Z",
+  "datasetVersion": "v13",
+  "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
   "source": "Lacuna verified catalog + economic evidence ledger",
   "sectors": [],
   "withheld": [
@@ -12,38 +12,38 @@
         "metricId": "sector.correlation.pearson",
         "estimator": "not-computed",
         "n": 0,
-        "originalInputCount": 74,
+        "originalInputCount": 80,
         "excluded": [
           {
             "reason": "funding_basis_inadmissible",
-            "count": 7
+            "count": 6
           },
           {
             "reason": "funding_unresearched",
-            "count": 47
+            "count": 53
           },
           {
             "reason": "value_undisclosed",
-            "count": 20
+            "count": 21
           }
         ],
         "missingness": [
           {
             "field": "dealValue",
-            "missing": 20,
-            "total": 74
+            "missing": 21,
+            "total": 80
           },
           {
             "field": "totalFunding",
-            "missing": 47,
-            "total": 54
+            "missing": 53,
+            "total": 59
           }
         ],
         "contributors": [],
         "suppression": "n<5",
-        "datasetVersion": "v12",
-        "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
-        "computedAt": "2026-12-22T00:00:00.000Z"
+        "datasetVersion": "v13",
+        "datasetHash": "53bc65e9af4722f5343d689fb59203a9a0cbf5366ef946948159cc5392db23aa",
+        "computedAt": "2026-12-28T00:00:00.000Z"
       }
     }
   ]
