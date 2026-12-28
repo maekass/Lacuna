@@ -45,15 +45,15 @@ describe("precision watchlist isolation", () => {
       "iollo-stanford",
       "trudiagnostic-womens-epigenetics",
     ]);
-    expect(dataset.provenance.datasetVersion).toBe("v12");
-    expect(dataset.companies).toHaveLength(163);
-    expect(dataset.acquirers).toHaveLength(46);
-    expect(dataset.acquisitions).toHaveLength(74);
+    expect(dataset.provenance.datasetVersion).toBe("v13");
+    expect(dataset.companies).toHaveLength(169);
+    expect(dataset.acquirers).toHaveLength(47);
+    expect(dataset.acquisitions).toHaveLength(80);
     const stats = computeHeadlineStatsFromDataset(dataset);
-    expect(stats.disclosedValueBillionsLabelWh).toBe("$22.1B");
-    expect(stats.verifiedDeals).toBe(74);
-    expect(stats.companiesInNetwork).toBe(163);
-    expect(stats.acquirerCount).toBe(46);
+    expect(stats.disclosedValueBillionsLabelWh).toBe("$21.9B");
+    expect(stats.verifiedDeals).toBe(80);
+    expect(stats.companiesInNetwork).toBe(169);
+    expect(stats.acquirerCount).toBe(47);
 
     const file = readFileSync(
       path.join(ROOT, "src/data/dataset.verified.json"),

@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { sectionsForPath, workspaceForPath } from "@/lib/navigation/workspaces";
+import {
+  LEGACY_HASH_REDIRECTS,
+  sectionsForPath,
+  workspaceForPath,
+} from "@/lib/navigation/workspaces";
 
 describe("sectionsForPath", () => {
   it("returns the deals outline on the workspace root", () => {
@@ -37,6 +41,14 @@ describe("sectionsForPath", () => {
       .toContain("heart-diligence");
     expect(sectionsForPath("/deals").map((section) => section.id)).not
       .toContain("heart-diligence");
+  });
+
+  it("keeps duplicate legacy hashes on their previous destinations", () => {
+    expect(LEGACY_HASH_REDIRECTS.network).toBe("/deals#network");
+    expect(LEGACY_HASH_REDIRECTS.matrix).toBe("/deals#matrix");
+    expect(LEGACY_HASH_REDIRECTS["heart-diligence"]).toBe(
+      "/research#heart-diligence",
+    );
   });
 
   it("hides the outline on nested research routes", () => {

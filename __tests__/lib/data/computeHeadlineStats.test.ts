@@ -72,9 +72,9 @@ describe("computeHeadlineStats", () => {
     );
 
     expect(stats.disclosedValueMillions).toBe(allScopeMillions);
-    expect(stats.disclosedValueMillions).toBe(153173.5);
-    expect(stats.disclosedValueBillionsLabel).toBe("$153.2B");
-    expect(stats.disclosedValueMillionsWh).toBe(22104);
-    expect(stats.disclosedValueBillionsLabelWh).toBe("$22.1B");
+    expect(stats.disclosedValueMillions).toBe(153825.6);
+    expect(stats.disclosedValueBillionsLabel).toBe("$153.8B");
+    expect(stats.disclosedValueMillionsWh).toBe(21881.1);
+    expect(stats.disclosedValueBillionsLabelWh).toBe("$21.9B");
   });
 });
