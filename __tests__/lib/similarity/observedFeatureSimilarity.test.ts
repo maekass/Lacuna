@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildObservedFeatures,
   observedCentroid,
+  observedSimilarity,
   pairwiseCosine,
 } from "@/lib/similarity/observedFeatureSimilarity";
 
@@ -104,5 +105,16 @@ describe("observed feature similarity", () => {
     expect(features[sectors.length + 1]?.observed).toBe(false);
     expect(features[sectors.length + 2]?.observed).toBe(true);
     expect(features[sectors.length + 3]?.observed).toBe(false);
+  });
+
+  it("withholds similarity when sector is the only shared feature", () => {
+    const target = buildObservedFeatures(
+      company({ dealTarget: true, foundedPrecision: "unknown" }),
+      sectors,
+      2026,
+    );
+    const other = buildObservedFeatures(company(), sectors, 2026);
+    expect(observedSimilarity(target, other, sectors.length)).toBeNull();
+    expect(observedSimilarity(other, other, sectors.length)).toBeCloseTo(1);
   });
 });

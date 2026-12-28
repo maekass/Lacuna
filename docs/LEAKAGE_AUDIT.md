@@ -8,8 +8,9 @@ The census in the rest of this file describes v9. Since that audit,
 unrecognized string, and every deal target is withheld. This closes the
 confirmed `clinicalValidation` path and answers questions 6 and 7 below.
 `CompanySimilarity` no longer uses public or acquired flags and withholds a deal
-target's undated valuation, funding, and stage. `ExitPredictor` no longer
-weights public listing and withholds a target's late-stage factor.
+target's undated valuation, funding, and stage, and shows no score when sector
+is the only shared feature. `ExitPredictor` no longer weights public listing and
+withholds a target's late-stage factor.
 
 Stage, sector, headquarters, and most funding totals still have no as-of date.
 Similarity scores remain descriptive and are not diligence findings.

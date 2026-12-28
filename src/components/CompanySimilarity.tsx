@@ -15,7 +15,7 @@ import {
   buildObservedFeatures,
   observedCentroid,
   type ObservedFeature,
-  pairwiseCosine,
+  observedSimilarity,
   sharedObservedFactors,
 } from "@/lib/similarity/observedFeatureSimilarity";
 
@@ -49,7 +49,8 @@ function featureDimensionLabels(sectors: string[]): string[] {
 
 function compareSimilarity(a: SimilarityResult, b: SimilarityResult): number {
   if (a.similarity === null && b.similarity === null) {
-    return a.company.name.localeCompare(b.company.name);
+    return b.sharedFactors.length - a.sharedFactors.length ||
+      a.company.name.localeCompare(b.company.name);
   }
   if (a.similarity === null) return 1;
   if (b.similarity === null) return -1;
@@ -116,7 +117,11 @@ export default function CompanySimilarity() {
     return companyVectors
       .filter(({ company }) => company.id !== selectedCompany)
       .map(({ company, features, hasValuation, hasFunding }) => {
-        const similarity = pairwiseCosine(targetEntry.features, features);
+        const similarity = observedSimilarity(
+          targetEntry.features,
+          features,
+          sectors.length,
+        );
 
         const shared: string[] = [];
         if (company.sector === targetEntry.company.sector) {
@@ -182,7 +187,7 @@ export default function CompanySimilarity() {
       .filter(({ company }) => !portfolioNameSet.has(company.name))
       .map(({ company, features, hasValuation, hasFunding }) => ({
         company,
-        similarity: pairwiseCosine(features, centroid),
+        similarity: observedSimilarity(features, centroid, sectors.length),
         sharedFactors: sharedObservedFactors(features, centroid, labels),
         dataCompleteness: (hasValuation ? 1 : 0) + (hasFunding ? 1 : 0),
       }))
@@ -406,9 +411,9 @@ export default function CompanySimilarity() {
                         model: {
                           module:
                             "src/lib/similarity/observedFeatureSimilarity.ts",
-                          exportName: "pairwiseCosine",
+                          exportName: "observedSimilarity",
                           definition:
-                            "Cosine similarity over features observed by both companies, scaled to a unitless 0–100 index.",
+                            "Cosine similarity over features observed by both companies, scaled to a unitless 0–100 index. Withheld when sector is the only shared feature.",
                         },
                         caveat:
                           "Shared observed features only; not a probability or valuation peer set.",
@@ -439,7 +444,8 @@ export default function CompanySimilarity() {
           whole years in the current catalog view, not a known day and not age
           at exit. Acquisition and listing outcomes are never features. Deal
           targets are compared on sector and age only, because their valuation,
-          funding, and stage have no pre-deal date. The 0–100 index is not a
+          funding, and stage have no pre-deal date. A score is withheld when
+          sector is the only shared feature. The 0–100 index is not a
           probability. Partial data means a financial field was left out of that
           comparison.
         </p>

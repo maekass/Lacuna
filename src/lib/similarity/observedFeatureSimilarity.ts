@@ -112,6 +112,23 @@ export function pairwiseCosine(
 }
 
 /**
+ * Pairwise cosine that also requires a shared feature beyond sector.
+ * Sector alone would score every same-sector pair as identical, so that
+ * case returns null.
+ */
+export function observedSimilarity(
+  left: readonly ObservedFeature[],
+  right: readonly ObservedFeature[],
+  sectorCount: number,
+): number | null {
+  const beyondSector = left.some((feature, index) =>
+    index >= sectorCount && feature.observed &&
+    right[index]?.observed === true
+  );
+  return beyondSector ? pairwiseCosine(left, right) : null;
+}
+
+/**
  * Mean of observed values on each dimension.
  * A dimension nobody observed stays unobserved (not a zero centroid).
  */
