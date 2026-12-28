@@ -1,20 +1,20 @@
 # Security Policy
 
-## Supported Versions
+## Supported versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security fixes land on `main` and the current production deploy of the Lacuna
+app. Older snapshots are unsupported.
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+## Reporting a vulnerability
 
-## Reporting a Vulnerability
+Report vulnerabilities through GitHub Security Advisories on this repository. Do
+not open a public issue or pull request for an unpatched vulnerability.
 
-Use this section to tell people how to report a vulnerability.
+Include the affected route or workflow, the impact, and a minimal reproduction
+that does not expose secrets or personal data.
 
-Tell them where to go, how often they can expect to get an update on a reported
-vulnerability, what to expect if the vulnerability is accepted or declined, etc.
+## Pull request abuse
+
+Spam, contribution-farming, and other low-quality pull requests are handled by
+the intake gate in `.github/workflows/pr-intake.yml`. That gate is separate from
+vulnerability reports.

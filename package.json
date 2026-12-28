@@ -117,6 +117,7 @@
     "quality-history:backfill": "tsx scripts/backfill-quality-history.ts",
     "gate:quality-history": "tsx scripts/quality-history-gate.ts",
     "ci:governance": "tsx scripts/ci-governance.ts",
+    "pr:intake": "tsx scripts/pr-intake-gate.ts",
     "ci:preflight": "npm run ci:governance && npm run deno:fmt:check && npm run lint && npm run typecheck && npm test && npm run build:ci",
     "eval:clinical-evidence": "tsx scripts/eval-clinical-evidence.ts",
     "coding-judgment:fetch-cms": "tsx scripts/coding-judgment/fetch-cms-em.ts",

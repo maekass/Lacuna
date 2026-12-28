@@ -1,0 +1,71 @@
+# Intake gate for spam and low-quality pull requests.
+# Runs on pull_request only, with read access, and never checks out untrusted
+# code with write credentials. It fails the check; it does not close the PR.
+
+name: PR intake
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: pr-intake-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  intake:
+    name: intake
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect changed files
+        id: diff
+        run: |
+          git fetch origin "${{ github.base_ref }}"
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" > /tmp/pr-changed-files.txt
+          echo "count=$(wc -l < /tmp/pr-changed-files.txt)" >> "$GITHUB_OUTPUT"
+
+      - name: Count open pull requests by author
+        id: flood
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const author = context.payload.pull_request.user.login;
+            const pulls = await github.paginate(github.rest.pulls.list, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 100,
+            });
+            const count = pulls.filter((pull) => pull.user && pull.user.login === author).length;
+            core.setOutput("count", String(count));
+
+      - name: Evaluate intake layers
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_ASSOCIATION: ${{ github.event.pull_request.author_association }}
+          PR_ADDITIONS: ${{ github.event.pull_request.additions }}
+          PR_DELETIONS: ${{ github.event.pull_request.deletions }}
+          PR_OPEN_COUNT: ${{ steps.flood.outputs.count }}
+        run: |
+          export PR_CHANGED_FILES="$(cat /tmp/pr-changed-files.txt)"
+          npm run pr:intake
