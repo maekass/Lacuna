@@ -1,0 +1,9 @@
+label,archetype,scenario,conditional_tariff_rate,draws,baseline_ebitda_usd_m,delta_ebitda_p05_usd_m,mechanical_ev_delta_p05_usd_m,delta_ebitda_p50_usd_m,mechanical_ev_delta_p50_usd_m,delta_ebitda_p95_usd_m,mechanical_ev_delta_p95_usd_m,simulated_fraction_ebitda_negative
+illustrative_scenario_not_empirical_effect,low_import_commercial,conditional_zero,0,20000,25,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+illustrative_scenario_not_empirical_effect,low_import_commercial,eligible_origin,0.15,20000,25,-0.9796,-9.7962,-0.5975,-5.9748,-0.3025,-3.0254,0.0
+illustrative_scenario_not_empirical_effect,low_import_commercial,qualifying_onshoring,0.2,20000,25,-1.3053,-13.053,-0.7963,-7.9632,-0.4033,-4.033,0.0
+illustrative_scenario_not_empirical_effect,low_import_commercial,general_patented,1.0,20000,25,-6.459,-64.5896,-3.9463,-39.4626,-2.0078,-20.078,0.0
+illustrative_scenario_not_empirical_effect,import_dependent_commercial,conditional_zero,0,20000,25,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+illustrative_scenario_not_empirical_effect,import_dependent_commercial,eligible_origin,0.15,20000,25,-3.1012,-31.0125,-2.1819,-21.8186,-1.3723,-13.7226,0.0
+illustrative_scenario_not_empirical_effect,import_dependent_commercial,qualifying_onshoring,0.2,20000,25,-4.1253,-41.2525,-2.904,-29.0401,-1.8273,-18.2733,0.0
+illustrative_scenario_not_empirical_effect,import_dependent_commercial,general_patented,1.0,20000,25,-20.0564,-200.5642,-14.1027,-141.0274,-8.9117,-89.1168,0.0001
