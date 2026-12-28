@@ -10,10 +10,12 @@ import {
 import Providers from "@/components/Providers";
 import JsonLdScript from "@/components/seo/JsonLdScript";
 import {
-  DEFAULT_TITLE,
+  HOME_TITLE,
+  SITE_AUTHOR_NAME,
+  SITE_BRAND,
   SITE_DESCRIPTION,
   TITLE_TEMPLATE,
-} from "@/lib/seo/pageCopy";
+} from "@/lib/site";
 import { SHARED_SOCIAL_IMAGE } from "@/lib/seo/socialCards";
 import { absoluteUrl, siteMetadataBase } from "@/lib/seo/siteUrl";
 import { buildSiteJsonLd } from "@/lib/seo/structuredData";
@@ -75,10 +77,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: DEFAULT_TITLE,
+    default: HOME_TITLE,
     template: TITLE_TEMPLATE,
   },
   description: SITE_DESCRIPTION,
+  applicationName: SITE_BRAND,
+  authors: [{ name: SITE_AUTHOR_NAME }],
+  creator: SITE_AUTHOR_NAME,
   metadataBase: siteMetadataBase(),
   icons: {
     icon: "/favicon-v2.ico",
@@ -87,12 +92,12 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: {
-      default: DEFAULT_TITLE,
+      default: HOME_TITLE,
       template: TITLE_TEMPLATE,
     },
     description: SITE_DESCRIPTION,
     url: absoluteUrl("/"),
-    siteName: "Lacuna",
+    siteName: SITE_BRAND,
     type: "website",
     locale: "en_US",
     images: [SHARED_SOCIAL_IMAGE],
@@ -100,7 +105,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: {
-      default: DEFAULT_TITLE,
+      default: HOME_TITLE,
       template: TITLE_TEMPLATE,
     },
     description: SITE_DESCRIPTION,

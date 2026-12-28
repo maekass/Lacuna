@@ -2,7 +2,7 @@
 
 **Version:** 1.0\
 **Date:** May 2026\
-**Author:** Lacuna Health Impact Framework\
+**Author:** Lacuna Impact Framework\
 **Status:** Living document; will be updated as validation data becomes
 available
 
@@ -346,7 +346,7 @@ These appear prominently in all OAIS outputs:
 This methodology is open for review and improvement. Submit issues or pull
 requests to: **Repository:** github.com/maekass/Lacuna
 
-**Maintainer:** Lacuna Health Impact Framework Team
+**Maintainer:** Lacuna Impact Framework Team
 
 ---
 
