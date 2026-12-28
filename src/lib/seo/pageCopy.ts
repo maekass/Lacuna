@@ -2,6 +2,7 @@ import {
   BIOTHERANOSTICS_DOSSIER,
   BIOTHERANOSTICS_DOSSIER_PATH,
 } from "@/lib/research/biotheranosticsDossier";
+import { HOME_TITLE, SITE_DESCRIPTION, TITLE_TEMPLATE } from "@/lib/site";
 import type { PublicPageMetadataInput } from "./publicMetadata";
 
 /**
@@ -11,23 +12,20 @@ import type { PublicPageMetadataInput } from "./publicMetadata";
  * or an investment recommendation.
  */
 
+export { HOME_TITLE, SITE_DESCRIPTION, TITLE_TEMPLATE };
+
 /**
  * Fallback title for routes that do not set one.
- * The root template appends " | Lacuna"; this string does not.
+ * The homepage title already includes the brand, so it is not templated.
  */
-export const DEFAULT_TITLE = "Healthcare Investment Research & Evidence";
-
-/** Applied to child document titles and to Open Graph and Twitter titles. */
-export const TITLE_TEMPLATE = "%s | Lacuna";
-
-export const SITE_DESCRIPTION =
-  "Connect public clinical, regulatory, financing, and transaction evidence for healthcare investment research, starting with women's health. The women's-health acquisition file is curated, not a market census, forecast, or investment recommendation.";
+export const DEFAULT_TITLE = HOME_TITLE;
 
 export const HOME_PAGE: PublicPageMetadataInput = {
-  title: DEFAULT_TITLE,
-  socialTitle: DEFAULT_TITLE,
+  title: HOME_TITLE,
+  socialTitle: HOME_TITLE,
   description: SITE_DESCRIPTION,
   path: "/",
+  absoluteTitle: true,
 };
 
 export const DEALS_PAGE: PublicPageMetadataInput = {

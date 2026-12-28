@@ -102,7 +102,7 @@ describe("lineage-backed computed artifacts", () => {
     expect(
       funding?.lineage.missingness.filter((m) => m.field === "totalFunding")
         .map((m) => m.missing),
-    ).toEqual([45]);
+    ).toEqual([47]);
   });
 
   it("produces byte-stable artifacts across consecutive computations", () => {

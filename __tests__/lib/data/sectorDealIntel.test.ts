@@ -228,8 +228,8 @@ describe("buildSectorDealIntel on verified dataset", () => {
     );
     expect(portfolio.companyCount).toBe(7);
     expect(portfolio.dealCount).toBe(0);
-    expect(diagnostics.dealCount).toBe(13);
-    expect(diagnostics.deals).toHaveLength(13);
+    expect(diagnostics.dealCount).toBe(14);
+    expect(diagnostics.deals).toHaveLength(14);
     expect(diagnostics.deals.map((d) => d.targetName)).toEqual(
       expect.arrayContaining(["Sequenom", "nVision Medical", "Igenomix"]),
     );

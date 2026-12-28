@@ -41,12 +41,12 @@ describe("founding year review ledger", () => {
     expect(validateFoundingYearReview(companyRefs(), review)).toEqual([]);
     const stats = summarizeFoundedYears(dataset.companies, review);
     expect(stats).toMatchObject({
-      companiesTotal: 152,
+      companiesTotal: 163,
       withFoundedYear: 103,
-      missingFoundedYear: 49,
+      missingFoundedYear: 60,
       minFoundedYear: 1948,
       maxFoundedYear: 2022,
-      backlogRows: 49,
+      backlogRows: 60,
       acceptedRows: 0,
     });
     const missingIds = dataset.companies

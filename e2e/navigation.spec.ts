@@ -30,7 +30,7 @@ test.describe("Lacuna workspace navigation", () => {
   test("hub loads and workspace routes resolve", async ({ page }) => {
     await page.goto("/");
     const heading = page.getByRole("heading", {
-      name: /Where women's health .* is heading/i,
+      name: /Women's Health M&A Intelligence/i,
     });
     await expect(heading).toHaveCount(1);
     await expect(heading).toBeVisible();
@@ -50,7 +50,7 @@ test.describe("Lacuna workspace navigation", () => {
     });
     await expect(coverage).toHaveCount(1);
     await expect(page.getByRole("heading", {
-      name: /Where women's health financing is heading/i,
+      name: /Women's Health M&A Intelligence/i,
     })).toBeVisible();
 
     await followWorkspace(page, /^Deals\b/);
