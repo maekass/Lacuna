@@ -39,6 +39,7 @@ jobs:
         run: npm ci
 
       - name: CI governance contract
+        id: ci-governance
         run: npm run ci:governance
 
       - name: Typecheck app (src)

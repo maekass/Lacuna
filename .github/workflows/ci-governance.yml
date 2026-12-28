@@ -19,7 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      # The contract check only uses Node built-ins, so no npm ci is needed.
+      # The contract check only uses Node built-ins, so no dependency install is needed.
       - name: Validate CI governance contract
         run: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/ci-governance.ts
       - name: Write governance result
