@@ -2312,6 +2312,10 @@
         "stage": {
           "value": "Acquired by Gedeon Richter (2024)",
           "url": "https://www.gedeonrichter.com/en/news/240612"
+        },
+        "name": {
+          "value": "Estetra (Mithra assets)",
+          "url": "https://www.gedeonrichter.com/en/news/240612"
         }
       }
     },
@@ -2439,6 +2443,10 @@
         },
         "stage": {
           "value": "Acquired by Hologic (2020)",
+          "url": "https://www.businesswire.com/news/home/20200825005855/en/Hologic-to-Acquire-Acessa-Health-Innovator-in-Minimally-Invasive-Solutions-for-Treatment-of-Fibroids"
+        },
+        "name": {
+          "value": "Acessa Health",
           "url": "https://www.businesswire.com/news/home/20200825005855/en/Hologic-to-Acquire-Acessa-Health-Innovator-in-Minimally-Invasive-Solutions-for-Treatment-of-Fibroids"
         }
       }
@@ -2660,6 +2668,10 @@
         "stage": {
           "value": "Acquired by Siemens Healthineers (2021)",
           "url": "https://www.sec.gov/Archives/edgar/data/203527/000110465920089336/tm2026337d1_ex99-1.htm"
+        },
+        "name": {
+          "value": "Varian Medical Systems",
+          "url": "https://www.sec.gov/Archives/edgar/data/203527/000119312521117256/d171798d8k.htm"
         }
       }
     },
@@ -2732,6 +2744,10 @@
         "stage": {
           "value": "Acquired by Hologic (2018)",
           "url": "https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html"
+        },
+        "name": {
+          "value": "Faxitron Bioptics",
+          "url": "https://www.prnewswire.com/news-releases/hologic-to-acquire-faxitron-bioptics-leader-in-digital-specimen-radiography-for-approximately-85-million-300689494.html"
         }
       }
     },
@@ -2800,6 +2816,10 @@
         "stage": {
           "value": "Acquired by Caldera Medical (2025)",
           "url": "https://www.calderamedical.com/caldera-medical-acquires-ethicons-gynecare-tvt-products/"
+        },
+        "name": {
+          "value": "Ethicon GYNECARE TVT Products",
+          "url": "https://www.calderamedical.com/caldera-medical-acquires-ethicons-gynecare-tvt-products/"
         }
       }
     },
@@ -2844,6 +2864,10 @@
         "stage": {
           "value": "Acquired by Astellas (2017)",
           "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
+        },
+        "name": {
+          "value": "Ogeda SA",
+          "url": "https://www.prnewswire.com/news-releases/astellas-to-acquire-ogeda-sa-300433141.html"
         }
       }
     },
@@ -2868,6 +2892,10 @@
         "stage": {
           "value": "Acquired by KKR (2023)",
           "url": "https://www.fertilitybridge.com/news-articles/world-largest-fertility-clinic-acquisition-kkr-ivirma"
+        },
+        "name": {
+          "value": "IVI-RMA Global",
+          "url": "https://www.fertilitybridge.com/news-articles/world-largest-fertility-clinic-acquisition-kkr-ivirma"
         }
       }
     },
@@ -2876,6 +2904,10 @@
         "stage": {
           "value": "Acquired by Hims & Hers (2021)",
           "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Completes-Acquisition-of-Apostrophe/default.aspx"
+        },
+        "name": {
+          "value": "Apostrophe",
+          "url": "https://investors.hims.com/news/news-details/2021/Hims--Hers-Deepens-Dermatology-Investment-Acquires-Apostrophe/default.aspx"
         }
       }
     },
@@ -2883,6 +2915,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by IVI-RMA/KKR (2024)",
+          "url": "https://www.businesswire.com/news/home/20240131263903/en/IVI-RMA-Completes-Acquisition-of-North-American-Operations-of-Eugin-Group-Including-Boston-IVF-and-TRIO"
+        },
+        "name": {
+          "value": "Eugin Group (North American operations)",
           "url": "https://www.businesswire.com/news/home/20240131263903/en/IVI-RMA-Completes-Acquisition-of-North-American-Operations-of-Eugin-Group-Including-Boston-IVF-and-TRIO"
         }
       }
@@ -2984,6 +3020,10 @@
       "fields": {
         "stage": {
           "value": "Acquired by Unified Women's Healthcare (2022)",
+          "url": "https://www.businesswire.com/news/home/20221017006101/en/Unified-Womens-Healthcare-acquires-Gennev-to-become-the-leader-in-menopause-care-in-the-U.S."
+        },
+        "name": {
+          "value": "Gennev",
           "url": "https://www.businesswire.com/news/home/20221017006101/en/Unified-Womens-Healthcare-acquires-Gennev-to-become-the-leader-in-menopause-care-in-the-U.S."
         }
       }
@@ -5045,6 +5085,10 @@
         "hq": {
           "value": "Elmwood Park, NJ",
           "url": "https://ir.labcorp.com/news-releases/news-release-details/labcorp-announces-acquisition-select-assets-bioreference-healths"
+        },
+        "name": {
+          "value": "BioReference Health (clinical, women's health, urology and 4Kscore assets)",
+          "url": "https://www.sec.gov/Archives/edgar/data/944809/000119312526422877/opk-20261014.htm"
         }
       }
     },
@@ -5053,6 +5097,10 @@
         "hq": {
           "value": "Elmwood Park, NJ",
           "url": "https://ir.labcorp.com/news-releases/news-release-details/labcorp-announces-acquisition-select-assets-bioreference-healths"
+        },
+        "name": {
+          "value": "BioReference Health (clinical diagnostics and reproductive & women's health, outside NY/NJ)",
+          "url": "https://www.sec.gov/Archives/edgar/data/944809/000143774924009695/opk20240311_8k.htm"
         }
       }
     },
@@ -5108,6 +5156,10 @@
       "fields": {
         "stage": {
           "value": "Select assets under agreement to Labcorp (announced 2026-10-20; pending close)",
+          "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/ex991pressreleaseofmyriadg.htm"
+        },
+        "name": {
+          "value": "Myriad Genetics Prenatal Health testing business",
           "url": "https://www.sec.gov/Archives/edgar/data/899923/000089992326000094/ex991pressreleaseofmyriadg.htm"
         }
       }
@@ -5213,6 +5265,30 @@
         "name": {
           "value": "Indira IVF",
           "url": "https://eqtgroup.com/news/bpea-eqt-to-acquire-a-majority-stake-in-indira-ivf-indias-largest-chain-of-fertility-clinics-2023-07-28"
+        }
+      }
+    },
+    "c54": {
+      "fields": {
+        "name": {
+          "value": "Invitae Reproductive Health",
+          "url": "https://www.sec.gov/Archives/edgar/data/1604821/000110465924005384/tm243767d1_ex99-1.htm"
+        }
+      }
+    },
+    "c161": {
+      "fields": {
+        "name": {
+          "value": "Ovestin (European commercialisation rights)",
+          "url": "https://ennogen.com/news/deal-announcement-2"
+        }
+      }
+    },
+    "c163": {
+      "fields": {
+        "name": {
+          "value": "Embr Labs thermal technology and intellectual property",
+          "url": "https://www.therabody.com/blogs/news/therabody-acquires-embr-labs-thermal-technology-marking-the-next-chapter-in-its-commitment-to-womens-health"
         }
       }
     }
