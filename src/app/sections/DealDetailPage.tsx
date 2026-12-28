@@ -11,6 +11,7 @@ import DealTargetLastKnownValuation from "@/components/DealTargetLastKnownValuat
 import DealVerifiedProvenance from "@/components/DealVerifiedProvenance";
 import SampleBoundaryNote from "@/components/SampleBoundaryNote";
 import AssayReadinessCard from "@/components/AssayReadinessCard";
+import { getAssayRecord } from "@/lib/assayReadiness";
 import DealFieldCitations from "@/components/DealFieldCitations";
 import { PostCloseLedgerSections } from "@/components/deals/PostCloseLedger";
 import EvidenceLadder from "@/components/EvidenceLadder";
@@ -190,7 +191,8 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           Evidence ladder
         </h2>
         <EvidenceLadder ladder={ladder} />
-        {view.regulatoryCitations.length > 0
+        {view.regulatoryCitations.length > 0 &&
+            getAssayRecord(deal.target.id)
           ? (
             <div className="mt-6">
               <AssayReadinessCard companyIdentifier={deal.target.id} />

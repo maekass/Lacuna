@@ -122,7 +122,9 @@ describe("no synthetic M&A demo data in src/", () => {
       "utf8",
     );
     expect(view).toMatch(/keyedRegulatoryCitationsForTarget/);
-    expect(page).toMatch(/regulatoryCitations\.length > 0\s*\?/);
+    expect(page).toMatch(
+      /regulatoryCitations\.length > 0 &&\s*getAssayRecord\(deal\.target\.id\)\s*\?/,
+    );
     expect(view).not.toMatch(/enrichCompanyFromPublicApis/);
   });
 

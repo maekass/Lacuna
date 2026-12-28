@@ -125,7 +125,26 @@ export default function DealFieldCitations(
       </p>
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         <LinkList heading="Deal sources" links={ledger.dealLinks} />
-        <LinkList heading="Company sources" links={ledger.companyLinks} />
+        <div className="min-w-0">
+          <LinkList heading="Company sources" links={ledger.companyLinks} />
+          {ledger.companyUnresolved
+            ? (
+              <p className="mt-2 text-xs text-destructive">
+                {ledger.companyUnresolved.note}{" "}
+                {ledger.companyUnresolved.relatedUrl
+                  ? (
+                    <ExternalLink
+                      href={ledger.companyUnresolved.relatedUrl}
+                      className="font-medium underline underline-offset-2"
+                    >
+                      {ledger.companyUnresolved.relatedTitle ?? "Open source"}
+                    </ExternalLink>
+                  )
+                  : null}
+              </p>
+            )
+            : null}
+        </div>
       </div>
       <details className="mt-4 rounded-xl border border-border px-3 py-2">
         <summary className="cursor-pointer text-sm font-medium text-primary">
