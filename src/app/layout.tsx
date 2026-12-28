@@ -86,8 +86,8 @@ export const metadata: Metadata = {
   creator: SITE_AUTHOR_NAME,
   metadataBase: siteMetadataBase(),
   icons: {
-    icon: "/favicon-v2.ico",
-    shortcut: "/favicon-v2.ico",
+    icon: "/favicon-v3.ico",
+    shortcut: "/favicon-v3.ico",
     apple: "/l-icon.png",
   },
   openGraph: {
