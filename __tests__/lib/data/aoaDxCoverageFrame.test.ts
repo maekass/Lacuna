@@ -53,8 +53,25 @@ describe("AOA Dx coverage frame", () => {
   });
 
   it("excludes exactly the 2025–2026 deals from the numerator", () => {
-    expect(outOfFrame).toEqual(["deal18", "deal50", "deal60"]);
-    expect(countInAoaDxFrame(deals)).toBe(dataset.acquisitions.length - 3);
+    expect(outOfFrame).toEqual([
+      "deal18",
+      "deal50",
+      "deal60",
+      "deal62",
+      "deal63",
+      "deal64",
+      "deal65",
+      "deal66",
+      "deal67",
+      "deal68",
+      "deal69",
+      "deal70",
+      "deal71",
+      "deal72",
+      "deal73",
+      "deal74",
+    ]);
+    expect(countInAoaDxFrame(deals)).toBe(dataset.acquisitions.length - 16);
     expect(countInAoaDxFrame(deals)).toBe(58);
   });
 

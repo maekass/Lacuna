@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-14T00:00:00.000Z",
-  "datasetVersion": "v11",
-  "datasetHash": "ddbf0665a8e410783a84cc42e486bc9d5cfa97c0a1d4b28f9f98ac41a23ee261",
+  "generatedAt": "2026-12-22T00:00:00.000Z",
+  "datasetVersion": "v12",
+  "datasetHash": "f88ae8055e0102c4c817eb10746fbfb905a01bbc9b7df78658765d1fc00cca98",
   "metrics": [
     {
       "metricId": "sector.moic.median",
