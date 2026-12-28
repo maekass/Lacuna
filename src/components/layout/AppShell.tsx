@@ -90,7 +90,7 @@ export default function AppShell(
                     className="group flex shrink-0 items-center gap-2 sm:gap-3"
                   >
                     <div className="flex h-10 w-10 items-center justify-center rounded-lg lacuna-gradient transition-transform group-active:scale-105">
-                      <span className="font-display text-xl font-semibold leading-none text-white">
+                      <span className="lacuna-mark text-2xl leading-none text-white">
                         L
                       </span>
                     </div>

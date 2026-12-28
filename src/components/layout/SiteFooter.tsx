@@ -93,7 +93,7 @@ export default function SiteFooter() {
         <div className="no-print flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 lacuna-gradient rounded flex items-center justify-center">
-              <span className="font-display text-sm font-semibold leading-none text-white">
+              <span className="lacuna-mark text-sm leading-none text-white">
                 L
               </span>
             </div>

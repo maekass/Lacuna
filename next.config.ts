@@ -40,7 +40,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/favicon-v3.ico",
+        source: "/favicon-v4.ico",
         headers: [
           { key: "Cache-Control", value: "public, max-age=0, must-revalidate" },
         ],
