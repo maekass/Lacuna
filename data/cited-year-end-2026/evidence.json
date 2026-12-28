@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "provenance": "cited_precision_2026",
-  "as_of": "2026-12-27",
+  "as_of": "2026-12-28",
   "scope": "Biomarker-directed diagnostics with identifiable clinical validation, or precision therapeutics with registered Phase 1–3 or later evidence. Context never enters transaction statistics. No automatic promotion.",
   "records": [
     {
@@ -286,6 +286,167 @@
         "trial_last_updated": "2026-11-17",
         "regulatory_status": "investigational",
         "evidence_locator": "NCT07861932; actual start 2026-10-14 per registry"
+      },
+      "catalog_refs": [],
+      "review_status": "pending_human_review",
+      "included_in_verified_counts": false
+    },
+    {
+      "id": "leonabio-private-placement-2026",
+      "entities": [
+        "LeonaBio",
+        "Athira Pharma"
+      ],
+      "kind": "financing",
+      "scope": "precision_core",
+      "event_date": "2026-12-23",
+      "closed_date": null,
+      "statement": "LeonaBio (NASDAQ: LONA) announced a private placement to support lasofoxifene development in ESR1-mutated ER-positive/HER2-negative advanced breast cancer.",
+      "sources": [
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-20261222.htm",
+          "kind": "regulatory_filing",
+          "public_date": "2026-12-23",
+          "locator": "Form 8-K Item 1.01; agreement date, securities, expected gross proceeds and conditional closing"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-ex99_1.htm",
+          "kind": "issuer",
+          "public_date": "2026-12-23",
+          "locator": "Exhibit 99.1; enrollment, proposed event-count amendment, intended use and management readout/runway targets"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1224962/000119312526508755/primary_doc.xml",
+          "kind": "regulatory_filing",
+          "public_date": "2026-12-23",
+          "locator": "Investor Schedule 13D/A Item 4 corroborates agreement and conditional closing"
+        },
+        {
+          "url": "https://clinicaltrials.gov/api/v2/studies/NCT05696626",
+          "kind": "trial_registry",
+          "public_date": "2026-11-13",
+          "locator": "protocolSection statusModule, designModule and outcomesModule; registry status and estimated sample size"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38072514/",
+          "kind": "peer_reviewed",
+          "public_date": null,
+          "locator": "ELAINE-1 randomized Phase 2; 103 patients, primary PFS comparison not statistically significant"
+        },
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38072513/",
+          "kind": "peer_reviewed",
+          "public_date": null,
+          "locator": "ELAINE-2 open-label single-arm Phase 2, n=29; limited comparative inference"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000119312526463518/lona-20260930.htm",
+          "kind": "regulatory_filing",
+          "public_date": null,
+          "locator": "Form 10-Q quarter ended September 30, 2026; Note 1 liquidity, MD&A and name history"
+        }
+      ],
+      "limitations": "Expected gross proceeds are not received cash, net proceeds, equity valuation or M&A consideration. No independently verified closing or Phase 3 results as of the review cutoff. ELAINE-1 did not meet statistical significance for PFS; ELAINE-2 is small and single-arm. Management's blinded pooled PFS observation and contemplated event-count change do not establish treatment effect or an agreed FDA change. Clinical and financing risks remain. September 30 liquidity predates the announced raise; the Q3 filing disclosed going-concern doubt. No current cash balance or runway can be computed by simply adding the proposed gross proceeds.",
+      "metrics": [
+        {
+          "name": "expected_gross_proceeds",
+          "value": 81,
+          "unit": "USD_M",
+          "basis": "announced_approximate_gross_before_fees_pending_close"
+        },
+        {
+          "name": "initial_common_shares",
+          "value": 11117530,
+          "unit": "shares",
+          "basis": "purchase_agreement"
+        },
+        {
+          "name": "prefunded_warrant_underlying_shares",
+          "value": 20596864,
+          "unit": "shares",
+          "basis": "purchase_agreement"
+        },
+        {
+          "name": "series_c_warrant_underlying_shares_max",
+          "value": 31714394,
+          "unit": "shares",
+          "basis": "cashless_exercise_not_cash_proceeds"
+        },
+        {
+          "name": "initial_share_package_price",
+          "value": 2.555,
+          "unit": "USD/share",
+          "basis": "purchase_agreement_with_warrant"
+        },
+        {
+          "name": "prefunded_warrant_package_price",
+          "value": 2.554,
+          "unit": "USD/share",
+          "basis": "purchase_agreement_with_warrant"
+        },
+        {
+          "name": "cash_equivalents_investments",
+          "value": 32.3,
+          "unit": "USD_M",
+          "basis": "reported_balance_at_2026_09_30"
+        },
+        {
+          "name": "operating_cash_used",
+          "value": 56.8,
+          "unit": "USD_M",
+          "basis": "reported_nine_months_ended_2026_09_30"
+        }
+      ],
+      "financing": {
+        "agreement_date": "2026-12-22",
+        "status": "announced_pending_close",
+        "expected_close_date": "2026-12-28",
+        "confirmed_close_date": null,
+        "amount_basis": "expected_gross_before_fees",
+        "instrument": "PIPE_common_stock_prefunded_warrants_and_cashless_series_c_warrants"
+      },
+      "clinical": {
+        "asset": "lasofoxifene",
+        "modality": "therapeutic",
+        "maturity": "registered_phase_3_with_published_phase_2",
+        "trial_phase": [
+          "PHASE3"
+        ],
+        "trial_id": "NCT05696626",
+        "trial_status": "RECRUITING",
+        "trial_last_updated": "2026-11-13",
+        "has_results": false,
+        "regulatory_status": "investigational_for_ESR1_mutated_breast_cancer",
+        "evidence_locator": "NCT05696626; randomized ELAINE-3; PMID 38072514 and 38072513; no Phase 3 results posted",
+        "biomarker": "ESR1 mutation",
+        "indication": "ER-positive/HER2-negative locally advanced or metastatic breast cancer",
+        "phase2_results": [
+          {
+            "study": "ELAINE-1",
+            "n": 103,
+            "median_pfs_weeks_lasofoxifene": 24.2,
+            "median_pfs_weeks_fulvestrant": 16.2,
+            "hazard_ratio": 0.699,
+            "confidence_interval_95": [
+              0.434,
+              1.125
+            ],
+            "p_value": 0.138,
+            "interpretation": "not statistically significant; monotherapy comparison"
+          },
+          {
+            "study": "ELAINE-2",
+            "n": 29,
+            "interpretation": "single-arm combination study; cannot establish comparative efficacy"
+          }
+        ],
+        "phase3_target_enrollment": 600,
+        "company_enrollment_report": {
+          "as_of": "2026-12-23",
+          "lower_bound_percent": 94,
+          "qualification": "more than 94%; management report, not registry enrollment completion"
+        },
+        "company_readout_target": "2027 H2; forward-looking; proposed study-design change not established as adopted"
       },
       "catalog_refs": [],
       "review_status": "pending_human_review",

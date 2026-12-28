@@ -101,6 +101,20 @@ def validate(ledger, dataset, candidate_rows):
         validate_date(r["closed_date"], cutoff)
         if r["closed_date"]:
             require(r["kind"] == "acquisition" and r["event_date"] <= r["closed_date"], "closing chronology")
+        if "financing" in r:
+            fin = r["financing"]
+            require(r["kind"] == "financing" and r["closed_date"] is None, "financing boundary")
+            validate_date(fin["agreement_date"], cutoff)
+            validate_date(fin["confirmed_close_date"], cutoff)
+            require(fin["status"] in {"announced_pending_close", "closed"}, "financing status")
+            require((fin["confirmed_close_date"] is not None) == (fin["status"] == "closed"),
+                    "financing close status mismatch")
+            require(fin["agreement_date"] <= r["event_date"], "financing chronology")
+            if fin["confirmed_close_date"]:
+                require(fin["agreement_date"] <= fin["confirmed_close_date"], "financing chronology")
+            if fin["expected_close_date"]:
+                require(date.fromisoformat(fin["expected_close_date"]) >= date.fromisoformat(fin["agreement_date"]),
+                        "expected financing close chronology")
         for s in r["sources"]:
             require(allowed_url(s["url"]) and s["locator"], "invalid source")
             validate_date(s["public_date"], cutoff)
@@ -235,7 +249,7 @@ def main():
     if args.probe:
         urls = sorted({s["url"] for r in ledger["records"] for s in r["sources"]})
         # Bounded set of known URLs; fail validation if scope grows unexpectedly.
-        require(len(urls) <= 30, "source cap exceeded")
+        require(len(urls) <= 32, "source cap exceeded")
         with ThreadPoolExecutor(max_workers=3) as ex:
             report["sources"] = list(ex.map(probe, urls))
         live = {s["trial"]["id"]:s["trial"] for s in report["sources"] if "trial" in s}

@@ -17,7 +17,7 @@ class EvidenceTests(unittest.TestCase):
             self.csv = list(csv.DictReader(f))
 
     def test_checked_in_evidence_valid(self):
-        self.assertEqual(len(validate(self.ledger,self.dataset,self.csv)),16)
+        self.assertEqual(len(validate(self.ledger,self.dataset,self.csv)),17)
 
     def test_approval_is_never_inferred(self):
         self.ledger["records"][0]["review_status"] = "approved"
@@ -81,6 +81,22 @@ class EvidenceTests(unittest.TestCase):
     def test_changed_ledger_upfront_price_rejected(self):
         self.ledger["records"][2]["metrics"][0]["value"] = 3100
         with self.assertRaisesRegex(ValueError, "upfront consideration mismatch"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_financing_not_exported_as_acquisition(self):
+        r = next(r for r in self.ledger["records"] if r["id"] == "leonabio-private-placement-2026")
+        self.assertEqual(r["kind"], "financing")
+        self.assertEqual(r["clinical"]["trial_phase"], ["PHASE3"])
+        self.assertIsNone(r["financing"]["confirmed_close_date"])
+        self.assertNotIn("LeonaBio", [row["target_name"] for row in self.csv])
+        bad = dict(self.csv[0], target_name="LeonaBio", acquirer_name="Investor syndicate", announced_date="2026-12-23")
+        with self.assertRaisesRegex(ValueError, "unexpected candidate"):
+            validate(self.ledger,self.dataset,self.csv+[bad])
+
+    def test_pending_financing_cannot_assert_close(self):
+        r = next(r for r in self.ledger["records"] if r["id"] == "leonabio-private-placement-2026")
+        r["financing"]["confirmed_close_date"] = "2026-12-28"
+        with self.assertRaisesRegex(ValueError, "financing close status mismatch"):
             validate(self.ledger,self.dataset,self.csv)
 
     def test_incomplete_response_isolated(self):

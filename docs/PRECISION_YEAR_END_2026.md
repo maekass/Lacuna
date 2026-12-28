@@ -1,4 +1,4 @@
-# Precision medicine evidence review — 2026-12-27
+# Precision medicine evidence review — 2026-12-28
 
 **Research-only, pending human curation.** This is a dated source register and
 review queue, not a replacement for the verified Lacuna dataset. We do not
@@ -15,11 +15,51 @@ do not apply to diagnostic tests. A trial registration is evidence of study
 design/status, not efficacy, approval, or commercial success. Financial events,
 policy, clinical findings and interpretations occupy separate fields.
 
-| Core candidate            | Existing catalog                                                        | Evidence dated through December 27                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Core candidate            | Existing catalog                                                        | Evidence dated through December 28                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Hologic / Reveal Genomics | Hologic is buyer `acquirer-hologic`; Reveal and this transaction absent | Announced Oct 19, 2026; no close independently confirmed. HER2DX combines clinical and genomic information in early-stage HER2-positive breast cancer. Published clinical and analytical validation; FDA status unverified. [Issuer](https://www.hologic.com/about/press-release/hologic-signs-definitive-agreement-acquire-reveal-genomics) · [Clinical study](https://pmc.ncbi.nlm.nih.gov/articles/PMC8741424/) · [Analytical study](https://pubmed.ncbi.nlm.nih.gov/38452436/) |
 | Gilead / Tubulis          | Gilead is buyer `acquirer-gilead`; target and transaction absent        | Announced Apr 7, closed May 21, 2026. $3.15bn upfront plus up to $1.85bn contingent; whole oncology platform, not ovarian-only consideration. TUB-040 NaPi2b ADC, [NCT06303505](https://clinicaltrials.gov/study/NCT06303505), Phase 1/2, recruiting, last posted Dec 22. [Close](https://investors.gilead.com/news/news-details/2026/Gilead-Sciences-Completes-Acquisition-of-Tubulis-Further-Strengthening-Oncology-Portfolio/default.aspx)                                      |
 | KymaThera                 | No matching company/transaction                                         | $80m Series B announced Oct 6, 2026; financing, not M&A. K-1728 mutant-selective PI3K-alpha inhibitor, [NCT07861932](https://clinicaltrials.gov/study/NCT07861932), Phase 1/2a, recruiting, actual start Oct 14, last posted Nov 17. HR+/HER2-negative breast oncology is one development focus. [Company release](https://www.kymathera.com/news/)                                                                                                                                |
+| LeonaBio                  | No matching company/transaction in canonical dataset                    | Approx. $81m gross PIPE announced Dec 23; expected close Dec 28, unverified. Lasofoxifene, ESR1-mutated ER+/HER2-negative advanced breast cancer; Phase 3 ELAINE-3, recruiting. [SEC 8-K](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-20261222.htm)                                                                                                                                                                                                    |
+
+### LeonaBio: financing and clinical diligence
+
+- **Capital:** agreement signed Dec 22; announced Dec 23. The
+  [8-K](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-20261222.htm)
+  specifies approximately $81m expected gross proceeds before fees. The
+  financing consists of 11,117,530 common shares and pre-funded warrants for
+  20,596,864 shares, with accompanying Series C warrants for up to 31,714,394
+  shares on a cashless basis. The packages cost $2.555 and $2.554 respectively;
+  the cashless warrants are not incremental cash. Conditional closing expected
+  Dec 28 is not verified. No post-money valuation or acquisition price is
+  implied.
+- **Clinical evidence:** [ELAINE-1](https://pubmed.ncbi.nlm.nih.gov/38072514/)
+  randomized 103 patients; median PFS 24.2 vs 16.2 weeks, HR 0.699 (95% CI
+  0.434–1.125; p=0.138). The difference was not statistically significant.
+  [ELAINE-2](https://pubmed.ncbi.nlm.nih.gov/38072513/) enrolled 29 in a
+  single-arm combination trial; it does not establish superiority.
+- **Pivotal trial:**
+  [NCT05696626](https://clinicaltrials.gov/study/NCT05696626), Phase 3,
+  recruiting, last posted Nov 13, target 600, no results posted. Dec 23
+  [issuer update](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-ex99_1.htm)
+  reported >94% enrollment, proposed changes to the event count and a target
+  readout in H2 2027. Pooled/blinded PFS is not a treatment effect. Monitor
+  amendment, enrollment completion, unblinded results and the announced
+  financing close separately. Capital runway projections remain management
+  estimates.
+- **Model boundary:** no stage-specific probability, tariff exposure,
+  acquisition multiple or real-company valuation is inferred from this
+  financing. A future risk-adjusted model needs documented commercial
+  assumptions, trial outcome probabilities and product-level exposure.
+
+- **Liquidity context:** the
+  [September 30 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1620463/000119312526463518/lona-20260930.htm)
+  reported $32.3m of cash, equivalents and investments, $56.8m operating cash
+  used over nine months, and substantial going-concern doubt. The proposed gross
+  financing cannot be added to the old cash balance to estimate current
+  liquidity without intervening cash flows, closing evidence and fees. The
+  issuer was previously Athira Pharma; the name change does not create a second
+  entity.
 
 ### HER2DX: evidence and reimbursement milestones
 
@@ -153,9 +193,12 @@ and no assumed current tariff on noncommercial research.
 
 ## Commentary watch
 
-[The Billion Dollar Blindspot](https://blog.billiondollarblindspot.com/) is a
-discovery source, not a citable primary assertion for investment data. Track
-public comments and posts for precision medicine; do not copy private or paid
-content, do not publish commentary verbatim, and verify candidate claims against
-trial registries, issuer filings, and regulator documents. No source comment is
-saved as a scientific outcome or checked-in reviewer certification.
+[The Billion Dollar Blindspot](https://blog.billiondollarblindspot.com/) and its
+[December 27 year-end review](https://blog.billiondollarblindspot.com/p/womens-health-investing-2026-year-in-review)
+are discovery sources. Individual discussion text on the year-end post was not
+accessible as of December 28; no absence of comments is inferred. The newsletter
+is a discovery source, not a citable primary assertion for investment data.
+Track public comments and posts for precision medicine; do not copy private or
+paid content, do not publish commentary verbatim, and verify candidate claims
+against trial registries, issuer filings, and regulator documents. No source
+comment is saved as a scientific outcome or checked-in reviewer certification.
