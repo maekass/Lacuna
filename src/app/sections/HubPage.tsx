@@ -5,9 +5,10 @@ import Metric from "@/components/Metric";
 import DatasetUpdateStrip from "@/components/hub/DatasetUpdateStrip";
 import {
   HubDatasetNote,
-  HubPrimaryCta,
   HubSectorActivity,
 } from "@/components/hub/HubCredibility";
+import HubDeskNav from "@/components/hub/HubDeskNav";
+import HubMasthead from "@/components/hub/HubMasthead";
 import HubQuickActions from "@/components/hub/HubQuickActions";
 import MotionSection from "@/components/ui/MotionSection";
 import StatsCardsWithLinks, {
@@ -18,12 +19,14 @@ import { announcedYearChart } from "@/lib/deals/announcedYearChart";
 import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { useDashboardData } from "@/lib/data/useDashboardData";
-import { HOME_H1 } from "@/lib/site";
+import type { HubLayout } from "@/lib/navigation/homeDestinations";
 
 interface HubPageProps {
   changelog: DatasetChangelog;
   /** Server-rendered dossier links. Charts stay in their own sections. */
   dealDirectory?: ReactNode;
+  /** File ledger is the default Home. Desk keeps the same file beside a rail. */
+  layout?: HubLayout;
 }
 
 const HUB_STAT_LINKS: Record<
@@ -63,7 +66,11 @@ function emptyYearSentence(emptyYears: number): string {
   return `${emptyYears} years in this range have no dated acquisition, and they have no bar.`;
 }
 
-export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
+export default function HubPage({
+  changelog,
+  dealDirectory,
+  layout = "ledger",
+}: HubPageProps) {
   const { verifiedAcquisitions, activeScope } = useVerifiedDataset();
   const { headlineStats } = useDashboardData();
   const population = activityPopulationLabel(activeScope);
@@ -76,19 +83,10 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
     [verifiedAcquisitions],
   );
 
-  return (
+  const file = (
     <div id="top">
       <MotionSection immediate className="mb-8">
-        <div className="max-w-3xl">
-          <h1 className="lacuna-gradient-text mb-5 max-w-4xl text-[2rem] font-medium leading-[1.15] tracking-normal min-[400px]:text-4xl sm:text-5xl md:text-6xl">
-            {HOME_H1}
-          </h1>
-          <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-lacuna-blue">
-            Lacuna is a curated file of disclosed deals: a medicine and biotech
-            workspace, and a separate consumer-health workspace, with the source
-            on each row.
-          </p>
-        </div>
+        <HubMasthead layout={layout} />
       </MotionSection>
 
       <MotionSection immediate className="mb-12">
@@ -214,44 +212,34 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
               </div>
             </div>
           </div>
-          {dealDirectory
-            ? (
-              <div className="border-t border-border bg-background p-5">
-                {dealDirectory}
-              </div>
-            )
-            : null}
         </div>
       </MotionSection>
 
       <MotionSection className="mb-12">
-        <div className="max-w-3xl">
-          <HubPrimaryCta />
-          <div className="mt-4 text-sm leading-relaxed text-lacuna-blue/80">
-            {dealsByYear
-              ? (
-                <span className="mb-2 block font-medium text-lacuna-plum">
-                  Covers{" "}
-                  <Metric
-                    label={`Dated acquisitions in the ${population}`}
-                    className="font-medium text-lacuna-plum"
-                    provenance={{
-                      kind: "assumption",
-                      value: dealsByYear.datedCount,
-                      model: {
-                        module: "src/app/sections/HubPage.tsx",
-                        exportName: "HubPage",
-                        definition:
-                          "Dated acquisitions in the active workspace: verified acquisitions whose announcedDate starts with a four-digit year. The year chart sums the same rows. The population name is activityPopulationLabel(activeScope).",
-                      },
-                    }}
-                  />
-                  {` acquisitions in the ${population}, announced ${dealsByYear.range}.`}
-                </span>
-              )
-              : null}
-            <HubDatasetNote changelog={changelog} />
-          </div>
+        <div className="max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
+          {dealsByYear
+            ? (
+              <span className="mb-2 block font-medium text-lacuna-plum">
+                Covers{" "}
+                <Metric
+                  label={`Dated acquisitions in the ${population}`}
+                  className="font-medium text-lacuna-plum"
+                  provenance={{
+                    kind: "assumption",
+                    value: dealsByYear.datedCount,
+                    model: {
+                      module: "src/app/sections/HubPage.tsx",
+                      exportName: "HubPage",
+                      definition:
+                        "Dated acquisitions in the active workspace: verified acquisitions whose announcedDate starts with a four-digit year. The year chart sums the same rows. The population name is activityPopulationLabel(activeScope).",
+                    },
+                  }}
+                />
+                {` acquisitions in the ${population}, announced ${dealsByYear.range}.`}
+              </span>
+            )
+            : null}
+          <HubDatasetNote changelog={changelog} />
         </div>
       </MotionSection>
 
@@ -263,9 +251,32 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
         )
         : null}
 
-      <MotionSection delay={0.07} className="mb-12">
-        <HubQuickActions />
-      </MotionSection>
+      {layout === "ledger"
+        ? (
+          <MotionSection delay={0.07} className="mb-12">
+            <HubQuickActions />
+          </MotionSection>
+        )
+        : null}
+
+      {dealDirectory
+        ? (
+          <MotionSection className="mb-12">
+            {dealDirectory}
+          </MotionSection>
+        )
+        : null}
     </div>
   );
+
+  if (layout === "desk") {
+    return (
+      <div className="flex flex-col-reverse gap-6 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-8">
+        <HubDeskNav />
+        {file}
+      </div>
+    );
+  }
+
+  return file;
 }

@@ -14,21 +14,6 @@ export interface Workspace {
 
 export const WORKSPACES: Workspace[] = [
   {
-    slug: "consumer",
-    href: "/consumer",
-    label: "Consumer health",
-    description:
-      "Wearables, wellness apps, and consumer digital health M&A — separate from medicine & biotech.",
-    tags: ["wearables", "wellness", "digital health"],
-    sections: [
-      { id: "coverage", label: "Coverage" },
-      { id: "transactions", label: "Transactions" },
-      { id: "network", label: "Network" },
-      { id: "activity", label: "Activity" },
-      { id: "matrix", label: "Matrix" },
-    ],
-  },
-  {
     slug: "deals",
     href: "/deals",
     label: "Deals",
@@ -43,23 +28,6 @@ export const WORKSPACES: Workspace[] = [
       { id: "analytics", label: "Activity" },
       { id: "sector-deals", label: "By sector" },
       { id: "matrix", label: "Matrix" },
-    ],
-  },
-  {
-    slug: "payer-ops",
-    href: "/payer-ops",
-    label: "Payer Ops",
-    description:
-      "Prior-auth friction, claims ops waste, and VC investment signals for payer-aligned women's health deals.",
-    tags: ["prior auth", "claims ops", "payer VC"],
-    sections: [
-      { id: "vc-signals", label: "VC signals" },
-      { id: "problem", label: "Problem" },
-      { id: "simulator", label: "Simulator" },
-      { id: "triage", label: "Queues" },
-      { id: "solution", label: "Solution" },
-      { id: "governance", label: "Governance" },
-      { id: "heart-diligence", label: "HEART" },
     ],
   },
   {
@@ -85,6 +53,19 @@ export const WORKSPACES: Workspace[] = [
     ],
   },
   {
+    slug: "intelligence",
+    href: "/intelligence",
+    label: "Intelligence",
+    description:
+      "Reimbursement questions, historical acquirer-profile overlap, dataset export, and an isolated precision watchlist. Transactions are listed in Deals.",
+    tags: ["reimbursement", "overlap", "export", "watchlist"],
+    sections: [
+      { id: "reimbursement-intelligence", label: "Reimbursement" },
+      { id: "acquirer-prediction", label: "Overlap" },
+      { id: "export", label: "Export" },
+    ],
+  },
+  {
     slug: "methods",
     href: "/methods",
     label: "Methods",
@@ -99,16 +80,35 @@ export const WORKSPACES: Workspace[] = [
     ],
   },
   {
-    slug: "intelligence",
-    href: "/intelligence",
-    label: "Intelligence",
+    slug: "consumer",
+    href: "/consumer",
+    label: "Consumer health",
     description:
-      "Reimbursement questions, historical acquirer-profile overlap, dataset export, and an isolated precision watchlist. Transactions are listed in Deals.",
-    tags: ["reimbursement", "overlap", "export", "watchlist"],
+      "Wearables, wellness apps, and consumer digital health M&A — separate from medicine & biotech.",
+    tags: ["wearables", "wellness", "digital health"],
     sections: [
-      { id: "reimbursement-intelligence", label: "Reimbursement" },
-      { id: "acquirer-prediction", label: "Overlap" },
-      { id: "export", label: "Export" },
+      { id: "coverage", label: "Coverage" },
+      { id: "transactions", label: "Transactions" },
+      { id: "network", label: "Network" },
+      { id: "activity", label: "Activity" },
+      { id: "matrix", label: "Matrix" },
+    ],
+  },
+  {
+    slug: "payer-ops",
+    href: "/payer-ops",
+    label: "Payer Ops",
+    description:
+      "Prior-auth friction, claims ops waste, and VC investment signals for payer-aligned women's health deals.",
+    tags: ["prior auth", "claims ops", "payer VC"],
+    sections: [
+      { id: "vc-signals", label: "VC signals" },
+      { id: "problem", label: "Problem" },
+      { id: "simulator", label: "Simulator" },
+      { id: "triage", label: "Queues" },
+      { id: "solution", label: "Solution" },
+      { id: "governance", label: "Governance" },
+      { id: "heart-diligence", label: "HEART" },
     ],
   },
 ];

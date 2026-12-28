@@ -232,7 +232,13 @@ describe("homepage consumers stay derived", () => {
     expect(hub).not.toMatch(/past four years/);
     expect(hub).not.toMatch(/highest velocity/);
     expect(hub).toMatch(/HubDatasetNote/);
-    expect(hub).toMatch(/HubPrimaryCta/);
+    expect(hub).toMatch(/HubMasthead/);
+    const masthead = readFileSync(
+      path.join(process.cwd(), "src/components/hub/HubMasthead.tsx"),
+      "utf8",
+    );
+    expect(masthead).toMatch(/HubPrimaryCta/);
+    expect(masthead).toMatch(/formatWorkspacePopulationLine/);
   });
 
   it("labels headline tiles with the workspace and follows the stat value", () => {
