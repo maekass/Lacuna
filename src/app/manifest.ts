@@ -13,14 +13,16 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: "#faf7f8",
     icons: [
       {
-        src: "/favicon-v2.ico",
-        sizes: "any",
-        type: "image/x-icon",
+        src: "/icons/icon-192.png",
+        sizes: "192x192",
+        type: "image/png",
+        purpose: "any",
       },
       {
-        src: "/l-icon.png",
+        src: "/icons/icon-512.png",
         sizes: "512x512",
         type: "image/png",
+        purpose: "any",
       },
     ],
   };
