@@ -6,7 +6,19 @@
  * year-precision are omitted. They are not stored as zero.
  */
 
-import { fundingRoundStage } from "@/lib/data/stageOutcome";
+import {
+  type FundingRoundStage,
+  fundingRoundStage,
+} from "@/lib/data/stageOutcome";
+
+const STAGE_ORDER: readonly FundingRoundStage[] = [
+  "pre_seed",
+  "seed",
+  "series_a",
+  "series_b",
+  "series_c",
+  "late_stage",
+];
 
 export interface ObservedFeature {
   readonly value: number;
@@ -32,13 +44,14 @@ function finiteNumber(value: number | undefined): value is number {
 }
 
 /**
- * Feature layout: one slot per sector, then valuation, funding, age, and a
- * late-stage flag.
+ * Feature layout: one slot per sector, then valuation, funding, age, and
+ * funding stage.
  *
- * The late-stage flag is observed only for a recognized funding round.
+ * Funding stage is observed only for a recognized funding round.
  * Acquisition and listing outcomes are never features.
  * Age is whole years from a year-precision founding year to `asOfYear`.
  * That year is not a known calendar day, and it is not age at exit.
+ * Age, valuation, and funding use a base-10 log scale.
  */
 export function buildObservedFeatures(
   company: SimilarityCompanyInput,
@@ -56,11 +69,14 @@ export function buildObservedFeatures(
     Number.isInteger(company.founded) &&
     (company.founded as number) > 1900 &&
     (company.founded as number) <= asOfYear;
+  // Log scale without a cap, so long-established companies stay distinguishable.
   const ageNorm = ageObserved
-    ? Math.min(1, (asOfYear - (company.founded as number)) / 15)
+    ? Math.log10(asOfYear - (company.founded as number) + 1) / 2
     : 0;
   const round = pointInTime ? fundingRoundStage(company.stage) : null;
-  const isLateStage = round === "series_c" || round === "late_stage" ? 1 : 0;
+  const stageLevel = round === null
+    ? 0
+    : (Math.max(0, STAGE_ORDER.indexOf(round)) + 1) / STAGE_ORDER.length;
 
   return [
     ...sectorOneHot,
@@ -77,7 +93,7 @@ export function buildObservedFeatures(
       observed: hasFunding,
     },
     { value: ageNorm, observed: ageObserved },
-    { value: isLateStage, observed: round !== null },
+    { value: stageLevel, observed: round !== null },
   ];
 }
 
@@ -112,20 +128,21 @@ export function pairwiseCosine(
 }
 
 /**
- * Pairwise cosine that also requires a shared feature beyond sector.
- * Sector alone would score every same-sector pair as identical, so that
- * case returns null.
+ * Pairwise cosine that requires two shared features beyond sector.
+ * With fewer, a same-sector pair scores near 1 whatever its values, so
+ * that case returns null.
  */
 export function observedSimilarity(
   left: readonly ObservedFeature[],
   right: readonly ObservedFeature[],
   sectorCount: number,
 ): number | null {
-  const beyondSector = left.some((feature, index) =>
-    index >= sectorCount && feature.observed &&
-    right[index]?.observed === true
-  );
-  return beyondSector ? pairwiseCosine(left, right) : null;
+  const beyondSector =
+    left.filter((feature, index) =>
+      index >= sectorCount && feature.observed &&
+      right[index]?.observed === true
+    ).length;
+  return beyondSector >= 2 ? pairwiseCosine(left, right) : null;
 }
 
 /**

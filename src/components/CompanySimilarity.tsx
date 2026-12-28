@@ -43,7 +43,7 @@ function featureDimensionLabels(sectors: string[]): string[] {
     "Valuation profile",
     "Funding profile",
     "Company age",
-    "Late-stage profile",
+    "Funding stage profile",
   ];
 }
 
@@ -346,6 +346,18 @@ export default function CompanySimilarity() {
             ? `Companies most similar to the ${activePortfolio.investorName} portfolio`
             : "Most Similar Companies"}
         </h4>
+        {activeResults.length > 0 &&
+            activeResults.every((result) => result.similarity === null)
+          ? (
+            <p
+              role="note"
+              className="rounded-xl border border-border bg-muted p-3 text-sm text-foreground/80"
+            >
+              No score is shown. Each pair shares fewer than two features beyond
+              sector.
+            </p>
+          )
+          : null}
         {activeResults.map((result, i) => (
           <motion.div
             key={result.company.id}
@@ -413,7 +425,7 @@ export default function CompanySimilarity() {
                             "src/lib/similarity/observedFeatureSimilarity.ts",
                           exportName: "observedSimilarity",
                           definition:
-                            "Cosine similarity over features observed by both companies, scaled to a unitless 0–100 index. Withheld when sector is the only shared feature.",
+                            "Cosine similarity over features observed by both companies, scaled to a unitless 0–100 index. Withheld with fewer than two shared features beyond sector.",
                         },
                         caveat:
                           "Shared observed features only; not a probability or valuation peer set.",
@@ -444,8 +456,8 @@ export default function CompanySimilarity() {
           whole years in the current catalog view, not a known day and not age
           at exit. Acquisition and listing outcomes are never features. Deal
           targets are compared on sector and age only, because their valuation,
-          funding, and stage have no pre-deal date. A score is withheld when
-          sector is the only shared feature. The 0–100 index is not a
+          funding, and stage have no pre-deal date. A score is withheld with
+          fewer than two shared features beyond sector. The 0–100 index is not a
           probability. Partial data means a financial field was left out of that
           comparison.
         </p>

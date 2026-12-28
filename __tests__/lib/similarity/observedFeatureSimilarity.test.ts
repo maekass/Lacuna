@@ -107,9 +107,24 @@ describe("observed feature similarity", () => {
     expect(features[sectors.length + 3]?.observed).toBe(false);
   });
 
-  it("withholds similarity when sector is the only shared feature", () => {
+  it("keeps long-established companies distinguishable by age", () => {
+    const older = buildObservedFeatures(
+      company({ founded: 1963 }),
+      sectors,
+      2026,
+    );
+    const newer = buildObservedFeatures(
+      company({ founded: 2009 }),
+      sectors,
+      2026,
+    );
+    const age = sectors.length + 2;
+    expect(older[age]!.value).toBeGreaterThan(newer[age]!.value);
+  });
+
+  it("withholds similarity with fewer than two shared non-sector features", () => {
     const target = buildObservedFeatures(
-      company({ dealTarget: true, foundedPrecision: "unknown" }),
+      company({ dealTarget: true }),
       sectors,
       2026,
     );

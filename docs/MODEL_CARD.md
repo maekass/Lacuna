@@ -292,13 +292,15 @@ clinical proxy, and the headquarters geography proxy.
 
 Features, in order: one indicator per catalog sector; `log10(valuation + 1) / 4`
 when valuation is disclosed; `log10(funding + 1) / 3` when funding is disclosed;
-age as years since a year-precision founding year divided by 15, capped at 1,
-using the panel's as-of year (not age at exit); and a late-stage flag observed
-only for a recognized funding round. Acquisition and listing outcomes are not
-features. For deal targets, valuation, funding, and stage are unobserved because
-they have no pre-deal date. A dimension is used only when both companies
-observed it. Undisclosed valuation, undisclosed funding, and founding years that
-are not year-precision are omitted, not filled with zero.
+`log10(age + 1) / 2` for years since a year-precision founding year, using the
+panel's as-of year (not age at exit); and funding stage on an ordinal scale from
+pre-seed to late stage, observed only for a recognized funding round.
+Acquisition and listing outcomes are not features. For deal targets, valuation,
+funding, and stage are unobserved because they have no pre-deal date. A
+dimension is used only when both companies observed it. Undisclosed valuation,
+undisclosed funding, and founding years that are not year-precision are omitted,
+not filled with zero. No score is shown unless the pair shares two features
+beyond sector.
 
 The panel shows a unitless 0–100 index, not a percentage probability. The badge
 is "{n} companies". This is a retrieval tool, not a classification or prediction
