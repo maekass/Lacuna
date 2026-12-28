@@ -1,3 +1,5 @@
+import { CANONICAL_BASE_URL } from "@/lib/site";
+
 /**
  * Hosts that may publish this app.
  * The default stays the current demo. A deploy on intel.kass.fund sets
@@ -5,11 +7,11 @@
  * Other hosts are ignored so a stray env value cannot retarget the site.
  */
 export const SUPPORTED_SITE_ORIGINS = [
-  "https://lacuna-maekass.vercel.app",
+  CANONICAL_BASE_URL,
   "https://intel.kass.fund",
 ] as const;
 
-const DEFAULT_SITE_ORIGIN = SUPPORTED_SITE_ORIGINS[0];
+const DEFAULT_SITE_ORIGIN = CANONICAL_BASE_URL;
 
 /**
  * Pick a supported origin. A trailing slash is ignored.

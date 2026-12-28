@@ -9,11 +9,11 @@ export interface WorkspaceSocialCard {
 }
 
 export const HOME_SOCIAL_CARD: WorkspaceSocialCard = {
-  title: "Healthcare research",
-  subtitle: "Curated acquisitions and cited public evidence",
+  title: "Women's Health M&A Intelligence",
+  subtitle: "Clinical diligence on a curated acquisition file",
   tags: ["curated", "sourced", "descriptive"],
   eyebrow: "Public research",
-  alt: "Lacuna card for curated acquisitions and cited healthcare evidence",
+  alt: "Lacuna card for women's health M&A intelligence and clinical diligence",
 };
 
 /**
@@ -57,6 +57,15 @@ export const METHODS_EVALS_SOCIAL_CARD: WorkspaceSocialCard = {
   tags: ["offline", "judge", "spot-check"],
   eyebrow: "Methods",
   alt: "Lacuna model-output checks for offline similarity and judge bands",
+};
+
+export const OPERATIONS_SOCIAL_CARD: WorkspaceSocialCard = {
+  title: "Operations",
+  subtitle: "Coverage queries, a pilot queue, and a spreadsheet model",
+  tags: ["SQL", "pilot", "spreadsheet"],
+  eyebrow: "Methods",
+  alt:
+    "Lacuna operating picture for coverage queries, a review pilot, and a spreadsheet model",
 };
 
 export const INTELLIGENCE_SOCIAL_CARD: WorkspaceSocialCard = {

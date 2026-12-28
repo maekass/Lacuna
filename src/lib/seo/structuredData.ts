@@ -1,18 +1,20 @@
 import type { DatasetScope } from "@/lib/data/medBiotechFilters";
 import { pluralize } from "@/lib/data/datasetCoverage";
 import type { PublicDatasetCensus } from "@/lib/data/publicDatasetCensus";
-import { dealDocumentTitle } from "@/lib/deals/dealDossierCopy";
+import { dealMetadataTitle } from "@/lib/deals/dealDossierCopy";
 import type { DealDetail } from "@/lib/deals/dealTypes";
 import {
   BIOTHERANOSTICS_DOSSIER,
   BIOTHERANOSTICS_DOSSIER_PATH,
 } from "@/lib/research/biotheranosticsDossier";
 import {
-  CONSUMER_PAGE,
-  DEALS_PAGE,
-  DEFAULT_TITLE,
+  SITE_ATTRIBUTION,
+  SITE_AUTHOR_NAME,
+  SITE_BRAND,
   SITE_DESCRIPTION,
-} from "./pageCopy";
+  SITE_FULL_NAME,
+} from "@/lib/site";
+import { CONSUMER_PAGE, DEALS_PAGE } from "./pageCopy";
 import { describeVerifiedDeal, explicitCitationUrl } from "./publicMetadata";
 import {
   absoluteUrl,
@@ -25,6 +27,7 @@ import {
 export const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
 export const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 export const WEB_APP_ID = `${SITE_ORIGIN}/#webapp`;
+export const AUTHOR_ID = `${SITE_ORIGIN}/#author`;
 
 /**
  * JSON-LD text for a script tag.
@@ -38,6 +41,15 @@ export function serializeJsonLd(data: unknown): string {
     .replace(/\u2029/g, "\\u2029");
 }
 
+/** Independent author of the research platform. */
+function author(): Record<string, unknown> {
+  return {
+    "@type": "Person",
+    "@id": AUTHOR_ID,
+    name: SITE_AUTHOR_NAME,
+  };
+}
+
 /**
  * The public project, not a legal person.
  * The license file's "Your Legal Name" placeholder is not copied here.
@@ -46,9 +58,11 @@ function organization(): Record<string, unknown> {
   return {
     "@type": "Organization",
     "@id": ORGANIZATION_ID,
-    name: "Lacuna",
+    name: SITE_BRAND,
+    alternateName: SITE_FULL_NAME,
     url: SITE_ORIGIN,
     sameAs: GITHUB_REPOSITORY_URL,
+    founder: { "@id": AUTHOR_ID },
   };
 }
 
@@ -56,10 +70,13 @@ function website(): Record<string, unknown> {
   return {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
-    name: "Lacuna",
+    name: SITE_BRAND,
+    alternateName: SITE_FULL_NAME,
     url: SITE_ORIGIN,
     description: SITE_DESCRIPTION,
     publisher: { "@id": ORGANIZATION_ID },
+    author: { "@id": AUTHOR_ID },
+    creator: { "@id": AUTHOR_ID },
   };
 }
 
@@ -72,19 +89,22 @@ export function buildSiteJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      author(),
       organization(),
       website(),
       {
         "@type": "WebApplication",
         "@id": WEB_APP_ID,
-        name: "Lacuna",
-        alternateName: DEFAULT_TITLE,
+        name: SITE_BRAND,
+        alternateName: SITE_FULL_NAME,
         url: SITE_ORIGIN,
-        description: SITE_DESCRIPTION,
+        description: `${SITE_DESCRIPTION} ${SITE_ATTRIBUTION}`,
         applicationCategory: "EducationalApplication",
         operatingSystem: "Web",
         isAccessibleForFree: true,
-        creator: { "@id": ORGANIZATION_ID },
+        creator: { "@id": AUTHOR_ID },
+        author: { "@id": AUTHOR_ID },
+        publisher: { "@id": ORGANIZATION_ID },
         license: SOURCE_LICENSE_URL,
         about: [
           { "@type": "Thing", name: "Women's health acquisitions" },
@@ -148,10 +168,10 @@ export function buildWorkspaceCollectionJsonLd(
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: {
       "@type": "Dataset",
-      name: `Lacuna ${current.label} acquisition records`,
+      name: `${SITE_BRAND} ${current.label} acquisition records`,
       description,
       url: absoluteUrl(path),
-      creator: { "@id": ORGANIZATION_ID },
+      creator: { "@id": AUTHOR_ID },
       isAccessibleForFree: true,
       ...(census.lastUpdated ? { dateModified: census.lastUpdated } : {}),
     },
@@ -170,7 +190,7 @@ export function buildDealJsonLd(
 ): Record<string, unknown> {
   const acq = deal.acquisition;
   const url = absoluteUrl(`/deals/${acq.id}`);
-  const headline = dealDocumentTitle(deal);
+  const headline = dealMetadataTitle(deal);
   const citation = explicitCitationUrl(acq.source);
   return {
     "@context": "https://schema.org",
@@ -182,7 +202,8 @@ export function buildDealJsonLd(
         url,
         dateModified,
         isAccessibleForFree: true,
-        author: { "@id": ORGANIZATION_ID },
+        author: { "@id": AUTHOR_ID },
+        creator: { "@id": AUTHOR_ID },
         publisher: { "@id": ORGANIZATION_ID },
         isPartOf: { "@id": WEBSITE_ID },
         about: [
@@ -205,7 +226,7 @@ export function buildDealJsonLd(
           {
             "@type": "ListItem",
             position: 1,
-            name: "Lacuna",
+            name: SITE_BRAND,
             item: absoluteUrl("/"),
           },
           {
@@ -238,7 +259,8 @@ export function buildBiotheranosticsJsonLd(): Record<string, unknown> {
     dateModified: BIOTHERANOSTICS_DOSSIER.checkedAt,
     creativeWorkStatus: BIOTHERANOSTICS_DOSSIER.reviewStatus,
     isAccessibleForFree: true,
-    author: { "@id": ORGANIZATION_ID },
+    author: { "@id": AUTHOR_ID },
+    creator: { "@id": AUTHOR_ID },
     publisher: { "@id": ORGANIZATION_ID },
     isPartOf: { "@id": WEBSITE_ID },
   };

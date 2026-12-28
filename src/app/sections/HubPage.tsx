@@ -18,6 +18,7 @@ import { announcedYearChart } from "@/lib/deals/announcedYearChart";
 import { activityPopulationLabel } from "@/lib/data/publicDatasetCensus";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import { useDashboardData } from "@/lib/data/useDashboardData";
+import { HOME_H1 } from "@/lib/site";
 
 interface HubPageProps {
   changelog: DatasetChangelog;
@@ -80,7 +81,7 @@ export default function HubPage({ changelog, dealDirectory }: HubPageProps) {
       <MotionSection immediate className="mb-8">
         <div className="max-w-3xl">
           <h1 className="lacuna-gradient-text mb-5 max-w-4xl text-[2rem] font-medium leading-[1.15] tracking-normal min-[400px]:text-4xl sm:text-5xl md:text-6xl">
-            Where women&apos;s health financing is heading
+            {HOME_H1}
           </h1>
           <p className="max-w-3xl text-base sm:text-lg leading-relaxed text-lacuna-blue">
             Lacuna is a curated file of disclosed deals: a medicine and biotech
