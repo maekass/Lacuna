@@ -1,5 +1,19 @@
 # Driver-score leakage assessment
 
+## v12 update: stage-proxy fix (2026-12-28)
+
+The census in the rest of this file describes v9. Since that audit,
+`proxyClinicalStage` maps only recognized funding rounds from
+`src/lib/data/stageOutcome.ts`. Every deal or listing outcome label, every
+unrecognized string, and every deal target is withheld. This closes the
+confirmed `clinicalValidation` path and answers questions 6 and 7 below.
+`CompanySimilarity` no longer uses public or acquired flags and withholds a deal
+target's undated valuation, funding, and stage. `ExitPredictor` no longer
+weights public listing and withholds a target's late-stage factor.
+
+Stage, sector, headquarters, and most funding totals still have no as-of date.
+Similarity scores remain descriptive and are not diligence findings.
+
 Audit artifact for the five `AcquisitionPredictor` driver scores. This document
 does not change weights, features, or labels, and it does not certify the scores
 as valid. The repository outcome is **confirmed leakage** in

@@ -134,11 +134,25 @@ export function hasPrimaryAndIndependent(
   return assessCitationIndependence(runs, parties).hasDualSource;
 }
 
+export interface LadderLink {
+  readonly citation?: string;
+  readonly url: string;
+}
+
 /**
  * Builds an evidence ladder from a verified deal's source string and value fields.
+ * `links` attach public URLs to citation text that is already stored. They
+ * add no citations, so corroboration counts stay the same.
  */
-export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
+export function buildEvidenceLadder(
+  deal: DealDetail,
+  links: readonly LadderLink[] = [],
+): EvidenceLadderResult {
   const acq = deal.acquisition;
+  const linked = new Map<string, string>();
+  for (const link of links) {
+    if (link.citation) linked.set(citationKey(link.citation), link.url);
+  }
   const ticker = deal.acquirer.ticker;
   const seen = new Set<string>();
   const runs: EvidenceRun[] = [];
@@ -153,7 +167,7 @@ export function buildEvidenceLadder(deal: DealDetail): EvidenceLadderResult {
       return;
     }
     const tier = classifyCitation(citation);
-    const url = inferSourceUrl(citation, ticker);
+    const url = linked.get(key) ?? inferSourceUrl(citation, ticker);
     runs.push({
       tier,
       label: tierLabel(tier),

@@ -1,5 +1,6 @@
 import process from "node:process";
 import { NextResponse } from "next/server";
+import { isDatabaseUnreachable } from "@/lib/infra/databaseAvailability";
 import { buildSecIngestStatusPayload } from "@/lib/ingestion/buildSecIngestStatus";
 import { SEC_INGEST_PUBLIC_UNAVAILABLE } from "@/lib/ingestion/publicStatusCopy";
 
@@ -18,6 +19,12 @@ export async function GET() {
     });
   } catch (error) {
     console.error("cron/sec-ingest/status:", error);
+    if (isDatabaseUnreachable(error)) {
+      return NextResponse.json(
+        { ok: false, error: SEC_INGEST_PUBLIC_UNAVAILABLE },
+        { status: 503, headers: { "cache-control": "no-store" } },
+      );
+    }
     const message = "Failed to load SEC ingest status";
     return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }

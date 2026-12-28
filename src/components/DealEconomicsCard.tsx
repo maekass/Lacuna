@@ -11,7 +11,7 @@ import type { DealDetailView } from "@/lib/deals";
 import {
   considerationCaption,
   considerationLabel,
-  missingConsiderationText,
+  INSUFFICIENT_DISCLOSED_DATA,
 } from "@/lib/deals/dealDossierCopy";
 import { BASIS_NOT_RECORDED, withBasisLabel } from "@/lib/data/valueBasisLabel";
 
@@ -52,10 +52,9 @@ export default function DealEconomicsCard({
         Consideration
       </h2>
       <p className="mt-1 text-xs font-medium text-lacuna-blue/70">
-        {considerationCaption(
-          typeof acq.dealValue === "number",
-          acq.dealValueNote,
-        )}
+        {typeof acq.dealValue === "number"
+          ? considerationCaption(true, acq.dealValueNote)
+          : "No estimate is substituted"}
       </p>
       <p className="mt-2 text-xl font-bold text-lacuna-plum sm:text-2xl">
         {typeof acq.dealValue === "number"
@@ -76,8 +75,15 @@ export default function DealEconomicsCard({
                 )}
             />
           )
-          : missingConsiderationText(acq.dealValueNote)}
+          : INSUFFICIENT_DISCLOSED_DATA}
       </p>
+      {typeof acq.dealValue !== "number" && acq.dealValueNote?.trim()
+        ? (
+          <p className="mt-2 text-sm text-lacuna-blue">
+            {acq.dealValueNote.trim()}
+          </p>
+        )
+        : null}
       <p className="mt-1 flex flex-wrap items-baseline gap-x-2 text-sm text-lacuna-blue">
         {acq.dealStructure ? <span>{acq.dealStructure}</span> : null}
         {typeof view.premiumPercent === "number" &&

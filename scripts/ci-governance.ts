@@ -20,7 +20,7 @@ type Contract = {
   checks: Check[];
 };
 
-const ROOT = path.resolve(__dirname, "..");
+const ROOT = path.resolve(".");
 const contractPath = path.join(ROOT, ".github", "ci-governance.json");
 const workflowPath = path.join(ROOT, ".github", "workflows", "deno.yml");
 const packagePath = path.join(ROOT, "package.json");

@@ -1,3 +1,5 @@
+import DealCitationNotice from "@/components/DealCitationNotice";
+import DealClassification from "@/components/DealClassification";
 import DealDetailActions from "@/components/DealDetailActions";
 import type { DealDetailView } from "@/lib/deals";
 import {
@@ -37,8 +39,11 @@ export default function DealDossierLead({ view }: { view: DealDetailView }) {
         {acq.dealType}
         {structure}
         {deal.acquirer.ticker ? ` · ${deal.acquirer.ticker}` : ""}
-        {sector ? `. Recorded sector: ${sector}.` : "."}{" "}
-        {dealStatusSentence(view.announcedLabel, view.closedLabel)}
+        {sector ? `. Recorded sector: ${sector}.` : "."} {dealStatusSentence(
+          view.announcedLabel,
+          view.closedLabel,
+          view.classification.status,
+        )}
       </p>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-lacuna-blue/80">
         {acq.id === FEATURED_DEAL_ID
@@ -48,6 +53,8 @@ export default function DealDossierLead({ view }: { view: DealDetailView }) {
       <p className="mt-2 text-xs text-lacuna-blue/70">
         Dataset updated {view.datasetUpdated}.
       </p>
+      <DealCitationNotice unresolved={view.fieldCitations.dealUnresolved} />
+      <DealClassification classification={view.classification} />
       <DealDetailActions
         targetId={deal.target.id}
         briefMarkdown={view.briefMarkdown}

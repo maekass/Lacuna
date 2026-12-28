@@ -40,6 +40,11 @@ mode). Running it every 30–60s wastes CPU, DB connections, and serverless
 invocations without improving uptime signal. Liveness answers: “Is the app
 process up?”
 
+Readiness returns 503 when the dataset fails validation, an enabled variant
+store is down, or a configured `DATABASE_URL` cannot be reached. The System
+Health panel on `/intelligence` calls this probe once when opened and again on
+Refresh, and does not poll it.
+
 ## Provider examples
 
 ### curl (cron on a bastion or CI smoke)

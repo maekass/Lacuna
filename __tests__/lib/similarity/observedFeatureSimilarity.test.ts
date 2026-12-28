@@ -82,4 +82,27 @@ describe("observed feature similarity", () => {
     );
     expect(features[sectors.length + 2]?.observed).toBe(false);
   });
+
+  it("never treats acquisition or listing outcomes as features", () => {
+    const stageIndex = sectors.length + 3;
+    const funded = buildObservedFeatures(company(), sectors, 2026);
+    expect(funded).toHaveLength(stageIndex + 1);
+    expect(funded[stageIndex]?.observed).toBe(true);
+    for (const stage of ["Acquired by Ro (2021)", "Public (SPAC 2021)"]) {
+      const features = buildObservedFeatures(company({ stage }), sectors, 2026);
+      expect(features[stageIndex]).toEqual({ value: 0, observed: false });
+    }
+  });
+
+  it("leaves undated deal-target financials and stage unobserved", () => {
+    const features = buildObservedFeatures(
+      company({ dealTarget: true }),
+      sectors,
+      2026,
+    );
+    expect(features[sectors.length]?.observed).toBe(false);
+    expect(features[sectors.length + 1]?.observed).toBe(false);
+    expect(features[sectors.length + 2]?.observed).toBe(true);
+    expect(features[sectors.length + 3]?.observed).toBe(false);
+  });
 });

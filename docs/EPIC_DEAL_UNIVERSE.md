@@ -77,16 +77,16 @@ company-name lookup surfaces — they do not silently add rows to
 
 Make SEC staging **visible and actionable**.
 
-| Day | Deliverable                                                                    |
-| --- | ------------------------------------------------------------------------------ |
-| A1  | `listPendingDeals()` + types in `src/lib/ingestion/pendingDeals.ts`            |
-| A2  | `GET /api/deals/pending` (paginated, auth optional `CRON_SECRET` or admin key) |
-| A3  | `PATCH /api/deals/pending/[dealId]` — status, `review_notes`                   |
-| A4  | `DealReviewQueue` component on `/deals#pipelines` (replace static copy)        |
-| A5  | Row detail: filing URL, Item 2.01 excerpt, WH keywords, confidence             |
-| A6  | Approve/reject actions + optimistic UI                                         |
-| A7  | Link queue count in `PipelineStatusStrip` (“N pending review”)                 |
-| A8  | Docs + tests; wire `DataIngestPanel` to real pending count                     |
+| Day | Deliverable                                                                       |
+| --- | --------------------------------------------------------------------------------- |
+| A1  | `listPendingDeals()` + types in `src/lib/ingestion/pendingDeals.ts`               |
+| A2  | `GET /api/deals/pending` (paginated, auth via `LACUNA_REVIEW_API_KEY` or session) |
+| A3  | `PATCH /api/deals/pending/[dealId]` — status, `review_notes`                      |
+| A4  | `DealReviewQueue` component on `/deals#pipelines` (replace static copy)           |
+| A5  | Row detail: filing URL, Item 2.01 excerpt, WH keywords, confidence                |
+| A6  | Approve/reject actions + optimistic UI                                            |
+| A7  | Link queue count in `PipelineStatusStrip` (“N pending review”)                    |
+| A8  | Docs + tests; wire `DataIngestPanel` to real pending count                        |
 
 **Phase A complete.** Operator can review SEC candidates in-app without `psql`.
 

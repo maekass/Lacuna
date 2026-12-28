@@ -30,6 +30,18 @@ import {
   keyedRegulatoryCitationsForTarget,
 } from "./keyedRegulatoryCitations";
 import { type DossierPlace, dossierPlace } from "./dossierPlace";
+import { dealCitations } from "./citationSidecar";
+import { classifyDeal, type DealClassification } from "./dealClassification";
+import {
+  buildFieldCitationLedger,
+  companySourceList,
+  type FieldCitationLedger,
+  type SourceListItem,
+} from "./fieldCitations";
+import {
+  postCloseLedgerForDeal,
+  type PostCloseLedgerRow,
+} from "./postCloseLedger";
 
 export interface DealDetailView {
   deal: DealDetail;
@@ -59,6 +71,11 @@ export interface DealDetailView {
   readingGuide: DealReadingGuide;
   /** Position in the workspace list. Null when the deal is in neither scope. */
   place: DossierPlace | null;
+  classification: DealClassification;
+  fieldCitations: FieldCitationLedger;
+  companySources: readonly SourceListItem[];
+  /** Null until the deal has closed. */
+  postClose: PostCloseLedgerRow | null;
 }
 
 /**
@@ -78,11 +95,17 @@ export function getDealDetailView(
     ...adjacencyNotPeers.map((row) => row.id),
   ]);
   const acquirerDeals = listAcquirerDeals(dataset, dealId, 5, shownIds);
-  const ladder = buildEvidenceLadder(deal);
-  const closeDays = closeDurationDays(
-    deal.acquisition.announcedDate,
-    deal.acquisition.closedDate,
+  const ladder = buildEvidenceLadder(
+    deal,
+    dealCitations(deal.acquisition.id).sources,
   );
+  const classification = classifyDeal(deal.acquisition);
+  const closeDays = classification.status === "completed"
+    ? closeDurationDays(
+      deal.acquisition.announcedDate,
+      deal.acquisition.closedDate,
+    )
+    : null;
   const premium = admitDealPremium(deal.acquisition);
   const empowerment = empowermentContextForDeal(deal, dataset);
   const regulatoryCitations = keyedRegulatoryCitationsForTarget(deal.target.id);
@@ -116,6 +139,8 @@ export function getDealDetailView(
       premium,
     ),
     briefMarkdown: formatDealBrief(deal, peers, {
+      classification,
+      ladder,
       adjacencyNotPeers,
       closeDays,
       premiumMultiple: premium.multiple,
@@ -137,5 +162,10 @@ export function getDealDetailView(
     ].join(" · "),
     datasetUpdated: dataset.provenance.lastUpdated,
     place: dossierPlace(dataset, dealId),
+    classification,
+    fieldCitations: buildFieldCitationLedger(deal, dataset.acquisitions),
+    companySources: companySourceList(deal.target)
+      .sort((a, b) => Number(Boolean(b.url)) - Number(Boolean(a.url))),
+    postClose: postCloseLedgerForDeal(deal.acquisition),
   };
 }

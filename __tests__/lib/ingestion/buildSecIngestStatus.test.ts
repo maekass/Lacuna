@@ -103,4 +103,22 @@ describe("GET /api/ingest/sec/status", () => {
     expect(body.docs).toBeUndefined();
     expect(JSON.stringify(body)).not.toMatch(/DATABASE_URL|Postgres/i);
   });
+
+  it.each(["ingest", "cron"])(
+    "returns 503 from %s status when the database is unreachable",
+    async (kind) => {
+      vi.doMock("@/lib/ingestion/buildSecIngestStatus", () => ({
+        buildSecIngestStatusPayload: vi.fn().mockRejectedValue(
+          new Error("getaddrinfo ENOTFOUND db.example.org"),
+        ),
+      }));
+      const { GET } = kind === "cron"
+        ? await import("@/app/api/cron/sec-ingest/status/route")
+        : await import("@/app/api/ingest/sec/status/route");
+      const response = await GET();
+      const body = await response.json() as { error?: string };
+      expect(response.status).toBe(503);
+      expect(body.error).toBe(SEC_INGEST_PUBLIC_UNAVAILABLE);
+    },
+  );
 });

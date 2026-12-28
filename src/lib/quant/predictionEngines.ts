@@ -158,7 +158,7 @@ export class AcquisitionPredictor {
     let probability: QuantValue<number>;
     if (!company.clinicalStage) {
       probability = missingInput(
-        "Clinical stage unavailable — acquisition outcome labels are not used as a stage proxy",
+        "Clinical stage unavailable — no pre-deal funding round is recorded, and outcome labels are not used as a stage proxy",
       );
     } else if (isSufficient(exitRate)) {
       probability = composeAcquisitionIndex({

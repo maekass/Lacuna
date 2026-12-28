@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
+import AssayReadinessCard from "@/components/AssayReadinessCard";
 import { useVerifiedDataset } from "@/lib/data/VerifiedDatasetContext";
 import {
   ASSAY_RECORD_MISSING,
@@ -25,14 +26,12 @@ function CoverageDetails(
     <div className="mt-3 space-y-3 border-t border-border pt-3">
       {groups.map((group) => (
         <article key={group.record.companySlugOrName}>
-          <h4 className="text-sm font-medium text-lacuna-plum">
+          <h4 className="mb-2 text-sm font-medium text-lacuna-plum">
             {group.record.companySlugOrName}
           </h4>
-          <p className="mt-1 text-xs leading-relaxed text-lacuna-blue">
-            {group.record.stage}
-            {" · "}
-            {group.record.format}
-          </p>
+          <AssayReadinessCard
+            companyIdentifier={group.record.companySlugOrName}
+          />
           <ul className="mt-1.5 space-y-1">
             {group.dossiers.map((dossier) => (
               <li key={dossier.dealId} className="text-xs">
@@ -57,7 +56,8 @@ function CoverageDetails(
 
 /**
  * Compact index of curated assay records on the research workspace.
- * Each pill opens the verified dossier that carries the full card.
+ * Full records open here. A dossier shows one only after a reviewer keys
+ * an NCT or CPT code to its target.
  */
 export default function AssayReadinessSummary() {
   const { verifiedAcquisitions } = useVerifiedDataset();
@@ -91,9 +91,10 @@ export default function AssayReadinessSummary() {
         </span>
       </div>
       <p className="mt-1 max-w-3xl text-xs leading-relaxed text-lacuna-blue">
-        Curated public-record notes for tracked targets. Each link opens the
-        dossier, where observed evidence, interpretation, and uncertainty stay
-        in separate blocks. These notes stay out of deal economics.
+        Curated public-record notes for tracked targets. Observed evidence,
+        interpretation, and uncertainty stay in separate blocks and out of deal
+        economics. A dossier shows a record only after a reviewer keys an NCT or
+        CPT code to its target.
       </p>
 
       {groups.length === 0
@@ -122,8 +123,8 @@ export default function AssayReadinessSummary() {
             </div>
             <details className="mt-3 rounded-xl border border-border bg-lacuna-lavender/10 px-3 py-2">
               <summary className="cursor-pointer text-xs font-medium text-lacuna-plum">
-                Stage and format for {dossierCount}{" "}
-                {dossierCount === 1 ? "dossier" : "dossiers"}
+                Full assay records for {dossierCount}{" "}
+                {dossierCount === 1 ? "deal" : "deals"}
               </summary>
               <CoverageDetails groups={groups} />
             </details>

@@ -5,10 +5,13 @@ import {
   isKeyedRegulatoryCitation,
   isPublicCptCitation,
   isPublicNctCitation,
-  KEYED_REGULATORY_CITATIONS,
   type KeyedRegulatoryCitation,
   keyedRegulatoryCitationsForTarget,
 } from "@/lib/deals";
+import {
+  approvedRegulatoryKeys,
+  REGULATORY_KEY_CANDIDATES,
+} from "@/lib/deals/regulatoryKeyCandidates";
 
 const VALID_NCT: KeyedRegulatoryCitation = {
   targetId: "c24",
@@ -74,12 +77,37 @@ describe("keyed regulatory citations", () => {
     );
   });
 
-  it("keys GRAIL PATHFINDER studies to c46 and leaves other targets empty", () => {
+  it("shows candidates only after a reviewer approves them", () => {
     const dataset = getStaticVerifiedDataset();
-    expect(KEYED_REGULATORY_CITATIONS.map((row) => row.targetId)).toEqual([
-      "c46",
-      "c46",
-    ]);
+    const targets = new Set(dataset.acquisitions.map((row) => row.targetId));
+    for (const candidate of REGULATORY_KEY_CANDIDATES) {
+      expect(targets.has(candidate.targetId)).toBe(true);
+      expect(isKeyedRegulatoryCitation(candidate)).toBe(true);
+      if (candidate.reviewStatus === "pending") {
+        expect(
+          keyedRegulatoryCitationsForTarget(candidate.targetId)
+            .map((row) => row.code),
+        ).not.toContain(candidate.code);
+      }
+    }
+    const candidate = {
+      ...REGULATORY_KEY_CANDIDATES[0]!,
+      reviewStatus: "approved" as const,
+      reviewer: null,
+      reviewedOn: "2026-12-28",
+    };
+    expect(approvedRegulatoryKeys([candidate])).toEqual([]);
+    expect(
+      approvedRegulatoryKeys([{ ...candidate, reviewer: "reviewer" }])
+        .map((row) => row.code),
+    ).toEqual([candidate.code]);
+  });
+
+  it("keys GRAIL PATHFINDER studies to c46 and leaves unkeyed targets empty", () => {
+    const dataset = getStaticVerifiedDataset();
+    const approved = new Set(
+      approvedRegulatoryKeys().map((row) => row.targetId),
+    );
     const grail = keyedRegulatoryCitationsForTarget("c46");
     expect(grail.map((row) => row.code)).toEqual([
       "NCT04241796",
@@ -93,7 +121,7 @@ describe("keyed regulatory citations", () => {
       "NCT05155605",
     ]);
     for (const row of dataset.acquisitions) {
-      if (row.targetId === "c46") continue;
+      if (row.targetId === "c46" || approved.has(row.targetId)) continue;
       const view = getDealDetailView(dataset, row.id);
       expect(view?.regulatoryCitations).toEqual([]);
       expect(keyedRegulatoryCitationsForTarget(row.targetId)).toEqual([]);

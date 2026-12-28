@@ -11,9 +11,10 @@ Model) integrations for its analytics systems.
 
 ### 1. Verified Dataset (`dataset.verified.json`)
 
+- **Version**: v12, last updated 2026-12-22
 - **Source**: Manually curated from SEC EDGAR, press releases, and public
   filings
-- **Size**: 179,580 bytes. 150 companies, 38 acquirers, and 59 verified
+- **Size**: 230,057 bytes. 163 companies, 46 acquirers, and 74 verified
   acquisitions. See [MODEL_CARD.md](MODEL_CARD.md) for which counts are events,
   companies, and valuation disclosures.
 - **Contains**: Company names, sectors, stages, founding years when known, and
@@ -23,7 +24,18 @@ Model) integrations for its analytics systems.
 - **Usage**: Primary dataset for all analyses
 - **Update**: Manual verification process
 
-### 2. CMS Reimbursement Data
+### 2. Sidecars beside the verified dataset
+
+| File                                      | Purpose                                                       |
+| ----------------------------------------- | ------------------------------------------------------------- |
+| `src/data/evidence.verified.json`         | Funding and last-known valuation records                      |
+| `src/data/lacunaDataset.annotations.json` | Scope, lifecycle status, and value tier per deal              |
+| `src/data/citations.sidecar.json`         | Public URLs for rows and individual fields                    |
+| `src/data/postCloseLedger.json`           | Sourced events after close                                    |
+| `src/data/regulatoryKeyCandidates.json`   | NCT and CPT proposals waiting for a reviewer                  |
+| `src/data/coverageGapFrames.ts`           | Cited WOW, AOA Dx, and PitchBook frames and review candidates |
+
+### 3. CMS Reimbursement Data
 
 **Files:**
 
@@ -36,55 +48,73 @@ Model) integrations for its analytics systems.
 - HCPCS Level II codes
 - Medicare RVU data
 
-**APIs Used:**
-
-- ClinicalTrials.gov API (REST)
-- openFDA API (REST)
-
 **Data Usage:**
 
 - Stored locally for performance
 - No PII or patient data
 - Public domain government data
 
-### 3. External APIs
+### 4. External APIs
 
-| API                | Purpose                       | Rate Limits | Data Cached  |
-| ------------------ | ----------------------------- | ----------- | ------------ |
-| ClinicalTrials.gov | Trial phases, status, results | 5 req/sec   | Yes (24h)    |
-| openFDA            | FDA clearances, approvals     | No limit    | Yes (24h)    |
-| SEC EDGAR          | Acquisition filings           | 10 req/sec  | Yes (manual) |
+| API                | Purpose                       | Rate Limits | Data Cached         |
+| ------------------ | ----------------------------- | ----------- | ------------------- |
+| ClinicalTrials.gov | Trial phases, status, results | 5 req/sec   | Yes (24h)           |
+| openFDA            | FDA clearances, approvals     | No limit    | Yes (24h)           |
+| SEC EDGAR          | Acquisition filings           | 10 req/sec  | Staging in Postgres |
+
+Deal dossiers never query these APIs by company name. A dossier shows a trial or
+billing code only when a reviewer has keyed a public NCT or CPT URL in
+`src/lib/deals/keyedRegulatoryCitations.ts` or approved a candidate.
 
 ---
 
 ## LLM Integration
 
-### Current LLM Usage: None
+Lacuna calls LLMs on the server through one path: `src/lib/ai/inference.ts`,
+which uses the AI SDK and Vercel AI Gateway. Deployed Vercel Functions
+authenticate with the per-request OIDC token. `AI_GATEWAY_API_KEY` works in CI,
+and `OPENAI_API_KEY` is a direct fallback. [INFERENCE.md](INFERENCE.md) has the
+details, and `src/data/ai-models.routes.json` holds the live model slugs.
 
-**Lacuna does NOT currently use LLMs for:**
+| Feature                      | Entry point                                                        | Route key        |
+| ---------------------------- | ------------------------------------------------------------------ | ---------------- |
+| UI narrative insights        | `POST /api/ai/insights`, `POST /api/ai/stream`                     | `insights`       |
+| Space WH gap analyst         | `POST /api/research/space-wh-pipeline/ask`                         | `spaceWhGap`     |
+| Patient empowerment gap      | `POST /api/research/patient-empowerment/ask`                       | `empowermentGap` |
+| Evidence ask                 | `POST /api/research/evidence/ask`                                  | `evidenceAsk`    |
+| SEC candidate classification | `src/lib/ingestion/dealClassificationEngine.ts`                    | `classification` |
+| Domestic study discovery     | `src/lib/research/domesticStudyDiscoveryLlm.ts` (no route mounted) | `studyDiscovery` |
 
-- Data generation
-- Predictive modeling
-- Synthetic data creation
-- Automated classification
+`GET /api/ai/quality` reports whether inference is configured. Without a
+credential, insights return `503` and the other features fall back to a
+deterministic summary, keyword matching, or abstention.
 
-### Deterministic Systems Only
+### What LLMs do not do
 
-All analyses use deterministic algorithms:
+- Deal values, premiums, comparables, and summaries come from the verified
+  dataset and deterministic code in `src/lib/deals/`.
+- Similarity, exit bands, and valuation context are deterministic heuristics.
+- SEC classification only routes candidates into the review queue.
+- Deal dossiers never call a model.
+
+### Guardrails
+
+- Versioned prompts live in `src/lib/ai/prompts.ts`.
+- `generateQualifiedInference()` in `src/lib/ai/quality.ts` checks free-text
+  output and blocks advice and ungrounded amounts. `/api/ai/stream` is ungated.
+- Evidence ask returns structured output and verifies each citation.
+- User-facing LLM routes are rate limited.
+- `npm run eval:responses` and `npm run eval:lift` score responses before and
+  after merges. Optional offline evals can use OpenRouter; the app does not.
+
+### Deterministic systems
 
 ```
-Reimbursement Score: Fuzzy matching + CPT code lookup
-Evidence Maturity: Rule-based scoring (0-100)
-Valuation Multiples: Mathematical formulas
-Founder Patterns: Statistical correlation
+Evidence ladder: Rule-based tiering of stored citations
+Deal economics: Stored amounts only; missing prices stay unfilled
+Similarity: Observed catalog features; deal outcome stages are withheld
+Valuation context: Withheld unless verified inputs suffice
 ```
-
-### Why No LLMs?
-
-1. **Transparency**: Deterministic systems are auditable
-2. **Reproducibility**: Same inputs = same outputs
-3. **Verification**: Results can be manually checked
-4. **Regulatory**: Financial analysis requires explainability
 
 ---
 
@@ -113,7 +143,7 @@ Founder Patterns: Statistical correlation
 - **HIPAA**: No PHI in verified dataset; genomics APIs default to
   `de_identified` mode (pseudonymized sample IDs, no raw VCF downloads)
 - **SEC**: Only public filings used
-- **BUSL 1.1**: Open source license
+- **BUSL 1.1**: Business Source License; see `LICENSE`
 
 ---
 
@@ -132,173 +162,39 @@ write `dataset.verified.json`. See [SEC_INGESTION.md](./SEC_INGESTION.md).
 ## Data Flow Architecture
 
 ```
-┌─────────────────┐
-│  External APIs  │
-│  (CT.gov, FDA)  │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  TS adapters    │
-│  (not MCP)      │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Processed JSON │
-│  (Deterministic)│
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Analysis       │
-│  (Statistical)  │
-└────────┬────────┘
-         │
-         ▼
-┌─────────────────┐
-│  Visualization  │
-│  (React/D3)     │
-└─────────────────┘
+Public filings and releases
+  → reviewed, curated records in src/data/
+  → deterministic analysis in src/lib/
+  → React and D3 views
+  ↘ optional server LLM narratives through Vercel AI Gateway
 ```
-
----
-
-## If Adding LLM in Future
-
-### Recommended Approach
-
-```typescript
-// LLM for natural language queries only
-// NOT for data generation or prediction
-
-interface LLMUsage {
-  allowed: [
-    "user_question_answering",
-    "text_summarization",
-    "documentation_generation",
-  ];
-
-  prohibited: [
-    "data_synthesis",
-    "predictive_modeling",
-    "synthetic_data_generation",
-    "automated_classification",
-  ];
-}
-```
-
-### LLM Data Guardrails
-
-1. **Input validation**: Sanitize all inputs
-2. **Output verification**: Human review of critical outputs
-3. **Audit logging**: Track all LLM interactions
-4. **Rate limiting**: Prevent abuse
-5. **No PII**: Strip personal identifiers
-
----
-
-## Usage Statistics (Estimates)
-
-### API Calls
-
-- ClinicalTrials.gov: ~100 calls/day (development)
-- openFDA: ~50 calls/day (development)
-- SEC EDGAR: ~20 calls/month (manual)
-
-### Data Storage
-
-- Cached CPT/HCPCS: ~14KB
-- Verified dataset: ~100KB
-- Analysis outputs: ~50KB
-
-### Compute
-
-- Deterministic calculations: <1s per company
-- Full dataset analysis: <5s
-
----
-
-## Cost Analysis
-
-### Current (No LLM)
-
-- External APIs: Free (government/public data)
-- Compute: Minimal (client-side calculations)
-- Storage: <1MB
-- **Total: $0/month**
-
-### With LLM (Hypothetical)
-
-If adding GPT-4 for Q&A:
-
-- Input tokens: ~1K per query
-- Output tokens: ~500 per query
-- 100 queries/day
-- **Estimated: $50-100/month**
 
 ---
 
 ## Security Considerations
 
-### Data Access
-
-- All data is public domain
-- No authentication required for APIs
-- Client-side only (no server storing data)
-
-### API Keys
-
-- None required (public APIs)
-- Rate limiting handled via client-side caching
-
-### CORS
-
-- Browser-based API calls
-- Some APIs require CORS proxy (handled by Next.js)
-
----
-
-## Future LLM Integration Plan
-
-### Phase 1: Documentation (Current)
-
-- AI-generated method docs
-- Code explanations
-- User-facing explanations
-
-### Phase 2: Q&A Assistant (Future)
-
-- Natural language interface
-- Query understanding
-- Answer generation from structured data
-
-### Phase 3: Analysis Summaries (Future)
-
-- Automated insight generation
-- Report writing
-- Trend descriptions
-
-**Note**: All future LLM uses would be for presentation/summarization only,
-never for core analytical calculations.
+- The verified dataset holds public information only.
+- AI credentials exist only on the server as environment variables or the
+  per-request Vercel OIDC token.
+- Review routes need a dedicated `LACUNA_REVIEW_API_KEY` or GitHub sign-in.
+  `CRON_SECRET` cannot authorize review.
+- Review audit writes are encrypted with `LACUNA_FIELD_ENCRYPTION_KEYS`.
 
 ---
 
 ## Questions?
 
-For data usage questions:
-
-- GitHub Issues: github.com/maekass/Lacuna
-- Email: maekass@example.com
+- GitHub Issues: https://github.com/maekass/Lacuna/issues
 
 ---
 
 ## Version History
 
-| Date       | Change                 | Author  |
-| ---------- | ---------------------- | ------- |
-| 2026-06-02 | Initial documentation  | Cascade |
-| 2026-06-02 | Added MCP architecture | Cascade |
+| Date       | Change                           | Author  |
+| ---------- | -------------------------------- | ------- |
+| 2026-06-02 | Initial documentation            | Cascade |
+| 2026-06-02 | Added MCP architecture           | Cascade |
+| 2026-12-28 | v12 counts and the live LLM path | Cursor  |
 
 ---
 

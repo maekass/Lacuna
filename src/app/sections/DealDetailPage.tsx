@@ -11,6 +11,8 @@ import DealTargetLastKnownValuation from "@/components/DealTargetLastKnownValuat
 import DealVerifiedProvenance from "@/components/DealVerifiedProvenance";
 import SampleBoundaryNote from "@/components/SampleBoundaryNote";
 import AssayReadinessCard from "@/components/AssayReadinessCard";
+import DealFieldCitations from "@/components/DealFieldCitations";
+import { PostCloseLedgerSections } from "@/components/deals/PostCloseLedger";
 import EvidenceLadder from "@/components/EvidenceLadder";
 import MotionSection from "@/components/ui/MotionSection";
 import type { DealDetailView } from "@/lib/deals";
@@ -26,16 +28,6 @@ const EVIDENCE_CLASS_LABELS: Record<string, string> = {
   consumer_wellness: "Consumer wellness",
   portfolio_investment: "Portfolio investment",
 };
-
-function sourceLabel(source: string): string {
-  try {
-    const hostname = new URL(source).hostname.replace(/^www\./, "");
-    if (hostname === "sec.gov") return "SEC";
-    return hostname;
-  } catch {
-    return source;
-  }
-}
 
 export default function DealDetailPage({ view }: { view: DealDetailView }) {
   const { deal, ladder, comparables, adjacencyNotPeers, acquirerDeals } = view;
@@ -120,26 +112,22 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
                 </p>
               )
               : null}
-            {deal.target.sources && deal.target.sources.length > 0
+            {view.companySources.length > 0
               ? (
                 <ul className="mt-2 list-disc space-y-0.5 pl-4 text-xs text-lacuna-blue/70">
-                  {deal.target.sources.slice(0, 3).map((source) => (
-                    <li key={source} className="min-w-0">
-                      {(source.startsWith("http://") ||
-                          source.startsWith("https://"))
+                  {view.companySources.slice(0, 3).map((source) => (
+                    <li key={source.text} className="min-w-0 break-words">
+                      {source.url
                         ? (
                           <ExternalLink
-                            href={source}
-                            className="inline-flex max-w-full items-center gap-1 truncate text-lacuna-blue hover:text-lacuna-plum hover:underline"
-                            title={source}
+                            href={source.url}
+                            className="underline underline-offset-2 hover:text-lacuna-plum"
+                            title={source.url}
                           >
-                            <span className="truncate">
-                              {sourceLabel(source)}
-                            </span>
-                            <span aria-hidden="true">↗</span>
+                            {source.text}
                           </ExternalLink>
                         )
-                        : <span>{source}</span>}
+                        : <span>{source.text}</span>}
                     </li>
                   ))}
                 </ul>
@@ -184,6 +172,17 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           : null}
       </MotionSection>
 
+      {view.postClose
+        ? (
+          <MotionSection id="post-close" className="mb-10 scroll-mt-20">
+            <h2 className="mb-3 text-lg font-semibold text-lacuna-plum">
+              Post-close ledger
+            </h2>
+            <PostCloseLedgerSections row={view.postClose} />
+          </MotionSection>
+        )
+        : null}
+
       <DealKeyedRegulatoryCitations citations={view.regulatoryCitations} />
 
       <MotionSection delay={0.08} className="mb-10">
@@ -191,9 +190,17 @@ export default function DealDetailPage({ view }: { view: DealDetailView }) {
           Evidence ladder
         </h2>
         <EvidenceLadder ladder={ladder} />
-        <div className="mt-6">
-          <AssayReadinessCard companyIdentifier={deal.target.name} />
-        </div>
+        {view.regulatoryCitations.length > 0
+          ? (
+            <div className="mt-6">
+              <AssayReadinessCard companyIdentifier={deal.target.id} />
+            </div>
+          )
+          : null}
+      </MotionSection>
+
+      <MotionSection delay={0.09} className="mb-10">
+        <DealFieldCitations ledger={view.fieldCitations} />
       </MotionSection>
 
       <MotionSection delay={0.1} className="mb-10">

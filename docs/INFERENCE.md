@@ -10,7 +10,8 @@ local dev only.
 | ------------------------------ | -------------------------------------------------- | ----------------------------- | ---------------------------------- |
 | Optional UI narrative blurbs   | `POST /api/ai/insights` → `src/lib/ai/insights.ts` | `anthropic/claude-sonnet-4.5` | `gpt-4o-mini` via `@ai-sdk/openai` |
 | Space WH gap analyst           | `POST /api/research/space-wh-pipeline/ask`         | `spacexai/grok-4.3`           | `gpt-4o-mini` or deterministic     |
-| Domestic study discovery       | `POST /api/research/studies/discover`              | `spacexai/grok-4.5`           | deterministic NIH/CT.gov parse     |
+| Patient empowerment gap        | `POST /api/research/patient-empowerment/ask`       | `spacexai/grok-4.3`           | deterministic summary              |
+| Domestic study discovery       | `domesticStudyDiscoveryLlm.ts` (no route mounted)  | `spacexai/grok-4.5`           | deterministic NIH/CT.gov parse     |
 | SEC deal classification (cron) | `dealClassificationEngine.ts`                      | `openai/gpt-5.6-terra`        | keyword-only                       |
 | Evidence ask                   | `POST /api/research/evidence/ask`                  | `openai/gpt-4o-mini`          | abstain; no ungrounded answer      |
 
@@ -52,11 +53,13 @@ ClinicalTrials.gov fields (phase, status, enrollment, sponsor) stay.
 
 ## Environment
 
-| Variable             | Purpose                                    |
-| -------------------- | ------------------------------------------ |
-| `VERCEL_OIDC_TOKEN`  | Gateway auth on Vercel (`vercel env pull`) |
-| `AI_GATEWAY_API_KEY` | Gateway auth in CI / local                 |
-| `OPENAI_API_KEY`     | Direct OpenAI when gateway auth is absent  |
+| Variable                             | Purpose                                                                                            |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `x-vercel-oidc-token` request header | Gateway auth inside deployed Vercel Functions. Read from the request context; the AI SDK sends it. |
+| `LACUNA_AI_GATEWAY_OIDC`             | Set to `off` to ignore the per-request OIDC token on deployments.                                  |
+| `VERCEL_OIDC_TOKEN`                  | Gateway auth locally after `vercel env pull`                                                       |
+| `AI_GATEWAY_API_KEY`                 | Gateway auth in CI / local                                                                         |
+| `OPENAI_API_KEY`                     | Direct OpenAI when gateway auth is absent                                                          |
 
 **Do not** call `api.anthropic.com` directly from app code — use gateway slugs.
 

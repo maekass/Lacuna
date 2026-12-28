@@ -4,10 +4,15 @@ import type { DealDetail } from "@/lib/deals/dealTypes";
 import type { DealEmpowermentContext } from "@/lib/deals/empowermentContextForDeal";
 import {
   dealDocumentTitle,
+  INSUFFICIENT_DISCLOSED_DATA,
   missingConsiderationText,
   recordedConsiderationIsDisclosed,
 } from "@/lib/deals/dealDossierCopy";
-import { buildEvidenceLadder } from "@/lib/deals/evidenceLadder";
+import type { DealClassification } from "@/lib/deals/dealClassification";
+import {
+  buildEvidenceLadder,
+  type EvidenceLadderResult,
+} from "@/lib/deals/evidenceLadder";
 import { premiumPercent } from "@/lib/deals/dealTiming";
 import type { SourcedLastKnownValuation } from "@/lib/deals/sourcedLastKnownValuation";
 import {
@@ -17,6 +22,8 @@ import {
 } from "@/lib/data/valueBasisLabel";
 
 export interface DealBriefExtras {
+  classification?: DealClassification;
+  ladder?: EvidenceLadderResult;
   adjacencyNotPeers?: AdjacentNonPeer[];
   closeDays?: number | null;
   premiumMultiple?: number | null;
@@ -43,18 +50,25 @@ export function formatDealBrief(
   extras: DealBriefExtras = {},
 ): string {
   const acq = deal.acquisition;
-  const ladder = buildEvidenceLadder(deal);
+  const ladder = extras.ladder ?? buildEvidenceLadder(deal);
   const lines: string[] = [];
 
   lines.push(`# ${dealDocumentTitle(deal)}`);
   lines.push("");
   lines.push(`Announced: ${acq.announcedDate}`);
-  if (acq.closedDate) lines.push(`Closed: ${acq.closedDate}`);
-  else lines.push("Close date: not recorded.");
+  const terminated = extras.classification?.status === "terminated";
+  if (acq.closedDate && !terminated) lines.push(`Closed: ${acq.closedDate}`);
+  else if (!terminated) lines.push("Close date: not recorded.");
   if (typeof extras.closeDays === "number") {
     lines.push(`Close speed: ${extras.closeDays} days`);
   }
   lines.push(`Type: ${acq.dealType}`);
+  if (extras.classification) {
+    const { scopeLabel, statusLabel, kindLabel } = extras.classification;
+    lines.push(`Scope: ${scopeLabel}`);
+    lines.push(`Close status: ${statusLabel}`);
+    lines.push(`Transaction: ${kindLabel}`);
+  }
   lines.push(`Target sector: ${deal.target.sector}`);
   if (deal.target.evidenceClass) {
     lines.push(`Evidence class: ${deal.target.evidenceClass}`);
@@ -74,7 +88,10 @@ export function formatDealBrief(
     );
     if (acq.dealValueNote) lines.push(`Note: ${acq.dealValueNote}`);
   } else {
-    lines.push(`Deal value: ${missingConsiderationText(acq.dealValueNote)}`);
+    lines.push(`Deal value: ${INSUFFICIENT_DISCLOSED_DATA}.`);
+    if (acq.dealValueNote?.trim()) {
+      lines.push(`Note: ${missingConsiderationText(acq.dealValueNote)}`);
+    }
   }
   if (acq.dealStructure) lines.push(`Structure: ${acq.dealStructure}`);
   if (typeof extras.premiumMultiple === "number") {

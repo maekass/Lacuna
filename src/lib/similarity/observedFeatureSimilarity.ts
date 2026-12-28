@@ -6,6 +6,8 @@
  * year-precision are omitted. They are not stored as zero.
  */
 
+import { fundingRoundStage } from "@/lib/data/stageOutcome";
+
 export interface ObservedFeature {
   readonly value: number;
   readonly observed: boolean;
@@ -18,6 +20,11 @@ export interface SimilarityCompanyInput {
   readonly totalFunding?: number;
   readonly founded?: number;
   readonly foundedPrecision: "year" | "estimated" | "unknown";
+  /**
+   * True when the company is a deal target. Its valuation, funding, and
+   * stage have no pre-deal date, so they are left unobserved.
+   */
+  readonly dealTarget?: boolean;
 }
 
 function finiteNumber(value: number | undefined): value is number {
@@ -25,10 +32,11 @@ function finiteNumber(value: number | undefined): value is number {
 }
 
 /**
- * Feature layout: one slot per sector, then valuation, funding, age,
- * late-stage, public, and acquired flags.
+ * Feature layout: one slot per sector, then valuation, funding, age, and a
+ * late-stage flag.
  *
- * Stage flags are observed because the catalog stage string is present.
+ * The late-stage flag is observed only for a recognized funding round.
+ * Acquisition and listing outcomes are never features.
  * Age is whole years from a year-precision founding year to `asOfYear`.
  * That year is not a known calendar day, and it is not age at exit.
  */
@@ -41,8 +49,9 @@ export function buildObservedFeatures(
     value: company.sector === sector ? 1 : 0,
     observed: true,
   }));
-  const hasValuation = finiteNumber(company.lastKnownValuation);
-  const hasFunding = finiteNumber(company.totalFunding);
+  const pointInTime = company.dealTarget !== true;
+  const hasValuation = pointInTime && finiteNumber(company.lastKnownValuation);
+  const hasFunding = pointInTime && finiteNumber(company.totalFunding);
   const ageObserved = company.foundedPrecision === "year" &&
     Number.isInteger(company.founded) &&
     (company.founded as number) > 1900 &&
@@ -50,13 +59,8 @@ export function buildObservedFeatures(
   const ageNorm = ageObserved
     ? Math.min(1, (asOfYear - (company.founded as number)) / 15)
     : 0;
-  const stage = company.stage;
-  const isLateStage =
-    /Series C|Series D|Series E|Series F|Series G|Late Stage|Pre-IPO/i.test(
-        stage,
-      )
-      ? 1
-      : 0;
+  const round = pointInTime ? fundingRoundStage(company.stage) : null;
+  const isLateStage = round === "series_c" || round === "late_stage" ? 1 : 0;
 
   return [
     ...sectorOneHot,
@@ -73,9 +77,7 @@ export function buildObservedFeatures(
       observed: hasFunding,
     },
     { value: ageNorm, observed: ageObserved },
-    { value: isLateStage, observed: true },
-    { value: /Public/i.test(stage) ? 1 : 0, observed: true },
-    { value: /Acquired/i.test(stage) ? 1 : 0, observed: true },
+    { value: isLateStage, observed: round !== null },
   ];
 }
 

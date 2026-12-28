@@ -101,11 +101,32 @@ export function resetLlmAccounting(): void {
   lastLlmAccounting = null;
 }
 
+/** Request store the Vercel runtime populates; the AI SDK reads OIDC from it. */
+const VERCEL_REQUEST_CONTEXT = Symbol.for("@vercel/request-context");
+
+interface VercelRequestContextStore {
+  get?: () => { headers?: Record<string, string | undefined> } | undefined;
+}
+
+/**
+ * Vercel Functions receive the OIDC token on each request, not in
+ * `process.env`. Only the token's presence is checked here.
+ */
+function hasRequestOidcToken(): boolean {
+  if (process.env.LACUNA_AI_GATEWAY_OIDC === "off") return false;
+  const store =
+    (globalThis as { [VERCEL_REQUEST_CONTEXT]?: VercelRequestContextStore })[
+      VERCEL_REQUEST_CONTEXT
+    ];
+  return Boolean(store?.get?.()?.headers?.["x-vercel-oidc-token"]?.trim());
+}
+
 /** True when Vercel AI Gateway auth (OIDC or API key) is configured. */
 export function hasAiGatewayAuth(): boolean {
   return Boolean(
     process.env.AI_GATEWAY_API_KEY?.trim() ||
-      process.env.VERCEL_OIDC_TOKEN?.trim(),
+      process.env.VERCEL_OIDC_TOKEN?.trim() ||
+      hasRequestOidcToken(),
   );
 }
 

@@ -16,7 +16,7 @@ const VALID_STATUSES = new Set<PendingDealStatus>([
 
 /**
  * Paginated SEC candidate queue (`lacuna_deals`). Staging only — not verified JSON.
- * Production requires `Authorization: Bearer <CRON_SECRET|LACUNA_REVIEW_API_KEY>`.
+ * Production requires `Authorization: Bearer <LACUNA_REVIEW_API_KEY>` or a signed session.
  */
 export async function GET(request: Request) {
   const denied = guardDealReviewRequest(request);

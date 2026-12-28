@@ -78,7 +78,7 @@ describe("GET /api/deals/pending", () => {
   it("returns 401 in production without bearer token", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("VERCEL_ENV", "production");
-    vi.stubEnv("CRON_SECRET", "test-secret");
+    vi.stubEnv("LACUNA_REVIEW_API_KEY", "test-secret");
 
     const { GET } = await import("@/app/api/deals/pending/route");
     const response = await GET(

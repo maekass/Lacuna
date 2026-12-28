@@ -1,5 +1,5 @@
-# Fast build gate first, then quality checks + deploy smokes. Vercel should wait for
-# `build`, `ci`, and `e2e`. See docs/PRODUCTION_SETUP.md and docs/VERCEL_SETTINGS.md.
+# `app` installs once for the build and full e2e suite; `ci` runs quality checks
+# in parallel. Vercel should wait for `build`, `ci`, and `e2e`. See docs/PRODUCTION_SETUP.md and docs/VERCEL_SETTINGS.md.
 
 name: CI
 
@@ -16,9 +16,15 @@ permissions:
   actions: write
 
 jobs:
-  build:
-    name: build
+  # One install serves governance, the build, and the full Playwright suite.
+  # `build` and `e2e` below report those stages under their required check names.
+  app:
+    name: app
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      build: ${{ steps.build.outcome }}
+      e2e: ${{ steps.e2e.outcome }}
     steps:
       - name: Setup repo
         uses: actions/checkout@v4
@@ -31,65 +37,76 @@ jobs:
 
       - name: Install deps
         run: npm ci
+
+      - name: CI governance contract
+        run: npm run ci:governance
 
       - name: Typecheck app (src)
         run: npm run typecheck
 
       - name: Production build (static dataset)
+        id: build
         run: npm run build:ci
         env:
           LACUNA_DATA_MODE: static
 
-  e2e:
-    name: e2e
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - name: Setup repo
-        uses: actions/checkout@v4
+      - name: Read Playwright version
+        id: playwright
+        run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
         with:
-          node-version: 24
-          cache: npm
-
-      - name: Install deps
-        run: npm ci
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright.outputs.version }}
 
       - name: Install Playwright browser
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        timeout-minutes: 10
         run: npx playwright install --with-deps chromium
 
-      - name: Build for smoke tests
-        run: npm run build:ci
-        env:
-          LACUNA_DATA_MODE: static
+      - name: Install Playwright system deps
+        if: steps.playwright-cache.outputs.cache-hit == 'true'
+        timeout-minutes: 10
+        run: npx playwright install-deps chromium
 
-      - name: Deploy smoke tests
-        run: npm run test:e2e:smoke
+      - name: Full e2e suite
+        id: e2e
+        run: npm run test:e2e
         env:
           CI: true
           LACUNA_DATA_MODE: static
 
-  ci-governance:
-    name: ci-governance
+      - name: Upload e2e traces
+        if: failure() && steps.e2e.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-traces
+          path: test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  build:
+    name: build
+    needs: app
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
-      - name: Setup repo
-        uses: actions/checkout@v4
-      - name: Setup Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - name: Install deps
-        run: npm ci
-      - name: CI governance contract
-        run: npm run ci:governance
+      - name: Require a passing typecheck and build
+        run: test "${{ needs.app.outputs.build }}" = "success"
+
+  e2e:
+    name: e2e
+    needs: app
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require a passing e2e suite
+        run: test "${{ needs.app.outputs.e2e }}" = "success"
 
   ci:
     name: ci
-    needs: [build, ci-governance]
     runs-on: ubuntu-latest
 
     steps:

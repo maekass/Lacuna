@@ -145,15 +145,12 @@ Stage.
 | Factor (UI label)                                            | Weight | Rule                                                                                                                                                                                                                                                                                                                                                             |
 | ------------------------------------------------------------ | -----: | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Sector has prior verified exits (n)`                        |  +0.25 | Another acquired company, excluding the row itself, has the same sector. `n` is that count. The weight does not change with `n`.                                                                                                                                                                                                                                 |
-| `Late stage funding (Series C+)`                             |  +0.25 | Mapped stage is `Series C`, `Series D`, `Series F`, or `Late Stage`. Mapped `Late Stage` includes source strings with series E, series G, "late", or "pre-ipo".                                                                                                                                                                                                  |
+| `Late stage funding (Series C+)`                             |  +0.25 | `fundingRoundStage` in `src/lib/data/stageOutcome.ts` reads Series C or a later funding round. Unavailable for deal targets, outcome labels, and unrecognized stages.                                                                                                                                                                                            |
 | `Valuation ≥ median prior-exit valuation`                    |  +0.20 | Present only when this company's valuation and the peer median are both finite. Peers are other acquired companies. No stand-in value. Marked unavailable otherwise.                                                                                                                                                                                             |
 | `Age within 3 yrs of median age at acquisition announcement` |  +0.15 | Absolute difference at most 3 years. The peer median is age at announcement for other acquired companies with year-precision founding dates (`peerExitAgeMedian`). For a target, this row's age is announcement year minus founded year. For a company that is not a target, the age is the current UTC year minus founded year. Unavailable ages add no weight. |
-| `Already public (acquisition less typical path)`             |  −0.15 | Mapped stage is `Public`.                                                                                                                                                                                                                                                                                                                                        |
 
-The displayed late-stage label says "Series C+". The code does not test that
-phrase. It tests the mapped stage list above. `mapStage` does not emit `Pre-IPO`
-(those source strings become `Late Stage`), so the `Pre-IPO` entry in the
-factor's stage array is unused.
+Listing and acquisition outcomes carry no weight. The earlier −0.15
+public-listing factor was removed because a listing is itself an outcome.
 
 Final score = sum of weights for present factors, clamped to [0, 1]. **Weights
 are fixed, hand-set, and disclosed.** They are not learned from data.
@@ -196,17 +193,16 @@ This is a **different** heuristic from Surface 1.
    adds 2, plus 2 when `classifyValuationType` returns biotech and 1 when the
    geography proxy includes Africa. Geographic focus is inferred from
    headquarters (`inferGeographicFocus`). Africa, Asia, and LatAm are detected
-   from the headquarters string; every other headquarters, including Europe and
-   a missing headquarters, is placed in the US bucket. On that path the
-   geography score is 5 for an Africa headquarters and 2 for the US bucket.
-   Clinical stage is `proxyClinicalStage`: a funding-stage proxy, not an
-   observed clinical stage. A stage string that is empty after the
-   acquisition-phrase strip is withheld. Residual words ("assets", "majority
-   stake") and license wording the stripper does not remove still map to
-   `phase2`. Public, series D/E/F, late stage, and pre-IPO map to
-   `fda_approved`; series B and C map to `phase3`; series A maps to `phase2`;
-   seed and student map to `preclinical`; other non-empty strings map to
-   `phase2`. When the proxy is null, the index is withheld and the cell is "—".
+   from the headquarters string; a missing headquarters is withheld and every
+   other headquarters, including Europe, is placed in the US bucket. On that
+   path the geography score is 5 for an Africa headquarters and 2 for the US
+   bucket. Clinical stage is `proxyClinicalStage`: a funding-stage proxy, not an
+   observed clinical stage. Only recognized funding rounds map. Series D and
+   later, late stage, and pre-IPO map to `fda_approved`; series B and C map to
+   `phase3`; series A maps to `phase2`; seed, pre-seed, and student map to
+   `preclinical`. Deal targets, deal and listing outcome labels, and
+   unrecognized strings get no proxy. When the proxy is null, the index is
+   withheld and the cell is "—".
 3. The weighted score is multiplied by a leave-one-out exit share and by
    `clamp(sectorDealShare × SECTOR_SHARE_SCALE, 0.8, 1.2)` with
    `SECTOR_SHARE_SCALE = 5`. The scored company is removed from the numerator
@@ -263,20 +259,20 @@ forecast, and it is not a company-year panel.
 
 ## Known limitations
 
-| Limitation                    | Detail                                                                                                                                                                                                                                                                                                                                               |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Score, not a fitted model** | Weights, band cuts, coverage constants, `DRIVER_WEIGHTS`, `SECTOR_SHARE_SCALE`, and `timelineMonths` are hand-set. `SECTOR_SHARE_SCALE` has no in-tree derivation.                                                                                                                                                                                   |
-| **In-sample catalog share**   | 74/163 remains the labeled in-sample event fraction of an outcome-selected catalog, not a population rate. The index base rate leaves out the company being scored.                                                                                                                                                                                  |
-| **Catalog coverage**          | 58/272: deals announced 2000–2024 against the AOA Dx 2000–2024 frame. The series has its own definitions.                                                                                                                                                                                                                                            |
-| **Missing founding years**    | 60/163 companies have no founded year. Observed years span 1948–2022, not an eight-year window. A company-year panel is not constructible. See [FOUNDING_YEAR_PROVENANCE.md](FOUNDING_YEAR_PROVENANCE.md). Time-to-event summaries cannot cover the missing rows.                                                                                    |
-| **Small sector samples**      | 15 target sectors, about 4.9 events each; 5 sectors have a single event. The company-level sector exit share is not used when fewer than 5 companies remain after leave-one-out. The deal-count multiplier can still apply.                                                                                                                          |
-| **No held-out test**          | Weights are not validated against unseen data.                                                                                                                                                                                                                                                                                                       |
-| **Circular catalog**          | Peer valuation and age medians, and the exit share, come from the same catalog being scored. Leave-one-out removes the scored company from the exit share and from those peer medians. Age for a company that is not a target uses the current year.                                                                                                 |
-| **No time horizon**           | `timelineMonths` is computed and unused. Neither score is a time-to-exit model.                                                                                                                                                                                                                                                                      |
-| **Interval scope**            | The index interval rescales the exit-share bootstrap interval only.                                                                                                                                                                                                                                                                                  |
-| **Clinical stage is a proxy** | `proxyClinicalStage` reads the funding-stage string. Strings that are empty after stripping an acquisition phrase are withheld. Residual outcome wording and a public-listing string still produce a stage, including `fda_approved` for public. The other four drivers are not certified free of leakage. See [LEAKAGE_AUDIT.md](LEAKAGE_AUDIT.md). |
-| **58 is two different sets**  | 58 valuation disclosures and 59 hazard events overlap in 50 companies. Neither is the 74-deal count.                                                                                                                                                                                                                                                 |
-| **Hazard hash is raw bytes**  | The artifact `datasetSha256` matches the current file SHA-256 and is not the canonical dataset hash. `fittedAt` is 2026-12-22. See Counts.                                                                                                                                                                                                           |
+| Limitation                    | Detail                                                                                                                                                                                                                                                                                  |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Score, not a fitted model** | Weights, band cuts, coverage constants, `DRIVER_WEIGHTS`, `SECTOR_SHARE_SCALE`, and `timelineMonths` are hand-set. `SECTOR_SHARE_SCALE` has no in-tree derivation.                                                                                                                      |
+| **In-sample catalog share**   | 74/163 remains the labeled in-sample event fraction of an outcome-selected catalog, not a population rate. The index base rate leaves out the company being scored.                                                                                                                     |
+| **Catalog coverage**          | 58/272: deals announced 2000–2024 against the AOA Dx 2000–2024 frame. The series has its own definitions.                                                                                                                                                                               |
+| **Missing founding years**    | 60/163 companies have no founded year. Observed years span 1948–2022, not an eight-year window. A company-year panel is not constructible. See [FOUNDING_YEAR_PROVENANCE.md](FOUNDING_YEAR_PROVENANCE.md). Time-to-event summaries cannot cover the missing rows.                       |
+| **Small sector samples**      | 15 target sectors, about 4.9 events each; 5 sectors have a single event. The company-level sector exit share is not used when fewer than 5 companies remain after leave-one-out. The deal-count multiplier can still apply.                                                             |
+| **No held-out test**          | Weights are not validated against unseen data.                                                                                                                                                                                                                                          |
+| **Circular catalog**          | Peer valuation and age medians, and the exit share, come from the same catalog being scored. Leave-one-out removes the scored company from the exit share and from those peer medians. Age for a company that is not a target uses the current year.                                    |
+| **No time horizon**           | `timelineMonths` is computed and unused. Neither score is a time-to-exit model.                                                                                                                                                                                                         |
+| **Interval scope**            | The index interval rescales the exit-share bootstrap interval only.                                                                                                                                                                                                                     |
+| **Clinical stage is a proxy** | `proxyClinicalStage` reads recognized funding rounds only. Deal targets, deal and listing outcome labels, and unrecognized strings are withheld. Funding rounds have no as-of date. The other four drivers are not certified free of leakage. See [LEAKAGE_AUDIT.md](LEAKAGE_AUDIT.md). |
+| **58 is two different sets**  | 58 valuation disclosures and 59 hazard events overlap in 50 companies. Neither is the 74-deal count.                                                                                                                                                                                    |
+| **Hazard hash is raw bytes**  | The artifact `datasetSha256` matches the current file SHA-256 and is not the canonical dataset hash. `fittedAt` is 2026-12-22. See Counts.                                                                                                                                              |
 
 ### Provisional choices
 
@@ -297,10 +293,12 @@ clinical proxy, and the headquarters geography proxy.
 Features, in order: one indicator per catalog sector; `log10(valuation + 1) / 4`
 when valuation is disclosed; `log10(funding + 1) / 3` when funding is disclosed;
 age as years since a year-precision founding year divided by 15, capped at 1,
-using the panel's as-of year (not age at exit); a late-stage flag; a public
-flag; an acquired flag. A dimension is used only when both companies observed
-it. Undisclosed valuation, undisclosed funding, and founding years that are not
-year-precision are omitted, not filled with zero.
+using the panel's as-of year (not age at exit); and a late-stage flag observed
+only for a recognized funding round. Acquisition and listing outcomes are not
+features. For deal targets, valuation, funding, and stage are unobserved because
+they have no pre-deal date. A dimension is used only when both companies
+observed it. Undisclosed valuation, undisclosed funding, and founding years that
+are not year-precision are omitted, not filled with zero.
 
 The panel shows a unitless 0–100 index, not a percentage probability. The badge
 is "{n} companies". This is a retrieval tool, not a classification or prediction

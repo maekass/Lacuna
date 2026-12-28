@@ -21,11 +21,22 @@ export interface ReviewActor {
   label: string;
 }
 
+/**
+ * A review secret is usable only when it is set and differs from CRON_SECRET.
+ * Returns the trimmed value, or null.
+ */
+export function dedicatedReviewSecret(
+  value: string | undefined,
+): string | null {
+  const secret = value?.trim();
+  if (!secret) return null;
+  if (secret === process.env.CRON_SECRET?.trim()) return null;
+  return secret;
+}
+
 function sessionSecret(): string | null {
-  return process.env.LACUNA_REVIEW_SESSION_SECRET?.trim() ||
-    process.env.CRON_SECRET?.trim() ||
-    process.env.LACUNA_REVIEW_API_KEY?.trim() ||
-    null;
+  return dedicatedReviewSecret(process.env.LACUNA_REVIEW_SESSION_SECRET) ??
+    dedicatedReviewSecret(process.env.LACUNA_REVIEW_API_KEY);
 }
 
 /** Sign a reviewer session payload (HMAC-SHA256, no extra dependencies). */

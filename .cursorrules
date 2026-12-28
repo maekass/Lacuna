@@ -4,6 +4,7 @@ See AGENTS.md for full conventions.
 
 ## Stack
 Next.js 16, React 19, TypeScript (strict), Tailwind CSS v4, D3.js v7, Framer Motion. No TensorFlow in the app bundle.
+Server LLM: Vercel AI Gateway via `src/lib/ai/inference.ts`.
 HTTP: native `fetch` only (no axios). Data: `getVerifiedDataset()` from `src/data/dataset.verified.json`.
 
 ## Project layout
@@ -14,7 +15,7 @@ HTTP: native `fetch` only (no axios). Data: `getVerifiedDataset()` from `src/dat
 - `@/*` path alias resolves to `src/*`
 
 ## Dataset structure
-`dataset.verified.json` has three arrays: `companies`, `acquirers`, `acquisitions`.
+v12 `dataset.verified.json` has three arrays: `companies`, `acquirers`, `acquisitions`.
 Every deal links `acquirerId` → `targetId` with public source citations.
 
 ## Key rules
