@@ -21,6 +21,7 @@ import {
   crossedThresholds,
   evaluateBudget,
   monthKey,
+  RATE_LIMIT_PER_MINUTE,
 } from "./budget";
 import type { AcquisitionConfig } from "./config";
 import {
@@ -41,6 +42,7 @@ import { extractEvidence, EXTRACTION_VERSION } from "./extraction";
 import { checkProvenance, isFresh } from "./governance";
 import {
   assertPublicHost,
+  fetchTransport,
   type Resolver,
   type Transport,
   withDeadline,
@@ -90,6 +92,8 @@ export interface GatewayOptions {
   /** Cap on credits this gateway instance may reserve. */
   runCreditCap?: number;
   consumerHealthAuthorized?: boolean;
+  /** Wait for a free slot instead of failing on the local rate limit. */
+  paceLiveRequests?: boolean;
   /** Offline evaluation only. Skips network pacing. */
   offline?: boolean;
   log?: (entry: Record<string, unknown>) => void;
@@ -130,6 +134,12 @@ const SECURITY_CODES = new Set([
 export function createGateway(options: GatewayOptions): Gateway {
   const { config, store, provider } = options;
   const transport = withDeadline(options.transport);
+  if (options.offline && options.transport === fetchTransport) {
+    throw new AcquisitionError(
+      "invalid_config",
+      "Offline acquisition cannot use the network transport",
+    );
+  }
   if (!options.offline && !store.durable) {
     throw new AcquisitionError(
       "ledger_unavailable",
@@ -394,6 +404,14 @@ export function createGateway(options: GatewayOptions): Gateway {
           "daily_limit",
           "This run's credit cap is reached",
         );
+      }
+      if (options.paceLiveRequests) {
+        for (let i = 0; i < 15; i++) {
+          const usage = await store.usage(now(), null);
+          if (usage.lastMinute < RATE_LIMIT_PER_MINUTE) break;
+          await wait(5_000);
+          await assertRunning();
+        }
       }
       const account = await verifyAccount();
       const id = randomUUID();
@@ -825,7 +843,7 @@ export function createGateway(options: GatewayOptions): Gateway {
         acquirePages: async (
           request: AcquisitionRequest,
           pages: readonly string[],
-        ) => {
+        ): Promise<AcquisitionResult[]> => {
           const results: AcquisitionResult[] = [];
           try {
             grantOf(capability);

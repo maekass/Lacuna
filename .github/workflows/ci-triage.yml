@@ -95,3 +95,32 @@ jobs:
                 await github.rest.issues.createComment({ owner, repo, issue_number, body });
               }
             }
+
+  # Post-merge acquisition advisory. Reads the merged commit range and writes
+  # a summary; it never changes code, checks or pull requests.
+  post-merge-advisory:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Review merged acquisition changes
+        env:
+          MERGED_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          ACQUISITION_ADVISORY: "true"
+        run: |
+          base="$(git rev-parse "$MERGED_SHA^1")"
+          echo "## Post-merge advisory (CI: $CI_CONCLUSION)" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/acquisition-supervise.mjs "$base" "$MERGED_SHA"

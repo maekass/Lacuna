@@ -320,8 +320,9 @@ export function toMissionInputs(
       mediaType: "text/plain",
       text: isolateUntrusted(
         record.id,
-        `Source: ${record.canonicalUrl}\nStatus: ${record.verificationStatus}\n${content}`,
-      ).slice(0, MAX_TEXT_CHARS),
+        `Source: ${record.canonicalUrl}\nStatus: ${record.verificationStatus}\n${content}`
+          .slice(0, Math.floor(MAX_TEXT_CHARS / 2) - 500),
+      ),
     }));
 }
 
@@ -342,6 +343,7 @@ export async function runSwarmCycle(params: {
   claims?: readonly Claim[];
   changes?: readonly { path: string; content: string | null }[];
   creditCap: number;
+  consumerHealthAuthorized?: boolean;
   now?: () => number;
 }): Promise<SwarmCycle> {
   const now = params.now ?? Date.now;
@@ -373,10 +375,22 @@ export async function runSwarmCycle(params: {
       owners.set(request.id, swarm ?? "scientific_review");
       return request as AcquisitionRequest;
     });
-    const mission = screenMission(requests);
+    const mission = screenMission(
+      requests,
+      params.consumerHealthAuthorized === true,
+    );
     const before = await handleFor("strategic_advisory").records();
     const advisory = advise(mission.accepted, before, params.creditCap, now());
     const chosen = new Set(advisory.recommended.map((r) => r.requestId));
+    // Send refused targets through the gateway so they are logged as incidents.
+    for (const d of advisory.deferred) {
+      if (
+        d.reason === "Source is not allowlisted" ||
+        d.reason === "Request is invalid"
+      ) {
+        chosen.add(d.requestId);
+      }
+    }
     const queue: QueueItem[] = mission.accepted
       .filter((r) => chosen.has(r.id))
       .map((r) => ({

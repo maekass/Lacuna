@@ -4,3 +4,8 @@ SECURITY.md @maekass
 CONTRIBUTING.md @maekass
 src/data/dataset.verified.json @maekass
 scripts/pr-intake-gate.ts @maekass
+src/lib/acquisition/ @maekass
+scripts/acquisition.ts @maekass
+scripts/acquisition-supervise.mjs @maekass
+db/migrations/014_acquisition_gateway.sql @maekass
+data/acquisition/ @maekass

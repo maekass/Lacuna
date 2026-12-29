@@ -4,6 +4,25 @@ on:
   schedule:
     - cron: "17 3 * * *"
   workflow_dispatch:
+    inputs:
+      acquisition_action:
+        description: Evidence acquisition action for this run
+        type: choice
+        default: assurance
+        options: [assurance, smoke, cycle, benchmark, kill, release]
+      acquisition_file:
+        description: Committed JSON input file for a cycle
+        type: string
+        default: ""
+      acquisition_cap:
+        description: Credit cap for a cycle or benchmark (0-25)
+        type: string
+        default: "0"
+      acquisition_configuration:
+        description: Benchmark configuration
+        type: choice
+        default: official_only
+        options: [official_only, brightdata_only, combined]
 
 permissions:
   contents: read
@@ -118,3 +137,109 @@ jobs:
             exit 1
           fi
           echo "Discovery completed without publishing verified data."
+
+  # Evidence acquisition assurance. Scheduled runs only read billing state and
+  # report on the ledger. Credit-consuming actions need a manual dispatch.
+  acquisition-assurance:
+    needs: [daily-deal-discovery]
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: lacuna-data-assurance
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install deps
+        run: npm ci --ignore-scripts
+
+      - name: Ensure ledger schema
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run db:migrate
+
+      - name: Run dispatched acquisition action
+        if: github.event_name == 'workflow_dispatch' && inputs.acquisition_action != 'assurance'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SEC_EDGAR_USER_AGENT: ${{ secrets.SEC_EDGAR_USER_AGENT }}
+          BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
+          BRIGHTDATA_ENABLED: ${{ vars.BRIGHTDATA_ENABLED }}
+          BRIGHTDATA_ALLOW_OVERAGE: ${{ vars.BRIGHTDATA_ALLOW_OVERAGE }}
+          BRIGHTDATA_FREE_TIER_ONLY: ${{ vars.BRIGHTDATA_FREE_TIER_ONLY }}
+          BRIGHTDATA_MAX_PAID_SPEND_USD: ${{ vars.BRIGHTDATA_MAX_PAID_SPEND_USD }}
+          BRIGHTDATA_DAILY_REQUEST_LIMIT: ${{ vars.BRIGHTDATA_DAILY_REQUEST_LIMIT }}
+          BRIGHTDATA_MONTHLY_REQUEST_LIMIT: ${{ vars.BRIGHTDATA_MONTHLY_REQUEST_LIMIT }}
+          BRIGHTDATA_CACHE_ENABLED: ${{ vars.BRIGHTDATA_CACHE_ENABLED }}
+          BRIGHTDATA_CACHE_TTL_HOURS: ${{ vars.BRIGHTDATA_CACHE_TTL_HOURS }}
+          BRIGHTDATA_KILL_SWITCH: ${{ vars.BRIGHTDATA_KILL_SWITCH }}
+          ACTION: ${{ inputs.acquisition_action }}
+          INPUT_FILE: ${{ inputs.acquisition_file }}
+          CREDIT_CAP: ${{ inputs.acquisition_cap }}
+          CONFIGURATION: ${{ inputs.acquisition_configuration }}
+        run: |
+          out="artifacts/acquisition-action.json"
+          case "$ACTION" in
+            smoke) npm run acquisition -- smoke --out "$out" ;;
+            kill) npm run acquisition -- kill --operator "$GITHUB_ACTOR" --out "$out" ;;
+            release) npm run acquisition -- release --operator "$GITHUB_ACTOR" --out "$out" ;;
+            cycle) npm run acquisition -- cycle --file "$INPUT_FILE" --cap "$CREDIT_CAP" --out "$out" ;;
+            benchmark) npm run acquisition -- benchmark --configuration "$CONFIGURATION" --cap "$CREDIT_CAP" --out "$out" ;;
+            *) echo "::error::Unknown acquisition action"; exit 1 ;;
+          esac
+
+      - name: Report acquisition assurance
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        id: assurance
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}
+          BRIGHTDATA_ENABLED: ${{ vars.BRIGHTDATA_ENABLED }}
+          BRIGHTDATA_ALLOW_OVERAGE: ${{ vars.BRIGHTDATA_ALLOW_OVERAGE }}
+          BRIGHTDATA_FREE_TIER_ONLY: ${{ vars.BRIGHTDATA_FREE_TIER_ONLY }}
+          BRIGHTDATA_MAX_PAID_SPEND_USD: ${{ vars.BRIGHTDATA_MAX_PAID_SPEND_USD }}
+          BRIGHTDATA_DAILY_REQUEST_LIMIT: ${{ vars.BRIGHTDATA_DAILY_REQUEST_LIMIT }}
+          BRIGHTDATA_MONTHLY_REQUEST_LIMIT: ${{ vars.BRIGHTDATA_MONTHLY_REQUEST_LIMIT }}
+          BRIGHTDATA_CACHE_ENABLED: ${{ vars.BRIGHTDATA_CACHE_ENABLED }}
+          BRIGHTDATA_CACHE_TTL_HOURS: ${{ vars.BRIGHTDATA_CACHE_TTL_HOURS }}
+          BRIGHTDATA_KILL_SWITCH: ${{ vars.BRIGHTDATA_KILL_SWITCH }}
+        run: npm run acquisition -- assurance --out artifacts/acquisition-assurance.json
+
+      - name: Surface assurance status
+        if: ${{ !cancelled() }}
+        env:
+          OUTCOME: ${{ steps.assurance.outcome }}
+        run: |
+          report=artifacts/acquisition-assurance.json
+          if [ ! -f "$report" ]; then
+            echo "::error::Acquisition assurance did not produce a report."
+            exit 1
+          fi
+          node -e '
+            const r = require("./" + process.argv[1]);
+            for (const a of r.alerts) console.log("::warning::Acquisition budget alert " + a);
+            for (const m of r.openRemediation) console.log("::warning::" + m.replace(/[\r\n]/g, " "));
+            if (r.dataIntegrity.length) process.exit(1);
+          ' "$report"
+          test "$OUTCOME" = "success"
+
+      - name: Upload acquisition reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: acquisition-assurance
+          path: artifacts/acquisition-*.json
+          if-no-files-found: ignore
+          retention-days: 30

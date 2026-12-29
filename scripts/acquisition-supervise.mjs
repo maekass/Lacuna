@@ -1,25 +1,34 @@
 /** Run acquisition supervision over an exact commit range. */
 
 import { execFileSync } from "node:child_process";
-import { appendFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { appendFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import process from "node:process";
 import { pathToFileURL } from "node:url";
 
-const rulesUrl = process.argv[4]
-  ? pathToFileURL(resolve(process.argv[4])).href
-  : "../src/lib/acquisition/supervisionRules.mjs";
-const { renderSupervision, superviseChange } = await import(rulesUrl);
-const [base, head] = process.argv.slice(2, 4);
+const RULES = "src/lib/acquisition/supervisionRules.mjs";
 const git = (args) =>
-  execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+  execFileSync("git", args, {
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+const show = (sha, path) => {
+  try {
+    return git(["show", `${sha}:${path}`]);
+  } catch {
+    return null;
+  }
+};
 
+const base = process.argv[2] || process.env.ACQUISITION_BASE_SHA;
+const head = process.argv[3] || process.env.ACQUISITION_HEAD_SHA;
 if (!/^[0-9a-f]{40}$/.test(base ?? "") || !/^[0-9a-f]{40}$/.test(head ?? "")) {
-  console.error(
-    "usage: acquisition-supervise.mjs <base-sha> <head-sha> [rules-module]",
-  );
+  console.error("usage: acquisition-supervise.mjs <base-sha> <head-sha>");
   process.exit(2);
 }
+
 const mergeBase = git(["merge-base", base, head]).trim();
 const parts = git([
   "diff",
@@ -38,16 +47,34 @@ for (let i = 0; i < parts.length; i += 2) {
     continue;
   }
   const scannable =
-    /\.(m?[jt]sx?|cjs|py|sh|ya?ml|md|sql|json|example|toml|txt|env)$/.test(
-      path,
-    );
-  const content = scannable ? git(["show", `${head}:${path}`]) : "";
+    /(^|\/)(Dockerfile|\.env[^/]*)$|\.(m?[jt]sx?|cjs|py|sh|ya?ml|md|sql|json|example|toml|txt|env|bash)$/
+      .test(path);
+  const content = scannable ? show(head, path) ?? "" : "";
   files.push({ path, status, content });
 }
-const result = superviseChange({ base: mergeBase, head, files });
-const text = renderSupervision(result);
+
+// Rules from the base commit still apply when a change rewrites them.
+const sources = [
+  ...new Set([show(mergeBase, RULES), show(head, RULES)].filter(Boolean)),
+];
+const scratch = mkdtempSync(join(tmpdir(), "acquisition-supervise-"));
+const rendered = new Set();
+let blocked = sources.length === 0;
+try {
+  for (const [i, source] of sources.entries()) {
+    const file = join(scratch, `rules-${i}.mjs`);
+    writeFileSync(file, source);
+    const rules = await import(pathToFileURL(file).href);
+    const result = rules.superviseChange({ base: mergeBase, head, files });
+    rendered.add(rules.renderSupervision(result));
+    blocked = blocked || result.blocked;
+  }
+} finally {
+  rmSync(scratch, { recursive: true, force: true });
+}
+const text = [...rendered].join("\n") || "No supervision rules found.\n";
 console.log(text);
 if (process.env.GITHUB_STEP_SUMMARY) {
   appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
 }
-process.exit(result.blocked ? 1 : 0);
+process.exit(blocked && process.env.ACQUISITION_ADVISORY !== "true" ? 1 : 0);

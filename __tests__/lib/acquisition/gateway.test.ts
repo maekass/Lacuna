@@ -1,5 +1,5 @@
 import { inspect } from "node:util";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { SAFETY_RESERVE_CREDITS } from "@/lib/acquisition/budget";
 import { loadAcquisitionConfig } from "@/lib/acquisition/config";
 import type { AcquisitionResult } from "@/lib/acquisition/contracts";
@@ -598,8 +598,13 @@ describe("Postgres ledger", () => {
   it("fails closed when the ledger is unavailable", async () => {
     const pg = pgMemStore();
     await pg.teardown();
-    const h = harness(world(), { store: pg.store });
-    expect(code(await h.agent.acquire(request()))).toBe("ledger_unavailable");
-    expect(h.fetches()).toBe(0);
+    vi.stubEnv("DATABASE_URL", "");
+    try {
+      const h = harness(world(), { store: pg.store });
+      expect(code(await h.agent.acquire(request()))).toBe("ledger_unavailable");
+      expect(h.fetches()).toBe(0);
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 });

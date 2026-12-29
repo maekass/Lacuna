@@ -33,6 +33,8 @@ jobs:
     steps:
       - name: Setup repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -118,6 +120,8 @@ jobs:
     steps:
       - name: Setup repo
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -207,6 +211,42 @@ jobs:
             if (result.status !== 0) {
               core.setFailed("PR intake gate failed.");
             }
+
+      - name: Acquisition supervision
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          ACQUISITION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ACQUISITION_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$ACQUISITION_BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$ACQUISITION_BASE_SHA^{commit}" 2>/dev/null; then
+            echo "::error::Acquisition supervision cannot find the base commit."
+            exit 1
+          fi
+          if git cat-file -e "$ACQUISITION_BASE_SHA:scripts/acquisition-supervise.mjs" 2>/dev/null; then
+            git show "$ACQUISITION_BASE_SHA:scripts/acquisition-supervise.mjs" > "$RUNNER_TEMP/acquisition-supervise.mjs"
+            node "$RUNNER_TEMP/acquisition-supervise.mjs" "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"
+          else
+            npm run acquisition:supervise -- "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"
+          fi
+
+      - name: Acquisition dependency scan
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA...$HEAD_SHA" -- package-lock.json package.json; then
+            echo "Dependencies are unchanged."
+            exit 0
+          fi
+          npm audit --omit=dev --json > "$RUNNER_TEMP/audit.json" || true
+          node -e '
+            const audit = require(process.argv[1]);
+            const counts = audit.metadata && audit.metadata.vulnerabilities;
+            if (!counts) { console.log("::warning::Dependency scan returned no result."); process.exit(0); }
+            console.log("Production dependency advisories: " + JSON.stringify(counts));
+            if (counts.critical || counts.high) console.log("::warning::Review high or critical dependency advisories before merging.");
+          ' "$RUNNER_TEMP/audit.json"
 
       # Prefer npm scripts (npx deno@2.1.4) over denoland/setup-deno — the
       # action's GitHub release download flakes with TypeError: terminated.

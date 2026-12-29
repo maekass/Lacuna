@@ -8,6 +8,8 @@ const CONFIG = "src/lib/acquisition/config.ts";
 const GATEWAY = "src/lib/acquisition/gateway.ts";
 const CLI = "scripts/acquisition.ts";
 const RULES = "src/lib/acquisition/supervisionRules.mjs";
+const SUPERVISOR = "scripts/acquisition-supervise.mjs";
+const CI = ".github/workflows/deno.yml";
 const DAILY = ".github/workflows/daily-deal-discovery.yml";
 const LIB = "src/lib/acquisition/";
 const TESTS = "__tests__/lib/acquisition/";
@@ -29,7 +31,8 @@ export function reviewFile(file) {
   if (path === RULES || file.content === null) {
     if (
       file.content === null &&
-      (path === CONFIG || path === GATEWAY || path === `${LIB}budget.ts`)
+      (path === CONFIG || path === GATEWAY || path === `${LIB}budget.ts` ||
+        path === RULES || path === SUPERVISOR || path === CI)
     ) {
       add("security_regression", "block", "A control module was removed");
     }
@@ -65,6 +68,15 @@ export function reviewFile(file) {
     add("security_regression", "block", "A credential appears to be committed");
   }
   if (isWorkflow) {
+    if (
+      path === CI && !/npm run acquisition:supervise/.test(text)
+    ) {
+      add(
+        "security_regression",
+        "block",
+        "CI no longer supervises acquisition",
+      );
+    }
     if (/BRIGHTDATA_/.test(text)) {
       if (path !== DAILY) {
         add(
@@ -83,7 +95,17 @@ export function reviewFile(file) {
           "Bright Data secrets are reachable from an untrusted trigger",
         );
       }
-      if (!/name:\s*lacuna-data-assurance\b/.test(text)) {
+      const jobs = text.slice(text.indexOf("\njobs:")).split(
+        /\n(?= {2}[A-Za-z0-9_-]+:)/,
+      );
+      const users = jobs.filter((j) => /BRIGHTDATA_/.test(j)).join("\n");
+      const prelude = text.slice(0, Math.max(text.indexOf("\njobs:"), 0));
+      const leaking = /BRIGHTDATA_/.test(prelude) ||
+        jobs.filter((j) => /BRIGHTDATA_/.test(j)).some((j) =>
+          !/environment:\s*\n\s+name:\s*lacuna-data-assurance\b/.test(j) ||
+          !/\n\s+if:.*github\.ref == 'refs\/heads\/main'/.test(j)
+        );
+      if (leaking || !/name:\s*lacuna-data-assurance\b/.test(users)) {
         add(
           "unauthorized_spending",
           "block",
@@ -156,7 +178,10 @@ export function reviewFile(file) {
     }
   }
   if (
-    path !== CLI && /lib\/acquisition\/(?!contracts|governance)/.test(text) &&
+    path !== CLI &&
+    /lib\/acquisition\/(?!contracts|governance|supervisionRules\.mjs)/.test(
+      text,
+    ) &&
     !path.startsWith(LIB)
   ) {
     add(
@@ -328,6 +353,14 @@ export function superviseChange(change) {
       severity: "warn",
       path: touched[0].path,
       message: "Acquisition code changed without an acquisition test change",
+    });
+  }
+  if (change.files.some((f) => f.path === SUPERVISOR)) {
+    findings.push({
+      category: "security_regression",
+      severity: "warn",
+      path: SUPERVISOR,
+      message: "Supervision runner changed and needs owner review",
     });
   }
   if (change.files.some((f) => f.path === RULES)) {
