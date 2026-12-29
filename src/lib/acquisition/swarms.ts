@@ -400,7 +400,7 @@ export async function runSwarmCycle(params: {
     const outcomes = await drainQueue(queue, params.creditCap);
 
     const stored = await handleFor("scientific_review").records();
-    const reconciled = reconcile(stored);
+    const reconciled = reconcile(stored, now());
     for (const [i, record] of reconciled.entries()) {
       if (JSON.stringify(record) !== JSON.stringify(stored[i])) {
         const content = await params.store.evidenceContent(record.id);

@@ -55,7 +55,6 @@ export const acquisitionRequestSchema = z.strictObject({
     reason: z.enum(GAP_REASONS),
     detail: z.string().trim().min(12).max(300),
   }).optional(),
-  publicationDate: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/).optional(),
 });
 
 export type AcquisitionRequest = z.input<typeof acquisitionRequestSchema>;

@@ -545,7 +545,7 @@ export function extractEvidence(
     };
   }
   const text = policy.directApi
-    ? content.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ")
+    ? content.replace(/<[^<>]*>/g, " ").replace(/\s+/g, " ")
     : content;
   const found = extractNarrative(text, policy, url);
   return { ...found, assertions: dedupe(found.assertions) };

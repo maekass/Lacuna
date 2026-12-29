@@ -72,6 +72,7 @@ const { values, positionals } = parseArgs({
     id: { type: "string" },
     assertions: { type: "string" },
     operator: { type: "string" },
+    "publication-date": { type: "string" },
     reason: { type: "string" },
     out: { type: "string" },
     "changes": { type: "string" },
@@ -397,7 +398,7 @@ async function main(): Promise<number> {
     );
     const version = await store.saveEvidence(next, content);
     const all = await store.listEvidence();
-    const reconciled = reconcile(all);
+    const reconciled = reconcile(all, Date.now());
     for (const [i, item] of reconciled.entries()) {
       if (JSON.stringify(item) === JSON.stringify(all[i])) continue;
       const body = await store.evidenceContent(item.id);
@@ -408,12 +409,16 @@ async function main(): Promise<number> {
   }
   if (command === "promote") {
     const { record, content } = await evidence(store);
+    const now = Date.now();
+    const current = reconcile(await store.listEvidence(), now)
+      .find((r) => r.id === record.id) ?? record;
     const next = promoteRecord(
-      record,
+      current,
       content,
       required("operator"),
       required("assertions").split(","),
-      Date.now(),
+      now,
+      values["publication-date"],
     );
     emit({ version: await store.saveEvidence(next, content), record: next });
     return 0;

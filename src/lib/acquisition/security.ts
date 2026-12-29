@@ -113,13 +113,31 @@ function scanStructure(text: string): void {
   }
 }
 
+function dropBlocks(text: string, open: string, close: string): string {
+  const lower = text.toLowerCase();
+  if (lower.length !== text.length) return text;
+  let out = "";
+  let at = 0;
+  while (at < text.length) {
+    const start = lower.indexOf(open, at);
+    if (start < 0) break;
+    const end = lower.indexOf(close, start + open.length);
+    if (end < 0) break;
+    out += `${text.slice(at, start)} `;
+    at = end + close.length;
+  }
+  return out + text.slice(at);
+}
+
 /** Strip markup, control characters and invisible characters from content. */
 export function sanitizeContent(raw: string): string {
-  return raw
-    .normalize("NFKC")
-    .replace(/<(script|style|noscript|template)[\s\S]*?<\/\1>/gi, " ")
-    .replace(/<!--[\s\S]*?-->/g, " ")
-    .replace(/<\/?[a-zA-Z][^>]*>/g, " ")
+  let text = raw.normalize("NFKC");
+  text = dropBlocks(text, "<!--", "-->");
+  for (const tag of ["script", "style", "noscript", "template"]) {
+    text = dropBlocks(text, `<${tag}`, `</${tag}>`);
+  }
+  return text
+    .replace(/<\/?[a-zA-Z][^<>]*>/g, " ")
     .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
     .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "")
     .replace(/&nbsp;/g, " ")
@@ -207,7 +225,7 @@ export function robotsAllows(
   let current: string[] = [];
   let inRules = false;
   for (const line of robots.split(/\r?\n/)) {
-    const clean = line.replace(/#.*/, "").trim();
+    const clean = line.split("#", 1)[0].trim();
     const colon = clean.indexOf(":");
     if (colon < 0) continue;
     const field = clean.slice(0, colon).trim().toLowerCase();
@@ -217,7 +235,7 @@ export function robotsAllows(
         current = [];
         inRules = false;
       }
-      const name = value.toLowerCase();
+      const name = value.toLowerCase().split("/")[0];
       current.push(name);
       if (!groups.has(name)) groups.set(name, []);
     } else if (field === "allow" || field === "disallow") {
@@ -233,16 +251,30 @@ export function robotsAllows(
   const rules = groups.get(agent) ?? groups.get("*") ?? [];
   let best: Rule | null = null;
   for (const rule of rules) {
-    const anchored = rule.pattern.endsWith("$");
-    const body = (anchored ? rule.pattern.slice(0, -1) : rule.pattern)
-      .split("*")
-      .map((part) => part.replace(/[.+?^${}()|[\]\\]/g, "\\$&"))
-      .join(".*");
-    if (!new RegExp(`^${body}${anchored ? "$" : ""}`).test(path)) continue;
+    if (!robotsMatch(rule.pattern, path)) continue;
     if (
       !best || rule.pattern.length > best.pattern.length ||
       (rule.pattern.length === best.pattern.length && rule.allow)
     ) best = rule;
   }
   return best ? best.allow : true;
+}
+
+function robotsMatch(pattern: string, path: string): boolean {
+  const anchored = pattern.endsWith("$");
+  const parts = (anchored ? pattern.slice(0, -1) : pattern).split("*");
+  if (!path.startsWith(parts[0])) return false;
+  let at = parts[0].length;
+  if (parts.length === 1) return !anchored || at === path.length;
+  const last = parts.length - 1;
+  for (let i = 1; i < last; i++) {
+    const found = path.indexOf(parts[i], at);
+    if (found < 0) return false;
+    at = found + parts[i].length;
+  }
+  const tail = parts[last];
+  if (anchored) {
+    return path.length - tail.length >= at && path.endsWith(tail);
+  }
+  return path.indexOf(tail, at) >= 0;
 }

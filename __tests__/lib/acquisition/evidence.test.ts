@@ -69,7 +69,6 @@ async function pair(pageEnrollment: number) {
   const page = await h.agent.acquire(request({
     id: "page",
     url: STUDY_PAGE,
-    publicationDate: "2018-09-18",
     gap: {
       reason: "independent_reconciliation",
       detail: "Reconcile the registry page",
@@ -118,6 +117,7 @@ describe("provenance and governance", () => {
           "reviewer",
           [enrollment.id],
           h.w.now,
+          "2018-09-18",
         )
       ).toThrow(/corroborated/);
     }
@@ -166,6 +166,26 @@ describe("provenance and governance", () => {
       )[0].verdict,
     )
       .toBe("supported");
+  });
+
+  it("withdraws a verified fact once fresh evidence conflicts", async () => {
+    const { h, official, page } = await pair(872);
+    const [left] = reconcile([official.record, page.record], h.w.now);
+    const enrollment = left.assertions.find((a) => a.field === "enrollment")!;
+    const promoted = promoteRecord(left, official.content, "reviewer", [
+      enrollment.id,
+    ], h.w.now);
+    const other = {
+      ...page.record,
+      id: `ev_${"0".repeat(24)}`,
+      assertions: page.record.assertions.map((a) =>
+        a.field === "enrollment" ? { ...a, value: "901" } : a
+      ),
+    };
+    const [after] = reconcile([promoted, other], h.w.now);
+    expect(validatedFacts([after], h.w.now)).toEqual([]);
+    const later = h.w.now + 48 * 3_600_000;
+    expect(reconcile([promoted, other], later)[0]).toBe(promoted);
   });
 
   it("quarantines unsupported financial assertions", async () => {

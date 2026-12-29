@@ -155,12 +155,16 @@ function isPrimary(record: EvidenceRecord): boolean {
  */
 export function reconcile(
   records: readonly EvidenceRecord[],
+  now?: number,
 ): EvidenceRecord[] {
+  const eligible = (record: EvidenceRecord) =>
+    now === undefined || isFresh(record, now);
   const groups = new Map<
     string,
     { record: EvidenceRecord; assertion: Assertion }[]
   >();
   for (const record of records) {
+    if (!eligible(record)) continue;
     if (
       record.verificationStatus === "quarantined" ||
       record.verificationStatus === "rejected"
@@ -176,13 +180,15 @@ export function reconcile(
   }
   return records.map((record) => {
     if (
+      !eligible(record) ||
       record.verificationStatus === "quarantined" ||
       record.verificationStatus === "rejected"
     ) return record;
     const conflicts = new Set(record.conflictingEvidence);
     const assertions = record.assertions.map((assertion): Assertion => {
       if (
-        assertion.status !== "unverified" && assertion.status !== "corroborated"
+        assertion.status !== "unverified" &&
+        assertion.status !== "corroborated" && assertion.status !== "verified"
       ) return assertion;
       if (assertion.kind !== "observed_fact") return assertion;
       const peers =
@@ -208,6 +214,7 @@ export function reconcile(
           };
         }
       }
+      if (assertion.status === "verified") return assertion;
       const agreeing = peers.filter((p) =>
         normalizedValue(p.assertion) === value &&
         p.assertion.unit === assertion.unit &&
@@ -222,8 +229,9 @@ export function reconcile(
     return {
       ...record,
       assertions,
-      conflictingEvidence: [...conflicts],
-      verificationStatus: record.verificationStatus === "verified"
+      conflictingEvidence: [...conflicts].slice(0, 200),
+      verificationStatus: record.verificationStatus === "verified" &&
+          assertions.some((a) => a.status === "verified")
         ? "verified"
         : anyCorroborated
         ? "corroborated"
@@ -242,6 +250,7 @@ export function promoteRecord(
   reviewer: string,
   assertionIds: readonly string[],
   now: number,
+  reviewerPublicationDate?: string,
 ): EvidenceRecord {
   checkProvenance(record, content);
   if (!reviewer.trim()) {
@@ -262,7 +271,12 @@ export function promoteRecord(
       "Quarantined or rejected evidence cannot be verified",
     );
   }
-  if (record.publicationDate === null) {
+  const publicationDate = record.publicationDate ?? reviewerPublicationDate ??
+    null;
+  if (
+    publicationDate === null ||
+    !/^\d{4}(-\d{2}(-\d{2})?)?$/.test(publicationDate)
+  ) {
     throw new AcquisitionError(
       "provenance_incomplete",
       "Publication date is required before verification",
@@ -285,6 +299,10 @@ export function promoteRecord(
   }
   return evidenceRecordSchema.parse({
     ...record,
+    publicationDate,
+    flags: record.publicationDate === null
+      ? [...record.flags, "publication_date_from_reviewer"].slice(-20)
+      : record.flags,
     verificationStatus: "verified",
     reviewedBy: reviewer.trim(),
     assertions: record.assertions.map((
@@ -341,7 +359,9 @@ export function fieldCoverage(
     if (fact.assertion.domain !== domain) continue;
     (observed[fact.assertion.field] ??= []).push(fact);
   }
-  const estimates = records.flatMap((r) => r.assertions).filter((a) =>
+  const estimates = records.filter((r) => isFresh(r, now)).flatMap((r) =>
+    r.assertions
+  ).filter((a) =>
     a.domain === domain && a.kind !== "observed_fact" &&
     a.status !== "quarantined" && a.status !== "rejected"
   );

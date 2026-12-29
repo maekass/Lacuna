@@ -104,7 +104,7 @@ export function scoreConfiguration(
     recordCount += records.length;
     freshCount += records.filter((r) => isFresh(r, options.now)).length;
 
-    if (configuration === "combined") records = reconcile(records);
+    if (configuration === "combined") records = reconcile(records, options.now);
     const claims = records.flatMap((r) => r.assertions.map((a) => ({ r, a })))
       .filter(({ a }) =>
         a.subject === item.subject &&

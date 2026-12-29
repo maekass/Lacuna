@@ -52,7 +52,6 @@ import { assertMission } from "./mission";
 import {
   detectAccessBarrier,
   detectPromptInjection,
-  MAX_CONTENT_CHARS,
   redactValue,
   robotsAllows,
   sanitizeContent,
@@ -550,9 +549,7 @@ export function createGateway(options: GatewayOptions): Gateway {
   ): EvidenceRecord {
     const retrievedAt = now();
     const contentHash = sha256(content);
-    const injection = detectPromptInjection(
-      content.slice(0, MAX_CONTENT_CHARS),
-    );
+    const injection = detectPromptInjection(content);
     const extraction = extractEvidence(
       content,
       source.policy,
@@ -567,8 +564,7 @@ export function createGateway(options: GatewayOptions): Gateway {
       canonicalUrl: source.canonicalUrl,
       sourceId: source.policy.id,
       sourceOrganization: source.policy.organization,
-      publicationDate: extraction.publicationDate ?? request.publicationDate ??
-        null,
+      publicationDate: extraction.publicationDate,
       retrievedAt: new Date(retrievedAt).toISOString(),
       contentHash,
       acquisitionMethod: method,
