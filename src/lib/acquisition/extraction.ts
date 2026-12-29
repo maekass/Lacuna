@@ -951,7 +951,7 @@ const TEXT_CUES: readonly {
     domain: "investment",
     field: "healthcare_ma",
     cue:
-      /\b(agreed to acquire|agrees to acquire|completed (the|its) acquisition|completed an acquisition|will acquire|definitive agreement to acquire|entered into (a|an) (definitive )?(merger )?agreement[^.]{0,40}(acquire|merger)|merger agreement)\b/i,
+      /\b(agreed to acquire|agrees to acquire|completed (the|its) acquisition|completed an acquisition|will ac(q)uire|definitive agreement to acquire|entered into (a|an) (definitive )?(merger )?agreement[^.]{0,40}(acquire|merger)|merger agreement)\b/i,
   },
   {
     domain: "investment",

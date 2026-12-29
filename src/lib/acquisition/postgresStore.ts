@@ -15,12 +15,14 @@ import {
   chainEvent,
   checkLearning,
   type ControlState,
+  evidenceHeads,
   firstRevision,
   type LearningRecord,
   type LedgerEvent,
   type LedgerKind,
   nextRevision,
   pickPrevious,
+  revisionDigest,
   sourceKey,
   usageTotals,
   usageWindowStart,
@@ -346,13 +348,7 @@ export function createPostgresStore(): AcquisitionStore {
           { seq: Number(c.ledger_seq), hash: String(c.ledger_hash) },
           Number(r.total),
         );
-        const revisions = new Map<string, number>();
-        for (const e of events) {
-          if (e.kind === "evidence") revisions.set(e.key, 1);
-          if (e.kind === "review") {
-            revisions.set(e.key, Number(e.detail.revision));
-          }
-        }
+        const revisions = evidenceHeads(events);
         const heads = await tx(
           "SELECT id, version, latest, head_id, source_key, record FROM acq_evidence WHERE latest = TRUE OR head_id IS NOT NULL",
         );
@@ -365,7 +361,8 @@ export function createPostgresStore(): AcquisitionStore {
             if (
               !h.latest || h.head_id !== id || record.id !== id ||
               record.revision !== Number(h.version) ||
-              revisions.get(id) !== record.revision ||
+              revisions.get(id)?.revision !== record.revision ||
+              revisions.get(id)?.digest !== revisionDigest(record) ||
               h.source_key !== sourceKey(record)
             ) throw new Error("mismatch");
           } catch {
@@ -452,6 +449,7 @@ export function createPostgresStore(): AcquisitionStore {
         await insertEvidence(tx, stored, content, at);
         await appendLocked(tx, "evidence", stored.id, at, 0, {
           hash: stored.contentHash,
+          recordDigest: revisionDigest(stored),
         });
         return stored;
       }),
@@ -475,6 +473,7 @@ export function createPostgresStore(): AcquisitionStore {
           await appendLocked(tx, "review", next.id, at, 0, {
             ...detail,
             revision: next.revision,
+            recordDigest: revisionDigest(next),
           });
           out.push(next);
         }

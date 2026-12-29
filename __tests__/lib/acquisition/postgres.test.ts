@@ -10,9 +10,16 @@ import process from "node:process";
 import { Pool } from "pg";
 import { afterEach, describe, expect, it } from "vitest";
 import { buildAssuranceReport } from "@/lib/acquisition/assurance";
+import { createReviewService } from "@/lib/acquisition/review";
 import { createPostgresStore } from "@/lib/acquisition/postgresStore";
 import { closePool, setPoolForTests } from "@/lib/data/dbClient";
-import { harness, request, START, world } from "../../helpers/acquisition";
+import {
+  harness,
+  request,
+  START,
+  TRIAL,
+  world,
+} from "../../helpers/acquisition";
 import { storeContract } from "../../helpers/acquisitionStore";
 
 const URL_ = process.env.ACQUISITION_TEST_DATABASE_URL;
@@ -174,5 +181,34 @@ describe.skipIf(!URL_)("PostgreSQL acquisition ledger", () => {
       `Evidence record ${id} is inconsistent`,
       "Learning chain breaks at 1",
     ]);
+  });
+
+  it("refuses to release an edited evidence revision", async () => {
+    const db = await open();
+    cleanup = db.teardown;
+    const h = harness(world(), { store: db.store });
+    const got = await h.agent.acquire(request({ url: TRIAL }));
+    if (!got.ok) throw new Error("failed");
+    const review = createReviewService(db.store, () => h.w.now);
+    const done = await review.promote(got.record.id, {
+      reviewer: "reviewer",
+      assertionIds: [got.record.assertions[0].id],
+      allowOfficialPrimary: true,
+    });
+    expect(await review.facts()).toHaveLength(1);
+    const edited = JSON.stringify({ ...done, reviewedBy: "someone-else" });
+    const client = await db.pool.connect();
+    await client.query("SET session_replication_role = replica");
+    await client.query("UPDATE acq_evidence SET record = $1 WHERE latest", [
+      edited,
+    ]);
+    await client.query("SET session_replication_role = origin");
+    client.release();
+    expect(await db.store.audit()).toEqual([
+      `Evidence record ${done.id} is inconsistent`,
+    ]);
+    await expect(review.facts()).rejects.toMatchObject({
+      code: "provenance_incomplete",
+    });
   });
 });

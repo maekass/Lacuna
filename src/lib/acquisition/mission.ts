@@ -4,10 +4,10 @@ import type { Objective, ParsedRequest } from "./contracts";
 import { AcquisitionError } from "./errors";
 
 export const CONSUMER_HEALTH_TERMS =
-  /\b(wellness|lifestyle|supplement brand|skincare|cosmetics|fitness app|self[- ]care|influencer|diet plan|consumer wellness|fertility tracker app)\b/i;
+  /\b(wellness|lifestyle|supplement brand|skin\s?care|cosmetics(?![- ]free)|fitness app|tracking app|gummies|dietary supplements?|self[- ]care|influencer|diet plan|consumer wellness|fertility tracker app)\b/i;
 
 const OFF_TOPIC_TARGETS =
-  /\b(hunting|fishing licen[sc]e|parking permit|lottery|gambling|food safety|food recalls?|outbreaks of foodborne|automotive|automobile|cryptocurrency)\b/i;
+  /\b(hunting|fishing licen[sc]e|parking permit|lottery|gambling|food safety|food recalls?|outbreaks of foodborne|automotive|automobile|cryptocurrency|tobacco products?|animal veterinary|veterinary)\b/i;
 
 /** Sources the precision-medicine review excluded from acquisition scope. */
 const EXCLUDED_TARGETS =
@@ -59,7 +59,7 @@ export function assessMission(
   if (
     OFF_TOPIC_TARGETS.test(target) ||
     OFF_TOPIC_TARGETS.test(request.materiality) ||
-    /\b(ice cream|peanuts?|salmonella|listeria)\b/i.test(
+    /\bundeclared (milk|peanuts?|eggs?|soy|wheat|nuts?)\b/i.test(
       `${target} ${request.materiality}`,
     )
   ) {

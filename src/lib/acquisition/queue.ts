@@ -39,10 +39,20 @@ export interface QueueOutcome {
   skipped: "halted" | "credit_cap" | null;
 }
 
-interface Entry {
+const REQUEST_REFUSALS: ReadonlySet<AcquisitionErrorCode> = new Set([
+  "unauthorized_agent",
+  "gap_not_documented",
+  "mission_rejected",
+  "invalid_request",
+]);
+
+interface Candidate {
   gateway: AgentGateway;
   request: ParsedRequest;
-  sharedWith: string[];
+}
+
+interface Entry {
+  candidates: Candidate[];
   order: number;
   sourceRank: number;
 }
@@ -71,34 +81,21 @@ export async function drainQueue(
         identity = `invalid:${order}`;
       }
     }
-    const held = merged.get(identity);
-    if (!held) {
-      merged.set(identity, {
-        gateway: item.gateway,
-        request,
-        sharedWith: [],
-        order,
-        sourceRank,
-      });
-      return;
-    }
-    const replace = request.gap || !held.request.gap
-      ? (request.gap && !held.request.gap) ||
-        PRIORITIES[request.priority] < PRIORITIES[held.request.priority]
-      : false;
-    if (replace) {
-      merged.set(identity, {
-        gateway: item.gateway,
-        request,
-        sharedWith: [...held.sharedWith, held.request.id],
-        order: held.order,
-        sourceRank,
-      });
-    } else {
-      held.sharedWith.push(request.id);
-    }
+    const held = merged.get(identity) ?? { candidates: [], order, sourceRank };
+    held.candidates.push({ gateway: item.gateway, request });
+    merged.set(identity, held);
   });
-  const priority = (e: Entry) => PRIORITIES[e.request.priority] ?? 99;
+  for (const [identity, entry] of merged) {
+    const paid = identity.startsWith("brightdata_fetch_api|");
+    const gapless = (c: Candidate) => (paid && !c.request.gap ? 1 : 0);
+    entry.candidates.sort((a, b) =>
+      gapless(a) - gapless(b) ||
+      (PRIORITIES[a.request.priority] ?? 99) -
+        (PRIORITIES[b.request.priority] ?? 99)
+    );
+  }
+  const rank = (c: Candidate) => PRIORITIES[c.request.priority] ?? 99;
+  const priority = (e: Entry) => rank(e.candidates[0]);
   const ordered = [...merged.entries()].sort(([, a], [, b]) =>
     priority(a) - priority(b) || a.sourceRank - b.sourceRank ||
     a.order - b.order
@@ -109,33 +106,54 @@ export async function drainQueue(
   let providerHalted = false;
   let limitedFrom = Infinity;
   for (const [identity, entry] of ordered) {
-    const base = { requestId: entry.request.id, sharedWith: entry.sharedWith };
+    const ids = entry.candidates.map((c) => c.request.id);
+    const outcome = (at: number) => ({
+      requestId: ids[at],
+      sharedWith: ids.filter((_, i) => i !== at),
+    });
     if (halted) {
-      outcomes.push({ ...base, result: null, skipped: "halted" });
+      outcomes.push({ ...outcome(0), result: null, skipped: "halted" });
       continue;
     }
     const paid = identity.startsWith("brightdata_fetch_api|");
     if (paid) {
       const blocked = providerHalted || priority(entry) >= limitedFrom;
       const capped = spent >= creditCap;
-      if ((blocked || capped) && !(await isCached(entry.request))) {
+      if (
+        (blocked || capped) && !(await isCached(entry.candidates[0].request))
+      ) {
         outcomes.push({
-          ...base,
+          ...outcome(0),
           result: null,
           skipped: blocked ? "halted" : "credit_cap",
         });
         continue;
       }
     }
-    const result = await entry.gateway.acquire(entry.request);
-    spent += result.creditsSpent;
-    outcomes.push({ ...base, result, skipped: null });
+    // A refusal specific to one requester leaves the result to the next one.
+    let at = 0;
+    let result: AcquisitionResult;
+    for (;;) {
+      const candidate = entry.candidates[at];
+      result = await candidate.gateway.acquire(candidate.request);
+      spent += result.creditsSpent;
+      if (
+        result.ok || !REQUEST_REFUSALS.has(result.error.code) ||
+        at === entry.candidates.length - 1
+      ) break;
+      at += 1;
+      if (paid && rank(entry.candidates[at]) >= limitedFrom) {
+        at -= 1;
+        break;
+      }
+    }
+    outcomes.push({ ...outcome(at), result, skipped: null });
     if (result.ok) continue;
     const code = result.error.code;
     if (HALTING.has(code)) halted = true;
     else if (paid && PROVIDER_HALTING.has(code)) providerHalted = true;
     else if (paid && (code === "daily_limit" || code === "monthly_limit")) {
-      limitedFrom = Math.min(limitedFrom, priority(entry));
+      limitedFrom = Math.min(limitedFrom, rank(entry.candidates[at]));
     }
   }
   return outcomes;

@@ -71,6 +71,7 @@ const REQUIRED = {
     "store.reserve(",
     "assertReservation(evaluateBudget(params)",
     "assertRunCap(); runCredits += CREDITS_PER_FETCH;",
+    "const runCap = Math.min( options.runCreditCap ?? RUN_CREDIT_CAP, RUN_CREDIT_CAP, );",
     "detectPromptInjection(",
     "checkProvenance(",
     "redactValue(",
@@ -158,6 +159,10 @@ const KILL_JOB =
 /** Digest of the approved acquisition workflow steps. */
 const ASSURANCE_DIGEST =
   "1ee83d43f304cfb89d3fd1cc715cf714f684e68de41f21ae2ec1b24b009c4bf4";
+
+/** Digest of the approved budget policy. */
+const BUDGET_DIGEST =
+  "d9b123c45bd1668255c24510d82d9f88f76cf487b710af9f5afee22b50f4f206";
 
 const PROVENANCE = [
   "schemaVersion",
@@ -258,6 +263,15 @@ export function reviewFile(file) {
         add(category, "block", `${label} is missing: ${needle}`);
       }
     }
+  }
+  if (
+    path === "src/lib/acquisition/budget.ts" && sha256(text) !== BUDGET_DIGEST
+  ) {
+    add(
+      "unauthorized_spending",
+      "block",
+      "The budget policy differs from the approved policy",
+    );
   }
   if (path === MIGRATION) return out;
 
@@ -407,6 +421,7 @@ export function reviewFile(file) {
       if (
         /BRIGHTDATA_|lacuna-data-assurance/.test(prelude) ||
         users.some((j) =>
+          !/^ {2}acquisition-(kill|assurance):/.test(j) ||
           !/\n {4}environment:\s*\n\s+name:\s*lacuna-data-assurance\s*(\n|$)/
             .test(j) ||
           !/\n {4}if: [^\n]*github\.ref == 'refs\/heads\/main'/.test(j) ||

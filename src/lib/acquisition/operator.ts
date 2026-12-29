@@ -30,6 +30,7 @@ import { AcquisitionError, describeError, toAcquisitionError } from "./errors";
 import { acquisitionSlice } from "./evaluation";
 import { EXTRACTION_VERSION } from "./extraction";
 import type { Gateway, GatewayOptions } from "./gateway";
+import { isFresh } from "./governance";
 import type { AcquisitionStore } from "./ledger";
 import { createReviewService } from "./review";
 import {
@@ -160,7 +161,20 @@ function invalid(message: string): never {
 }
 
 /** Redacted view of a record. Quote text stays out unless asked for. */
-export function recordView(record: EvidenceRecord, full: boolean) {
+export function recordView(stored: EvidenceRecord, full: boolean, now: number) {
+  const stale = (status: string) =>
+    status === "verified" || status === "corroborated";
+  // An expired record keeps its history but is not presented as verified.
+  const record = isFresh(stored, now) ? stored : {
+    ...stored,
+    verificationStatus: stale(stored.verificationStatus)
+      ? "expired"
+      : stored.verificationStatus,
+    flags: [...stored.flags, "expired"],
+    assertions: stored.assertions.map((a) =>
+      stale(a.status) ? { ...a, status: "expired", support: null } : a
+    ),
+  };
   if (full) return record;
   const { assertions, ...rest } = record;
   return {
@@ -228,7 +242,7 @@ export async function runOperator(
       ? {
         ...base,
         origin: result.origin,
-        record: recordView(result.record, full),
+        record: recordView(result.record, full, now()),
       }
       : { ...base, error: result.error };
   };
@@ -279,7 +293,7 @@ export async function runOperator(
     case "record": {
       const { record, content } = await review.read(required("id"));
       emit({
-        record: recordView(record, full),
+        record: recordView(record, full, now()),
         ...(args["show-content"]
           ? {
             content: record.flags.includes("prompt_injection")
@@ -316,7 +330,7 @@ export async function runOperator(
         })),
         actor,
       );
-      emit(recordView(record, full));
+      emit(recordView(record, full, now()));
       return 0;
     }
     case "promote": {
@@ -327,7 +341,7 @@ export async function runOperator(
         allowOfficialPrimary: args["official-primary"] === true,
         allowIssuerFiling: args["issuer-filing"] === true,
       });
-      emit(recordView(record, full));
+      emit(recordView(record, full, now()));
       return 0;
     }
     case "reject": {
@@ -336,7 +350,7 @@ export async function runOperator(
         reason: required("reason"),
         assertionIds: ids(),
       });
-      emit(recordView(record, full));
+      emit(recordView(record, full, now()));
       return 0;
     }
     case "export": {

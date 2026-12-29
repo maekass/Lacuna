@@ -41,7 +41,12 @@ import {
 import { assessMission } from "./mission";
 import { drainQueue, type QueueItem, type QueueOutcome } from "./queue";
 import { createReviewService } from "./review";
-import { ACQUIRING_ROLES, channelOf, chooseMethod } from "./routing";
+import {
+  ACQUIRING_ROLES,
+  channelOf,
+  chooseMethod,
+  ROLE_PRIORITY,
+} from "./routing";
 import {
   detectPromptInjection,
   isolateUntrusted,
@@ -155,6 +160,7 @@ export interface AdvisoryContext {
   providerEnabled?: boolean;
   cached?: ReadonlySet<string>;
   owners?: ReadonlyMap<string, Swarm>;
+  highestPriority?: number;
   learning?: LearningRecord | null;
   now: number;
 }
@@ -214,6 +220,11 @@ export function advise(
     try {
       if (!ACQUIRING_ROLES.has(owner)) {
         defer("Owner may not acquire evidence");
+        continue;
+      }
+      const ceiling = ctx.highestPriority ?? ROLE_PRIORITY[owner];
+      if (PRIORITIES[r.priority] < ceiling) {
+        defer("Owner may not claim this priority");
         continue;
       }
       const source = resolveSource(r.url);
@@ -611,6 +622,7 @@ export async function runSwarmCycle(params: {
       providerEnabled: params.gateway.enabled,
       cached,
       owners,
+      highestPriority: params.highestPriority,
       learning: await params.store.latestLearning(),
       now: now(),
     });

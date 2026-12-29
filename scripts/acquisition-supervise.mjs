@@ -100,10 +100,10 @@ function main() {
     process.exit(2);
   }
   const { mergeBase, files } = readChangeSet(base, head);
-  // Rules from the base commit always apply; head rules can only add findings.
-  const sources = [
-    ...new Set([show(mergeBase, RULES), show(head, RULES)].filter(Boolean)),
-  ];
+  // Only the rules the base commit already accepted run here. Head rules run
+  // solely to bootstrap the first version.
+  const trusted = show(mergeBase, RULES);
+  const sources = [trusted ?? show(head, RULES)].filter(Boolean);
   const scratch = realpathSync(
     mkdtempSync(join(tmpdir(), "acquisition-supervise-")),
   );

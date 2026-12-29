@@ -138,14 +138,14 @@ credentials and an engaged kill switch fail the job.
 ## Evidence handling
 
 1. Retrieval creates an `unverified` record. Reconciliation runs on save.
-2. Attach analyst assertions with `assert`. Agreement needs the same `subject`,
+2. Attach analyst assertions with `assert`. Matching uses the same `subject`,
    `field`, `metric` and a compatible `unit`.
-3. Agreement across different publisher families marks an assertion
-   `corroborated`. Conflicts are quarantined.
-4. A named reviewer runs `promote` before the 72-hour expiry.
-   `--official-primary` allows structured registry or regulator facts that have
-   no second publisher. `--issuer-filing` allows company-reported facts from SEC
-   filings.
+3. Conflicts are quarantined. Agreement between structured assertions from
+   different publisher families marks them `corroborated`.
+4. A named reviewer runs `promote` on structured facts before the 72-hour
+   expiry. Use `--official-primary` for registry or regulator facts and
+   `--issuer-filing` for company-reported facts from the SEC API. Analyst and
+   page-text assertions stay unverified.
 5. `reject` removes the wrong side of a conflict.
 6. A later retrieval with identical content keeps the review state. Changed
    content supersedes the earlier record, including after it expires.

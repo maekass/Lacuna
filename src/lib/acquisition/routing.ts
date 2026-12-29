@@ -12,6 +12,16 @@ import { type ResolvedSource, resolveSource } from "./sources";
 
 export type AgentRole = Swarm | "operator";
 
+/** Highest urgency a role may claim unless the operator grants more. */
+export const ROLE_PRIORITY: Record<AgentRole, number> = {
+  operator: 1,
+  scientific_review: 2,
+  strategic_advisory: 3,
+  dreaming: 6,
+  engineering: 6,
+  mission_alignment: 6,
+};
+
 export const ACQUIRING_ROLES: ReadonlySet<AgentRole> = new Set([
   "scientific_review",
   "strategic_advisory",

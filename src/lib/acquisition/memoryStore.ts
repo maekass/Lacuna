@@ -20,6 +20,7 @@ import {
   nextRevision,
   pickPrevious,
   type ReservationInput,
+  revisionDigest,
   sourceKey,
   usageTotals,
   verifiedLearning,
@@ -167,7 +168,10 @@ export function createMemoryStore(): AcquisitionStore {
         }
         const stored = firstRevision(record);
         evidence.set(record.id, { content, versions: [clone(stored)] });
-        push("evidence", record.id, at, 0, { hash: stored.contentHash });
+        push("evidence", record.id, at, 0, {
+          hash: stored.contentHash,
+          recordDigest: revisionDigest(stored),
+        });
         return stored;
       }),
     reviseEvidence: (records, at, detail) =>
@@ -177,7 +181,11 @@ export function createMemoryStore(): AcquisitionStore {
         );
         for (const r of next) {
           evidence.get(r.id)?.versions.push(clone(r));
-          push("review", r.id, at, 0, { ...detail, revision: r.revision });
+          push("review", r.id, at, 0, {
+            ...detail,
+            revision: r.revision,
+            recordDigest: revisionDigest(r),
+          });
         }
         return clone(next);
       }),

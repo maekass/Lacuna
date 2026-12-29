@@ -136,6 +136,13 @@ describe("supervision rules", () => {
       ).length,
     ).toBe(1);
     expect(blocks(".env.example", "BRIGHTDATA_API_KEY=").length).toBe(1);
+    const extra = "  extra:\n    if: github.ref == 'refs/heads/main'\n" +
+      "    environment:\n      name: lacuna-data-assurance\n" +
+      "    env:\n      BRIGHTDATA_API_KEY: ${{ secrets.BRIGHTDATA_API_KEY }}\n";
+    expect(
+      blocks(DAILY, read(DAILY).replace("\njobs:\n", `\njobs:\n${extra}`))
+        .length,
+    ).toBeGreaterThan(0);
     expect(
       reviewFile({ path: RULES, mode: "120000", content: "x" })[0].severity,
     ).toBe("block");
@@ -184,7 +191,7 @@ describe("supervision runner", () => {
     dir = "";
   });
 
-  it("keeps base rules in force and isolates head rules", () => {
+  it("keeps base rules in force without running head rules", () => {
     dir = mkdtempSync(path.join(tmpdir(), "acq-sup-"));
     const git = (...args: string[]) =>
       execFileSync("git", [
@@ -241,7 +248,30 @@ describe("supervision runner", () => {
     );
     const escape = run(commit());
     expect(escape.status).toBe(1);
-    expect(escape.stdout).toContain("could not be evaluated");
+    expect(escape.stdout).toContain("src/leak.ts");
+    expect(readdirSync(dir)).not.toContain("escaped");
+
+    git("checkout", "-q", "--orphan", "fresh");
+    git("rm", "-rq", "--cached", ".");
+    rmSync(path.join(dir, "src"), { recursive: true });
+    const empty = commit();
+    write(
+      RULES,
+      `import { writeFileSync } from "node:fs";\nwriteFileSync(${
+        JSON.stringify(target)
+      }, "x");\nexport const superviseChange = () => ({ blocked: false });\nexport const renderSupervision = () => '';`,
+    );
+    const boot = spawnSync(process.execPath, [
+      path.join(ROOT, "scripts/acquisition-supervise.mjs"),
+      empty,
+      commit(),
+    ], {
+      cwd: dir,
+      encoding: "utf8",
+      env: { ...process.env, GITHUB_STEP_SUMMARY: "" },
+    });
+    expect(boot.status).toBe(1);
+    expect(boot.stdout).toContain("could not be evaluated");
     expect(readdirSync(dir)).not.toContain("escaped");
   }, 30_000);
 });

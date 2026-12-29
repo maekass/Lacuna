@@ -194,14 +194,12 @@ describe("provenance and governance", () => {
     }
   });
 
-  it("promotes only corroborated, reviewed and fresh facts", async () => {
+  it("never verifies prose assertions and promotes only reviewed fresh facts", async () => {
     const { h, review, official, page } = await independentPair();
-    expect(enrollmentOf(page.record).status).toBe("corroborated");
+    expect(enrollmentOf(page.record).status).toBe("unverified");
     const left = (await review.read(official.record.id)).record;
     const enrollment = enrollmentOf(left);
-    expect(enrollment.corroboratedBy).toEqual([
-      `${page.record.id}:${enrollmentOf(page.record).id}`,
-    ]);
+    expect(enrollment.corroboratedBy).toEqual([]);
     expect(await review.facts()).toEqual([]);
     const claim = {
       subject: "NCT01620528",
@@ -211,21 +209,30 @@ describe("provenance and governance", () => {
       origin: "clinical" as const,
     };
     expect(reviewClaims([claim], await review.refresh(), h.w.now)[0].verdict)
-      .toBe("corroborated");
+      .toBe("unsupported");
     await expect(review.promote(left.id, {
-      reviewer: "agent-1",
+      reviewer: "AGENT-1 (me)",
       assertionIds: [enrollment.id],
     })).rejects.toThrow(/reviewer/);
-    const unverified = left.assertions.find((a) => a.status === "unverified")!;
+    await expect(review.promote(page.record.id, {
+      reviewer: "reviewer",
+      assertionIds: [enrollmentOf(page.record).id],
+      publicationDate: "2018-09-18",
+      allowOfficialPrimary: true,
+      allowIssuerFiling: true,
+    })).rejects.toThrow(/structured/);
     await expect(review.promote(left.id, {
       reviewer: "reviewer",
-      assertionIds: [unverified.id],
+      assertionIds: [enrollment.id],
     })).rejects.toThrow(/corroborated/);
     await review.promote(left.id, {
       reviewer: "reviewer",
       assertionIds: [enrollment.id],
+      allowOfficialPrimary: true,
     });
-    expect((await review.facts())[0].assertion.support).toBe("independent");
+    expect((await review.facts())[0].assertion.support).toBe(
+      "official_primary",
+    );
     const records = await review.refresh();
     expect(reviewClaims([claim], records, h.w.now)[0].verdict).toBe(
       "supported",
@@ -288,6 +295,7 @@ describe("provenance and governance", () => {
     await review.promote(official.record.id, {
       reviewer: "reviewer",
       assertionIds: [id],
+      allowOfficialPrimary: true,
     });
     const quote = "NCT01620528 enrolled 901 participants";
     h.w.content = () => `A later notice says ${quote}.`;
@@ -310,7 +318,7 @@ describe("provenance and governance", () => {
       assertionIds: [],
     });
     const restored = (await review.read(official.record.id)).record;
-    expect(enrollmentOf(restored).status).toBe("corroborated");
+    expect(enrollmentOf(restored).status).toBe("unverified");
   });
 
   it("carries review forward only for identical content", async () => {
@@ -318,6 +326,7 @@ describe("provenance and governance", () => {
     await review.promote(official.record.id, {
       reviewer: "reviewer",
       assertionIds: [enrollmentOf(official.record).id],
+      allowOfficialPrimary: true,
     });
     h.w.now += 13 * 3_600_000;
     const same = await h.agent.acquire(
@@ -333,7 +342,7 @@ describe("provenance and governance", () => {
     const changed = await h.agent.acquire(
       request({ url: TRIAL }),
     ) as AcquisitionSuccess;
-    expect(changed.record.verificationStatus).toBe("corroborated");
+    expect(changed.record.verificationStatus).toBe("unverified");
     expect(changed.record.reviewedBy).toBeNull();
   });
 
@@ -457,6 +466,46 @@ describe("swarms and queue", () => {
     expect(outcomes[2].skipped).toBe("credit_cap");
   });
 
+  it("keeps valid work when an overlapping request is refused", async () => {
+    const h = harness();
+    const limited = h.gateway.forAgent(
+      h.gateway.issue("limited", "dreaming"),
+    );
+    const [shared] = await drainQueue([
+      { gateway: limited, request: pageRequest(1) },
+      { gateway: h.agent, request: pageRequest(1, { id: "ok", ...clinical }) },
+    ], 2);
+    expect(shared.requestId).toBe("ok");
+    expect(shared.sharedWith).toEqual(["req-1"]);
+    expect(shared.result?.ok).toBe(true);
+
+    const [top] = await drainQueue([
+      {
+        gateway: h.agent,
+        request: request({ id: "top", url: TRIAL, gap: undefined }),
+      },
+      {
+        gateway: h.agent,
+        request: request({ id: "low", url: TRIAL, ...routine }),
+      },
+    ], 0);
+    expect(top.requestId).toBe("top");
+
+    const advice = advise(
+      [request({ id: "s", ...clinical }), request({ id: "c", ...clinical })],
+      {
+        records: [],
+        availableCredits: 1,
+        owners: new Map([["s", "strategic_advisory"], [
+          "c",
+          "scientific_review",
+        ]]),
+        now: 0,
+      },
+    );
+    expect(advice.recommended.map((r) => r.requestId)).toEqual(["c"]);
+  });
+
   it("halts the queue when entitlement fails", async () => {
     const h = harness();
     h.w.accountStatus = 500;
@@ -474,7 +523,7 @@ describe("swarms and queue", () => {
         pageRequest(1),
         pageRequest(2),
       ],
-      { records: [], availableCredits: 1, now: 0 },
+      { records: [], availableCredits: 1, highestPriority: 1, now: 0 },
     );
     expect(advice.recommended.map((r) => r.channel)).toEqual([
       "official",
@@ -526,10 +575,11 @@ describe("swarms and queue", () => {
     expect(next.version).toBe(2);
     expect(next.prevHash).toBe(cycle.learning.hash);
     expect(h.config.dailyLimit).toBe(130);
+    h.w.providerResponses.push({ status: 400, headers: {}, body: "" });
     const again = await runSwarmCycle({
       gateway: h.gateway,
       store: h.store,
-      requests: [pageRequest(3)],
+      requests: [pageRequest(3, clinical)],
       creditCap: 1,
       now: () => h.w.now,
     });

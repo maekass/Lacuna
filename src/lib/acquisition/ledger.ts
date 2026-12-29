@@ -361,6 +361,26 @@ export function sourceKey(
   return sha256(`${record.acquisitionMethod}|${record.canonicalUrl}`);
 }
 
+/** Digest of one stored evidence revision. */
+export function revisionDigest(record: EvidenceRecord): string {
+  return sha256(JSON.stringify(stableDetail({ ...record })));
+}
+
+/** Latest revision of each evidence record as the ledger recorded it. */
+export function evidenceHeads(
+  events: readonly LedgerEvent[],
+): Map<string, { revision: number; digest: unknown }> {
+  const heads = new Map<string, { revision: number; digest: unknown }>();
+  for (const e of events) {
+    if (e.kind !== "evidence" && e.kind !== "review") continue;
+    heads.set(e.key, {
+      revision: e.kind === "evidence" ? 1 : Number(e.detail.revision),
+      digest: e.detail.recordDigest,
+    });
+  }
+  return heads;
+}
+
 /** First broken learning version, or null when the chain is intact. */
 export function verifyLearning(records: readonly LearningRecord[]):
   | number

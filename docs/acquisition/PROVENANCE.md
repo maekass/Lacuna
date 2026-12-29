@@ -105,30 +105,36 @@ plain numbers with a separate unit, metric fields need a `metric`, and
 probabilities and fractions must lie between 0 and 1. Valuation estimates are
 grounded in the quote; scenarios need a modeling `context`.
 
+These checks are heuristics. A sentence can still pass with a misread quantity,
+period or entity, so supplied and narrative assertions can raise conflicts but
+cannot be corroborated or verified.
+
 ## Reconciliation and promotion
 
 - Two records from one publisher family cannot corroborate each other. The FDA
   pages and openFDA share a family, as do both ClinicalTrials.gov views, all
   literature sources, and all issuer filings and newsrooms.
-- Enrollment, trial status, results posting, publication date and any metric
-  field with a named metric hold one value. Trial phases are compared as a set.
-  Disagreement quarantines every side.
+- Trial identifier, enrollment, trial status, results posting, publication date
+  and most fields with a named metric hold one value. Trial phases are compared
+  as a set. Disagreement quarantines every side.
 - `spontaneous_report` and `literature_unclassified` records cannot corroborate
   or be corroborated.
-- Money in different scales of one currency and percent spellings are compared
-  as equivalent.
+- Money in different scales of one currency, percent spellings, and participant
+  or patient counts are compared as equivalent.
+- Only structured assertions from official APIs can be corroborated or verified.
 - Verification needs a named reviewer other than the acquiring agent, fresh
   evidence and a publication date.
 - `--official-primary` lets a reviewer verify structured facts from registry or
   regulator-confirmed APIs without a second publisher. Efficacy and safety
   results are excluded.
-- `--issuer-filing` lets a reviewer verify investment facts from directly
-  retrieved SEC filings. The fact keeps the `company_reported` classification
-  and is marked `issuer_filing`.
+- `--issuer-filing` lets a reviewer verify structured facts from the SEC API,
+  such as XBRL values. The fact keeps the `company_reported` classification and
+  is marked `issuer_filing`.
 - A claim reviewed without a `metric` matches a metric-bearing field only when
   exactly one metric carries the claimed value.
 - `validatedFacts` reruns reconciliation and releases only verified, fresh
-  observed facts. Benchmark samples are never released.
+  observed facts. Benchmark samples are never released. `acquisition record`
+  shows expired evidence as `expired`.
 
 ## Ledger schema
 
@@ -144,5 +150,6 @@ grounded in the quote; scenarios need a modeling `context`.
 | `acq_evidence`     | Append-only evidence revisions, one head per record               |
 | `acq_learning`     | Hash-chained learning records                                     |
 
-The daily audit checks that every evidence head matches a ledger event and that
-the learning chain is intact.
+Each evidence ledger event stores a digest of that revision. The daily audit and
+`acquisition facts` compare stored revisions with those digests. The audit also
+checks the learning chain.

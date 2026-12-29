@@ -13,7 +13,7 @@ import {
   type ValidatedFact,
   validatedFacts,
 } from "./governance";
-import type { AcquisitionStore } from "./ledger";
+import { type AcquisitionStore, evidenceHeads, revisionDigest } from "./ledger";
 
 export interface ReviewService {
   read(id: string): Promise<{ record: EvidenceRecord; content: string }>;
@@ -178,7 +178,23 @@ export function createReviewService(
       ),
     async facts() {
       const records = await refresh();
+      const verified = records.filter((r) =>
+        r.verificationStatus === "verified"
+      );
+      if (!verified.length) return [];
+      // Every revision must still match the digest the ledger recorded.
+      const since = Math.min(...records.map((r) => Date.parse(r.retrievedAt)));
+      const heads = evidenceHeads(await store.events(since - 60_000));
       for (const r of records) {
+        const head = heads.get(r.id);
+        if (
+          head?.revision !== r.revision || head.digest !== revisionDigest(r)
+        ) {
+          throw new AcquisitionError(
+            "provenance_incomplete",
+            "Evidence does not match its ledger entry",
+          );
+        }
         if (r.verificationStatus === "verified") {
           checkProvenance(r, await store.evidenceContent(r.id));
         }

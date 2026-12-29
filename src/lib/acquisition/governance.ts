@@ -29,6 +29,7 @@ export const SINGLE_VALUED = new Set<Assertion["field"]>([
   "trial_status",
   "results_posted",
   "publication_date",
+  "trial_id",
 ]);
 /** Fields that can only ever be estimates or scenarios. */
 export const ESTIMATE_FIELDS = new Set<Assertion["field"]>([
@@ -49,6 +50,17 @@ const METRIC_FIELDS = new Set<Assertion["field"]>([
   "valuation_assumption",
   "probability_adjusted_input",
   "clinical_catalyst",
+  "tariff_exposure",
+]);
+/** Fields where a named metric identifies exactly one value. */
+const ONE_PER_METRIC = new Set<Assertion["field"]>([
+  ...METRIC_FIELDS,
+  "regulatory_milestone",
+  "healthcare_ma",
+  "public_filing",
+  "intellectual_property",
+  "reimbursement_development",
+  "commercialization_risk",
 ]);
 const OFFICIAL_PRIMARY = new Set<EvidenceRecord["evidenceClassification"]>([
   "regulator_confirmed",
@@ -90,7 +102,7 @@ export function isSingleValued(
   a: Pick<Assertion, "field" | "metric">,
 ): boolean {
   return SINGLE_VALUED.has(a.field) ||
-    (a.metric !== null && METRIC_FIELDS.has(a.field));
+    (a.metric !== null && ONE_PER_METRIC.has(a.field));
 }
 
 const SCALE_FACTOR: Record<string, number> = {
@@ -114,6 +126,9 @@ function unitFamily(unit: string | null): string {
   const money = MONEY_UNIT.exec(u);
   if (money) return money[1];
   if (u === "%" || u === "percentage") return "percent";
+  if (/^(participants?|patients?|subjects?|people|persons?|women)$/.test(u)) {
+    return "participants";
+  }
   return u;
 }
 
@@ -286,11 +301,11 @@ function unitStated(unit: string, before: string, after: string): boolean {
 }
 
 const NEGATION =
-  /\b(not|no|never|neither|nor|without|none|cannot|failed to|didn['’]?t|wasn['’]?t|isn['’]?t|denied|refused|lack(s|ed)?|ineligible)\b/;
+  /\b(not|no|never|neither|nor|without|none|cannot|failed to|didn['’]?t|wasn['’]?t|isn['’]?t|denied|refused|lack(s|ed)?|ineligible|withdr[ae]wn?|withdrew|declined|awaiting|missed|fell short|revoked|rescinded)\b/;
 const NEGATION_AFTER =
   /^[^.;,]{0,40}\b(was|were|is|are|has|have|had|did|does|will|could)\s+(not|never)\b|^[^.;,]{0,30}\b(wasn't|weren't|isn't|hasn't|didn't|failed|denied|rejected)\b/;
 const FORWARD =
-  /\b(expect(s|ed|ing)?|anticipat\w*|estimat\w*|approximat\w*|project(ed|ion)|plan(s|ned|ning)? to|intend\w*|propos(e|ed)|forecast\w*|will (be|receive|pay|acquire|launch|report)|up to|potential(ly)?|could|may (be|receive|file)|pending|subject to|in talks|rumou?r|reportedly|rumored|if approved|on track to|aims? to|seeks? to|hopes? to|in the (second|third|fourth) half of 20)\b/i;
+  /\b(expect(s|ed|ing)?|anticipat\w*|estimat\w*|approximat\w*|project(ed|ion)|plan(s|ned|ning)? to|intend\w*|propos(e|ed)|forecast\w*|will (be|receive|pay|acquire|launch|report|enroll|recruit|randomi[sz]e|include|evaluate|assess|study)|designed to (enroll|recruit)|(randomi[sz]e|enroll|enrol|recruit)\w* target|target(ed)? enrol\w*|would (receive|be|have)|eligible (for|to receive)|guidance of|issued guidance|outlook|up to|potential(ly)?|could|may (be|receive|file)|pending|subject to|in talks|rumou?r|reportedly|rumored|if approved|on track to|aims? to|seeks? to|hopes? to|in the (second|third|fourth) half of 20)\b/i;
 
 /** The clause on each side of a value. */
 function clauseBefore(text: string): string {
@@ -479,7 +494,7 @@ function scan(
   let reason = "Quote does not state the asserted value";
   for (const h of hay.matchAll(pattern)) {
     let before = hay.slice(0, h.index);
-    let after = hay.slice(h.index + h[0].length);
+    const after = hay.slice(h.index + h[0].length);
     if (numeric) {
       // Read the sign around a currency symbol or accounting parentheses.
       const lead = new RegExp(
@@ -517,7 +532,9 @@ function scan(
     const negatedValue = !numeric && NEGATION.test(value);
     if (
       !negatedValue &&
-      (NEGATION.test(left) || NEGATION_AFTER.test(sentence.after))
+      (NEGATION.test(left) ||
+        /\b(not|never|no)\b[^.;]{0,60},[^,.;]{0,30}$/.test(sentence.before) ||
+        NEGATION_AFTER.test(sentence.after))
     ) {
       reason = "Quote negates the asserted value";
       continue;
@@ -527,6 +544,29 @@ function scan(
       (FORWARD.test(left) || FORWARD.test(right))
     ) {
       reason = "Forward-looking or approximate values are estimates";
+      continue;
+    }
+    if (
+      numeric &&
+      /(confidence interval|\bci)\b[^()0-9]*$/i.test(sentence.before) &&
+      !/\b(ci|interval|bound)\b/i.test(a.metric ?? "")
+    ) {
+      reason = "A confidence bound is not the measured result";
+      continue;
+    }
+    const money = MONEY_UNIT.exec(unit);
+    if (
+      numeric && money && !money[2] && /\(in (thousands|millions)\)/.test(body)
+    ) {
+      reason = "The source reports amounts in thousands or millions";
+      continue;
+    }
+    if (
+      numeric && n > 0 &&
+      /\b(loss|losses)\b\s*(of|was|were)?\s*[$€£¥]?\s*$/.test(before) &&
+      !/loss/i.test(a.metric ?? "")
+    ) {
+      reason = "A reported loss cannot ground another positive metric";
       continue;
     }
     if (!boundToSubject(a.subject, sentence, own)) {
@@ -609,6 +649,11 @@ interface Member {
   assertion: Assertion;
   family: string;
 }
+
+// Pattern matching over prose cannot confirm a claim, so only deterministic
+// structured extraction may corroborate or be verified.
+const canCorroborate = (r: EvidenceRecord, a: Assertion) =>
+  a.origin === "structured" && !UNCORROBORATING.has(r.evidenceClassification);
 
 const open = (a: Assertion) =>
   a.status === "unverified" || a.status === "corroborated" ||
@@ -698,11 +743,11 @@ export function reconcile(
         m.record.contentHash !== record.contentHash &&
         sameClaim(a, m.assertion)
       );
-      const corroboratedBy = UNCORROBORATING.has(record.evidenceClassification)
+      const corroboratedBy = !canCorroborate(record, a)
         ? []
-        : agreeing.filter((m) =>
-          !UNCORROBORATING.has(m.record.evidenceClassification)
-        ).map((m) => ref(m.record, m.assertion))
+        : agreeing.filter((m) => canCorroborate(m.record, m.assertion)).map((
+          m,
+        ) => ref(m.record, m.assertion))
           .slice(0, 50);
       const base = {
         ...a,
@@ -711,7 +756,7 @@ export function reconcile(
         quarantineReason: null,
       };
       if (
-        a.status === "verified" &&
+        a.status === "verified" && a.origin === "structured" &&
         (corroboratedBy.length > 0 || a.support === "official_primary" ||
           a.support === "issuer_filing")
       ) return base;
@@ -744,26 +789,19 @@ export function isOfficialPrimary(r: EvidenceRecord, a: Assertion): boolean {
  * reviewer may verify as company-reported without a second publisher.
  */
 export function isIssuerFiling(r: EvidenceRecord, a: Assertion): boolean {
-  if (r.sourceId !== "sec-api" && r.sourceId !== "sec-archives") return false;
-  if (a.domain !== "investment" || r.flags.includes("content_truncated")) {
-    return false;
-  }
-  if (r.acquisitionMethod !== "official_api") return false;
-  if (a.origin !== "structured" && a.origin !== "supplied") return false;
-  return recordSubject(a.subject, r.canonicalUrl) ||
-    (r.sourceId === "sec-archives" && TRANSACTION_FIELDS.has(a.field));
+  return r.sourceId === "sec-api" && a.domain === "investment" &&
+    !r.flags.includes("content_truncated") &&
+    r.acquisitionMethod === "official_api" && a.origin === "structured" &&
+    recordSubject(a.subject, r.canonicalUrl);
 }
 
-const TRANSACTION_FIELDS = new Set<Assertion["field"]>([
-  "healthcare_ma",
-  "deal_terms",
-  "financing_round",
-  "transaction_comparable",
-]);
+const identity = (name: string) =>
+  name.normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, "");
 
 function assertReviewer(record: EvidenceRecord, reviewer: string): string {
   const name = reviewer.trim();
-  if (!name || name === record.agentId) {
+  const who = identity(name);
+  if (!who || who.includes(identity(record.agentId))) {
     throw new AcquisitionError(
       "promotion_denied",
       "A reviewer other than the acquiring agent is required",
@@ -825,7 +863,7 @@ export function promoteRecord(
     ) {
       throw new AcquisitionError(
         "promotion_denied",
-        "Only corroborated observed facts can be verified",
+        "Only corroborated or explicitly supported structured observed facts can be verified",
       );
     }
   }
@@ -860,6 +898,7 @@ function mayPromote(
   allowOfficialPrimary: boolean,
   allowIssuerFiling: boolean,
 ): boolean {
+  if (a.origin !== "structured") return false;
   if (a.status === "corroborated" && a.corroboratedBy.length > 0) return true;
   if (a.status !== "unverified") return false;
   return (allowOfficialPrimary && isOfficialPrimary(r, a)) ||
@@ -941,7 +980,7 @@ export function validatedFacts(
     return record.assertions
       .filter((a) =>
         a.status === "verified" && a.kind === "observed_fact" &&
-        a.support !== null
+        a.origin === "structured" && a.support !== null
       )
       .map((assertion) => ({
         recordId: record.id,

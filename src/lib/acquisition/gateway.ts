@@ -62,6 +62,7 @@ import {
   cacheKey,
   channelOf,
   chooseMethod,
+  ROLE_PRIORITY,
   SECURITY_CODES,
 } from "./routing";
 import {
@@ -96,16 +97,6 @@ interface Grant {
   role: AgentRole;
   highest: number;
 }
-
-/** Highest urgency a role may claim unless the operator grants more. */
-const ROLE_PRIORITY: Record<AgentRole, number> = {
-  operator: 1,
-  scientific_review: 2,
-  strategic_advisory: 3,
-  dreaming: 6,
-  engineering: 6,
-  mission_alignment: 6,
-};
 
 export interface GatewayOptions {
   config: AcquisitionConfig;

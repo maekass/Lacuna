@@ -111,6 +111,7 @@ Scientific review can claim priority 2 or lower and strategic advisory priority
 work from ledger contents. Learning records cannot change policy or spending
 limits. Mission alignment screens the URL and stated materiality. For
 `precision_medicine` it also refuses targets excluded from that review scope.
+The screen is a keyword list and can miss or over-refuse.
 
 ## Boundaries
 

@@ -1,7 +1,11 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import type { AcquisitionSuccess } from "@/lib/acquisition/contracts";
+import type {
+  AcquisitionSuccess,
+  EvidenceRecord,
+} from "@/lib/acquisition/contracts";
+import { recordView } from "@/lib/acquisition/operator";
 import type { AssertionInput } from "@/lib/acquisition/extraction";
 import { EVIDENCE_HOURS } from "@/lib/acquisition/gateway";
 import {
@@ -185,31 +189,7 @@ describe("assertion grounding", () => {
 });
 
 describe("verification paths", () => {
-  it("does not let weak classifications corroborate", async () => {
-    const h = harness();
-    const review = createReviewService(h.store, () => h.w.now);
-    const official = await h.agent.acquire(
-      request({ url: TRIAL }),
-    ) as AcquisitionSuccess;
-    const quote = "NCT01620528 enrolled 872 participants";
-    h.w.content = () => `${quote} in the study.`;
-    const page = await h.agent.acquire(
-      request({ id: "p" }),
-    ) as AcquisitionSuccess;
-    const peer = attachAssertions(page.record, page.content, [
-      { ...trial("enrollment", "872", quote, "participants"), metric: null },
-    ]);
-    expect(peer.assertions.at(-1)?.status).toBe("unverified");
-    const statusOf = (r: typeof peer) =>
-      reconcile([official.record, r], h.w.now)[0].assertions
-        .find((a) => a.field === "enrollment")?.status;
-    expect(statusOf(peer)).toBe("corroborated");
-    expect(statusOf({ ...peer, evidenceClassification: "spontaneous_report" }))
-      .toBe("unverified");
-    expect(await review.facts()).toEqual([]);
-  });
-
-  it("corroborates structured safety results", async () => {
+  it("corroborates only structured assertions of eligible classifications", async () => {
     const h = harness();
     const text = fixture("ctg-nct01620528-results.json");
     h.w.official = () => ({ status: 200, headers: {}, body: text });
@@ -234,10 +214,69 @@ describe("verification paths", () => {
       unit: safety.unit,
       quote,
     }]);
-    const [left] = reconcile([official.record, peer], h.w.now);
-    expect(left.assertions.find((a) => a.id === safety.id)?.status).toBe(
-      "corroborated",
+    expect(peer.assertions.at(-1)?.status).toBe("unverified");
+    const statusWith = (r: EvidenceRecord) =>
+      reconcile([official.record, r], h.w.now)[0].assertions
+        .find((a) => a.id === safety.id)?.status;
+    expect(statusWith(peer)).toBe("unverified");
+    const structured: EvidenceRecord = { ...peer, assertions: [safety] };
+    expect(statusWith(structured)).toBe("corroborated");
+    expect(
+      statusWith({
+        ...structured,
+        evidenceClassification: "spontaneous_report",
+      }),
+    ).toBe("unverified");
+  });
+
+  it("refuses planned, reversed and interval values", () => {
+    const refused = [
+      trial(
+        "enrollment",
+        "300",
+        "NCT01620528 will enroll 300 patients",
+        "patients",
+      ),
+      trial(
+        "enrollment",
+        "300",
+        "NCT01620528 is designed to enroll 300 patients",
+        "patients",
+      ),
+      trial(
+        "efficacy_result",
+        "0.51",
+        "In NCT01620528, PFS hazard ratio was 0.62 (95% CI, 0.51 to 0.75).",
+        "hazard ratio",
+      ),
+      trial(
+        "regulatory_milestone",
+        "approval",
+        "The FDA withdrew approval for NCT01620528",
+      ),
+      {
+        ...money("1.9", "USD", "Example Bio cash was $1.9"),
+      },
+      {
+        ...money(
+          "12.3",
+          "USD_M",
+          "Example Bio recorded a net loss of $12.3 million",
+        ),
+        metric: "net_income",
+      },
+      {
+        ...money(
+          "4.4",
+          "USD_B",
+          "Example Bio issued guidance of $4.4 billion in revenue",
+        ),
+        metric: "revenue",
+      },
+    ].map((input, i) =>
+      status(input, i === 4 ? `(in thousands) ${input.quote}` : input.quote)
     );
+    expect(refused).toEqual(refused.map(() => "quarantined"));
   });
 
   it("verifies SEC filings only as issuer filings on request", async () => {
@@ -264,6 +303,7 @@ describe("verification paths", () => {
     expect(await review.facts()).toHaveLength(1);
 
     h.w.now += (EVIDENCE_HOURS + 1) * 3_600_000;
+    expect(recordView(done, true, h.w.now).verificationStatus).toBe("expired");
     const again = await h.agent.acquire(request({ url })) as AcquisitionSuccess;
     expect(again.record.id).not.toBe(r.record.id);
     expect(again.record.verificationStatus).toBe("verified");

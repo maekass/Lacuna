@@ -155,7 +155,12 @@ describe("operator commands", () => {
     });
     expect(shown.body.content).toContain("[redacted]");
     const id = t.record.assertions.find((a) => a.field === "enrollment")!.id;
-    await o.run("promote", { ...who, id: t.record.id, assertions: id });
+    await o.run("promote", {
+      ...who,
+      id: t.record.id,
+      assertions: id,
+      "official-primary": true,
+    });
     expect((await o.run("facts")).body.count).toBe(1);
     await o.run("export", { id: t.record.id });
     expect(o.exported).toEqual([t.record.id]);
@@ -167,6 +172,12 @@ describe("operator commands", () => {
     expect((rejected.body as EvidenceRecord).verificationStatus).toBe(
       "rejected",
     );
+    expect((await o.run("facts")).body.count).toBe(1);
+    await o.run("reject", {
+      ...who,
+      id: t.record.id,
+      reason: "Review decision was withdrawn",
+    });
     expect((await o.run("facts")).body.count).toBe(0);
     expect(o.out.map((x) => x.text).join("")).not.toContain(FAKE_KEY);
   });
