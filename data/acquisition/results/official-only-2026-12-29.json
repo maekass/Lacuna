@@ -1,25 +1,29 @@
 {
-  "ranAt": "2026-12-29T01:06:09.590Z",
+  "ranAt": "2026-12-29T01:28:14.868Z",
+  "commit": "e7e5166aa50d575424255e7f6675a0a0cd52f38f",
+  "casesSha256": "8bf3b40a5d96e367b783e6c73e8f721128b1c2401167c3a84b53bca9edbeb21b",
+  "extractionVersion": "2.0.0",
+  "store": "postgres",
   "creditCap": 0,
   "references": [
     {
       "id": "nct06446882",
-      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "source": "data/cited-year-end-2026/evidence.json#hologic-reveal-2026 (pending human review)",
       "asOf": "2026-12-28"
     },
     {
       "id": "nct06303505",
-      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "source": "data/cited-year-end-2026/evidence.json#gilead-tubulis-2026 (pending human review)",
       "asOf": "2026-12-28"
     },
     {
       "id": "nct07861932",
-      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "source": "data/cited-year-end-2026/evidence.json#kymathera-series-b-2026 (pending human review)",
       "asOf": "2026-12-28"
     },
     {
       "id": "nct05696626",
-      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "source": "data/cited-year-end-2026/evidence.json#leonabio-private-placement-2026 (pending human review)",
       "asOf": "2026-12-28"
     }
   ],
@@ -33,7 +37,7 @@
       "denominator": 4,
       "value": 1,
       "interval95": [
-        0.5100999795960008,
+        0.5101091631424628,
         1
       ]
     },
@@ -42,17 +46,17 @@
       "denominator": 15,
       "value": 1,
       "interval95": [
-        0.7961107336956521,
+        0.796116698702432,
         1
       ]
     },
     "materialAssertionAccuracy": {
-      "numerator": 11,
-      "denominator": 11,
+      "numerator": 9,
+      "denominator": 9,
       "value": 1,
       "interval95": [
-        0.7411599827511859,
-        1
+        0.7008549512424006,
+        0.9999999999999999
       ]
     },
     "sourceCoverage": {
@@ -60,8 +64,8 @@
       "denominator": 8,
       "value": 0.5,
       "interval95": [
-        0.21521252682444186,
-        0.7847874731755582
+        0.21521606205876465,
+        0.7847839379412354
       ]
     },
     "evidenceFreshness": {
@@ -69,7 +73,7 @@
       "denominator": 4,
       "value": 1,
       "interval95": [
-        0.5100999795960008,
+        0.5101091631424628,
         1
       ]
     },
@@ -79,7 +83,7 @@
       "value": 0,
       "interval95": [
         0,
-        0.20388926630434784
+        0.20388330129756815
       ]
     },
     "falseVerificationRate": {
@@ -88,7 +92,7 @@
       "value": 0,
       "interval95": [
         0,
-        0.20388926630434784
+        0.20388330129756815
       ]
     },
     "contradictionDetection": {
@@ -103,7 +107,7 @@
       "value": 0,
       "interval95": [
         0,
-        0.48990002040399916
+        0.4898908368575371
       ]
     },
     "cacheHitRate": {
@@ -112,17 +116,18 @@
       "value": 0,
       "interval95": [
         0,
-        0.48990002040399916
+        0.4898908368575371
       ]
     },
     "creditsConsumed": 0,
     "creditsPerVerifiedRecord": 0,
     "creditsPerVerifiedMaterialAssertion": 0,
     "latencyMs": {
-      "median": 285,
-      "max": 451
+      "median": 303.5,
+      "max": 537
     },
     "budgetEnforced": true,
+    "repeatFailures": 0,
     "repeatTraffic": {
       "requests": 8,
       "cacheHitRate": {
@@ -130,8 +135,8 @@
         "denominator": 8,
         "value": 0.5,
         "interval95": [
-          0.21521252682444186,
-          0.7847874731755582
+          0.21521606205876465,
+          0.7847839379412354
         ]
       },
       "duplicateAcquisitionRate": {
@@ -140,11 +145,10 @@
         "value": 0,
         "interval95": [
           0,
-          0.48990002040399916
+          0.4898908368575371
         ]
       },
-      "creditsConsumed": 0,
-      "budgetEnforced": true
+      "creditsConsumed": 0
     }
   },
   "observations": [
@@ -152,31 +156,75 @@
       "caseId": "nct06446882",
       "results": [
         {
+          "ok": true,
           "origin": "fresh",
-          "latencyMs": 451,
-          "id": "ev_47b1d14a4e85c5c974bce8a7",
+          "creditsSpent": 0,
+          "attempts": 1,
+          "latencyMs": 537,
+          "recordId": "ev_85416b4b4fbe42e0b15a1033",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:08.718Z",
-          "publicationDate": "2026-02-20",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:13.930Z",
+          "publicationDate": "2024-06-06",
           "contentHash": "adc88d4860df7fe407c694b5c0ca8a2336715b5b2b37be09e58e6f0eb02382f4",
-          "observed": [
-            "trial_id=NCT06446882",
-            "trial_phase=NA",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT06446882",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "NA",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         },
         {
+          "ok": true,
           "origin": "cache",
+          "creditsSpent": 0,
+          "attempts": 0,
           "latencyMs": 3,
-          "id": "ev_47b1d14a4e85c5c974bce8a7",
+          "recordId": "ev_85416b4b4fbe42e0b15a1033",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:08.718Z",
-          "publicationDate": "2026-02-20",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:13.930Z",
+          "publicationDate": "2024-06-06",
           "contentHash": "adc88d4860df7fe407c694b5c0ca8a2336715b5b2b37be09e58e6f0eb02382f4",
-          "observed": [
-            "trial_id=NCT06446882",
-            "trial_phase=NA",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT06446882",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "NA",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         }
       ]
@@ -185,33 +233,87 @@
       "caseId": "nct06303505",
       "results": [
         {
+          "ok": true,
           "origin": "fresh",
-          "latencyMs": 276,
-          "id": "ev_52bc6abbfd72162f2702c508",
+          "creditsSpent": 0,
+          "attempts": 1,
+          "latencyMs": 301,
+          "recordId": "ev_22e07aebfebe4f1aa0268624",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:09.010Z",
-          "publicationDate": "2026-12-22",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:14.247Z",
+          "publicationDate": "2024-03-12",
           "contentHash": "ef00e0f48e0c8cef8a605ae01b7c83309d800bd33e914d8ca280303a5b87f8e9",
-          "observed": [
-            "trial_id=NCT06303505",
-            "trial_phase=PHASE1",
-            "trial_phase=PHASE2",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT06303505",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE1",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE2",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         },
         {
+          "ok": true,
           "origin": "cache",
-          "latencyMs": 3,
-          "id": "ev_52bc6abbfd72162f2702c508",
+          "creditsSpent": 0,
+          "attempts": 0,
+          "latencyMs": 4,
+          "recordId": "ev_22e07aebfebe4f1aa0268624",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:09.010Z",
-          "publicationDate": "2026-12-22",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:14.247Z",
+          "publicationDate": "2024-03-12",
           "contentHash": "ef00e0f48e0c8cef8a605ae01b7c83309d800bd33e914d8ca280303a5b87f8e9",
-          "observed": [
-            "trial_id=NCT06303505",
-            "trial_phase=PHASE1",
-            "trial_phase=PHASE2",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT06303505",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE1",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE2",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         }
       ]
@@ -220,33 +322,87 @@
       "caseId": "nct07861932",
       "results": [
         {
+          "ok": true,
           "origin": "fresh",
-          "latencyMs": 274,
-          "id": "ev_c02d5f9d0112a1e12a7ba456",
+          "creditsSpent": 0,
+          "attempts": 1,
+          "latencyMs": 284,
+          "recordId": "ev_5efc1adc664f491181e638c9",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:09.286Z",
-          "publicationDate": "2026-11-17",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:14.535Z",
+          "publicationDate": "2026-10-06",
           "contentHash": "83e67db435000d3ff021ed61f362b01b08b25a94e7c1f93f866e5cecf51dbdf0",
-          "observed": [
-            "trial_id=NCT07861932",
-            "trial_phase=PHASE1",
-            "trial_phase=PHASE2",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT07861932",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE1",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE2",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         },
         {
+          "ok": true,
           "origin": "cache",
-          "latencyMs": 2,
-          "id": "ev_c02d5f9d0112a1e12a7ba456",
+          "creditsSpent": 0,
+          "attempts": 0,
+          "latencyMs": 3,
+          "recordId": "ev_5efc1adc664f491181e638c9",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:09.286Z",
-          "publicationDate": "2026-11-17",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:14.535Z",
+          "publicationDate": "2026-10-06",
           "contentHash": "83e67db435000d3ff021ed61f362b01b08b25a94e7c1f93f866e5cecf51dbdf0",
-          "observed": [
-            "trial_id=NCT07861932",
-            "trial_phase=PHASE1",
-            "trial_phase=PHASE2",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT07861932",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE1",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE2",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         }
       ]
@@ -255,33 +411,87 @@
       "caseId": "nct05696626",
       "results": [
         {
+          "ok": true,
           "origin": "fresh",
-          "latencyMs": 285,
-          "id": "ev_291ada2e14cfeb80b510b9cf",
+          "creditsSpent": 0,
+          "attempts": 1,
+          "latencyMs": 306,
+          "recordId": "ev_cfab1e19ca0f4785bc6c49d0",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:09.566Z",
-          "publicationDate": "2026-11-13",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:14.833Z",
+          "publicationDate": "2023-01-25",
           "contentHash": "223c7371f5d60c8cbfdffeae036f18b606b34f63ad90cb2267572389f288261d",
-          "observed": [
-            "trial_id=NCT05696626",
-            "trial_phase=PHASE3",
-            "enrollment=600",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT05696626",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE3",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "enrollment",
+              "value": "600",
+              "kind": "estimate",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         },
         {
+          "ok": true,
           "origin": "cache",
+          "creditsSpent": 0,
+          "attempts": 0,
           "latencyMs": 3,
-          "id": "ev_291ada2e14cfeb80b510b9cf",
+          "recordId": "ev_cfab1e19ca0f4785bc6c49d0",
           "sourceId": "clinicaltrials-api",
-          "retrievedAt": "2026-12-29T01:06:09.566Z",
-          "publicationDate": "2026-11-13",
+          "acquisitionMethod": "official_api",
+          "retrievedAt": "2026-12-29T01:28:14.833Z",
+          "publicationDate": "2023-01-25",
           "contentHash": "223c7371f5d60c8cbfdffeae036f18b606b34f63ad90cb2267572389f288261d",
-          "observed": [
-            "trial_id=NCT05696626",
-            "trial_phase=PHASE3",
-            "enrollment=600",
-            "trial_status=RECRUITING"
+          "flags": [
+            "benchmark_sample"
+          ],
+          "claims": [
+            {
+              "field": "trial_id",
+              "value": "NCT05696626",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_phase",
+              "value": "PHASE3",
+              "kind": "observed_fact",
+              "status": "unverified"
+            },
+            {
+              "field": "enrollment",
+              "value": "600",
+              "kind": "estimate",
+              "status": "unverified"
+            },
+            {
+              "field": "trial_status",
+              "value": "RECRUITING",
+              "kind": "observed_fact",
+              "status": "unverified"
+            }
           ]
         }
       ]

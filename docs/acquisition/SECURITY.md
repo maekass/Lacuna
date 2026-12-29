@@ -14,29 +14,37 @@ integrity of downstream research and orchestration.
 
 ## Threats and controls
 
-| Threat                   | Control                                                                             | Remaining risk                                               |
-| ------------------------ | ----------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Key exposure             | Environment secret, `Secret` wrapper, log redaction, secret patterns in supervision | The key must have Admin rights to read billing               |
-| Untrusted PR workflows   | Only the `main`-only daily job receives the key; environment branch policy          | Anyone who can push to `main` can reach the key              |
-| Unauthorized tool calls  | Opaque per-agent capabilities and role limits                                       | Capabilities protect in-process handles only                 |
-| Quota bypass             | Single adapter, atomic reservation, hard ceilings, supervision rules                | Other clients of the same Bright Data account share the pool |
-| Concurrent overspending  | Row lock on `acq_control` around each reservation                                   | Requires one shared database                                 |
-| SSRF                     | Exact host allowlist, HTTPS, no ports or IP literals, public DNS check              | DNS rebinding between lookup and fetch                       |
-| Open redirects           | Manual redirects confined to the same source policy                                 | Bright Data follows redirects before reporting `final_url`   |
-| Restricted sites         | `robots.txt`, blocked account paths, barrier detection                              | Heuristics cannot detect every restriction                   |
-| Prompt injection         | Content treated as data, pattern screen, quarantined records, fenced export         | Pattern matching misses novel phrasing                       |
-| Malformed or large input | 4 MiB response cap, 200,000 character text cap, safe JSON parsing                   | Raw HTML in provider responses may exceed 4 MiB              |
-| Ledger tampering         | Append-only triggers and a hash chain                                               | A database owner can drop tables or triggers                 |
-| Unverified evidence      | Corroboration, freshness and reviewer promotion                                     | Reviewer names are self-declared                             |
-| Dependency risk          | No new runtime dependencies; audit warning when dependencies change; CodeQL         | Pre-existing production advisories remain upstream           |
+| Threat                   | Control                                                                                                     | Remaining risk                                                |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Key exposure             | Environment secret, `Secret` wrapper, log redaction including when disabled, secret patterns in supervision | The key must have Admin rights to read billing                |
+| Untrusted PR workflows   | Only the `main`-only daily job receives the key; environment branch policy; the `kill` job does not map it  | Anyone who can push to `main` can reach the key               |
+| Broad ledger access      | Parameterized SQL, append-only triggers, supervision of ledger table changes                                | `DATABASE_URL` is the shared repository database credential   |
+| Unauthorized tool calls  | Opaque per-agent capabilities, role and priority limits                                                     | Capabilities protect in-process handles only                  |
+| Quota bypass             | Single adapter, atomic reservation, hard ceilings, per-run cap, supervision rules                           | Other clients of the same Bright Data account share the pool  |
+| Concurrent overspending  | Row lock on `acq_control` around each reservation                                                           | Requires one shared database                                  |
+| SSRF                     | Exact host and path allowlist, HTTPS, no ports or IP literals, public DNS check with timeout                | DNS rebinding between lookup and fetch                        |
+| Open redirects           | Manual redirects confined to the same host and source policy; `finalUrl` recorded                           | Bright Data follows redirects before reporting `final_url`    |
+| Restricted sites         | `robots.txt`, blocked account paths, barrier detection                                                      | Heuristics cannot detect every restriction                    |
+| Prompt injection         | Screening of decoded content, withheld and quarantined records, fenced and bounded export                   | Pattern matching misses novel phrasing                        |
+| Malformed or large input | 4 MiB official response cap, 12 MiB provider envelope, 200,000 character text cap, safe JSON parsing        | Provider responses above 12 MiB fail                          |
+| Ledger tampering         | Append-only and truncate guards, hash chain anchored in `acq_control`                                       | A database owner can drop tables or triggers                  |
+| Lost review updates      | Optimistic evidence revisions                                                                               | Concurrent reconciliation is retried or logged as an incident |
+| Unverified evidence      | Cross-family corroboration, freshness, reviewer promotion separate from the acquiring agent                 | Local reviewer names are self-declared                        |
+| Dependency risk          | No new runtime dependencies; audit warning when dependencies change; CodeQL                                 | Pre-existing production advisories remain upstream            |
 
 ## Change supervision
 
 `npm run acquisition:supervise -- <base-sha> <head-sha>` reviews the exact diff
-between two commits. The required `ci` job runs it with the base commit's runner
-and evaluates both the base and head rule sets. Findings cover unauthorized
-spending, provenance, unsupported claims, security regressions, clinical and
-financial extraction defaults, missing tests and duplicate services.
+between two commits. The required `ci` job runs it before installing
+dependencies, using the base commit's supervisor. Base and head rule sets are
+each evaluated in a separate Node permission-mode child with no environment and
+read access only to a scratch directory. The change fails unless both pass.
+
+Findings cover unauthorized spending, provenance, unsupported claims, security
+regressions, clinical and financial extraction defaults, missing tests and
+duplicate services. The PR intake gate marks acquisition paths as sensitive, and
+`.github/CODEOWNERS` assigns them to the repository owner.
 
 `post-merge-advisory` in `.github/workflows/ci-triage.yml` writes the same
-review for each commit pushed to `main`.
+review for the commits pushed to `main` since the previous CI run. It is
+advisory only.
