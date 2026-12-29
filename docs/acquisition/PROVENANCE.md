@@ -49,19 +49,26 @@ An assertion states a `value` for a `subject` and `field`, with an optional
 - `origin` is `structured`, `narrative` or `supplied`.
 - `attribution` records the author and basis of estimates and scenarios.
 - `corroboratedBy` and `conflictsWith` reference `record:assertion` pairs.
-- `support` is `independent` or `official_primary` once verified.
+- `support` is `independent`, `official_primary` or `issuer_filing` once
+  verified.
 - `quarantineReason` explains quarantine or rejection.
 
 `valuation_assumption` and `probability_adjusted_input` must be estimates or
-scenarios. Supplied clinical catalysts and forward-looking or approximate
-numeric values cannot be observed facts.
+scenarios. Supplied clinical catalysts and forward-looking or approximate values
+cannot be observed facts. Commercialization risks are exempt from the
+forward-looking check.
 
 ## Extraction
 
 Structured extractors cover ClinicalTrials.gov studies, openFDA, PubMed and
-Europe PMC metadata, SEC submissions and SEC XBRL concepts. Recorded values
-include trial design, endpoints, enrollment type, posted results and safety
-findings, regulatory decisions, filings and reported financial positions.
+Europe PMC metadata, SEC submissions of healthcare issuers and SEC XBRL
+concepts. Recorded values include trial design, endpoints, enrollment type,
+posted results and safety findings, regulatory decisions, filings and reported
+financial positions.
+
+Registry outcomes and safety counts carry a readable `metric` that names the
+outcome and arm. Reuse that metric when attaching a matching assertion from
+another source.
 
 The ClinicalTrials.gov study page parser reads status, phase and enrollment when
 the page shows them in labeled form. Other page text yields locators. Diagnostic
@@ -89,9 +96,14 @@ An `assert` input is a JSON array of 1 to 100 objects, for example:
 
 `Example Biotech` is illustrative. Supply `basis` for estimates and scenarios.
 The assertion is quarantined unless the quote appears in the stored content,
-describes the field and states the value and unit, and the subject appears in
-the source or URL. Numeric values are plain numbers with a separate unit, and
-metric fields need a `metric`.
+describes the field and states the value and unit. Currency must be attached to
+the figure itself, and negative amounts, including parenthesized accounting
+figures, must keep their sign. The surrounding sentence must tie the value to
+the subject, unless the source URL identifies that subject. Negated and
+forward-looking statements cannot ground observed facts. Numeric values are
+plain numbers with a separate unit, metric fields need a `metric`, and
+probabilities and fractions must lie between 0 and 1. Valuation estimates are
+grounded in the quote; scenarios need a modeling `context`.
 
 ## Reconciliation and promotion
 
@@ -101,11 +113,20 @@ metric fields need a `metric`.
 - Enrollment, trial status, results posting, publication date and any metric
   field with a named metric hold one value. Trial phases are compared as a set.
   Disagreement quarantines every side.
+- `spontaneous_report` and `literature_unclassified` records cannot corroborate
+  or be corroborated.
+- Money in different scales of one currency and percent spellings are compared
+  as equivalent.
 - Verification needs a named reviewer other than the acquiring agent, fresh
   evidence and a publication date.
 - `--official-primary` lets a reviewer verify structured facts from registry or
   regulator-confirmed APIs without a second publisher. Efficacy and safety
   results are excluded.
+- `--issuer-filing` lets a reviewer verify investment facts from directly
+  retrieved SEC filings. The fact keeps the `company_reported` classification
+  and is marked `issuer_filing`.
+- A claim reviewed without a `metric` matches a metric-bearing field only when
+  exactly one metric carries the claimed value.
 - `validatedFacts` reruns reconciliation and releases only verified, fresh
   observed facts. Benchmark samples are never released.
 
@@ -120,5 +141,8 @@ metric fields need a `metric`.
 | `acq_ledger`       | Hash-chained event log                                            |
 | `acq_cache`        | Shared content cache                                              |
 | `acq_leases`       | Deduplication leases                                              |
-| `acq_evidence`     | Versioned evidence records                                        |
-| `acq_learning`     | Versioned learning records                                        |
+| `acq_evidence`     | Append-only evidence revisions, one head per record               |
+| `acq_learning`     | Hash-chained learning records                                     |
+
+The daily audit checks that every evidence head matches a ledger event and that
+the learning chain is intact.

@@ -41,7 +41,7 @@ discovery** with `acquisition_action=benchmark`, the configuration and
 ## Observed results for A
 
 Recorded in `data/acquisition/results/official-only-2026-12-29.json` at commit
-`e7e5166aa50d575424255e7f6675a0a0cd52f38f` with extraction version 2.0.0 on a
+`859159cf8a635038dd9f18caf858649d1a632abf` with extraction version 2.1.0 on a
 local Postgres 16 ledger.
 
 | Metric                                  | Observed                     | 95% interval |
@@ -59,7 +59,7 @@ local Postgres 16 ledger.
 | Credits consumed                        | 0                            | n/a          |
 | Credits per verified record             | 0                            | n/a          |
 | Credits per verified material assertion | 0                            | n/a          |
-| Latency, first pass                     | median 303.5 ms, max 537 ms  | n/a          |
+| Latency, first pass                     | median 306.5 ms, max 506 ms  | n/a          |
 | Budget enforcement                      | 0 credits against a cap of 0 | n/a          |
 
 ## Limitations

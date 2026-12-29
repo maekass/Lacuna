@@ -109,7 +109,8 @@ Only scientific review, strategic advisory and the operator may acquire.
 Scientific review can claim priority 2 or lower and strategic advisory priority
 3 or lower unless the operator grants a higher one for a cycle. The other swarms
 work from ledger contents. Learning records cannot change policy or spending
-limits.
+limits. Mission alignment screens the URL and stated materiality. For
+`precision_medicine` it also refuses targets excluded from that review scope.
 
 ## Boundaries
 

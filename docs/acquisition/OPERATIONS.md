@@ -43,10 +43,10 @@ Any other spending value fails with `invalid_config`.
 - Alerts at 50%, 75% and 90% are written to the ledger and surfaced as workflow
   warnings by the daily report.
 - The ledger allows 10 reservations per minute.
-- Enabled auto-recharge, any nonzero balance, pending cost or prepayment, a
-  committed plan, an HTTP 402, more than one returned record, or more than 100
-  provider credits used beyond this ledger's reservations engages the kill
-  switch.
+- Enabled auto-recharge, any nonzero balance or credit, pending cost or
+  prepayment, a committed plan, an HTTP 402, more than one returned record, or
+  more than 100 provider credits used beyond this ledger's reservations engages
+  the kill switch. The daily assurance run also performs the usage drift check.
 - One command may spend at most 25 credits.
 
 ## Commands
@@ -54,20 +54,20 @@ Any other spending value fails with `invalid_config`.
 Run `npm run acquisition -- <command>` from the repository root. Every command
 except `evaluate` needs `DATABASE_URL` and a migrated schema.
 
-| Command                                                                                                        | Purpose                                                            |
-| -------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `evaluate [--split development\|validation\|holdout]`                                                          | Offline cases; no network or database. `holdout` needs `--holdout` |
-| `assurance`                                                                                                    | Daily report; reads billing state and spends nothing               |
-| `smoke`                                                                                                        | One uncached attempt against a fixed NCI biomarker-testing page    |
-| `cycle --file f.json --cap N [--changes base..head] [--priority N]`                                            | Five-swarm cycle                                                   |
-| `benchmark --configuration official_only\|brightdata_only\|combined [--cap N]`                                 | Isolated comparison run                                            |
-| `record --id ev_... [--show-assertions] [--show-content]`                                                      | Show provenance and assertions                                     |
-| `facts [--show-assertions]`                                                                                    | List validated facts                                               |
-| `export --id ev_...[,ev_...]`                                                                                  | Replace isolated inputs under `.orchestra/acquisition/`            |
-| `assert --id ev_... --operator name --file assertions.json`                                                    | Ground and attach assertions, then reconcile                       |
-| `promote --id ev_... --operator name --assertions as_... [--publication-date YYYY-MM-DD] [--official-primary]` | Verify supported facts                                             |
-| `reject --id ev_... --operator name --reason text [--assertions as_...]`                                       | Reject assertions, or the whole record                             |
-| `kill [--operator name] [--reason text]` / `release --operator name`                                           | Shared kill switch                                                 |
+| Command                                                                                                                          | Purpose                                                            |
+| -------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `evaluate [--split development\|validation\|holdout]`                                                                            | Offline cases; no network or database. `holdout` needs `--holdout` |
+| `assurance`                                                                                                                      | Daily report; reads billing state and spends nothing               |
+| `smoke`                                                                                                                          | One uncached attempt against a fixed NCI biomarker-testing page    |
+| `cycle --file f.json --cap N [--changes base..head] [--priority N]`                                                              | Five-swarm cycle                                                   |
+| `benchmark --configuration official_only\|brightdata_only\|combined [--cap N]`                                                   | Isolated comparison run                                            |
+| `record --id ev_... [--show-assertions] [--show-content]`                                                                        | Show provenance and assertions                                     |
+| `facts [--show-assertions]`                                                                                                      | List validated facts                                               |
+| `export --id ev_...[,ev_...]`                                                                                                    | Replace isolated inputs under `.orchestra/acquisition/`            |
+| `assert --id ev_... --operator name --file assertions.json`                                                                      | Ground and attach assertions, then reconcile                       |
+| `promote --id ev_... --operator name --assertions as_... [--publication-date YYYY-MM-DD] [--official-primary] [--issuer-filing]` | Verify supported facts                                             |
+| `reject --id ev_... --operator name --reason text [--assertions as_...]`                                                         | Reject assertions, or the whole record                             |
+| `kill [--operator name] [--reason text]` / `release --operator name`                                                             | Shared kill switch                                                 |
 
 `--out` saves JSON output under `artifacts/`. Input files must be inside the
 repository and at most 1 MiB. `--consumer-health` explicitly authorizes
@@ -131,22 +131,24 @@ Each report covers the previous 36 hours.
   without waiting for a running cycle.
 
 Reports appear in the run summary and in the `acquisition-assurance` artifact.
-An unreadable entitlement is a warning and leaves acquisition closed. Integrity
-failures, missing credentials and an engaged kill switch fail the job.
+Unsettled reservations are counted across all months. An unreadable entitlement
+is a warning and leaves acquisition closed. Integrity failures, missing
+credentials and an engaged kill switch fail the job.
 
 ## Evidence handling
 
 1. Retrieval creates an `unverified` record. Reconciliation runs on save.
 2. Attach analyst assertions with `assert`. Agreement needs the same `subject`,
-   `field`, `metric` and `unit`.
+   `field`, `metric` and a compatible `unit`.
 3. Agreement across different publisher families marks an assertion
    `corroborated`. Conflicts are quarantined.
 4. A named reviewer runs `promote` before the 72-hour expiry.
    `--official-primary` allows structured registry or regulator facts that have
-   no second publisher.
+   no second publisher. `--issuer-filing` allows company-reported facts from SEC
+   filings.
 5. `reject` removes the wrong side of a conflict.
 6. A later retrieval with identical content keeps the review state. Changed
-   content supersedes the earlier record.
+   content supersedes the earlier record, including after it expires.
 
 ## Runbook
 
