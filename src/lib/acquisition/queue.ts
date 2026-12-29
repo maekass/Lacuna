@@ -9,17 +9,22 @@ import {
 } from "./contracts";
 import type { AcquisitionErrorCode } from "./errors";
 import type { AgentGateway } from "./gateway";
-import { resolveSource, sourceById } from "./sources";
+import { channelOf } from "./routing";
+import { resolveSource } from "./sources";
 
 const HALTING: ReadonlySet<AcquisitionErrorCode> = new Set([
   "kill_switch",
+  "paid_exposure",
+  "ledger_unavailable",
+]);
+const PROVIDER_HALTING: ReadonlySet<AcquisitionErrorCode> = new Set([
+  "disabled",
   "entitlement_unknown",
   "entitlement_exhausted",
-  "paid_exposure",
-  "monthly_limit",
   "missing_credentials",
-  "ledger_unavailable",
   "circuit_open",
+  "rate_limited",
+  "run_cap",
 ]);
 
 export interface QueueItem {
@@ -46,6 +51,8 @@ interface Entry {
 export async function drainQueue(
   items: readonly QueueItem[],
   creditCap: number,
+  isCached: (request: AcquisitionRequest) => Promise<boolean> = () =>
+    Promise.resolve(false),
 ): Promise<QueueOutcome[]> {
   const merged = new Map<string, Entry>();
   items.forEach((item, order) => {
@@ -58,11 +65,8 @@ export async function drainQueue(
     if (parsed.success) {
       try {
         const source = resolveSource(request.url);
-        const channel = request.channel === "auto"
-          ? (source.policy.directApi ? "official" : "brightdata")
-          : request.channel;
-        identity = `${channel}|${source.canonicalUrl}`;
-        sourceRank = sourceById(source.policy.id)?.rank ?? 99;
+        identity = `${channelOf(request)}|${source.canonicalUrl}`;
+        sourceRank = source.policy.rank;
       } catch {
         identity = `invalid:${order}`;
       }
@@ -78,7 +82,11 @@ export async function drainQueue(
       });
       return;
     }
-    if (PRIORITIES[request.priority] < PRIORITIES[held.request.priority]) {
+    const replace = request.gap || !held.request.gap
+      ? (request.gap && !held.request.gap) ||
+        PRIORITIES[request.priority] < PRIORITIES[held.request.priority]
+      : false;
+    if (replace) {
       merged.set(identity, {
         gateway: item.gateway,
         request,
@@ -90,30 +98,45 @@ export async function drainQueue(
       held.sharedWith.push(request.id);
     }
   });
+  const priority = (e: Entry) => PRIORITIES[e.request.priority] ?? 99;
   const ordered = [...merged.entries()].sort(([, a], [, b]) =>
-    (PRIORITIES[a.request.priority] ?? 99) -
-      (PRIORITIES[b.request.priority] ?? 99) ||
-    a.sourceRank - b.sourceRank ||
+    priority(a) - priority(b) || a.sourceRank - b.sourceRank ||
     a.order - b.order
   );
   const outcomes: QueueOutcome[] = [];
   let spent = 0;
   let halted = false;
+  let providerHalted = false;
+  let limitedFrom = Infinity;
   for (const [identity, entry] of ordered) {
     const base = { requestId: entry.request.id, sharedWith: entry.sharedWith };
     if (halted) {
       outcomes.push({ ...base, result: null, skipped: "halted" });
       continue;
     }
-    const paid = identity.startsWith("brightdata|");
-    if (paid && spent >= creditCap) {
-      outcomes.push({ ...base, result: null, skipped: "credit_cap" });
-      continue;
+    const paid = identity.startsWith("brightdata_fetch_api|");
+    if (paid) {
+      const blocked = providerHalted || priority(entry) >= limitedFrom;
+      const capped = spent >= creditCap;
+      if ((blocked || capped) && !(await isCached(entry.request))) {
+        outcomes.push({
+          ...base,
+          result: null,
+          skipped: blocked ? "halted" : "credit_cap",
+        });
+        continue;
+      }
     }
     const result = await entry.gateway.acquire(entry.request);
     spent += result.creditsSpent;
     outcomes.push({ ...base, result, skipped: null });
-    if (!result.ok && HALTING.has(result.error.code)) halted = true;
+    if (result.ok) continue;
+    const code = result.error.code;
+    if (HALTING.has(code)) halted = true;
+    else if (paid && PROVIDER_HALTING.has(code)) providerHalted = true;
+    else if (paid && (code === "daily_limit" || code === "monthly_limit")) {
+      limitedFrom = Math.min(limitedFrom, priority(entry));
+    }
   }
   return outcomes;
 }

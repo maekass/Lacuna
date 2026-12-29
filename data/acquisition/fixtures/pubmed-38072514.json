@@ -1,0 +1,242 @@
+{
+  "header": {
+    "type": "esummary",
+    "version": "0.3"
+  },
+  "result": {
+    "uids": [
+      "38072514"
+    ],
+    "38072514": {
+      "uid": "38072514",
+      "pubdate": "2023 Dec",
+      "epubdate": "",
+      "source": "Ann Oncol",
+      "authors": [
+        {
+          "name": "Goetz MP",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Bagegni NA",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Batist G",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Brufsky A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Cristofanilli MA",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Damodaran S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Daniel BR",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Fleming GF",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Gradishar WJ",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Graff SL",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Grosse Perdekamp MT",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Hamilton E",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Lavasani S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Moreno-Aspitia A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "O'Connor T",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Pluard TJ",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Rugo HS",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Sammons SL",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Schwartzberg LS",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Stover DG",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Vidal GA",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Wang G",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Warner E",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Yerushalmi R",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Plourde PV",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Portman DJ",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Gal-Yam EN",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Gal-Yam EN",
+      "title": "Lasofoxifene versus fulvestrant for ER+/HER2- metastatic breast cancer with an ESR1 mutation: results from the randomized, phase II ELAINE 1 trial.",
+      "sorttitle": "lasofoxifene versus fulvestrant for er her2 metastatic breast cancer with an esr1 mutation results from the randomized phase ii elaine 1 trial",
+      "volume": "34",
+      "issue": "12",
+      "pages": "1141-1151",
+      "lang": [
+        "eng"
+      ],
+      "nlmuniqueid": "9007735",
+      "issn": "0923-7534",
+      "essn": "1569-8041",
+      "pubtype": [
+        "Randomized Controlled Trial",
+        "Multicenter Study",
+        "Clinical Trial, Phase II",
+        "Journal Article"
+      ],
+      "recordstatus": "PubMed - indexed for MEDLINE",
+      "pubstatus": "4",
+      "articleids": [
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "38072514"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.1016/j.annonc.2023.09.3104"
+        },
+        {
+          "idtype": "pii",
+          "idtypen": 4,
+          "value": "S0923-7534(23)03942-X"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "received",
+          "date": "2023/04/25 00:00"
+        },
+        {
+          "pubstatus": "revised",
+          "date": "2023/08/24 00:00"
+        },
+        {
+          "pubstatus": "accepted",
+          "date": "2023/09/13 00:00"
+        },
+        {
+          "pubstatus": "medline",
+          "date": "2023/12/17 13:19"
+        },
+        {
+          "pubstatus": "pubmed",
+          "date": "2023/12/11 00:42"
+        },
+        {
+          "pubstatus": "entrez",
+          "date": "2023/12/10 20:58"
+        }
+      ],
+      "references": [],
+      "attributes": [
+        "Has Abstract"
+      ],
+      "pmcrefcount": "",
+      "fulljournalname": "Annals of oncology : official journal of the European Society for Medical Oncology",
+      "elocationid": "doi: 10.1016/j.annonc.2023.09.3104",
+      "doctype": "citation",
+      "srccontriblist": [],
+      "booktitle": "",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "",
+      "publishername": "",
+      "srcdate": "",
+      "reportnumber": "",
+      "availablefromurl": "",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "",
+      "chapter": "",
+      "sortpubdate": "2023/12/01 00:00",
+      "sortfirstauthor": "Goetz MP",
+      "vernaculartitle": ""
+    }
+  }
+}

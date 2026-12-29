@@ -20,6 +20,10 @@ export interface SourcePolicy {
   /** True when the host is an official API that is fetched directly. */
   directApi: boolean;
   ttlHours: number;
+  /** Per-host path and organization overrides inside one policy. */
+  hostRules?: Readonly<
+    Record<string, { paths: readonly string[]; organization?: string }>
+  >;
 }
 
 export const SOURCE_POLICIES: readonly SourcePolicy[] = [
@@ -27,7 +31,7 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
     id: "openfda",
     organization: "U.S. Food and Drug Administration",
     hosts: ["api.fda.gov"],
-    pathPrefixes: ["/drug/", "/device/", "/food/"],
+    pathPrefixes: ["/drug/", "/device/"],
     authority: "regulator",
     rank: 1,
     directApi: true,
@@ -87,7 +91,14 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
     id: "cms-api",
     organization: "Centers for Medicare & Medicaid Services",
     hosts: ["data.cms.gov", "data.medicaid.gov", "api.coverage.cms.gov"],
-    pathPrefixes: ["/"],
+    pathPrefixes: [
+      "/data-api/",
+      "/api/",
+      "/v1/",
+      "/dataset/",
+      "/data.json",
+      "/provider-data/api/",
+    ],
     authority: "government",
     rank: 4,
     directApi: true,
@@ -118,8 +129,8 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
     organization: "Massachusetts Executive Office of Health and Human Services",
     hosts: ["www.mass.gov"],
     pathPrefixes: [
-      "/regulations/101-CMR",
-      "/info-details/",
+      "/regulations/101-CMR-",
+      "/info-details/masshealth",
       "/orgs/masshealth",
     ],
     authority: "government",
@@ -152,6 +163,10 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
     organization: "National Center for Biotechnology Information",
     hosts: ["eutils.ncbi.nlm.nih.gov", "www.ncbi.nlm.nih.gov"],
     pathPrefixes: ["/entrez/eutils/", "/research/bionlp/"],
+    hostRules: {
+      "eutils.ncbi.nlm.nih.gov": { paths: ["/entrez/eutils/"] },
+      "www.ncbi.nlm.nih.gov": { paths: ["/research/bionlp/"] },
+    },
     authority: "literature",
     rank: 7,
     directApi: true,
@@ -186,8 +201,24 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
       "/api/",
       "/reststop/",
       "/presidential-actions/",
-      "/research/",
     ],
+    hostRules: {
+      "www.federalregister.gov": {
+        paths: ["/documents/", "/api/"],
+        organization: "Office of the Federal Register",
+      },
+      "hts.usitc.gov": {
+        paths: ["/reststop/"],
+        organization: "U.S. International Trade Commission",
+      },
+      "www.whitehouse.gov": {
+        paths: [
+          "/presidential-actions/",
+          "/research/2026/05/savings-from-most-favored-nation-drug-pricing-policy/",
+        ],
+        organization: "Executive Office of the President",
+      },
+    },
     authority: "government",
     rank: 9,
     directApi: false,
@@ -222,7 +253,30 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
       "www.organon.com",
       "www.bayer.com",
       "www.reveal-genomics.com",
+      "www.prnewswire.com",
     ],
+    hostRules: {
+      "www.hologic.com": {
+        paths: ["/about/press-release/"],
+        organization: "Hologic",
+      },
+      "investors.gilead.com": {
+        paths: ["/news/"],
+        organization: "Gilead Sciences",
+      },
+      "www.organon.com": { paths: ["/news/"], organization: "Organon" },
+      "www.bayer.com": { paths: ["/media/"], organization: "Bayer" },
+      "www.reveal-genomics.com": {
+        paths: ["/press-releases/"],
+        organization: "Reveal Genomics",
+      },
+      "www.prnewswire.com": {
+        paths: [
+          "/news-releases/kymathera-announces-80-million-series-b-financing-to-advance-k-1728-a-next-generation-pan-mutant-selective-pi3k-inhibitor-for-cancer-and-vascular-malformations-302899716.html",
+        ],
+        organization: "Kymathera (via PR Newswire)",
+      },
+    },
     pathPrefixes: [
       "/about/press-release/",
       "/news/",
@@ -237,10 +291,10 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
 ];
 
 const RESTRICTED_PATH =
-  /\/(login|signin|sign-in|account|my-account|portal|patient-portal|admin|wp-admin|secure|private|checkout|cart)(\/|$|\.)/i;
+  /\/(login|signin|sign-in|account|my-account|portal|patient-portal|admin|wp-admin|secure|private|checkout|cart)(\/|$|\.|;|:|%|_)/i;
 
 const CREDENTIAL_PARAM =
-  /^(token|key|api[_-]?key|apikey|secret|password|auth|session|sig|signature|access_token)$/i;
+  /(token|secret|passw|api[_-]?key|signature|^key$|^auth|session|^sid$|^sig$|credential|bearer|otp|x-amz)/i;
 
 export interface ResolvedSource {
   policy: SourcePolicy;
@@ -302,6 +356,9 @@ export function resolveSource(raw: string): ResolvedSource {
   } catch {
     throw new AcquisitionError("unsafe_url", "URL path cannot be decoded");
   }
+  if (/[%\u0000-\u001f]/.test(decoded) || decoded.split("/").includes("..")) {
+    throw new AcquisitionError("unsafe_url", "URL path is encoded unsafely");
+  }
   if (RESTRICTED_PATH.test(decoded)) {
     throw new AcquisitionError(
       "access_restricted",
@@ -310,7 +367,9 @@ export function resolveSource(raw: string): ResolvedSource {
   }
   const policy = SOURCE_POLICIES.find((candidate) =>
     candidate.hosts.includes(host) &&
-    candidate.pathPrefixes.some((prefix) => url.pathname.startsWith(prefix))
+    (candidate.hostRules?.[host]?.paths ?? candidate.pathPrefixes).some(
+      (prefix) => underPrefix(url.pathname, prefix),
+    )
   );
   if (!policy) {
     throw new AcquisitionError(
@@ -321,11 +380,44 @@ export function resolveSource(raw: string): ResolvedSource {
   return { policy, canonicalUrl: canonicalize(url), host };
 }
 
-/** Require a redirect target to stay inside the same source policy. */
+function underPrefix(path: string, prefix: string): boolean {
+  if (prefix.endsWith("/") || prefix.endsWith("-")) {
+    return path.startsWith(prefix);
+  }
+  if (!path.startsWith(prefix)) return false;
+  const next = path.charAt(prefix.length);
+  return next === "" || next === "/" || next === "." || next === "-";
+}
+
+/** Organization that published an allowlisted URL. */
+export function organizationOf(source: ResolvedSource): string {
+  return source.policy.hostRules?.[source.host]?.organization ??
+    source.policy.organization;
+}
+
+/**
+ * The upstream origin two records would share. Records in one family are
+ * views of the same publisher and cannot corroborate each other.
+ */
+export function originFamily(source: ResolvedSource): string {
+  const { authority, id } = source.policy;
+  if (authority === "filing" || authority === "company") return "issuer";
+  if (authority === "literature") return "literature";
+  if (id === "openfda" || id === "fda-web") return "fda";
+  if (id.startsWith("clinicaltrials-")) return "clinicaltrials";
+  if (id.startsWith("cms-")) return "cms";
+  if (id === "regulatory-decisions") return source.host;
+  return id;
+}
+
+/** Require a redirect target to stay on the same host and source policy. */
 export function assertRedirect(
   from: ResolvedSource,
   target: string,
 ): ResolvedSource {
+  if (!target.trim()) {
+    throw new AcquisitionError("redirect_rejected", "Redirect has no target");
+  }
   let resolved: ResolvedSource;
   try {
     resolved = resolveSource(new URL(target, from.canonicalUrl).toString());
@@ -335,7 +427,7 @@ export function assertRedirect(
       "Redirect left the allowlisted source",
     );
   }
-  if (resolved.policy.id !== from.policy.id) {
+  if (resolved.policy.id !== from.policy.id || resolved.host !== from.host) {
     throw new AcquisitionError(
       "redirect_rejected",
       "Redirect left the allowlisted source",

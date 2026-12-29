@@ -7,15 +7,21 @@ import {
   monthKey,
   type UsageTotals,
 } from "./budget";
-import { evidenceRecordSchema } from "./contracts";
+import { type EvidenceRecord, evidenceRecordSchema } from "./contracts";
 import { AcquisitionError } from "./errors";
 import {
   type AcquisitionStore,
+  auditLedger,
   chainEvent,
+  checkLearning,
   type ControlState,
+  firstRevision,
   type LearningRecord,
   type LedgerEvent,
   type LedgerKind,
+  nextRevision,
+  usageTotals,
+  usageWindowStart,
 } from "./ledger";
 
 type Row = Record<string, unknown>;
@@ -116,14 +122,10 @@ async function appendLocked(
       event.hash,
     ],
   );
-}
-
-async function sum(tx: Run, where: string, params: unknown[]): Promise<number> {
-  const rows = await tx(
-    `SELECT COALESCE(SUM(credits), 0) AS total FROM acq_reservations WHERE ${where}`,
-    params,
+  await tx(
+    "UPDATE acq_control SET ledger_seq = $1, ledger_hash = $2 WHERE id = 'shared'",
+    [event.seq, event.hash],
   );
-  return Number(rows[0].total);
 }
 
 async function usageOf(
@@ -131,26 +133,38 @@ async function usageOf(
   at: number,
   entitlement: EntitlementSnapshot | null,
 ): Promise<UsageTotals> {
-  const month = monthKey(at);
-  const recent = await tx(
-    "SELECT COUNT(*) AS total FROM acq_reservations WHERE at_ms > $1",
-    [at - 60_000],
+  const rows = await tx(
+    "SELECT at_ms, credits, settled_ms FROM acq_reservations WHERE at_ms >= $1",
+    [usageWindowStart(at)],
   );
-  return {
-    day: await sum(tx, "day_key = $1", [dayKey(at)]),
-    month: await sum(tx, "month_key = $1", [month]),
-    unreflected: entitlement
-      ? await sum(
-        tx,
-        "month_key = $1 AND (settled_ms IS NULL OR settled_ms >= $2)",
-        [
-          month,
-          entitlement.observedAt,
-        ],
-      )
-      : 0,
-    lastMinute: Number(recent[0].total),
-  };
+  return usageTotals(
+    rows.map((r) => ({
+      at: Number(r.at_ms),
+      credits: Number(r.credits),
+      settledAt: r.settled_ms === null ? null : Number(r.settled_ms),
+    })),
+    at,
+    entitlement,
+  );
+}
+
+async function insertEvidence(
+  tx: Run,
+  record: EvidenceRecord,
+  content: string | null,
+  at: number,
+): Promise<void> {
+  await tx(
+    "INSERT INTO acq_evidence (id, version, written_ms, expires_ms, latest, record, content) VALUES ($1, $2, $3, $4, TRUE, $5, $6)",
+    [
+      record.id,
+      record.revision,
+      at,
+      Date.parse(record.expiresAt),
+      JSON.stringify(record),
+      content,
+    ],
+  );
 }
 
 function parseRecord(raw: unknown) {
@@ -208,17 +222,20 @@ export function createPostgresStore(): AcquisitionStore {
           [failures, until],
         );
       }),
-    recordSuccess: () =>
-      locked(async (tx) => {
+    recordSuccess: (at) =>
+      locked(async (tx, control) => {
+        if (control.circuitOpenUntil > at) return;
         await tx(
           "UPDATE acq_control SET failures = 0, circuit_open_until = 0 WHERE id = 'shared'",
         );
       }),
-    reserve: (input, entitlement, decide) =>
+    reserve: (given, entitlement, decide, clock) =>
       locked(async (tx, control) => {
+        const input = clock ? { ...given, at: clock() } : given;
         const result = decide(
           control,
           await usageOf(tx, input.at, entitlement),
+          input.at,
         );
         await tx(
           "INSERT INTO acq_reservations (id, at_ms, day_key, month_key, cache_key, credits) VALUES ($1, $2, $3, $4, $5, $6)",
@@ -258,11 +275,39 @@ export function createPostgresStore(): AcquisitionStore {
     usage: (at, entitlement) => guarded(usageOf(run, at, entitlement)),
     append: (kind, key, at, detail) =>
       locked((tx) => appendLocked(tx, kind, key, at, 0, detail)),
-    events: (since) =>
-      guarded(
-        run("SELECT * FROM acq_ledger WHERE at_ms >= $1 ORDER BY seq", [since])
-          .then((rows) => rows.map(toEvent)),
-      ),
+    events: (since, kind) =>
+      guarded((async () => {
+        const first = await run(
+          "SELECT MIN(seq) AS s FROM acq_ledger WHERE at_ms >= $1",
+          [since],
+        );
+        if (first[0]?.s === null || first[0]?.s === undefined) return [];
+        const start = Number(first[0].s);
+        const rows = kind
+          ? await run(
+            "SELECT * FROM acq_ledger WHERE seq >= $1 AND kind = $2 ORDER BY seq",
+            [start, kind],
+          )
+          : await run("SELECT * FROM acq_ledger WHERE seq >= $1 ORDER BY seq", [
+            start,
+          ]);
+        return rows.map(toEvent);
+      })()),
+    audit: () =>
+      locked(async (tx) => {
+        const rows = await tx("SELECT * FROM acq_ledger ORDER BY seq");
+        const [c] = await tx(
+          "SELECT ledger_seq, ledger_hash FROM acq_control WHERE id = 'shared'",
+        );
+        const [r] = await tx(
+          "SELECT COALESCE(SUM(credits), 0) AS total FROM acq_reservations",
+        );
+        return auditLedger(
+          rows.map(toEvent),
+          { seq: Number(c.ledger_seq), hash: String(c.ledger_hash) },
+          Number(r.total),
+        );
+      }),
     getCache: (key) =>
       guarded(
         run("SELECT * FROM acq_cache WHERE cache_key = $1", [key]).then((
@@ -281,7 +326,10 @@ export function createPostgresStore(): AcquisitionStore {
       ),
     putCache: (entry) =>
       locked(async (tx) => {
-        await tx("DELETE FROM acq_cache WHERE cache_key = $1", [entry.key]);
+        await tx(
+          "DELETE FROM acq_cache WHERE cache_key = $1 OR expires_ms <= $2",
+          [entry.key, entry.storedAt],
+        );
         await tx(
           "INSERT INTO acq_cache (cache_key, record_id, content, stored_ms, expires_ms) VALUES ($1, $2, $3, $4, $5)",
           [
@@ -317,23 +365,48 @@ export function createPostgresStore(): AcquisitionStore {
           owner,
         ]);
       }),
-    saveEvidence: (record, content) =>
+    saveEvidence: (record, content, at) =>
       locked(async (tx) => {
-        const rows = await tx(
-          "SELECT COALESCE(MAX(version), 0) AS v FROM acq_evidence WHERE id = $1",
-          [record.id],
-        );
-        const version = Number(rows[0].v) + 1;
-        await tx(
-          "INSERT INTO acq_evidence (id, version, record, content) VALUES ($1, $2, $3, $4)",
-          [
-            record.id,
-            version,
-            JSON.stringify(evidenceRecordSchema.parse(record)),
-            version === 1 ? content : null,
-          ],
-        );
-        return version;
+        const stored = firstRevision(record);
+        const rows = await tx("SELECT id FROM acq_evidence WHERE id = $1", [
+          record.id,
+        ]);
+        if (rows.length) {
+          throw new AcquisitionError(
+            "write_conflict",
+            "Evidence record exists",
+          );
+        }
+        await insertEvidence(tx, stored, content, at);
+        await appendLocked(tx, "evidence", stored.id, at, 0, {
+          hash: stored.contentHash,
+        });
+        return stored;
+      }),
+    reviseEvidence: (records, at, detail) =>
+      locked(async (tx) => {
+        const out: EvidenceRecord[] = [];
+        for (const record of records) {
+          const rows = await tx(
+            "SELECT record FROM acq_evidence WHERE id = $1 ORDER BY version DESC LIMIT 1",
+            [record.id],
+          );
+          const next = nextRevision(
+            rows[0] ? parseRecord(rows[0].record) : null,
+            record,
+          );
+          await tx(
+            "UPDATE acq_evidence SET latest = FALSE WHERE id = $1 AND latest = TRUE",
+            [next.id],
+          );
+          await insertEvidence(tx, next, null, at);
+          await appendLocked(tx, "review", next.id, at, 0, {
+            ...detail,
+            revision: next.revision,
+          });
+          out.push(next);
+        }
+        return out;
       }),
     latestEvidence: (id) =>
       guarded(
@@ -350,27 +423,24 @@ export function createPostgresStore(): AcquisitionStore {
         ])
           .then((rows) => (rows[0] ? String(rows[0].content) : null)),
       ),
-    listEvidence: () =>
+    listEvidence: (expiringAfter = 0) =>
       guarded(
-        run("SELECT id, record FROM acq_evidence ORDER BY id, version").then(
-          (rows) => {
-            const latest = new Map<string, unknown>();
-            for (const row of rows) latest.set(String(row.id), row.record);
-            return [...latest.values()].map(parseRecord);
-          },
-        ),
+        run(
+          "SELECT record FROM acq_evidence WHERE latest = TRUE AND expires_ms > $1 ORDER BY id",
+          [expiringAfter],
+        ).then((rows) => rows.map((r) => parseRecord(r.record))),
       ),
     appendLearning: (record: LearningRecord) =>
       locked(async (tx) => {
         const rows = await tx(
-          "SELECT COALESCE(MAX(version), 0) AS v FROM acq_learning",
+          "SELECT record FROM acq_learning ORDER BY version DESC LIMIT 1",
         );
-        if (record.version !== Number(rows[0].v) + 1) {
-          throw new AcquisitionError(
-            "invalid_request",
-            "Learning version conflict",
-          );
-        }
+        checkLearning(
+          rows[0]
+            ? (JSON.parse(String(rows[0].record)) as LearningRecord)
+            : null,
+          record,
+        );
         await tx("INSERT INTO acq_learning (version, record) VALUES ($1, $2)", [
           record.version,
           JSON.stringify(record),

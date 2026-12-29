@@ -33,8 +33,6 @@ jobs:
     steps:
       - name: Setup repo
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -116,6 +114,18 @@ jobs:
   ci:
     name: ci
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: lacuna
+          POSTGRES_PASSWORD: lacuna
+          POSTGRES_DB: lacuna_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lacuna" --health-interval 5s
+          --health-timeout 5s --health-retries 10
 
     steps:
       - name: Setup repo
@@ -128,6 +138,25 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
+      # Runs before any dependency install so untrusted scripts cannot tamper.
+      - name: Acquisition supervision
+        if: github.event_name == 'pull_request' || github.event_name == 'push'
+        env:
+          ACQUISITION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          ACQUISITION_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          if [ "$ACQUISITION_BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$ACQUISITION_BASE_SHA^{commit}" 2>/dev/null; then
+            echo "::error::Acquisition supervision cannot find the base commit."
+            exit 1
+          fi
+          supervisor=scripts/acquisition-supervise.mjs
+          if git cat-file -e "$ACQUISITION_BASE_SHA:$supervisor" 2>/dev/null; then
+            git show "$ACQUISITION_BASE_SHA:$supervisor" > "$RUNNER_TEMP/acquisition-supervise.mjs"
+            node "$RUNNER_TEMP/acquisition-supervise.mjs" "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"
+          else
+            node "$supervisor" "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"
+          fi
 
       - name: Install deps
         id: install
@@ -211,23 +240,6 @@ jobs:
             if (result.status !== 0) {
               core.setFailed("PR intake gate failed.");
             }
-
-      - name: Acquisition supervision
-        if: github.event_name == 'pull_request' || github.event_name == 'push'
-        env:
-          ACQUISITION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-          ACQUISITION_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-        run: |
-          if [ "$ACQUISITION_BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$ACQUISITION_BASE_SHA^{commit}" 2>/dev/null; then
-            echo "::error::Acquisition supervision cannot find the base commit."
-            exit 1
-          fi
-          if git cat-file -e "$ACQUISITION_BASE_SHA:scripts/acquisition-supervise.mjs" 2>/dev/null; then
-            git show "$ACQUISITION_BASE_SHA:scripts/acquisition-supervise.mjs" > "$RUNNER_TEMP/acquisition-supervise.mjs"
-            node "$RUNNER_TEMP/acquisition-supervise.mjs" "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"
-          else
-            npm run acquisition:supervise -- "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"
-          fi
 
       - name: Acquisition dependency scan
         if: github.event_name == 'pull_request'
@@ -341,6 +353,13 @@ jobs:
 
       - name: Vitest
         run: npm test
+
+      - name: Acquisition ledger on Postgres
+        env:
+          ACQUISITION_TEST_DATABASE_URL: postgres://lacuna:lacuna@127.0.0.1:5432/lacuna_ci?sslmode=disable
+        run: |
+          npx vitest run __tests__/lib/acquisition/postgres.test.ts
+          npm run acquisition:evaluate
 
       - name: Clinical trials ML control tests
         run: |

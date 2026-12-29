@@ -27,6 +27,18 @@ export type Resolver = (host: string) => Promise<string[]>;
 const systemResolver: Resolver = async (host) =>
   (await lookup(host, { all: true })).map((entry) => entry.address);
 
+async function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("timeout")), ms);
+  });
+  try {
+    return await Promise.race([work, expired]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** Refuse hosts that resolve to private or reserved addresses. */
 export async function assertPublicHost(
   host: string,
@@ -34,7 +46,7 @@ export async function assertPublicHost(
 ): Promise<void> {
   let addresses: string[];
   try {
-    addresses = await resolve(host);
+    addresses = await withTimeout(resolve(host), 10_000);
   } catch {
     throw new AcquisitionError("provider_failure", "Host lookup failed", true);
   }

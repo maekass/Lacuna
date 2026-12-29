@@ -6,6 +6,16 @@ import { AcquisitionError } from "./errors";
 export const CONSUMER_HEALTH_TERMS =
   /\b(wellness|lifestyle|supplement brand|skincare|cosmetics|fitness app|self[- ]care|influencer|diet plan|consumer wellness|fertility tracker app)\b/i;
 
+const OFF_TOPIC_TARGETS =
+  /\b(hunting|fishing licen[sc]e|parking permit|lottery|gambling)\b/i;
+
+/** Sources the precision-medicine review excluded from acquisition scope. */
+const EXCLUDED_TARGETS = /\bpdf24 DEN240045\b/i;
+
+/** Clinical designs that legitimately mention lifestyle interventions. */
+const CLINICAL_CONTEXT =
+  /\b(trial|stud(y|ies)|NCT\d{8}|comparator|control arm|intervention|endpoint)\b/i;
+
 export const ALIGNED_OBJECTIVES: readonly Objective[] = [
   "precision_medicine",
   "clinical_evidence",
@@ -31,9 +41,25 @@ export function assessMission(
   } catch {
     return { aligned: false, reason: "Request target cannot be read" };
   }
+  const screened = (text: string) =>
+    CLINICAL_CONTEXT.test(`${request.materiality} ${target}`)
+      ? CONSUMER_HEALTH_TERMS.test(
+        text.replace(/\b(lifestyle|wellness)\b/gi, ""),
+      )
+      : CONSUMER_HEALTH_TERMS.test(text);
   const consumer = request.objective === "consumer_health" ||
-    CONSUMER_HEALTH_TERMS.test(request.materiality) ||
-    CONSUMER_HEALTH_TERMS.test(target);
+    screened(request.materiality) || screened(target);
+  if (OFF_TOPIC_TARGETS.test(target)) {
+    return { aligned: false, reason: "Target is outside healthcare evidence" };
+  }
+  if (
+    request.objective === "precision_medicine" && EXCLUDED_TARGETS.test(target)
+  ) {
+    return {
+      aligned: false,
+      reason: "Target is excluded from the precision-medicine review scope",
+    };
+  }
   if (consumer) {
     return consumerHealthAuthorized
       ? {

@@ -4,51 +4,90 @@
  */
 
 import { z } from "zod";
-import { normalizeClinicalTrialsGovStudy } from "@/lib/therapeutics/adapters/clinicalTrialsGov";
+import {
+  normalizeClinicalTrialsGovStudy,
+  trialInterventionNames,
+} from "@/lib/therapeutics/adapters/clinicalTrialsGov";
+import { normalizeOpenFdaDrugApplication } from "@/lib/therapeutics/adapters/openFdaDrug";
 import type { Assertion, EvidenceClassification } from "./contracts";
 import { parseJsonSafely, sha256 } from "./security";
 import type { SourcePolicy } from "./sources";
 
-export const EXTRACTION_VERSION = "1.0.0";
+export const EXTRACTION_VERSION = "2.0.0";
 
 export interface Extraction {
   method: string;
   assertions: Assertion[];
   publicationDate: string | null;
   classification: EvidenceClassification;
+  flags: string[];
 }
 
 export type AssertionInput =
   & Pick<Assertion, "domain" | "subject" | "field" | "value" | "quote">
-  & Partial<Pick<Assertion, "unit" | "kind" | "material">>;
+  & Partial<
+    Pick<
+      Assertion,
+      "unit" | "kind" | "material" | "metric" | "context" | "attribution"
+    >
+  >;
 
 /** Build an unverified assertion with a stable id. */
-export function makeAssertion(input: AssertionInput): Assertion {
-  const value = input.value.trim().slice(0, 500);
+export function makeAssertion(
+  input: AssertionInput,
+  origin: Assertion["origin"] = "supplied",
+): Assertion {
+  const clip = (v: string | null | undefined, n: number) =>
+    v ? v.trim().slice(0, n).trim() || null : null;
+  const subject = input.subject.trim().slice(0, 120).trim();
+  const value = input.value.trim().slice(0, 500).trim();
+  const quote = input.quote.trim().slice(0, 1000).trim();
+  const unit = clip(input.unit, 40);
+  const metric = clip(input.metric, 120);
+  const kind = input.kind ?? "observed_fact";
   const id = `as_${
-    sha256(`${input.subject}|${input.field}|${value}`).slice(0, 16)
+    sha256(
+      JSON.stringify([subject, input.field, metric, value, unit, kind, quote]),
+    ).slice(0, 16)
   }`;
   return {
     id,
     domain: input.domain,
-    subject: input.subject.trim().slice(0, 120),
+    subject,
     field: input.field,
+    metric,
     value,
-    unit: input.unit ?? null,
-    kind: input.kind ?? "observed_fact",
-    quote: input.quote.trim().slice(0, 1000),
-    material: input.material ?? true,
+    unit,
+    kind,
+    origin,
+    quote,
+    context: clip(input.context, 600),
+    attribution: input.attribution ?? null,
+    material: kind === "locator" ? false : input.material ?? true,
     status: "unverified",
+    corroboratedBy: [],
     conflictsWith: [],
+    support: null,
     quarantineReason: null,
   };
 }
 
-/** Evidence classification implied by the source's authority. */
-export function classifySource(policy: SourcePolicy): EvidenceClassification {
+/** Evidence classification implied by the source and the retrieved path. */
+export function classifySource(
+  policy: SourcePolicy,
+  url = "",
+): EvidenceClassification {
   switch (policy.authority) {
-    case "regulator":
-      return "regulator_confirmed";
+    case "regulator": {
+      const path = url ? new URL(url).pathname : "";
+      if (policy.id === "openfda") {
+        if (/\/event\.json$/.test(path)) return "spontaneous_report";
+        if (
+          /^\/(drug\/drugsfda|device\/(510k|pma))\.json$/.test(path)
+        ) return "regulator_confirmed";
+      }
+      return "regulatory_document";
+    }
     case "registry":
       return "registry_entry";
     case "government":
@@ -61,58 +100,145 @@ export function classifySource(policy: SourcePolicy): EvidenceClassification {
   }
 }
 
+type Extra = Partial<AssertionInput>;
+
 function clinical(
   subject: string,
   field: Assertion["field"],
   value: string,
-  unit?: string,
+  extra: Extra = {},
 ): Assertion {
-  return makeAssertion({
-    domain: "clinical",
-    subject,
-    field,
-    value,
-    unit: unit ?? null,
-    quote: value,
-  });
+  return makeAssertion(
+    { domain: "clinical", subject, field, value, quote: value, ...extra },
+    "structured",
+  );
 }
 
 function investment(
   subject: string,
   field: Assertion["field"],
   value: string,
-  quote = value,
-  unit?: string,
+  extra: Extra = {},
 ): Assertion {
-  return makeAssertion({
-    domain: "investment",
-    subject,
-    field,
-    value,
-    unit: unit ?? null,
-    quote,
-  });
+  return makeAssertion(
+    { domain: "investment", subject, field, value, quote: value, ...extra },
+    "structured",
+  );
 }
 
+/** True when a partial ISO date names a real calendar date. */
+export function isCalendarDate(value: string): boolean {
+  const m = /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(value);
+  if (!m || Number(m[1]) < 1900) return false;
+  const month = Number(m[2] ?? 1);
+  const day = Number(m[3] ?? 1);
+  const d = new Date(Date.UTC(Number(m[1]), month - 1, day));
+  return d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
+}
+
+const dateOrNull = (value: string | null | undefined) =>
+  value && isCalendarDate(value) ? value : null;
+
+const join = (...parts: (string | null | undefined)[]) =>
+  parts.filter(Boolean).join("; ");
+
+const str = z.string().optional();
 const resultsSchema = z.object({
+  protocolSection: z.object({
+    statusModule: z.object({
+      primaryCompletionDateStruct: z.object({ date: str, type: str })
+        .optional(),
+    }).optional(),
+    eligibilityModule: z.object({ eligibilityCriteria: str }).optional(),
+  }).optional(),
   resultsSection: z.object({
+    outcomeMeasuresModule: z.object({
+      outcomeMeasures: z.array(z.object({
+        type: str,
+        title: str,
+        paramType: str,
+        unitOfMeasure: str,
+        timeFrame: str,
+        populationDescription: str,
+        groups: z.array(z.object({ id: z.string(), title: str })).optional(),
+        classes: z.array(z.object({
+          title: str,
+          categories: z.array(z.object({
+            title: str,
+            measurements: z.array(z.object({
+              groupId: z.string(),
+              value: str,
+              lowerLimit: str,
+              upperLimit: str,
+              spread: str,
+            })).optional(),
+          })).optional(),
+        })).optional(),
+        analyses: z.array(z.object({
+          groupIds: z.array(z.string()).optional(),
+          paramType: str,
+          paramValue: str,
+          ciLowerLimit: str,
+          ciUpperLimit: str,
+          ciPctValue: str,
+          pValue: str,
+        })).optional(),
+      })).optional(),
+    }).optional(),
     adverseEventsModule: z.object({
+      timeFrame: str,
       eventGroups: z.array(z.object({
-        title: z.string().optional(),
+        title: str,
         seriousNumAffected: z.number().optional(),
         seriousNumAtRisk: z.number().optional(),
+        deathsNumAffected: z.number().optional(),
+        deathsNumAtRisk: z.number().optional(),
       })).optional(),
     }).optional(),
   }).optional(),
 });
 
+class Collector {
+  readonly assertions: Assertion[] = [];
+  truncated = false;
+  take<T>(rows: readonly T[] | null | undefined, n: number): T[] {
+    const all = rows ?? [];
+    if (all.length > n) this.truncated = true;
+    return all.slice(0, n);
+  }
+  add(a: Assertion) {
+    this.assertions.push(a);
+  }
+  done(
+    method: string,
+    publicationDate: string | null,
+    classification: EvidenceClassification,
+    flags: string[] = [],
+  ): Extraction {
+    const seen = new Map<string, Assertion>();
+    for (const a of this.assertions) {
+      if (a.value.length && a.quote.length && a.subject.length >= 2) {
+        if (!seen.has(a.id)) seen.set(a.id, a);
+      }
+    }
+    if (seen.size > 200) this.truncated = true;
+    return {
+      method,
+      assertions: [...seen.values()].slice(0, 200),
+      publicationDate: dateOrNull(publicationDate),
+      classification,
+      flags: this.truncated ? [...flags, "extraction_truncated"] : flags,
+    };
+  }
+}
+
 function extractTrials(data: unknown): Extraction | null {
   const studies = Array.isArray((data as { studies?: unknown })?.studies)
     ? ((data as { studies: unknown[] }).studies)
     : [data];
-  const assertions: Assertion[] = [];
+  const c = new Collector();
   let publicationDate: string | null = null;
-  for (const study of studies.slice(0, 10)) {
+  for (const study of c.take(studies, 5)) {
     const normalized = normalizeClinicalTrialsGovStudy(
       study,
       "clinicaltrials-api",
@@ -120,132 +246,344 @@ function extractTrials(data: unknown): Extraction | null {
     if (!normalized.ok) continue;
     const t = normalized.trial;
     const id = t.nctId;
-    assertions.push(clinical(id, "trial_id", id));
-    if (t.phase) {
-      for (const phase of t.phase.split("|")) {
-        assertions.push(clinical(id, "trial_phase", phase));
-      }
+    const extra = resultsSchema.safeParse(study);
+    const raw = extra.success ? extra.data : {};
+    const path = (p: string) => `${id} ${p}`;
+    c.add(clinical(id, "trial_id", id, { material: false, context: t.title }));
+    for (const phase of t.phase?.split("|") ?? []) {
+      c.add(clinical(id, "trial_phase", phase, {
+        material: phase !== "NA",
+        context: path("designModule.phases"),
+      }));
     }
     if (t.enrollment) {
-      assertions.push(
-        clinical(id, "enrollment", String(t.enrollment.count), "participants"),
-      );
+      const actual = t.enrollment.type === "ACTUAL";
+      c.add(clinical(id, "enrollment", String(t.enrollment.count), {
+        unit: "participants",
+        kind: actual ? "observed_fact" : "estimate",
+        context: path(`enrollmentInfo type ${t.enrollment.type ?? "unstated"}`),
+        attribution: actual ? null : {
+          author: "registry sponsor",
+          basis: "Registry enrollment that is not marked actual",
+        },
+      }));
     }
-    if (t.rawStatus) assertions.push(clinical(id, "trial_status", t.rawStatus));
-    for (const e of (t.primaryEndpoints ?? []).slice(0, 5)) {
-      assertions.push(clinical(id, "primary_endpoint", e.measure));
+    if (t.rawStatus) {
+      c.add(clinical(id, "trial_status", t.rawStatus, {
+        context: path("statusModule.overallStatus"),
+      }));
     }
-    for (const e of (t.secondaryEndpoints ?? []).slice(0, 5)) {
-      assertions.push(clinical(id, "secondary_endpoint", e.measure));
+    if (t.hasResults !== null) {
+      c.add(clinical(id, "results_posted", String(t.hasResults), {
+        context: path("hasResults"),
+      }));
     }
-    const results = resultsSchema.safeParse(study);
-    const groups = results.success
-      ? results.data.resultsSection?.adverseEventsModule?.eventGroups ?? []
-      : [];
-    for (const g of groups.slice(0, 5)) {
-      if (
-        g.title && g.seriousNumAffected !== undefined &&
-        g.seriousNumAtRisk !== undefined
-      ) {
-        assertions.push(makeAssertion({
-          domain: "clinical",
-          subject: id,
-          field: "safety_finding",
-          value:
-            `${g.title}: ${g.seriousNumAffected} of ${g.seriousNumAtRisk} with serious adverse events`,
-          quote: g.title,
+    if (t.sponsorName) {
+      c.add(clinical(id, "sponsor", t.sponsorName, { material: false }));
+    }
+    for (const cond of c.take(t.conditions, 5)) {
+      c.add(clinical(id, "population", cond, { metric: "condition" }));
+    }
+    if (t.eligibility?.sex) {
+      const e = t.eligibility;
+      c.add(clinical(id, "population", e.sex ?? "", {
+        metric: "eligibility_sex",
+        material: false,
+        context: join(
+          e.minimumAge && `minimum age ${e.minimumAge}`,
+          e.maximumAge && `maximum age ${e.maximumAge}`,
+        ) || null,
+      }));
+    }
+    for (const name of c.take(trialInterventionNames(t), 8)) {
+      const type = t.interventions?.find((i) => i.name === name)?.type;
+      c.add(clinical(id, "intervention", name, { context: type ?? null }));
+    }
+    for (const label of c.take(t.comparatorLabels, 4)) {
+      c.add(clinical(id, "comparator", label));
+    }
+    for (
+      const [field, rows, n] of [
+        ["primary_endpoint", t.primaryEndpoints, 10],
+        ["secondary_endpoint", t.secondaryEndpoints, 20],
+      ] as const
+    ) {
+      for (const e of c.take(rows, n)) {
+        c.add(clinical(id, field, e.measure, {
+          metric: e.timeFrame ?? null,
+          context: e.description ?? null,
         }));
       }
     }
-    const posted = t.resultsFirstPostDate ?? t.studyFirstPostDate;
-    if (posted) {
-      assertions.push(clinical(id, "publication_date", posted));
-      if (studies.length === 1) {
-        publicationDate = t.lastUpdatePostDate ?? posted;
+    const outcomes = raw.resultsSection?.outcomeMeasuresModule?.outcomeMeasures
+      ?.filter((o) => o.type === "PRIMARY");
+    for (const o of c.take(outcomes, 4)) {
+      const title = o.title ?? "Primary outcome";
+      const arm = (g: string) => o.groups?.find((x) => x.id === g)?.title ?? g;
+      const ctx = join(
+        title,
+        o.timeFrame,
+        o.paramType,
+        o.unitOfMeasure,
+        o.populationDescription,
+      );
+      for (const [ci, cl] of c.take(o.classes, 2).entries()) {
+        for (const [ki, cat] of c.take(cl.categories, 2).entries()) {
+          for (const m of c.take(cat.measurements, 4)) {
+            if (!m.value) continue;
+            const metric = sha256(
+              join(
+                title,
+                o.timeFrame,
+                cl.title,
+                cat.title,
+                String(ci + ki * 10),
+              ),
+            );
+            c.add(clinical(id, "efficacy_result", m.value, {
+              metric: `${arm(m.groupId).slice(0, 90)}#${metric.slice(0, 8)}`,
+              unit: o.unitOfMeasure ?? null,
+              material: true,
+              context: join(
+                `Sponsor-reported result for ${arm(m.groupId)}`,
+                ctx,
+                cl.title,
+                cat.title,
+                m.lowerLimit && `lower ${m.lowerLimit}`,
+                m.upperLimit && `upper ${m.upperLimit}`,
+                m.spread && `spread ${m.spread}`,
+              ),
+            }));
+          }
+        }
+      }
+      for (const [ai, an] of c.take(o.analyses, 2).entries()) {
+        const value = an.paramValue ?? an.pValue;
+        if (!value) continue;
+        c.add(clinical(id, "efficacy_result", value, {
+          metric: `analysis#${
+            sha256(`${title}|${o.timeFrame}|${ai}`).slice(0, 8)
+          }`,
+          unit: (an.paramValue ? an.paramType : "p_value") ?? null,
+          context: join(
+            "Sponsor-reported analysis",
+            title,
+            o.timeFrame,
+            an.groupIds?.map(arm).join(" vs "),
+            an.ciLowerLimit &&
+              `${
+                an.ciPctValue ?? ""
+              }% CI ${an.ciLowerLimit} to ${an.ciUpperLimit}`,
+            an.pValue && `p ${an.pValue}`,
+          ),
+        }));
       }
     }
-  }
-  return assertions.length
-    ? {
-      method: "clinicaltrials-v2",
-      assertions,
-      publicationDate,
-      classification: "registry_entry",
+    const ae = raw.resultsSection?.adverseEventsModule;
+    for (const g of c.take(ae?.eventGroups, 8)) {
+      if (!g.title) continue;
+      const pairs = [
+        ["serious_adverse_events", g.seriousNumAffected, g.seriousNumAtRisk],
+        ["all_cause_mortality", g.deathsNumAffected, g.deathsNumAtRisk],
+      ] as const;
+      for (const [metric, hit, risk] of pairs) {
+        if (hit === undefined || risk === undefined) continue;
+        c.add(clinical(id, "safety_finding", `${hit}/${risk}`, {
+          metric: `${metric}:${g.title}`,
+          unit: "participants",
+          quote: String(hit),
+          context: join(
+            path(`adverseEventsModule arm ${g.title}`),
+            `${hit} affected of ${risk} at risk`,
+            ae?.timeFrame,
+          ),
+        }));
+      }
     }
+    const done = raw.protocolSection?.statusModule?.primaryCompletionDateStruct;
+    if (done?.date && done.type === "ESTIMATED" && isCalendarDate(done.date)) {
+      c.add(investment(id, "clinical_catalyst", done.date, {
+        metric: "primary_completion_date",
+        kind: "estimate",
+        attribution: {
+          author: "registry sponsor",
+          basis: "Sponsor-estimated primary completion date",
+        },
+      }));
+    }
+    const first = t.studyFirstPostDate ?? t.resultsFirstPostDate;
+    if (first) {
+      c.add(clinical(id, "publication_date", first, {
+        metric: t.studyFirstPostDate ? "first_posted" : "results_first_posted",
+        material: false,
+        context: join(
+          t.resultsFirstPostDate &&
+            `results first posted ${t.resultsFirstPostDate}`,
+          t.lastUpdatePostDate && `last update posted ${t.lastUpdatePostDate}`,
+        ) || null,
+      }));
+      if (studies.length === 1) publicationDate = first;
+    }
+  }
+  return c.assertions.length
+    ? c.done("clinicaltrials-v2", publicationDate, "registry_entry")
     : null;
 }
 
-const fdaSchema = z.object({
-  results: z.array(z.object({
-    application_number: z.string().optional(),
-    k_number: z.string().optional(),
-    pma_number: z.string().optional(),
-    decision_date: z.string().optional(),
-    decision_description: z.string().optional(),
-    submissions: z.array(z.object({
-      submission_type: z.string().optional(),
-      submission_status: z.string().optional(),
-      submission_status_date: z.string().optional(),
-    })).optional(),
-  })),
+const fdaRow = z.object({
+  application_number: str,
+  k_number: str,
+  pma_number: str,
+  supplement_number: str,
+  decision_date: str,
+  decision_code: str,
+  decision_description: str,
+  sponsor_name: str,
+  applicant: str,
+  effective_time: str,
+  indications_and_usage: z.array(z.string()).optional(),
+  boxed_warning: z.array(z.string()).optional(),
+  id: str,
 });
+const fdaSchema = z.object({ results: z.array(z.unknown()) });
 
-function fdaDate(raw: string | undefined): string | null {
-  if (!raw) return null;
-  if (/^\d{8}$/.test(raw)) {
-    return `${raw.slice(0, 4)}-${raw.slice(4, 6)}-${raw.slice(6)}`;
-  }
-  return /^\d{4}-\d{2}-\d{2}$/.test(raw) ? raw : null;
-}
-
-function extractFda(data: unknown): Extraction | null {
+function extractFda(data: unknown, url: string): Extraction | null {
   const parsed = fdaSchema.safeParse(data);
   if (!parsed.success) return null;
-  const assertions: Assertion[] = [];
-  for (const row of parsed.data.results.slice(0, 10)) {
-    const device = row.k_number ?? row.pma_number;
-    const decided = fdaDate(row.decision_date);
-    if (device && decided) {
-      assertions.push(makeAssertion({
-        domain: "clinical",
-        subject: device,
-        field: "regulatory_milestone",
-        value: `${row.decision_description ?? "decision"} on ${decided}`,
-        quote: device,
+  const path = new URL(url).pathname;
+  const c = new Collector();
+  for (const row of c.take(parsed.data.results, 10)) {
+    const r = fdaRow.safeParse(row);
+    if (!r.success) continue;
+    const f = r.data;
+    if (path === "/drug/drugsfda.json" && f.application_number) {
+      const app = f.application_number;
+      const res = normalizeOpenFdaDrugApplication({
+        record: row,
+        sourceId: "openfda",
+        retrievedAt: "1900-01-01",
+        assetId: app,
+        reviewedApplicationNumber: app,
+      });
+      if (!res.ok) continue;
+      const events = [...res.events].sort((a, b) =>
+        String(b.decisionDate?.value).localeCompare(
+          String(a.decisionDate?.value),
+        )
+      );
+      const orig = events.filter((e) => e.applicationType?.value === "ORIG");
+      const picked = [
+        ...orig,
+        ...c.take(events.filter((e) => e.applicationType?.value !== "ORIG"), 9),
+      ];
+      for (const e of picked) {
+        const when = dateOrNull(String(e.decisionDate?.value ?? ""));
+        if (!when) continue;
+        const [, , type, number, status] = e.id.split("-");
+        c.add(clinical(app, "regulatory_milestone", when, {
+          metric: `${type} ${number} ${status}`,
+          quote: when.replaceAll("-", ""),
+          context: join(`${type} ${number} status ${status}`, f.sponsor_name),
+        }));
+      }
+    } else if (path === "/device/510k.json" || path === "/device/pma.json") {
+      const device = f.k_number ?? f.pma_number;
+      const when = dateOrNull(f.decision_date);
+      const code = f.decision_code ?? f.decision_description;
+      if (!device || !when || !code) continue;
+      const metric = join(device, f.supplement_number, code).replaceAll(
+        "; ",
+        " ",
+      );
+      c.add(clinical(device, "regulatory_milestone", when, {
+        metric,
+        context: join(code, f.decision_description, f.applicant),
       }));
-    }
-    for (const s of (row.submissions ?? []).slice(0, 5)) {
-      const when = fdaDate(s.submission_status_date);
-      if (
-        row.application_number && when && s.submission_type &&
-        s.submission_status
-      ) {
-        assertions.push(makeAssertion({
-          domain: "clinical",
-          subject: row.application_number,
-          field: "regulatory_milestone",
-          value: `${s.submission_type} ${s.submission_status} on ${when}`,
-          quote: s.submission_status_date ?? when,
+    } else if (path === "/drug/label.json" && f.id) {
+      const pairs = [
+        ["population", "label_indications", f.indications_and_usage?.[0]],
+        ["safety_finding", "boxed_warning", f.boxed_warning?.[0]],
+      ] as const;
+      for (const [field, metric, text] of pairs) {
+        if (!text) continue;
+        const clipped = text.trim().slice(0, 500).trim();
+        c.add(clinical(`FDA-LABEL:${f.id}`, field, clipped, {
+          metric,
+          kind: "locator",
+          context: join(`label ${f.effective_time ?? ""}`, clipped),
         }));
       }
     }
   }
-  return {
-    method: "openfda",
-    assertions,
-    publicationDate: null,
-    classification: "regulator_confirmed",
-  };
+  return c.done(
+    "openfda",
+    null,
+    c.assertions.some((a) => a.field === "regulatory_milestone")
+      ? "regulator_confirmed"
+      : classifySource(
+        { authority: "regulator", id: "openfda" } as SourcePolicy,
+        url,
+      ),
+  );
 }
 
-const pubmedSchema = z.object({
-  result: z.record(z.string(), z.unknown()),
-});
+const MONTHS = "janfebmaraprmayjunjulaugsepoctnovdec";
+function pubmedDate(raw: string | undefined): string | null {
+  const m = /^(\d{4})(?: ([A-Za-z]{3})(?: (\d{1,2}))?)?$/.exec(
+    raw?.trim() ?? "",
+  );
+  if (!m) return null;
+  if (!m[2]) return dateOrNull(m[1]);
+  const at = MONTHS.indexOf(m[2].toLowerCase());
+  if (at < 0 || at % 3) return dateOrNull(m[1]);
+  const month = `${m[1]}-${String(at / 3 + 1).padStart(2, "0")}`;
+  return dateOrNull(m[3] ? `${month}-${m[3].padStart(2, "0")}` : month);
+}
+
+const PEER_TYPES =
+  /^(Randomized Controlled Trial|Clinical Trial(, Phase I+|I*|V)?.*|Multicenter Study|Meta-Analysis|Systematic Review|Observational Study|Comparative Study|Controlled Clinical Trial|Evaluation Study)$/;
+const DOUBTFUL_TYPES =
+  /Preprint|Retract|Erratum|Comment|Editorial|Letter|News|Concern|Duplicate|Expression|Published Erratum|Video|Webcast|Biography|Congress/i;
+const DOUBTFUL_REFS =
+  /Retraction in|Expression of concern in|Duplicate publication in/i;
+
+const pubmedSchema = z.object({ result: z.record(z.string(), z.unknown()) });
 const pubmedRow = z.object({
   uid: z.string(),
-  sortpubdate: z.string().optional(),
+  pubdate: str,
+  epubdate: str,
+  title: str,
+  fulljournalname: str,
+  recordstatus: str,
   pubtype: z.array(z.string()).optional(),
+  references: z.array(z.object({ reftype: str })).optional(),
 });
+
+function literature(
+  c: Collector,
+  subject: string,
+  title: string | undefined,
+  types: readonly string[],
+  refs: readonly string[],
+  when: string | null,
+  journal?: string,
+): { reviewed: boolean; doubtful: string | null } {
+  const doubtful = [
+    ...types.filter((t) => /Retract|Concern|Duplicate/i.test(t)),
+    ...refs.filter((r) => DOUBTFUL_REFS.test(r)),
+  ][0] ?? null;
+  if (when) {
+    c.add(clinical(subject, "publication_date", when, {
+      material: false,
+      quote: when.slice(0, 4),
+      context: join(journal, types.join(", "), title) || null,
+    }));
+  }
+  const reviewed = !doubtful && types.includes("Journal Article") &&
+    types.some((t) => PEER_TYPES.test(t)) &&
+    !types.some((t) => DOUBTFUL_TYPES.test(t));
+  return { reviewed, doubtful };
+}
 
 function extractPubmed(data: unknown): Extraction | null {
   const parsed = pubmedSchema.safeParse(data);
@@ -254,54 +592,108 @@ function extractPubmed(data: unknown): Extraction | null {
     .filter(([k]) => k !== "uids")
     .map(([, v]) => pubmedRow.safeParse(v))
     .flatMap((r) => (r.success ? [r.data] : []));
-  const assertions: Assertion[] = [];
+  if (!rows.length) return null;
+  const c = new Collector();
+  let reviewed = true;
+  const flags = new Set<string>();
   let date: string | null = null;
-  let allReviewed = rows.length > 0;
-  for (const row of rows.slice(0, 20)) {
-    const types = row.pubtype ?? [];
-    const reviewed = types.includes("Journal Article") &&
-      !types.some((t) =>
-        /Preprint|Retracted|Retraction|Erratum|Comment|Editorial|Letter/i.test(
-          t,
-        )
-      );
-    allReviewed = allReviewed && reviewed;
-    const subject = `PMID:${row.uid}`;
-    const when = row.sortpubdate?.match(/^(\d{4})\/(\d{2})\/(\d{2})/);
-    if (when) {
-      const iso = `${when[1]}-${when[2]}-${when[3]}`;
-      assertions.push(makeAssertion({
-        domain: "clinical",
-        subject,
-        field: "publication_date",
-        value: iso,
-        quote: row.sortpubdate ?? iso,
-        material: false,
-      }));
-      if (rows.length === 1) date = iso;
-    }
-    if (types.some((t) => t === "Observational Study")) {
-      assertions.push(
-        clinical(subject, "real_world_evidence", "Observational Study"),
-      );
-    }
-    if (types.some((t) => t === "Validation Study")) {
-      assertions.push(
-        clinical(subject, "diagnostic_performance", "Validation Study"),
-      );
-    }
+  for (const row of c.take(rows, 20)) {
+    const when = pubmedDate(row.epubdate) ?? pubmedDate(row.pubdate);
+    const out = literature(
+      c,
+      `PMID:${row.uid}`,
+      row.title,
+      row.pubtype ?? [],
+      (row.references ?? []).map((r) => r.reftype ?? ""),
+      when,
+      row.fulljournalname,
+    );
+    reviewed = reviewed && out.reviewed &&
+      /MEDLINE/i.test(row.recordstatus ?? "");
+    if (out.doubtful) flags.add("literature_integrity_notice");
+    if (rows.length === 1) date = when;
   }
-  return {
-    method: "pubmed-esummary",
-    assertions,
-    publicationDate: date,
-    classification: allReviewed ? "peer_reviewed" : "literature_unclassified",
-  };
+  return c.done(
+    "pubmed-esummary",
+    date,
+    reviewed ? "peer_reviewed" : "literature_unclassified",
+    [...flags],
+  );
+}
+
+const europeSchema = z.object({
+  resultList: z.object({
+    result: z.array(z.object({
+      id: z.string(),
+      source: z.string(),
+      pmid: str,
+      title: str,
+      pubType: str,
+      pubTypeList: z.object({ pubType: z.array(z.string()) }).optional(),
+      firstPublicationDate: str,
+      journalTitle: str,
+      abstractText: str,
+      commentCorrectionList: z.object({
+        commentCorrection: z.array(z.object({ type: str })),
+      }).optional(),
+    })),
+  }),
+});
+
+function extractEurope(data: unknown): Extraction | null {
+  const parsed = europeSchema.safeParse(data);
+  if (!parsed.success) return null;
+  const c = new Collector();
+  const rows = parsed.data.resultList.result;
+  let reviewed = rows.length > 0;
+  const flags = new Set<string>();
+  let date: string | null = null;
+  for (const row of c.take(rows, 20)) {
+    const subject = row.pmid ? `PMID:${row.pmid}` : `${row.source}:${row.id}`;
+    const types = [
+      ...(row.pubTypeList?.pubType ?? row.pubType?.split(";") ?? []).map((t) =>
+        t.trim()
+      ),
+      ...(row.source === "PPR" ? ["Preprint"] : []),
+    ].map((t) => t === "journal article" ? "Journal Article" : t);
+    const proper = (t: string) => t.replace(/\b[a-z]/g, (x) => x.toUpperCase());
+    const when = dateOrNull(row.firstPublicationDate);
+    const out = literature(
+      c,
+      subject,
+      row.title,
+      types.map(proper),
+      (row.commentCorrectionList?.commentCorrection ?? []).map((r) =>
+        r.type ?? ""
+      ),
+      when,
+      row.journalTitle,
+    );
+    reviewed = reviewed && out.reviewed && row.source === "MED";
+    if (out.doubtful) flags.add("literature_integrity_notice");
+    for (const nct of new Set(row.abstractText?.match(/\bNCT\d{8}\b/g) ?? [])) {
+      c.add(clinical(subject, "trial_id", nct, { material: false }));
+    }
+    if (row.abstractText) {
+      for (const cue of extractCues(row.abstractText, subject)) c.add(cue);
+    }
+    if (rows.length === 1) date = when;
+  }
+  return rows.length
+    ? c.done(
+      "europepmc",
+      date,
+      reviewed ? "peer_reviewed" : "literature_unclassified",
+      [...flags],
+    )
+    : null;
 }
 
 const secSchema = z.object({
   cik: z.union([z.string(), z.number()]),
   name: z.string(),
+  sic: str,
+  sicDescription: str,
   filings: z.object({
     recent: z.object({
       accessionNumber: z.array(z.string()),
@@ -312,35 +704,174 @@ const secSchema = z.object({
   }),
 });
 
+const HEALTH_SIC = /^(283[3-6]|384[1-5]|3851|3826|6324|80\d\d|8731)$/;
+const MATERIAL_FORM =
+  /^(10-K|10-Q|20-F|6-K|8-K|8-K\/A|S-1|S-3|S-4|D|D\/A|DEFM14A|SC TO-T|SC 14D9|25-NSE|15-12[BG])$/;
+
 function extractSecSubmissions(data: unknown): Extraction | null {
   const parsed = secSchema.safeParse(data);
   if (!parsed.success) return null;
+  const { name, sic, sicDescription } = parsed.data;
   const recent = parsed.data.filings.recent;
   const subject = `CIK:${String(parsed.data.cik).padStart(10, "0")}`;
-  const assertions: Assertion[] = [];
-  recent.accessionNumber.slice(0, 20).forEach((accession, i) => {
+  const c = new Collector();
+  const health = sic !== undefined && HEALTH_SIC.test(sic);
+  const events: Assertion[] = [];
+  const filings: Assertion[] = [];
+  recent.accessionNumber.forEach((accession, i) => {
     const form = recent.form[i];
     const filed = recent.filingDate[i];
-    if (!form || !filed) return;
+    if (!form || !filed || !MATERIAL_FORM.test(form)) return;
+    const items = recent.items?.[i]?.split(",") ?? [];
     const value = `${form} ${accession} filed ${filed}`;
-    assertions.push(investment(subject, "public_filing", value, accession));
-    if (recent.items?.[i]?.split(",").includes("2.01")) {
-      assertions.push(investment(subject, "healthcare_ma", value, accession));
+    const base = {
+      quote: accession,
+      context: join(
+        name,
+        `filed ${filed}`,
+        items.join(",") && `items ${items.join(",")}`,
+        sicDescription,
+      ),
+    };
+    if (filings.length < 10) {
+      filings.push(investment(subject, "public_filing", value, {
+        ...base,
+        material: false,
+      }));
     }
-    if (
-      /^D(\/A)?$/.test(form) || recent.items?.[i]?.split(",").includes("3.02")
-    ) {
-      assertions.push(investment(subject, "financing_round", value, accession));
+    if (events.length >= 15) return;
+    if (health && form === "8-K" && items.includes("2.01")) {
+      events.push(investment(subject, "healthcare_ma", value, {
+        ...base,
+        metric: `8-K Item 2.01 acquisition or disposition ${accession}`,
+      }));
+    }
+    if (form === "D" || (form === "8-K" && items.includes("3.02"))) {
+      events.push(investment(subject, "financing_round", value, {
+        ...base,
+        metric: form === "D"
+          ? `Form D notice ${accession}`
+          : `8-K Item 3.02 unregistered sale ${accession}`,
+      }));
     }
   });
-  const first = recent.filingDate[0];
-  return {
-    method: "sec-submissions",
-    assertions,
-    publicationDate: first && /^\d{4}-\d{2}-\d{2}$/.test(first) ? first : null,
-    classification: "company_reported",
-  };
+  for (const a of [...events, ...filings]) c.add(a);
+  return c.done(
+    "sec-submissions",
+    recent.filingDate[0] ?? null,
+    "company_reported",
+  );
 }
+
+const xbrlPoint = z.object({
+  end: z.string(),
+  start: str,
+  val: z.number(),
+  accn: z.string(),
+  form: z.string(),
+  filed: z.string(),
+  fp: z.string().nullish(),
+});
+const xbrlConcept = z.object({
+  cik: z.union([z.string(), z.number()]),
+  taxonomy: z.string(),
+  tag: z.string(),
+  entityName: str,
+  label: z.string().nullish(),
+  units: z.record(z.string(), z.array(z.unknown())),
+});
+
+function extractXbrl(data: unknown): Extraction | null {
+  const parsed = xbrlConcept.safeParse(data);
+  if (!parsed.success) return null;
+  const x = parsed.data;
+  const subject = `CIK:${String(x.cik).padStart(10, "0")}`;
+  const points = Object.entries(x.units).flatMap(([unit, rows]) =>
+    rows.flatMap((r) => {
+      const p = xbrlPoint.safeParse(r);
+      return p.success ? [{ ...p.data, unit }] : [];
+    })
+  ).sort((a, b) =>
+    b.filed.localeCompare(a.filed) || b.end.localeCompare(a.end)
+  );
+  const c = new Collector();
+  const periods = new Set<string>();
+  for (const p of points) {
+    const period = `${p.unit}|${p.start}|${p.end}`;
+    if (periods.has(period) || periods.size >= 6) continue;
+    periods.add(period);
+    c.add(investment(subject, "financial_position", String(p.val), {
+      metric: `${Object.keys(x.units).length > 1 ? `${p.unit}:` : ""}${x.tag}@${
+        p.start ? `${p.start}/` : ""
+      }${p.end}`,
+      unit: p.unit,
+      context: join(
+        x.entityName,
+        x.label,
+        `${x.taxonomy}:${x.tag}`,
+        `period ${p.start ? `${p.start} to ` : ""}${p.end}`,
+        `${p.form} ${p.accn} filed ${p.filed}`,
+      ),
+    }));
+  }
+  return points.length
+    ? c.done("sec-xbrl-concept", points[0].filed, "company_reported")
+    : null;
+}
+
+/** Words a quote must carry before a supplied assertion may use the field. */
+export const FIELD_CUES: Readonly<Record<Assertion["field"], RegExp>> = {
+  trial_id: /NCT\d{8}/i,
+  trial_phase: /\bphase|\bPHASE[1-4]|Not Applicable/i,
+  enrollment: /\b(enrol|participant|patient|subject|sample|randomi[sz])/i,
+  primary_endpoint: /\b(primary|end ?point|outcome)/i,
+  secondary_endpoint: /\bsecondary/i,
+  trial_status:
+    /(recruit|enrol|complet|terminat|suspend|withdraw|halt|discontinu|initiated|ongoing)/i,
+  results_posted: /\b(results?|topline|top-line)/i,
+  efficacy_result:
+    /(response|survival|PFS|\bOS\b|rate|reduc|improv|change|score|efficacy|end ?point|HR|hazard|outcome|pain|bleed)/i,
+  intervention:
+    /(mg|dose|treat|drug|therap|antibod|inhibitor|device|receiv|administ|intervention)/i,
+  comparator: /(placebo|compar|versus|\bvs\b|control|standard of care)/i,
+  population:
+    /(patient|women|participant|population|adult|female|condition|disease)/i,
+  sponsor: /(sponsor|conducted by|developed by)/i,
+  safety_finding:
+    /(adverse|safety|toxic|tolerab|warning|discontinu|death|recall|grade|hold)/i,
+  regulatory_milestone:
+    /(approv|clear|authori[sz]|designat|accept|NDA|BLA|IND|CRL|decision|submission|grant|CE mark)/i,
+  diagnostic_performance:
+    /(sensitiv|specific|predictive|accura|AUC|PPV|NPV|concordance)/i,
+  biomarker_validation:
+    /(biomarker|validat|assay|expression|mutation|variant|signature)/i,
+  precision_indication:
+    /(mutation|mutant|biomarker|positive|companion|genotyp|express|variant|amplified|amplification|selected|fusion|status)/i,
+  real_world_evidence:
+    /(real[- ]world|observational|retrospective|claims|registry|cohort)/i,
+  publication_date: /\d{4}/,
+  healthcare_ma: /(acqui|merge|takeover|buyout|business combination)/i,
+  transaction_comparable:
+    /(multiple|premium|valuation|revenue|EBITDA|sales|EV\b)/i,
+  financing_round:
+    /(financ|funding|raised|round|placement|offering|proceeds|facility|note|IPO|royalt)/i,
+  public_filing: /\b(8-K|10-K|10-Q|20-F|6-K|S-\d|Form)\b/i,
+  valuation_assumption: /\w{8}|\w+ \w+ \w+/,
+  clinical_catalyst:
+    /(expect|anticipat|readout|topline|PDUFA|complet|plan|target|launch)/i,
+  intellectual_property: /(patent|exclusiv|licen[sc]|intellectual)/i,
+  reimbursement_development:
+    /(reimburs|coverage|covered|payment|fee schedule|payer|payor|Medicare|Medicaid)/i,
+  tariff_exposure: /(tariff|dut(y|ies)|import|section 232|customs)/i,
+  commercialization_risk:
+    /(risk|delay|shortage|withdraw|response letter|disrupt|compet|uncertain|fail|decline)/i,
+  probability_adjusted_input:
+    /(probab|likelihood|odds|chance|success|approval|transition)/i,
+  financial_position:
+    /(cash|revenue|sales|loss|income|expense|debt|assets|liabilit|equity|burn|margin)/i,
+  deal_terms:
+    /(upfront|up-front|milestone|contingent|per share|aggregate|consideration|payment|equity value|enterprise value)/i,
+};
 
 const TEXT_CUES: readonly {
   domain: Assertion["domain"];
@@ -349,14 +880,21 @@ const TEXT_CUES: readonly {
 }[] = [
   {
     domain: "clinical",
+    field: "efficacy_result",
+    cue:
+      /\b(met (its|the) primary end ?point|did not meet (its|the) primary end ?point|topline|top-line|hazard ratio|progression-free survival|objective response rate)\b/i,
+  },
+  {
+    domain: "clinical",
     field: "diagnostic_performance",
     cue:
-      /\b(sensitivity|specificity|positive predictive value|negative predictive value)\b/i,
+      /\b(sensitivity (and|or) specificity|diagnostic (sensitivity|specificity|accuracy|performance)|specificity of|positive predictive value|negative predictive value)\b/i,
   },
   {
     domain: "clinical",
     field: "biomarker_validation",
-    cue: /\bbiomarker\b.*\bvalidat|\bvalidat.*\bbiomarker\b/i,
+    cue:
+      /\bbiomarker\b[^.]{0,120}\bvalidat|\bvalidat\w*[^.]{0,120}\bbiomarker\b/i,
   },
   {
     domain: "clinical",
@@ -384,7 +922,7 @@ const TEXT_CUES: readonly {
     domain: "investment",
     field: "healthcare_ma",
     cue:
-      /\b(to acquire|acquisition of|completed the acquisition|definitive agreement to acquire|merger agreement)\b/i,
+      /\b(agreed to acquire|agrees to acquire|completed (the|its) acquisition|completed an acquisition|will acquire|definitive agreement to acquire|entered into (a|an) (definitive )?(merger )?agreement[^.]{0,40}(acquire|merger)|merger agreement)\b/i,
   },
   {
     domain: "investment",
@@ -417,32 +955,56 @@ const TEXT_CUES: readonly {
   },
 ];
 
+const ABBREVIATION =
+  /(?:\b(?:U\.S|Inc|Corp|Ltd|Co|No|Dr|vs|e\.g|i\.e|approx|Mr|Ms|St)\.)$/i;
+const BOILERPLATE =
+  /\b(forward-looking statements|safe harbor|risk factors|could cause actual results|we may in the future|in the future we may)\b/i;
+
+function sentences(content: string): string[] {
+  const out: string[] = [];
+  let pending = "";
+  for (const part of content.split(/(?<=[.!?])\s+|\n{2,}/)) {
+    pending = pending ? `${pending} ${part}` : part;
+    if (ABBREVIATION.test(pending) && pending.length < 400) continue;
+    out.push(pending.trim());
+    pending = "";
+  }
+  if (pending.trim()) out.push(pending.trim());
+  return out;
+}
+
 /**
  * Pull verbatim sentences that mention a supported field. These are locator
- * candidates and remain unverified until reviewed.
+ * candidates for a reviewer and never count as facts.
  */
 export function extractCues(content: string, subject: string): Assertion[] {
   const out: Assertion[] = [];
-  const seen = new Set<string>();
-  const sentences = content.split(/(?<=[.!?])\s+|\n+/);
-  for (const raw of sentences) {
-    const sentence = raw.trim();
+  const counts = new Map<string, number>();
+  for (const sentence of sentences(content)) {
     if (sentence.length < 20 || sentence.length > 500) continue;
+    if (BOILERPLATE.test(sentence)) continue;
     for (const { domain, field, cue } of TEXT_CUES) {
-      if (seen.has(field) || !cue.test(sentence)) continue;
-      seen.add(field);
-      out.push(
-        makeAssertion({
-          domain,
-          subject,
-          field,
-          value: sentence,
-          quote: sentence,
-        }),
-      );
+      const n = counts.get(field) ?? 0;
+      if (n >= 3 || !cue.test(sentence)) continue;
+      counts.set(field, n + 1);
+      out.push(makeAssertion({
+        domain,
+        subject,
+        field,
+        value: sentence,
+        quote: sentence,
+        kind: "locator",
+      }, "narrative"));
     }
   }
   return out;
+}
+
+const STATUS =
+  "(Not yet recruiting|Recruiting|Enrolling by invitation|Active, not recruiting|Completed|Terminated|Suspended|Withdrawn|Unknown(?: status)?)";
+
+function narrative(input: AssertionInput): Assertion {
+  return makeAssertion(input, "narrative");
 }
 
 function extractNarrative(
@@ -450,66 +1012,105 @@ function extractNarrative(
   policy: SourcePolicy,
   url: string,
 ): Extraction {
-  const assertions: Assertion[] = [];
-  const nct = url.match(/clinicaltrials\.gov\/study\/(NCT\d{8})/)?.[1];
-  for (
-    const id of [...new Set(content.match(/\bNCT\d{8}\b/g) ?? [])].slice(0, 10)
-  ) {
-    assertions.push(clinical(id, "trial_id", id));
+  const c = new Collector();
+  const nct = policy.id === "clinicaltrials-web"
+    ? url.match(/clinicaltrials\.gov\/study\/(NCT\d{8})/)?.[1]
+    : undefined;
+  const ids = [...new Set(content.match(/\bNCT\d{8}\b/g) ?? [])];
+  for (const id of c.take(ids, 10)) {
+    c.add(narrative({
+      domain: "clinical",
+      subject: id,
+      field: "trial_id",
+      value: id,
+      quote: id,
+      material: false,
+    }));
   }
   if (nct && content.includes(nct)) {
-    const status = content.match(
-      /(?:Overall |Recruitment )?Status[\s:*|#-]{0,12}(Not yet recruiting|Recruiting|Enrolling by invitation|Active, not recruiting|Completed|Terminated|Suspended|Withdrawn)\b/i,
-    )?.[1];
-    const enrollment = content.match(
-      /Enrollment[^\n]{0,30}?\n?\s*(\d[\d,]*)\s*(participants)?/i,
+    // Study pages repeat status for sites below the locations heading.
+    const head = content.split(
+      /\n#*\s*Contacts and Locations|\n#*\s*Study Plan\b/i,
     );
+    const top = head[0];
+    const plan = content.split(/\n#*\s*Contacts and Locations/i)[0];
+    const sep = "[\\s:*|#_>-]{0,12}";
+    const status = top.match(
+      new RegExp(
+        `(?:^|\\n)[\\s#*_]*(?:Overall |Recruitment )?Status${sep}${STATUS}\\b`,
+        "i",
+      ),
+    ) ??
+      top.match(
+        new RegExp(`(?:^|\\n)[\\s#*_]*${STATUS}[\\s*_]*$(?=\\n)`, "im"),
+      );
     if (status) {
-      assertions.push(makeAssertion({
-        domain: "clinical",
-        subject: nct,
-        field: "trial_status",
-        value: normalizeStatus(status),
-        quote: status,
-      }));
+      const s = /^unknown/i.test(status[1])
+        ? "UNKNOWN"
+        : status[1].toUpperCase().replace(/,/g, "").replace(/\s+/g, "_");
+      c.add(
+        narrative({
+          domain: "clinical",
+          subject: nct,
+          field: "trial_status",
+          value: s,
+          quote: status[0],
+        }),
+      );
     }
+    const enrollment = plan.match(
+      /(?:^|\n)[\s#*_|]*Enrollment(?:\s*\((Estimated|Actual)\))?[\s:*|#_>-]{0,12}(\d{1,3}(?:,\d{3})+|\d+)(?=[\s*_|]|$)/i,
+    );
     if (enrollment) {
-      assertions.push(makeAssertion({
+      const actual = /actual/i.test(enrollment[1] ?? "");
+      c.add(narrative({
         domain: "clinical",
         subject: nct,
         field: "enrollment",
-        value: enrollment[1].replaceAll(",", ""),
+        value: enrollment[2].replaceAll(",", ""),
         unit: "participants",
-        quote: enrollment[0].trim(),
+        kind: actual ? "observed_fact" : "estimate",
+        quote: enrollment[0],
+        attribution: actual ? null : {
+          author: "registry sponsor",
+          basis: "Registry enrollment that is not marked actual",
+        },
       }));
     }
-    const phase = content.match(
-      /\bPhase\s*\(?s?\)?[^\n]{0,10}?\n?\s*((?:Early Phase 1|Phase [1-4])(?:[\/,| ]+(?:Phase )?[1-4])*)/i,
+    const phase = plan.match(
+      /(?:^|\n)[\s#*_|]*Phases?[\s:*|#_>-]{0,12}((?:Not Applicable)|(?:(?:Early )?Phase [1-4][\s*_/,|]*(?:and )?)+)/i,
     );
     if (phase) {
-      for (const n of new Set(phase[1].match(/[1-4]/g) ?? [])) {
-        assertions.push(makeAssertion({
+      const list = /Not Applicable/i.test(phase[1])
+        ? ["NA"]
+        : [...phase[1].matchAll(/(Early )?Phase ([1-4])/gi)].map((m) =>
+          m[1] ? "EARLY_PHASE1" : `PHASE${m[2]}`
+        );
+      for (const p of new Set(list)) {
+        c.add(narrative({
           domain: "clinical",
           subject: nct,
           field: "trial_phase",
-          value: /early/i.test(phase[1]) ? "EARLY_PHASE1" : `PHASE${n}`,
-          quote: phase[0].trim(),
+          value: p,
+          quote: phase[0],
+          material: p !== "NA",
         }));
       }
     }
   }
-  const subject = nct ?? `url:${sha256(url).slice(0, 16)}`;
-  assertions.push(...extractCues(content, subject));
-  return {
-    method: nct ? "narrative-trial" : "narrative-cues",
-    assertions,
-    publicationDate: null,
-    classification: classifySource(policy),
-  };
-}
-
-function normalizeStatus(status: string): string {
-  return status.toUpperCase().replace(/,/g, "").replace(/\s+/g, "_");
+  const cik = policy.id === "sec-archives"
+    ? new URL(url).pathname.split("/")[4]
+    : undefined;
+  const subject = nct ??
+    (cik && /^\d+$/.test(cik)
+      ? `CIK:${cik.padStart(10, "0")}`
+      : `url:${sha256(url).slice(0, 16)}`);
+  for (const cue of extractCues(content, subject)) c.add(cue);
+  return c.done(
+    nct ? "narrative-trial" : "narrative-cues",
+    null,
+    classifySource(policy, url),
+  );
 }
 
 /** Extract supported assertions from acquired content. */
@@ -518,43 +1119,31 @@ export function extractEvidence(
   policy: SourcePolicy,
   url: string,
 ): Extraction {
-  if (policy.directApi && content.trimStart().startsWith("{")) {
+  const head = content.trimStart().charAt(0);
+  if (head === "{" || head === "[") {
     let data: unknown = null;
     try {
       data = parseJsonSafely(content);
     } catch {
       data = null;
     }
-    const found = !data
-      ? null
-      : policy.id === "clinicaltrials-api"
-      ? extractTrials(data)
-      : policy.id === "openfda"
-      ? extractFda(data)
-      : policy.id === "ncbi-api"
-      ? extractPubmed(data)
-      : policy.id === "sec-api"
-      ? extractSecSubmissions(data)
-      : null;
-    if (found) return { ...found, assertions: dedupe(found.assertions) };
-    return {
-      method: "official-raw",
-      assertions: [],
-      publicationDate: null,
-      classification: classifySource(policy),
-    };
+    if (data !== null && typeof data === "object") {
+      const byId: Record<string, () => Extraction | null> = {
+        "clinicaltrials-api": () => extractTrials(data),
+        openfda: () => extractFda(data, url),
+        "ncbi-api": () => extractPubmed(data),
+        "europepmc-api": () => extractEurope(data),
+        "sec-api": () => extractSecSubmissions(data) ?? extractXbrl(data),
+      };
+      let found: Extraction | null = null;
+      try {
+        found = byId[policy.id]?.() ?? null;
+      } catch {
+        found = null;
+      }
+      return found ??
+        new Collector().done("official-raw", null, classifySource(policy, url));
+    }
   }
-  const text = policy.directApi
-    ? content.replace(/<[^<>]*>/g, " ").replace(/\s+/g, " ")
-    : content;
-  const found = extractNarrative(text, policy, url);
-  return { ...found, assertions: dedupe(found.assertions) };
-}
-
-function dedupe(assertions: Assertion[]): Assertion[] {
-  const seen = new Map<string, Assertion>();
-  for (const a of assertions) {
-    if (a.value && a.quote && !seen.has(a.id)) seen.set(a.id, a);
-  }
-  return [...seen.values()].slice(0, 200);
+  return extractNarrative(content, policy, url);
 }

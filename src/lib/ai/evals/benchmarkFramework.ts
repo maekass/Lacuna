@@ -26,7 +26,7 @@ export interface BenchmarkSlot {
 export interface FrameworkCase {
   slot: string;
   title: string;
-  /** Fixture ids this case reads. A fixture belongs to one split. */
+  /** Content digests of the fixtures this case reads. One split owns each. */
   fixtures: readonly string[];
   run: () => Promise<void> | void;
 }
@@ -58,6 +58,9 @@ export function validateFrameworkCases(cases: readonly FrameworkCase[]): void {
     if (used.has(c.slot)) throw new Error(`Duplicate benchmark slot ${c.slot}`);
     used.add(c.slot);
     for (const fixture of c.fixtures) {
+      if (!/^[a-f0-9]{64}$/.test(fixture)) {
+        throw new Error(`Fixture for ${c.slot} is not a content digest`);
+      }
       const prior = owner.get(fixture);
       if (prior && prior !== slot.split) {
         throw new Error(`Fixture ${fixture} crosses benchmark splits`);
@@ -90,7 +93,10 @@ export async function runFrameworkSplit(
     const c = bySlot.get(slot.id);
     if (!c) continue;
     try {
-      await c.run();
+      const outcome: unknown = await c.run();
+      if (outcome !== undefined) {
+        throw new Error("Benchmark cases report failure by throwing");
+      }
       results.push({
         slot: slot.id,
         category: slot.category,

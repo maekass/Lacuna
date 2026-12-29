@@ -1,9 +1,9 @@
 /** Compares official, Bright Data and combined acquisition on the same cases. */
 
+import { wilsonConfidenceInterval } from "@/lib/fairness/statisticalMethods";
 import type { AcquisitionResult, Assertion, EvidenceRecord } from "./contracts";
 import type { Gateway } from "./gateway";
-import { isFresh, reconcile } from "./governance";
-import { sourceById } from "./sources";
+import { isFresh, normalizedValue } from "./governance";
 
 export type Configuration = "official_only" | "brightdata_only" | "combined";
 
@@ -12,7 +12,12 @@ export interface BenchmarkCase {
   subject: string;
   officialUrl: string;
   pageUrl: string;
-  expected: { field: Assertion["field"]; value: string; material: boolean }[];
+  expected: {
+    field: Assertion["field"];
+    value: string;
+    material: boolean;
+    kind?: Assertion["kind"];
+  }[];
   reference: { source: string; asOf: string };
 }
 
@@ -28,25 +33,41 @@ export function rate(numerator: number, denominator: number): Rate {
   if (denominator === 0) {
     return { numerator, denominator, value: null, interval95: null };
   }
-  const p = numerator / denominator;
-  const z = 1.96;
-  const d = 1 + (z * z) / denominator;
-  const c = (p + (z * z) / (2 * denominator)) / d;
-  const h = (z *
-    Math.sqrt(
-      (p * (1 - p)) / denominator + (z * z) / (4 * denominator * denominator),
-    )) / d;
   return {
     numerator,
     denominator,
-    value: p,
-    interval95: [Math.max(0, c - h), Math.min(1, c + h)],
+    value: numerator / denominator,
+    interval95: wilsonConfidenceInterval(numerator, denominator),
   };
 }
 
 export interface Observation {
   caseId: string;
   results: AcquisitionResult[];
+}
+
+const claimKey = (a: { field: string; value: string; kind?: string }) =>
+  `${a.field}|${normalizedValue(a.value)}|${a.kind ?? "observed_fact"}`;
+
+function claimsOf(record: EvidenceRecord, item: BenchmarkCase): Assertion[] {
+  return record.assertions.filter((a) =>
+    a.subject === item.subject &&
+    (a.kind === "observed_fact" || a.kind === "estimate") &&
+    item.expected.some((e) => e.field === a.field)
+  );
+}
+
+/** Latest date the source says it published or updated the content. */
+function latestPublication(record: EvidenceRecord): string | null {
+  const dates = [
+    record.publicationDate,
+    ...record.assertions.filter((a) => a.field === "publication_date")
+      .flatMap((a) =>
+        [...(a.context ?? "").matchAll(/posted (\d{4}-\d{2}(?:-\d{2})?)/g)]
+          .map((m) => m[1])
+      ),
+  ].filter((d): d is string => Boolean(d)).sort();
+  return dates.at(-1) ?? null;
 }
 
 /** Score one configuration. */
@@ -67,22 +88,21 @@ export function scoreConfiguration(
   let accepted = 0;
   let falseAccepted = 0;
   let contradictions = 0;
-  let conflictsExpected = 0;
+  let disagreements = 0;
   let freshCount = 0;
   let recordCount = 0;
   let cacheHits = 0;
   let requests = 0;
   let credits = 0;
-  let acceptedRecords = 0;
-  let acceptedMaterial = 0;
+  let acceptedCases = 0;
   let failures = 0;
   const latencies: number[] = [];
   const fetchCounts = new Map<string, number>();
 
   for (const item of cases) {
-    const obs = observations.find((o) => o.caseId === item.id);
-    const results = obs?.results ?? [];
-    let records: EvidenceRecord[] = [];
+    const results = observations.find((o) => o.caseId === item.id)?.results ??
+      [];
+    const records: EvidenceRecord[] = [];
     for (const r of results) {
       requests += 1;
       credits += r.creditsSpent;
@@ -91,70 +111,83 @@ export function scoreConfiguration(
         failures += 1;
         continue;
       }
-      if (r.origin === "cache" || r.origin === "deduplicated") cacheHits += 1;
+      if (r.origin !== "fresh") cacheHits += 1;
       if (r.attempts > 0) {
         const k = `${r.record.acquisitionMethod}|${r.record.canonicalUrl}`;
         fetchCounts.set(k, (fetchCounts.get(k) ?? 0) + 1);
       }
-      records.push(r.record);
-    }
-    if (records.length) retrieved += 1;
-    const sources = new Set(records.map((r) => r.sourceId));
-    if ([...sources].some((s) => sourceById(s))) covered += sources.size;
-    recordCount += records.length;
-    freshCount += records.filter((r) => isFresh(r, options.now)).length;
-
-    if (configuration === "combined") records = reconcile(records, options.now);
-    const claims = records.flatMap((r) => r.assertions.map((a) => ({ r, a })))
-      .filter(({ a }) =>
-        a.subject === item.subject &&
-        item.expected.some((e) => e.field === a.field)
-      );
-    const matches = (a: Assertion) =>
-      item.expected.some((e) => e.field === a.field && e.value === a.value);
-    const live = claims.filter(({ a }) =>
-      a.status !== "quarantined" && a.status !== "rejected"
-    );
-    if (claims.some(({ a }) => !matches(a))) {
-      conflictsExpected += 1;
-      if (claims.some(({ a }) => !matches(a) && a.conflictsWith.length)) {
-        contradictions += 1;
+      recordCount += 1;
+      const published = latestPublication(r.record);
+      if (
+        isFresh(r.record, options.now) && published &&
+        Date.parse(r.record.retrievedAt) - Date.parse(published) <=
+          365 * 86_400_000
+      ) freshCount += 1;
+      if (
+        r.record.verificationStatus !== "quarantined" &&
+        claimsOf(r.record, item).length
+      ) {
+        records.push(r.record);
       }
     }
-    claimed += live.length;
-    unsupported += live.filter(({ a }) => !matches(a)).length;
-
-    // Single channels accept their own extraction; combined accepts only agreement.
-    const acceptedClaims = configuration === "combined"
-      ? live.filter(({ a }) => a.status === "corroborated")
-      : live;
-    accepted += acceptedClaims.length;
-    falseAccepted += acceptedClaims.filter(({ a }) => !matches(a)).length;
-    acceptedRecords += new Set(
-      acceptedClaims.filter(({ a }) => matches(a)).map(({ r }) => r.id),
-    ).size;
-    acceptedMaterial += new Set(
-      acceptedClaims.filter(({ a }) =>
-        item.expected.some((e) =>
-          e.material && e.field === a.field && e.value === a.value
-        )
-      ).map(({ a }) => `${a.field}|${a.value}`),
-    ).size;
-
-    for (const e of item.expected) {
-      const hit = acceptedClaims.some(({ a }) =>
-        a.field === e.field && a.value === e.value
+    if (records.length) retrieved += 1;
+    const channels = new Map<string, Set<string>>();
+    for (const r of records) {
+      channels.set(
+        r.acquisitionMethod,
+        new Set(claimsOf(r, item).map(claimKey)),
       );
+    }
+    covered += channels.size;
+
+    const expected = new Set(item.expected.map(claimKey));
+    const all = new Set([...channels.values()].flatMap((s) => [...s]));
+    claimed += all.size;
+    unsupported += [...all].filter((k) => !expected.has(k)).length;
+
+    let kept = all;
+    if (configuration === "combined") {
+      const [a, b] = [...channels.values()];
+      if (a && b) {
+        for (const field of new Set(item.expected.map((e) => e.field))) {
+          const side = (s: Set<string>) =>
+            [...s].filter((k) => k.startsWith(`${field}|`)).sort().join(",");
+          const x = side(a);
+          const y = side(b);
+          if (x && y && x !== y) {
+            disagreements += 1;
+            if (
+              records.some((r) =>
+                claimsOf(r, item).some((c) =>
+                  c.field === field && c.conflictsWith.length > 0
+                )
+              )
+            ) contradictions += 1;
+          }
+        }
+        kept = new Set([...a].filter((k) => b.has(k)));
+      } else kept = new Set();
+    }
+    accepted += kept.size;
+    falseAccepted += [...kept].filter((k) => !expected.has(k)).length;
+    let any = false;
+    for (const e of item.expected) {
+      const hit = kept.has(claimKey(e));
       fieldTotal += 1;
-      if (hit) fieldHits += 1;
+      if (hit) {
+        fieldHits += 1;
+        any = true;
+      }
       if (e.material) {
         materialTotal += 1;
         if (hit) materialHits += 1;
       }
     }
+    if (any) acceptedCases += 1;
   }
   const fetches = [...fetchCounts.values()].reduce((a, b) => a + b, 0);
   const sorted = [...latencies].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
   const per = (n: number) => (n ? credits / n : null);
   return {
     configuration,
@@ -168,21 +201,37 @@ export function scoreConfiguration(
     evidenceFreshness: rate(freshCount, recordCount),
     unsupportedAssertionRate: rate(unsupported, claimed),
     falseVerificationRate: rate(falseAccepted, accepted),
-    contradictionDetection: rate(contradictions, conflictsExpected),
+    contradictionDetection: rate(contradictions, disagreements),
     duplicateAcquisitionRate: rate(fetches - fetchCounts.size, fetches),
     cacheHitRate: rate(cacheHits, requests),
     creditsConsumed: credits,
-    creditsPerVerifiedRecord: per(acceptedRecords),
-    creditsPerVerifiedMaterialAssertion: per(acceptedMaterial),
+    creditsPerVerifiedRecord: per(acceptedCases),
+    creditsPerVerifiedMaterialAssertion: per(materialHits),
     latencyMs: sorted.length
       ? {
-        median: sorted[Math.floor(sorted.length / 2)],
+        median: sorted.length % 2
+          ? sorted[mid]
+          : (sorted[mid - 1] + sorted[mid]) / 2,
         max: sorted[sorted.length - 1],
       }
       : null,
     budgetEnforced: credits <= options.creditCap,
   };
 }
+
+const STOPPING = new Set([
+  "disabled",
+  "kill_switch",
+  "missing_credentials",
+  "entitlement_unknown",
+  "entitlement_exhausted",
+  "paid_exposure",
+  "daily_limit",
+  "monthly_limit",
+  "run_cap",
+  "circuit_open",
+  "ledger_unavailable",
+]);
 
 /** Run cases through one gateway. Passes the same case set for each configuration. */
 export async function runConfiguration(
@@ -191,7 +240,7 @@ export async function runConfiguration(
   cases: readonly BenchmarkCase[],
   passes = 2,
 ): Promise<Observation[]> {
-  const capability = gateway.issue("benchmark", "scientific_review");
+  const capability = gateway.issue("benchmark", "scientific_review", 5);
   const agent = gateway.forAgent(capability);
   const request = (
     item: BenchmarkCase,
@@ -212,25 +261,62 @@ export async function runConfiguration(
       }
       : {}),
   });
+  const channels: ("official" | "brightdata")[] = configuration === "combined"
+    ? ["official", "brightdata"]
+    : [configuration === "official_only" ? "official" : "brightdata"];
   const observations = new Map<string, AcquisitionResult[]>(
     cases.map((c) => [c.id, []]),
   );
+  let stopped = false;
   try {
     for (let pass = 0; pass < passes; pass++) {
       for (const item of cases) {
-        const list = observations.get(item.id)!;
-        if (configuration !== "brightdata_only") {
-          list.push(await agent.acquire(request(item, "official")));
-        }
-        if (configuration !== "official_only") {
-          list.push(await agent.acquire(request(item, "brightdata")));
+        const list = observations.get(item.id) ?? [];
+        for (const channel of channels) {
+          if (channel === "brightdata" && stopped) {
+            list.push({
+              ok: false,
+              requestId: `${item.id}.${channel}`,
+              error: {
+                code: "disabled",
+                message: "Benchmark stopped after a provider refusal",
+                retryable: false,
+              },
+              creditsSpent: 0,
+              attempts: 0,
+              latencyMs: 0,
+            });
+            continue;
+          }
+          const result = await agent.acquire(request(item, channel));
+          if (
+            channel === "brightdata" && !result.ok &&
+            STOPPING.has(result.error.code)
+          ) stopped = true;
+          list.push(result);
         }
       }
     }
   } finally {
     gateway.revoke(capability);
   }
-  return [...observations].map(([caseId, results]) => ({ caseId, results }));
+  // Read back reconciled conflicts for the first pass.
+  const stored = new Map((await storedRecords(gateway)).map((r) => [r.id, r]));
+  return [...observations].map(([caseId, results]) => ({
+    caseId,
+    results: results.map((r) =>
+      r.ok ? { ...r, record: stored.get(r.record.id) ?? r.record } : r
+    ),
+  }));
+}
+
+async function storedRecords(gateway: Gateway): Promise<EvidenceRecord[]> {
+  const capability = gateway.issue("benchmark-reader", "scientific_review");
+  try {
+    return await gateway.forAgent(capability).records();
+  } finally {
+    gateway.revoke(capability);
+  }
 }
 
 /** Keep evidence from the first pass while counting repeat traffic separately. */
@@ -254,12 +340,13 @@ export function scoreRuns(
   );
   return {
     ...scored,
+    budgetEnforced: traffic.budgetEnforced,
+    repeatFailures: traffic.failedRequests - scored.failedRequests,
     repeatTraffic: {
       requests: traffic.requests,
       cacheHitRate: traffic.cacheHitRate,
       duplicateAcquisitionRate: traffic.duplicateAcquisitionRate,
       creditsConsumed: traffic.creditsConsumed,
-      budgetEnforced: traffic.budgetEnforced,
     },
   };
 }

@@ -15,7 +15,7 @@
         {
           "field": "trial_phase",
           "value": "NA",
-          "material": true
+          "material": false
         },
         {
           "field": "trial_status",
@@ -24,7 +24,7 @@
         }
       ],
       "reference": {
-        "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+        "source": "data/cited-year-end-2026/evidence.json#hologic-reveal-2026 (pending human review)",
         "asOf": "2026-12-28"
       }
     },
@@ -56,7 +56,7 @@
         }
       ],
       "reference": {
-        "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+        "source": "data/cited-year-end-2026/evidence.json#gilead-tubulis-2026 (pending human review)",
         "asOf": "2026-12-28"
       }
     },
@@ -88,7 +88,7 @@
         }
       ],
       "reference": {
-        "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+        "source": "data/cited-year-end-2026/evidence.json#kymathera-series-b-2026 (pending human review)",
         "asOf": "2026-12-28"
       }
     },
@@ -116,11 +116,12 @@
         {
           "field": "enrollment",
           "value": "600",
-          "material": true
+          "material": false,
+          "kind": "estimate"
         }
       ],
       "reference": {
-        "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+        "source": "data/cited-year-end-2026/evidence.json#leonabio-private-placement-2026 (pending human review)",
         "asOf": "2026-12-28"
       }
     }

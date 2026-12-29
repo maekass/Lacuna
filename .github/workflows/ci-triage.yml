@@ -106,6 +106,7 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -120,7 +121,20 @@ jobs:
           MERGED_SHA: ${{ github.event.workflow_run.head_sha }}
           CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
           ACQUISITION_ADVISORY: "true"
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
         run: |
           base="$(git rev-parse "$MERGED_SHA^1")"
+          # Cover every commit of the push when an earlier CI run on main exists.
+          prior="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deno.yml/runs?branch=$GITHUB_REF_NAME&event=push&status=completed&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id < $RUN_ID)][0].head_sha // empty" || true)"
+          if [[ "$prior" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$prior" "$MERGED_SHA" 2>/dev/null && [ "$prior" != "$MERGED_SHA" ]; then
+            base="$prior"
+          fi
           echo "## Post-merge advisory (CI: $CI_CONCLUSION)" >> "$GITHUB_STEP_SUMMARY"
-          node scripts/acquisition-supervise.mjs "$base" "$MERGED_SHA"
+          runner=scripts/acquisition-supervise.mjs
+          if git cat-file -e "$base:$runner" 2>/dev/null; then
+            git show "$base:$runner" > "$RUNNER_TEMP/acquisition-supervise.mjs"
+            runner="$RUNNER_TEMP/acquisition-supervise.mjs"
+          fi
+          node "$runner" "$base" "$MERGED_SHA"

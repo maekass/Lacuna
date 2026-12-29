@@ -131,3 +131,9 @@ export function loadAcquisitionConfig(env: Env): AcquisitionConfig {
     cacheTtlHours,
   };
 }
+
+/** Credential values to scrub from operator output, even when disabled. */
+export function redactionSecrets(env: Env): string[] {
+  const key = env.BRIGHTDATA_API_KEY?.trim() ?? "";
+  return key ? [key] : [];
+}

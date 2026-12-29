@@ -1,7 +1,14 @@
 /** Persistent usage ledger, cache and evidence storage. */
 
-import type { EntitlementSnapshot, UsageTotals } from "./budget";
-import type { EvidenceRecord } from "./contracts";
+import {
+  dayKey,
+  type EntitlementSnapshot,
+  monthKey,
+  USAGE_LAG_MS,
+  type UsageTotals,
+} from "./budget";
+import { type EvidenceRecord, evidenceRecordSchema } from "./contracts";
+import { AcquisitionError } from "./errors";
 import { sha256 } from "./security";
 
 export const GENESIS_HASH = "0".repeat(64);
@@ -16,7 +23,9 @@ export type LedgerKind =
   | "alert"
   | "incident"
   | "kill_switch"
-  | "review";
+  | "review"
+  | "refusal"
+  | "evidence";
 
 export interface LedgerEvent {
   seq: number;
@@ -54,6 +63,7 @@ export interface LearningRecord {
     subject: string;
     count: number;
     recommendation: string;
+    runs?: number;
   }[];
 }
 
@@ -78,12 +88,16 @@ export interface AcquisitionStore {
     threshold: number,
     cooldownMs: number,
   ): Promise<void>;
-  recordSuccess(): Promise<void>;
-  /** Evaluate and insert a reservation while holding the shared lock. */
+  recordSuccess(at: number): Promise<void>;
+  /**
+   * Evaluate and insert a reservation while holding the shared lock. When
+   * `clock` is given, the reservation time is read after the lock is held.
+   */
   reserve<T>(
     input: ReservationInput,
     entitlement: EntitlementSnapshot,
-    decide: (control: ControlState, usage: UsageTotals) => T,
+    decide: (control: ControlState, usage: UsageTotals, at: number) => T,
+    clock?: () => number,
   ): Promise<T>;
   settle(
     reservationId: string,
@@ -101,7 +115,10 @@ export interface AcquisitionStore {
     at: number,
     detail: Record<string, unknown>,
   ): Promise<void>;
-  events(since: number): Promise<LedgerEvent[]>;
+  /** Contiguous events starting at the first one at or after `since`. */
+  events(since: number, kind?: LedgerKind): Promise<LedgerEvent[]>;
+  /** Check the ledger chain, its anchored tail and the reservation totals. */
+  audit(): Promise<string[]>;
   getCache(key: string): Promise<CacheEntry | null>;
   putCache(entry: CacheEntry): Promise<void>;
   claimLease(
@@ -111,10 +128,25 @@ export interface AcquisitionStore {
     ttlMs: number,
   ): Promise<boolean>;
   releaseLease(key: string, owner: string): Promise<void>;
-  saveEvidence(record: EvidenceRecord, content: string): Promise<number>;
+  /** Store a newly acquired record with its ledger event. */
+  saveEvidence(
+    record: EvidenceRecord,
+    content: string,
+    at: number,
+  ): Promise<EvidenceRecord>;
+  /**
+   * Atomically write new revisions. Each entry carries the revision it was
+   * read at and fails with `write_conflict` when that revision moved.
+   */
+  reviseEvidence(
+    records: readonly EvidenceRecord[],
+    at: number,
+    detail: Record<string, unknown>,
+  ): Promise<EvidenceRecord[]>;
   latestEvidence(id: string): Promise<EvidenceRecord | null>;
   evidenceContent(id: string): Promise<string | null>;
-  listEvidence(): Promise<EvidenceRecord[]>;
+  /** Latest revision of each record expiring after `expiringAfter`. */
+  listEvidence(expiringAfter?: number): Promise<EvidenceRecord[]>;
   appendLearning(record: LearningRecord): Promise<void>;
   latestLearning(): Promise<LearningRecord | null>;
 }
@@ -158,13 +190,126 @@ function stableDetail(
   return sorted(detail) as Record<string, unknown>;
 }
 
+/** Shared accounting of reservations for both stores. */
+export function usageTotals(
+  rows: readonly { at: number; credits: number; settledAt: number | null }[],
+  at: number,
+  entitlement: EntitlementSnapshot | null,
+): UsageTotals {
+  const totals = { day: 0, month: 0, unreflected: 0, lastMinute: 0 };
+  const day = dayKey(at);
+  const month = monthKey(at);
+  for (const r of rows) {
+    if (r.at > at - 60_000) totals.lastMinute += 1;
+    if (monthKey(r.at) !== month) continue;
+    totals.month += r.credits;
+    if (dayKey(r.at) === day) totals.day += r.credits;
+    if (
+      entitlement && (r.settledAt === null ||
+        r.settledAt >= entitlement.observedAt - USAGE_LAG_MS)
+    ) totals.unreflected += r.credits;
+  }
+  return totals;
+}
+
+/** Start of the rows that `usageTotals` needs. */
+export function usageWindowStart(at: number): number {
+  return Math.min(Date.parse(`${monthKey(at)}-01T00:00:00Z`), at - 60_000);
+}
+
+const IMMUTABLE: readonly (keyof EvidenceRecord)[] = [
+  "schemaVersion",
+  "id",
+  "canonicalUrl",
+  "finalUrl",
+  "sourceId",
+  "sourceOrganization",
+  "retrievedAt",
+  "contentHash",
+  "acquisitionMethod",
+  "acquisitionGap",
+  "extraction",
+  "agentId",
+  "swarm",
+  "priority",
+  "objective",
+  "materiality",
+  "evidenceClassification",
+  "expiresAt",
+  "freshnessHours",
+];
+
+/** Prepare the first revision of a record. */
+export function firstRevision(record: EvidenceRecord): EvidenceRecord {
+  return evidenceRecordSchema.parse({ ...record, revision: 1 });
+}
+
+/** Prepare the next revision and keep provenance immutable. */
+export function nextRevision(
+  current: EvidenceRecord | null,
+  next: EvidenceRecord,
+): EvidenceRecord {
+  if (!current || current.revision !== next.revision) {
+    throw new AcquisitionError("write_conflict", "Evidence record changed");
+  }
+  for (const field of IMMUTABLE) {
+    if (JSON.stringify(current[field]) !== JSON.stringify(next[field])) {
+      throw new AcquisitionError(
+        "provenance_incomplete",
+        `Evidence ${field} cannot change`,
+      );
+    }
+  }
+  if (
+    current.publicationDate !== null &&
+    current.publicationDate !== next.publicationDate
+  ) {
+    throw new AcquisitionError(
+      "provenance_incomplete",
+      "Evidence publicationDate cannot change",
+    );
+  }
+  return evidenceRecordSchema.parse({ ...next, revision: next.revision + 1 });
+}
+
+/** Hash a learning record body. */
+export function learningHash(record: Omit<LearningRecord, "hash">): string {
+  return sha256(JSON.stringify(stableDetail({
+    version: record.version,
+    createdAt: record.createdAt,
+    prevHash: record.prevHash,
+    findings: record.findings,
+  })));
+}
+
+/** Require the next learning record to extend the chain. */
+export function checkLearning(
+  previous: LearningRecord | null,
+  next: LearningRecord,
+): void {
+  if (next.version !== (previous?.version ?? 0) + 1) {
+    throw new AcquisitionError("write_conflict", "Learning version conflict");
+  }
+  if (
+    next.prevHash !== (previous?.hash ?? GENESIS_HASH) ||
+    next.hash !== learningHash(next)
+  ) {
+    throw new AcquisitionError(
+      "provenance_incomplete",
+      "Learning record hash is invalid",
+    );
+  }
+}
+
 /** Return the first broken sequence number in a hash chain, or null. */
-export function verifyChain(events: readonly LedgerEvent[]): number | null {
-  let previous: LedgerEvent | null = null;
+export function verifyChain(
+  events: readonly LedgerEvent[],
+  previousStart: Pick<LedgerEvent, "seq" | "hash"> | null = null,
+): number | null {
+  let previous = previousStart;
   for (const event of events) {
     const expected = chainEvent(
-      previous ??
-        (event.seq === 1 ? null : { seq: event.seq - 1, hash: event.prevHash }),
+      previous,
       event.kind,
       event.key,
       event.at,
@@ -180,4 +325,27 @@ export function verifyChain(events: readonly LedgerEvent[]): number | null {
     previous = event;
   }
   return null;
+}
+
+/** Summarize integrity failures for a ledger read from genesis. */
+export function auditLedger(
+  events: readonly LedgerEvent[],
+  tail: { seq: number; hash: string },
+  reserved: number,
+): string[] {
+  const out: string[] = [];
+  const broken = verifyChain(events);
+  if (broken !== null) out.push(`Ledger chain breaks at ${broken}`);
+  const last = events.at(-1);
+  if (
+    (last?.seq ?? 0) !== tail.seq || (last?.hash ?? GENESIS_HASH) !== tail.hash
+  ) {
+    out.push("Ledger tail does not match its anchor");
+  }
+  const logged = events.filter((e) => e.kind === "reservation")
+    .reduce((n, e) => n + e.credits, 0);
+  if (logged !== reserved) {
+    out.push("Reservation totals differ from the ledger");
+  }
+  return out;
 }

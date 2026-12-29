@@ -42,6 +42,11 @@ export const GAP_REASONS = [
 
 const identifier = z.string().regex(/^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/);
 
+export const gapSchema = z.strictObject({
+  reason: z.enum(GAP_REASONS),
+  detail: z.string().trim().min(12).max(300),
+});
+
 export const acquisitionRequestSchema = z.strictObject({
   id: identifier,
   url: z.string().min(1).max(2048),
@@ -51,10 +56,7 @@ export const acquisitionRequestSchema = z.strictObject({
   objective: z.enum(OBJECTIVES),
   materiality: z.string().trim().min(12).max(300),
   channel: z.enum(["auto", "official", "brightdata"]).default("auto"),
-  gap: z.strictObject({
-    reason: z.enum(GAP_REASONS),
-    detail: z.string().trim().min(12).max(300),
-  }).optional(),
+  gap: gapSchema.optional(),
 });
 
 export type AcquisitionRequest = z.input<typeof acquisitionRequestSchema>;
@@ -70,13 +72,17 @@ export type VerificationStatus =
   | "quarantined"
   | "rejected";
 
-export type EvidenceClassification =
-  | "regulator_confirmed"
-  | "registry_entry"
-  | "peer_reviewed"
-  | "company_reported"
-  | "government_publication"
-  | "literature_unclassified";
+export const EVIDENCE_CLASSIFICATIONS = [
+  "regulator_confirmed",
+  "regulatory_document",
+  "spontaneous_report",
+  "registry_entry",
+  "peer_reviewed",
+  "company_reported",
+  "government_publication",
+  "literature_unclassified",
+] as const;
+export type EvidenceClassification = (typeof EVIDENCE_CLASSIFICATIONS)[number];
 
 export const CLINICAL_FIELDS = [
   "trial_id",
@@ -85,6 +91,12 @@ export const CLINICAL_FIELDS = [
   "primary_endpoint",
   "secondary_endpoint",
   "trial_status",
+  "results_posted",
+  "efficacy_result",
+  "intervention",
+  "comparator",
+  "population",
+  "sponsor",
   "safety_finding",
   "regulatory_milestone",
   "diagnostic_performance",
@@ -106,6 +118,15 @@ export const INVESTMENT_FIELDS = [
   "tariff_exposure",
   "commercialization_risk",
   "probability_adjusted_input",
+  "financial_position",
+  "deal_terms",
+] as const;
+
+export const ASSERTION_KINDS = [
+  "observed_fact",
+  "estimate",
+  "scenario",
+  "locator",
 ] as const;
 
 export const assertionSchema = z.strictObject({
@@ -113,10 +134,19 @@ export const assertionSchema = z.strictObject({
   domain: z.enum(["clinical", "investment"]),
   subject: z.string().trim().min(2).max(120),
   field: z.enum([...CLINICAL_FIELDS, ...INVESTMENT_FIELDS]),
+  /** Names the quantity and its basis when one field can hold several. */
+  metric: z.string().trim().min(1).max(120).nullable(),
   value: z.string().trim().min(1).max(500),
   unit: z.string().trim().min(1).max(40).nullable(),
-  kind: z.enum(["observed_fact", "estimate", "scenario"]),
+  kind: z.enum(ASSERTION_KINDS),
+  origin: z.enum(["structured", "narrative", "supplied"]),
   quote: z.string().trim().min(1).max(1000),
+  /** Where the value sits, what it applies to and when. */
+  context: z.string().trim().max(600).nullable(),
+  attribution: z.strictObject({
+    author: z.string().trim().min(1).max(80),
+    basis: z.string().trim().min(12).max(400),
+  }).nullable(),
   material: z.boolean(),
   status: z.enum([
     "unverified",
@@ -125,7 +155,9 @@ export const assertionSchema = z.strictObject({
     "quarantined",
     "rejected",
   ]),
+  corroboratedBy: z.array(z.string()).max(50),
   conflictsWith: z.array(z.string()).max(50),
+  support: z.enum(["independent", "official_primary"]).nullable(),
   quarantineReason: z.string().max(300).nullable(),
 }).refine(
   (a) =>
@@ -137,15 +169,22 @@ export type Assertion = z.infer<typeof assertionSchema>;
 
 const timestamp = z.iso.datetime();
 
+/** Schema version of stored evidence records. */
+export const EVIDENCE_SCHEMA_VERSION = 1;
+
 export const evidenceRecordSchema = z.strictObject({
+  schemaVersion: z.literal(EVIDENCE_SCHEMA_VERSION),
+  revision: z.number().int().positive(),
   id: z.string().regex(/^ev_[a-f0-9]{24}$/),
   canonicalUrl: z.url({ protocol: /^https$/ }),
+  finalUrl: z.url({ protocol: /^https$/ }),
   sourceId: z.string().min(1),
   sourceOrganization: z.string().min(1),
   publicationDate: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/).nullable(),
   retrievedAt: timestamp,
   contentHash: z.string().regex(/^[a-f0-9]{64}$/),
   acquisitionMethod: z.enum(["official_api", "brightdata_fetch_api"]),
+  acquisitionGap: gapSchema.nullable(),
   extraction: z.strictObject({
     method: z.string().min(1),
     version: z.string().regex(/^\d+\.\d+\.\d+$/),
@@ -162,20 +201,14 @@ export const evidenceRecordSchema = z.strictObject({
     "quarantined",
     "rejected",
   ]),
-  evidenceClassification: z.enum([
-    "regulator_confirmed",
-    "registry_entry",
-    "peer_reviewed",
-    "company_reported",
-    "government_publication",
-    "literature_unclassified",
-  ]),
+  evidenceClassification: z.enum(EVIDENCE_CLASSIFICATIONS),
   assertions: z.array(assertionSchema).max(200),
   conflictingEvidence: z.array(z.string()).max(200),
   expiresAt: timestamp,
-  freshnessHours: z.number().positive().max(24),
+  freshnessHours: z.number().positive().max(168),
   flags: z.array(z.string()).max(20),
   reviewedBy: z.string().min(1).nullable(),
+  reviewedAt: timestamp.nullable(),
 });
 export type EvidenceRecord = z.infer<typeof evidenceRecordSchema>;
 

@@ -3,23 +3,23 @@
  * live gateway refuses it.
  */
 
-import {
-  dayKey,
-  type EntitlementSnapshot,
-  monthKey,
-  type UsageTotals,
-} from "./budget";
 import type { EvidenceRecord } from "./contracts";
 import { AcquisitionError } from "./errors";
 import {
   type AcquisitionStore,
+  auditLedger,
   type CacheEntry,
   chainEvent,
+  checkLearning,
   type ControlState,
+  firstRevision,
+  GENESIS_HASH,
   type LearningRecord,
   type LedgerEvent,
   type LedgerKind,
+  nextRevision,
   type ReservationInput,
+  usageTotals,
 } from "./ledger";
 
 /** Create a process-local store. */
@@ -51,25 +51,14 @@ export function createMemoryStore(): AcquisitionStore {
       chainEvent(events.at(-1) ?? null, kind, key, at, credits, detail),
     );
   };
-  const totals = (
-    at: number,
-    entitlement: EntitlementSnapshot | null,
-  ): UsageTotals => {
-    const sum = (keep: (r: (typeof reservations)[number]) => boolean) =>
-      reservations.filter(keep).reduce((total, r) => total + r.credits, 0);
-    return {
-      day: sum((r) => dayKey(r.at) === dayKey(at)),
-      month: sum((r) => monthKey(r.at) === monthKey(at)),
-      unreflected: entitlement
-        ? sum((r) =>
-          monthKey(r.at) === monthKey(at) &&
-          (r.settledAt === null || r.settledAt >= entitlement.observedAt)
-        )
-        : 0,
-      lastMinute: reservations.filter((r) => r.at > at - 60_000).length,
-    };
-  };
   const clone = <T>(value: T): T => structuredClone(value);
+  const guard = <T>(fn: () => T): Promise<T> => {
+    try {
+      return Promise.resolve(fn());
+    } catch (error) {
+      return Promise.reject(error);
+    }
+  };
 
   return {
     durable: false,
@@ -87,14 +76,20 @@ export function createMemoryStore(): AcquisitionStore {
       }
       return Promise.resolve();
     },
-    recordSuccess: () => {
+    recordSuccess: (at) => {
+      if (control.circuitOpenUntil > at) return Promise.resolve();
       control.failures = 0;
       control.circuitOpenUntil = 0;
       return Promise.resolve();
     },
-    reserve: (input, entitlement, decide) => {
+    reserve: (given, entitlement, decide, clock) => {
       try {
-        const result = decide({ ...control }, totals(input.at, entitlement));
+        const input = clock ? { ...given, at: clock() } : given;
+        const result = decide(
+          { ...control },
+          usageTotals(reservations, input.at, entitlement),
+          input.at,
+        );
         if (reservations.some((r) => r.id === input.id)) {
           throw new AcquisitionError(
             "invalid_request",
@@ -103,8 +98,8 @@ export function createMemoryStore(): AcquisitionStore {
         }
         reservations.push({ ...input, settledAt: null });
         push("reservation", input.key, input.at, input.credits, {
-          id: input.id,
           ...input.detail,
+          id: input.id,
         });
         return Promise.resolve(result);
       } catch (error) {
@@ -115,17 +110,31 @@ export function createMemoryStore(): AcquisitionStore {
       const row = reservations.find((r) => r.id === id && r.settledAt === null);
       if (row) {
         row.settledAt = at;
-        push("outcome", row.key, at, 0, { id, ok, ...detail });
+        push("outcome", row.key, at, 0, { ...detail, id, ok });
       }
       return Promise.resolve();
     },
-    usage: (at, entitlement) => Promise.resolve(totals(at, entitlement)),
+    usage: (at, entitlement) =>
+      Promise.resolve(usageTotals(reservations, at, entitlement)),
     append: (kind, key, at, detail) => {
       push(kind, key, at, 0, detail);
       return Promise.resolve();
     },
-    events: (since) =>
-      Promise.resolve(clone(events.filter((e) => e.at >= since))),
+    events: (since, kind) => {
+      const start = events.findIndex((e) => e.at >= since);
+      const rows = start < 0 ? [] : events.slice(start);
+      return Promise.resolve(
+        clone(kind ? rows.filter((e) => e.kind === kind) : rows),
+      );
+    },
+    audit: () => {
+      const last = events.at(-1);
+      return Promise.resolve(auditLedger(
+        events,
+        { seq: last?.seq ?? 0, hash: last?.hash ?? GENESIS_HASH },
+        reservations.reduce((n, r) => n + r.credits, 0),
+      ));
+    },
     getCache: (key) => Promise.resolve(clone(cache.get(key) ?? null)),
     putCache: (entry) => {
       cache.set(entry.key, clone(entry));
@@ -141,30 +150,43 @@ export function createMemoryStore(): AcquisitionStore {
       if (leases.get(key)?.owner === owner) leases.delete(key);
       return Promise.resolve();
     },
-    saveEvidence: (record, content) => {
-      const entry = evidence.get(record.id) ?? { content, versions: [] };
-      entry.versions.push(clone(record));
-      evidence.set(record.id, entry);
-      return Promise.resolve(entry.versions.length);
-    },
+    saveEvidence: (record, content, at) =>
+      guard(() => {
+        if (evidence.has(record.id)) {
+          throw new AcquisitionError(
+            "write_conflict",
+            "Evidence record exists",
+          );
+        }
+        const stored = firstRevision(record);
+        evidence.set(record.id, { content, versions: [clone(stored)] });
+        push("evidence", record.id, at, 0, { hash: stored.contentHash });
+        return stored;
+      }),
+    reviseEvidence: (records, at, detail) =>
+      guard(() => {
+        const next = records.map((r) =>
+          nextRevision(evidence.get(r.id)?.versions.at(-1) ?? null, r)
+        );
+        for (const r of next) {
+          evidence.get(r.id)?.versions.push(clone(r));
+          push("review", r.id, at, 0, { ...detail, revision: r.revision });
+        }
+        return clone(next);
+      }),
     latestEvidence: (id) =>
       Promise.resolve(clone(evidence.get(id)?.versions.at(-1) ?? null)),
     evidenceContent: (id) => Promise.resolve(evidence.get(id)?.content ?? null),
-    listEvidence: () =>
+    listEvidence: (expiringAfter = 0) =>
       Promise.resolve(
-        [...evidence.values()].map((e) =>
-          clone(e.versions[e.versions.length - 1])
-        ),
+        [...evidence.values()].map((e) => e.versions[e.versions.length - 1])
+          .filter((r) => Date.parse(r.expiresAt) > expiringAfter).map(clone),
       ),
-    appendLearning: (record) => {
-      if (record.version !== learning.length + 1) {
-        return Promise.reject(
-          new AcquisitionError("invalid_request", "Learning version conflict"),
-        );
-      }
-      learning.push(clone(record));
-      return Promise.resolve();
-    },
+    appendLearning: (record) =>
+      guard(() => {
+        checkLearning(learning.at(-1) ?? null, record);
+        learning.push(clone(record));
+      }),
     latestLearning: () => Promise.resolve(clone(learning.at(-1) ?? null)),
   };
 }

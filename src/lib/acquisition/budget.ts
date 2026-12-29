@@ -9,6 +9,9 @@ export const SAFETY_RESERVE_CREDITS = 250;
 export const MAX_FREE_CREDITS = 5000;
 export const ENTITLEMENT_MAX_AGE_MS = 5 * 60_000;
 export const RATE_LIMIT_PER_MINUTE = 10;
+/** Provider usage can lag, so recently settled reservations still count. */
+export const USAGE_LAG_MS = 15 * 60_000;
+export const RUN_CREDIT_CAP = 25;
 export const ALERT_THRESHOLDS = [50, 75, 90] as const;
 export const PRIORITY_LEVELS = 6;
 
@@ -22,7 +25,7 @@ export interface EntitlementSnapshot {
 export interface UsageTotals {
   day: number;
   month: number;
-  /** Reservations at or after the snapshot, or still unresolved. */
+  /** Reservations unresolved or settled near the snapshot. */
   unreflected: number;
   lastMinute: number;
 }
@@ -82,6 +85,7 @@ export function validateEntitlement(
     );
   }
   if (
+    !Number.isFinite(snapshot.observedAt) ||
     snapshot.observedAt > now + 60_000 ||
     now - snapshot.observedAt > ENTITLEMENT_MAX_AGE_MS ||
     monthKey(snapshot.observedAt) !== monthKey(now)

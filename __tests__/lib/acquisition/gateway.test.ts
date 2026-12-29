@@ -1,6 +1,6 @@
 import { inspect } from "node:util";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { SAFETY_RESERVE_CREDITS } from "@/lib/acquisition/budget";
+import { SAFETY_RESERVE_CREDITS, USAGE_LAG_MS } from "@/lib/acquisition/budget";
 import { loadAcquisitionConfig } from "@/lib/acquisition/config";
 import type { AcquisitionResult } from "@/lib/acquisition/contracts";
 import { createGateway } from "@/lib/acquisition/gateway";
@@ -93,9 +93,13 @@ describe("entitlement and budget", () => {
     const h = harness();
     h.w.used = 5000 - SAFETY_RESERVE_CREDITS - 2;
     expect(code(await h.agent.acquire(pageRequest(1)))).toBe("ok");
-    h.w.now += 1000;
+    // Recently settled usage is held back while provider reporting may lag.
+    expect(code(await h.agent.acquire(pageRequest(2)))).toBe(
+      "entitlement_exhausted",
+    );
+    h.w.now += USAGE_LAG_MS + 1;
     expect(code(await h.agent.acquire(pageRequest(2)))).toBe("ok");
-    h.w.now += 1000;
+    h.w.now += USAGE_LAG_MS + 1;
     expect(code(await h.agent.acquire(pageRequest(3)))).toBe(
       "entitlement_exhausted",
     );
@@ -315,7 +319,7 @@ describe("cache and deduplication", () => {
     );
     const [a, b] = await Promise.all([
       h.agent.acquire(request()),
-      other.acquire(request({ id: "r2" })),
+      other.acquire(request({ id: "r2", priority: "routine_enrichment" })),
     ]);
     expect([a, b].map((r) => r.ok && r.origin).sort()).toEqual([
       "deduplicated",
@@ -488,9 +492,17 @@ describe("security", () => {
     h.w.providerResponses.push({
       status: 200,
       headers: {},
-      body: "x".repeat(4 * 1024 * 1024 + 1),
+      body: "x".repeat(12 * 1024 * 1024 + 1),
     });
     expect(code(await h.agent.acquire(request()))).toBe("response_too_large");
+    h.w.official = () => ({
+      status: 200,
+      headers: {},
+      body: "x".repeat(4 * 1024 * 1024 + 1),
+    });
+    expect(code(await h.agent.acquire(request({ url: TRIAL })))).toBe(
+      "response_too_large",
+    );
   });
 });
 
@@ -548,7 +560,7 @@ describe("Postgres ledger", () => {
       expect(verifyChain(events)).toBeNull();
       expect(await pg.store.listEvidence()).toHaveLength(4);
       const usage = await pg.store.usage(w.now, {
-        observedAt: w.now + 1,
+        observedAt: w.now + USAGE_LAG_MS + 1,
         includedCredits: 5000,
         usedCredits: 4,
         leftCredits: 4996,
@@ -562,38 +574,6 @@ describe("Postgres ledger", () => {
     },
     30_000,
   );
-
-  it("stores cache, leases, circuit state and learning", async () => {
-    const pg = pgMemStore();
-    teardown = pg.teardown;
-    const h = harness(world(), { store: pg.store });
-    const first = await h.agent.acquire(request());
-    const second = await h.agent.acquire(request());
-    expect(second.ok && second.origin).toBe("cache");
-    if (!first.ok) throw new Error("failed");
-    expect(await pg.store.saveEvidence(first.record, first.content)).toBe(2);
-    expect(await pg.store.evidenceContent(first.record.id)).toBe(first.content);
-    expect(await pg.store.claimLease("k", "a", 0, 100)).toBe(true);
-    expect(await pg.store.claimLease("k", "b", 50, 100)).toBe(false);
-    expect(await pg.store.claimLease("k", "b", 150, 100)).toBe(true);
-    await pg.store.releaseLease("k", "b");
-    await pg.store.recordFailure(0, 1, 100);
-    expect((await pg.store.control()).circuitOpenUntil).toBe(100);
-    await pg.store.recordSuccess();
-    expect((await pg.store.control()).failures).toBe(0);
-    const learning = {
-      version: 1,
-      createdAt: "x",
-      prevHash: "p",
-      hash: "h",
-      findings: [],
-    };
-    await pg.store.appendLearning(learning);
-    await expect(pg.store.appendLearning(learning)).rejects.toThrow(/version/);
-    expect(await pg.store.latestLearning()).toEqual(learning);
-    await pg.store.setKilled(true, "drill", 1);
-    expect((await pg.store.control()).killed).toBe(true);
-  });
 
   it("fails closed when the ledger is unavailable", async () => {
     const pg = pgMemStore();

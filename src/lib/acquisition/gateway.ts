@@ -22,6 +22,7 @@ import {
   evaluateBudget,
   monthKey,
   RATE_LIMIT_PER_MINUTE,
+  RUN_CREDIT_CAP,
 } from "./budget";
 import type { AcquisitionConfig } from "./config";
 import {
@@ -30,16 +31,22 @@ import {
   acquisitionRequestSchema,
   type AcquisitionResult,
   type AcquisitionSuccess,
+  EVIDENCE_SCHEMA_VERSION,
   type EvidenceRecord,
   evidenceRecordSchema,
   type ParsedRequest,
   PRIORITIES,
-  type Swarm,
   SWARMS,
 } from "./contracts";
 import { AcquisitionError, describeError, toAcquisitionError } from "./errors";
 import { extractEvidence, EXTRACTION_VERSION } from "./extraction";
-import { checkProvenance, isFresh } from "./governance";
+import {
+  changedRecords,
+  checkProvenance,
+  isFresh,
+  isUsable,
+  reconcile,
+} from "./governance";
 import {
   assertPublicHost,
   fetchTransport,
@@ -47,19 +54,36 @@ import {
   type Transport,
   withDeadline,
 } from "./http";
-import type { AcquisitionStore } from "./ledger";
+import type { AcquisitionStore, CacheEntry } from "./ledger";
 import { assertMission } from "./mission";
+import {
+  ACQUIRING_ROLES,
+  type AgentRole,
+  cacheKey,
+  channelOf,
+  chooseMethod,
+  SECURITY_CODES,
+} from "./routing";
 import {
   detectAccessBarrier,
   detectPromptInjection,
+  htmlText,
+  MAX_CONTENT_CHARS,
+  parseJsonSafely,
+  readableContent,
   redactValue,
   robotsAllows,
   sanitizeContent,
   sha256,
 } from "./security";
-import { assertRedirect, type ResolvedSource, resolveSource } from "./sources";
+import {
+  assertRedirect,
+  organizationOf,
+  type ResolvedSource,
+  resolveSource,
+} from "./sources";
 
-export type AgentRole = Swarm | "operator";
+export type { AgentRole };
 
 /** Opaque credential issued by the operator to one agent. */
 export interface Capability {
@@ -70,13 +94,18 @@ export interface Capability {
 interface Grant {
   agentId: string;
   role: AgentRole;
+  highest: number;
 }
 
-const ACQUIRING_ROLES: ReadonlySet<AgentRole> = new Set([
-  "scientific_review",
-  "strategic_advisory",
-  "operator",
-]);
+/** Highest urgency a role may claim unless the operator grants more. */
+const ROLE_PRIORITY: Record<AgentRole, number> = {
+  operator: 1,
+  scientific_review: 2,
+  strategic_advisory: 3,
+  dreaming: 6,
+  engineering: 6,
+  mission_alignment: 6,
+};
 
 export interface GatewayOptions {
   config: AcquisitionConfig;
@@ -88,8 +117,12 @@ export interface GatewayOptions {
   wait?: (ms: number) => Promise<void>;
   timeoutMs?: number;
   maxAttempts?: number;
-  /** Cap on credits this gateway instance may reserve. */
+  /** Cap on credits this gateway instance may reserve, at most 25. */
   runCreditCap?: number;
+  /** Isolate a benchmark run from shared cache and production evidence. */
+  isolateEvidence?: boolean;
+  /** Fetch anew instead of serving the cache, for smoke tests. */
+  bypassCache?: boolean;
   consumerHealthAuthorized?: boolean;
   /** Wait for a free slot instead of failing on the local rate limit. */
   paceLiveRequests?: boolean;
@@ -108,10 +141,13 @@ export interface AgentGateway {
 }
 
 export interface Gateway {
-  issue(agentId: string, role: AgentRole): Capability;
+  issue(agentId: string, role: AgentRole, highestPriority?: number): Capability;
   revoke(capability: Capability): void;
   forAgent(capability: Capability): AgentGateway;
   verifyAccount(): Promise<AccountCheck>;
+  /** Whether a request would be served from the shared cache. */
+  isCached(request: AcquisitionRequest): Promise<boolean>;
+  readonly enabled: boolean;
   budget(): Promise<BudgetDecision>;
   engageKillSwitch(reason: string): Promise<void>;
   releaseKillSwitch(operator: string): Promise<void>;
@@ -121,17 +157,23 @@ const CIRCUIT_THRESHOLD = 4;
 const CIRCUIT_COOLDOWN_MS = 15 * 60_000;
 const MAX_REDIRECTS = 3;
 const MAX_PAGES = 5;
-const SECURITY_CODES = new Set([
-  "unsafe_url",
-  "redirect_rejected",
-  "unauthorized_agent",
-  "access_restricted",
-  "provenance_incomplete",
-]);
+/** Provider usage beyond this margin over local reservations stops spending. */
+const UNEXPLAINED_USAGE = 100;
+export const EVIDENCE_HOURS = 72;
 
 /** Create the gateway and keep its operator controls off agent handles. */
 export function createGateway(options: GatewayOptions): Gateway {
-  const { config, store, provider } = options;
+  const { store, provider } = options;
+  const config = Object.freeze({ ...options.config });
+  const runCap = Math.min(
+    options.runCreditCap ?? RUN_CREDIT_CAP,
+    RUN_CREDIT_CAP,
+  );
+  if (!Number.isInteger(runCap) || runCap < 0) {
+    throw new AcquisitionError("invalid_config", "Run credit cap is invalid");
+  }
+  const local = options.isolateEvidence ? new Set<string>() : null;
+  const localCache = new Map<string, CacheEntry>();
   const transport = withDeadline(options.transport);
   if (options.offline && options.transport === fetchTransport) {
     throw new AcquisitionError(
@@ -232,7 +274,15 @@ export function createGateway(options: GatewayOptions): Gateway {
 
   function officialHeaders(source: ResolvedSource): Record<string, string> {
     if (source.policy.id.startsWith("sec-")) {
-      const ua = options.offline ? "offline" : getSecUserAgent();
+      let ua = "offline";
+      try {
+        if (!options.offline) ua = getSecUserAgent();
+      } catch {
+        throw new AcquisitionError(
+          "missing_credentials",
+          "SEC_EDGAR_USER_AGENT is required for SEC requests",
+        );
+      }
       return { "User-Agent": ua, Accept: "*/*" };
     }
     if (options.offline) return { Accept: "*/*" };
@@ -252,28 +302,70 @@ export function createGateway(options: GatewayOptions): Gateway {
     await wait(DELAY_MS.default);
   }
 
+  interface Fetched {
+    finalUrl: string;
+    content: string;
+    flags: string[];
+  }
+
+  function bound(text: string): Pick<Fetched, "content" | "flags"> {
+    return text.length > MAX_CONTENT_CHARS
+      ? {
+        content: text.slice(0, MAX_CONTENT_CHARS),
+        flags: ["content_truncated"],
+      }
+      : { content: text, flags: [] };
+  }
+
+  function officialContent(body: string): Pick<Fetched, "content" | "flags"> {
+    const text = body.replace(/\u0000/g, "");
+    const head = text.trimStart().charAt(0);
+    if (head === "{" || head === "[") {
+      parseJsonSafely(text);
+      return { content: text, flags: [] };
+    }
+    return bound(
+      head === "<" ? htmlText(text) : sanitizeContent(text, Infinity),
+    );
+  }
+
+  function checkTarget(request: ParsedRequest, target: ResolvedSource): void {
+    assertMission(
+      { ...request, url: target.canonicalUrl },
+      options.consumerHealthAuthorized === true,
+    );
+  }
+
   async function fetchOfficial(
+    request: ParsedRequest,
     source: ResolvedSource,
-  ): Promise<{ url: string; content: string }> {
+  ): Promise<Fetched> {
     let current = source;
     for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      await assertRunning();
       await assertPublicHost(current.host, options.resolver);
-      let headers: Record<string, string>;
-      try {
-        headers = officialHeaders(current);
-      } catch {
-        throw new AcquisitionError(
-          "missing_credentials",
-          "SEC_EDGAR_USER_AGENT is required for SEC requests",
-        );
+      const headers = officialHeaders(current);
+      let response;
+      for (let attempt = 0;; attempt++) {
+        await paceOfficial(current);
+        try {
+          response = await transport({
+            url: current.canonicalUrl,
+            headers,
+            timeoutMs: Math.min(timeoutMs, 20_000),
+            maxBytes: source.policy.id === "sec-archives"
+              ? 8 * 1024 * 1024
+              : undefined,
+            signal: controller.signal,
+          });
+          if (response.status < 500 || attempt > 0) break;
+        } catch (error) {
+          const failure = toAcquisitionError(error);
+          if (attempt > 0 || !failure.retryable) throw failure;
+        }
+        await wait(1_000);
+        await assertRunning();
       }
-      await paceOfficial(current);
-      const response = await transport({
-        url: current.canonicalUrl,
-        headers,
-        timeoutMs: Math.min(timeoutMs, 20_000),
-        signal: controller.signal,
-      });
       if (response.status >= 300 && response.status < 400) {
         const location = response.headers["location"];
         if (!location) {
@@ -283,6 +375,7 @@ export function createGateway(options: GatewayOptions): Gateway {
           );
         }
         current = assertRedirect(current, location);
+        checkTarget(request, current);
         continue;
       }
       if (response.status === 401 || response.status === 403) {
@@ -291,26 +384,26 @@ export function createGateway(options: GatewayOptions): Gateway {
           "Official source refused access",
         );
       }
+      if (response.status === 404 || response.status === 400) {
+        throw new AcquisitionError(
+          "target_rejected",
+          `Official source returned ${response.status}`,
+        );
+      }
       if (response.status !== 200) {
         throw new AcquisitionError(
           "provider_failure",
           `Official source returned ${response.status}`,
         );
       }
-      if (!response.body.trim()) {
+      const fetched = officialContent(response.body);
+      if (!fetched.content.trim()) {
         throw new AcquisitionError(
           "malformed_response",
           "Official source returned nothing",
         );
       }
-      const content = response.body.replace(/\u0000/g, "");
-      if (content.length > 2 * 1024 * 1024) {
-        throw new AcquisitionError(
-          "response_too_large",
-          "Official response exceeds the storage limit",
-        );
-      }
-      return { url: source.canonicalUrl, content };
+      return { finalUrl: current.canonicalUrl, ...fetched };
     }
     throw new AcquisitionError("redirect_rejected", "Too many redirects");
   }
@@ -318,15 +411,20 @@ export function createGateway(options: GatewayOptions): Gateway {
   async function assertRobots(source: ResolvedSource): Promise<void> {
     let text = robots.get(source.host);
     if (text === undefined) {
+      await assertPublicHost(source.host, options.resolver);
+      const { "User-Agent": agent } = officialHeaders(source);
       const response = await transport({
         url: `https://${source.host}/robots.txt`,
-        headers: { "User-Agent": CTG_USER_AGENT },
+        headers: { "User-Agent": agent || CTG_USER_AGENT },
         timeoutMs: 15_000,
         maxBytes: 512 * 1024,
         signal: controller.signal,
       });
-      if (response.status === 404) text = "";
-      else if (response.status === 200) text = response.body;
+      if (response.status === 404 || response.status === 410) text = "";
+      else if (
+        response.status === 200 &&
+        !/^\s*<(!doctype|html)/i.test(response.body)
+      ) text = response.body;
       else {
         throw new AcquisitionError(
           "access_restricted",
@@ -351,9 +449,7 @@ export function createGateway(options: GatewayOptions): Gateway {
     const month = monthKey(now());
     const start = Date.parse(`${month}-01T00:00:00Z`);
     const sent = new Set(
-      (await store.events(start)).filter((e) => e.kind === "alert").map((e) =>
-        e.key
-      ),
+      (await store.events(start, "alert")).map((e) => e.key),
     );
     for (const threshold of crossed) {
       const key = `${month}:${threshold}`;
@@ -368,6 +464,57 @@ export function createGateway(options: GatewayOptions): Gateway {
     }
   }
 
+  /** Stop when provider usage grows far beyond what this ledger reserved. */
+  async function checkDrift(account: AccountCheck): Promise<void> {
+    const start = Date.parse(`${monthKey(now())}-01T00:00:00Z`);
+    const [first] = await store.events(start, "entitlement");
+    if (!first) return;
+    const reserved = (await store.events(first.at, "reservation"))
+      .reduce((n, e) => n + e.credits, 0);
+    const grown = account.entitlement.usedCredits -
+      Number(first.detail.usedCredits);
+    if (grown - reserved > UNEXPLAINED_USAGE) {
+      const message = "Provider usage grew beyond reserved credits";
+      await engageKillSwitch(message);
+      throw new AcquisitionError("paid_exposure", message);
+    }
+  }
+
+  function assertRunCap(): void {
+    if (runCredits + CREDITS_PER_FETCH > runCap) {
+      throw new AcquisitionError("run_cap", "This run's credit cap is reached");
+    }
+  }
+
+  async function precheck(request: ParsedRequest): Promise<void> {
+    await assertRunning();
+    if ((await store.control()).circuitOpenUntil > now()) {
+      throw new AcquisitionError(
+        "circuit_open",
+        "Provider circuit breaker is open",
+      );
+    }
+    assertRunCap();
+    const at = now();
+    const usage = await store.usage(at, null);
+    assertReservation(
+      {
+        dailyRemaining: config.dailyLimit - usage.day,
+        monthlyRemaining: config.monthlyLimit - usage.month,
+        providerRemaining: Infinity,
+        available: Infinity,
+        allowance: config.monthlyLimit,
+        consumed: usage.month,
+      },
+      {
+        credits: CREDITS_PER_FETCH,
+        priority: PRIORITIES[request.priority],
+        dailyLimit: config.dailyLimit,
+        usage: { ...usage, lastMinute: 0 },
+      },
+    );
+  }
+
   interface Tally {
     credits: number;
     attempts: number;
@@ -378,32 +525,18 @@ export function createGateway(options: GatewayOptions): Gateway {
     source: ResolvedSource,
     grant: Grant,
     key: string,
+    recordId: string,
     tally: Tally,
-  ): Promise<string> {
+  ): Promise<Fetched> {
     const adapter = requireProvider();
+    await precheck(request);
     await assertRobots(source);
     let lastError: AcquisitionError = new AcquisitionError(
       "provider_failure",
       "Provider failed",
     );
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
-      await assertRunning();
-      const control = await store.control();
-      if (control.circuitOpenUntil > now()) {
-        throw new AcquisitionError(
-          "circuit_open",
-          "Provider circuit breaker is open",
-        );
-      }
-      if (
-        options.runCreditCap !== undefined &&
-        runCredits + CREDITS_PER_FETCH > options.runCreditCap
-      ) {
-        throw new AcquisitionError(
-          "daily_limit",
-          "This run's credit cap is reached",
-        );
-      }
+      await precheck(request);
       if (options.paceLiveRequests) {
         for (let i = 0; i < 15; i++) {
           const usage = await store.usage(now(), null);
@@ -413,23 +546,25 @@ export function createGateway(options: GatewayOptions): Gateway {
         }
       }
       const account = await verifyAccount();
+      await checkDrift(account);
       const id = randomUUID();
-      const at = now();
       const decision = await store.reserve(
         {
           id,
-          at,
+          at: now(),
           key,
           credits: CREDITS_PER_FETCH,
           detail: {
             agentId: grant.agentId,
             role: grant.role,
             sourceId: source.policy.id,
+            requestId: request.id,
+            recordId,
             attempt,
           },
         },
         account.entitlement,
-        (state, usage) => {
+        (state, usage, at) => {
           if (state.killed || localKill) {
             throw new AcquisitionError(
               "kill_switch",
@@ -455,15 +590,7 @@ export function createGateway(options: GatewayOptions): Gateway {
             dailyLimit: config.dailyLimit,
             usage,
           });
-          if (
-            options.runCreditCap !== undefined &&
-            runCredits + CREDITS_PER_FETCH > options.runCreditCap
-          ) {
-            throw new AcquisitionError(
-              "daily_limit",
-              "This run's credit cap is reached",
-            );
-          }
+          assertRunCap();
           runCredits += CREDITS_PER_FETCH;
           return evaluateBudget({
             ...params,
@@ -475,52 +602,61 @@ export function createGateway(options: GatewayOptions): Gateway {
             },
           });
         },
+        now,
       );
       tally.credits += CREDITS_PER_FETCH;
       tally.attempts += 1;
-      await emitAlerts(decision);
       try {
-        if (localKill) {
-          throw new AcquisitionError(
-            "kill_switch",
-            "Acquisition is stopped by the kill switch",
-          );
-        }
+        await emitAlerts(decision);
+        await assertRunning();
         const page = await adapter.fetchPage(source.canonicalUrl, {
           timeoutMs,
           signal: controller.signal,
         });
-        assertRedirect(source, page.finalUrl);
-        const content = sanitizeContent(page.markdown);
-        if (!content) {
+        const target = assertRedirect(source, page.finalUrl);
+        if (target.canonicalUrl !== source.canonicalUrl) {
+          checkTarget(request, target);
+          await assertRobots(target);
+        }
+        const fetched = bound(sanitizeContent(page.markdown, Infinity));
+        if (!fetched.content) {
           throw new AcquisitionError(
             "malformed_response",
             "Provider returned an empty page",
           );
         }
-        if (detectAccessBarrier(content)) {
+        if (detectAccessBarrier(fetched.content)) {
           throw new AcquisitionError(
             "access_restricted",
             "Page is behind an access barrier",
           );
         }
-        await store.settle(id, now(), true, {});
-        await store.recordSuccess();
-        return content;
+        await store.settle(id, now(), true, { recordId });
+        await store.recordSuccess(now());
+        return { finalUrl: target.canonicalUrl, ...fetched };
       } catch (error) {
         lastError = toAcquisitionError(error);
         if (lastError.code === "ledger_unavailable") throw lastError;
-        await store.settle(id, now(), false, { code: lastError.code });
         if (
           lastError.code === "paid_exposure" ||
           lastError.code === "missing_credentials"
         ) {
-          await engageKillSwitch(lastError.message);
+          const code = lastError.code;
+          try {
+            await engageKillSwitch(lastError.message);
+          } finally {
+            await store.settle(id, now(), false, { code }).catch(() =>
+              undefined
+            );
+          }
           throw lastError;
         }
+        await store.settle(id, now(), false, { code: lastError.code });
         if (
           !SECURITY_CODES.has(lastError.code) &&
-          lastError.code !== "kill_switch"
+          !["kill_switch", "target_rejected", "mission_rejected"].includes(
+            lastError.code,
+          )
         ) {
           await store.recordFailure(
             now(),
@@ -541,59 +677,182 @@ export function createGateway(options: GatewayOptions): Gateway {
   }
 
   function buildRecord(
+    id: string,
     request: ParsedRequest,
     source: ResolvedSource,
     grant: Grant,
     method: AcquisitionMethod,
-    content: string,
+    fetched: Fetched,
   ): EvidenceRecord {
     const retrievedAt = now();
-    const contentHash = sha256(content);
-    const injection = detectPromptInjection(content);
+    const { content } = fetched;
     const extraction = extractEvidence(
       content,
       source.policy,
-      source.canonicalUrl,
+      fetched.finalUrl,
     );
+    const injection = detectPromptInjection(readableContent(content)) ??
+      detectPromptInjection(
+        extraction.assertions.map((a) =>
+          `${a.value}\n${a.quote}\n${a.context ?? ""}`
+        )
+          .join("\n"),
+      );
+    const integrity = extraction.flags.includes("literature_integrity_notice");
+    const flags = [
+      ...(injection ? ["prompt_injection"] : []),
+      ...(extraction.method === "narrative-trial" &&
+          !extraction.assertions.length
+        ? ["no_structured_content"]
+        : []),
+      ...fetched.flags,
+      ...extraction.flags,
+      ...(local ? ["benchmark_sample"] : []),
+    ];
     return evidenceRecordSchema.parse({
-      id: `ev_${
-        sha256(
-          `${method}|${source.canonicalUrl}|${contentHash}|${retrievedAt}|${randomUUID()}`,
-        ).slice(0, 24)
-      }`,
+      schemaVersion: EVIDENCE_SCHEMA_VERSION,
+      revision: 1,
+      id,
       canonicalUrl: source.canonicalUrl,
+      finalUrl: fetched.finalUrl,
       sourceId: source.policy.id,
-      sourceOrganization: source.policy.organization,
+      sourceOrganization: organizationOf(source),
       publicationDate: extraction.publicationDate,
       retrievedAt: new Date(retrievedAt).toISOString(),
-      contentHash,
+      contentHash: sha256(content),
       acquisitionMethod: method,
+      acquisitionGap: method === "brightdata_fetch_api" ? request.gap : null,
       extraction: { method: extraction.method, version: EXTRACTION_VERSION },
       agentId: grant.agentId,
       swarm: grant.role,
       priority: PRIORITIES[request.priority],
       objective: request.objective,
       materiality: request.materiality,
-      verificationStatus: injection ? "quarantined" : "unverified",
+      verificationStatus: injection || integrity ? "quarantined" : "unverified",
       evidenceClassification: extraction.classification,
       assertions: injection ? [] : extraction.assertions,
       conflictingEvidence: [],
-      expiresAt: new Date(retrievedAt + ttlHours(source) * 3_600_000)
+      expiresAt: new Date(retrievedAt + EVIDENCE_HOURS * 3_600_000)
         .toISOString(),
-      freshnessHours: ttlHours(source),
-      flags: injection ? ["prompt_injection"] : [],
+      freshnessHours: EVIDENCE_HOURS,
+      flags,
       reviewedBy: null,
+      reviewedAt: null,
     });
+  }
+
+  function keyOfRecord(record: EvidenceRecord): string {
+    return cacheKey(record.acquisitionMethod, record.canonicalUrl);
+  }
+
+  async function liveRecords(): Promise<EvidenceRecord[]> {
+    const rows = await store.listEvidence(now());
+    return rows.filter((r) =>
+      local ? local.has(r.id) : !r.flags.includes("benchmark_sample")
+    );
+  }
+
+  /** Carry reviewer work forward when a refresh returns identical content. */
+  function carryForward(
+    record: EvidenceRecord,
+    previous: EvidenceRecord | undefined,
+  ): EvidenceRecord {
+    if (
+      local || !previous || previous.contentHash !== record.contentHash ||
+      previous.extraction.version !== record.extraction.version ||
+      !isUsable(record) || previous.verificationStatus === "quarantined"
+    ) return record;
+    return evidenceRecordSchema.parse({
+      ...record,
+      assertions: previous.assertions,
+      verificationStatus: previous.verificationStatus,
+      reviewedBy: previous.reviewedBy,
+      reviewedAt: previous.reviewedAt,
+      publicationDate: record.publicationDate ?? previous.publicationDate,
+      flags: [
+        ...new Set([
+          ...record.flags,
+          ...previous.flags.filter((f) =>
+            f === "publication_date_from_reviewer"
+          ),
+          `carried_from:${previous.id}`,
+        ]),
+      ].slice(0, 20),
+    });
+  }
+
+  async function storeRecord(
+    record: EvidenceRecord,
+    content: string,
+    key: string,
+  ): Promise<EvidenceRecord> {
+    const others: EvidenceRecord[] = [];
+    let previous: EvidenceRecord | undefined;
+    for (const r of await liveRecords()) {
+      if (keyOfRecord(r) !== key) others.push(r);
+      else if (
+        !r.flags.some((f) => f.startsWith("superseded_by:")) &&
+        (!previous || r.retrievedAt > previous.retrievedAt)
+      ) previous = r;
+    }
+    const next = carryForward(record, previous);
+    const unhide = (r: EvidenceRecord) =>
+      local
+        ? { ...r, flags: r.flags.filter((f) => f !== "benchmark_sample") }
+        : r;
+    const checked = reconcile([next, ...others].map(unhide), now()).map((
+      r,
+      i,
+    ) => local ? { ...r, flags: [next, ...others][i].flags } : r);
+    const saved = await store.saveEvidence(checked[0], content, now());
+    local?.add(saved.id);
+    const revised = changedRecords(others, checked.slice(1));
+    if (previous && !local && isUsable(previous)) {
+      revised.push({
+        ...previous,
+        verificationStatus: "rejected",
+        flags: [...previous.flags.slice(0, 19), `superseded_by:${saved.id}`],
+      });
+    }
+    if (revised.length) {
+      try {
+        await store.reviseEvidence(revised, now(), {
+          action: "reconcile",
+          by: saved.id,
+        });
+      } catch (error) {
+        const failure = toAcquisitionError(error);
+        if (failure.code !== "write_conflict") throw failure;
+        await incident("write_conflict", "gateway");
+      }
+    }
+    return saved;
   }
 
   async function fromCache(
     key: string,
+    source: ResolvedSource,
+    method: AcquisitionMethod,
   ): Promise<{ record: EvidenceRecord; content: string } | null> {
-    if (!config.cacheEnabled) return null;
-    const entry = await store.getCache(key);
-    if (!entry || entry.expiresAt <= now()) return null;
+    if (!config.cacheEnabled || options.bypassCache) return null;
+    const entry = local ? localCache.get(key) : await store.getCache(key);
+    if (!entry) return null;
+    const limit = Math.min(
+      entry.expiresAt,
+      entry.storedAt + ttlHours(source) * 3_600_000,
+    );
+    if (limit <= now()) return null;
     const stored = await store.latestEvidence(entry.recordId);
     const record = checkProvenance(stored, entry.content);
+    if (
+      record.canonicalUrl !== source.canonicalUrl ||
+      record.acquisitionMethod !== method
+    ) {
+      throw new AcquisitionError(
+        "provenance_incomplete",
+        "Cached evidence belongs to another source",
+      );
+    }
     return isFresh(record, now()) ? { record, content: entry.content } : null;
   }
 
@@ -606,20 +865,29 @@ export function createGateway(options: GatewayOptions): Gateway {
     tally: Tally,
   ): Promise<AcquisitionSuccess> {
     const owner = randomUUID();
-    const leaseMs = timeoutMs * maxAttempts + 180_000;
-    if (!(await store.claimLease(key, owner, now(), leaseMs))) {
-      for (let i = 0; i < 30; i++) {
-        await wait(1_000);
-        const hit = await fromCache(key);
-        if (hit) return success(request, hit, "deduplicated", tally);
+    // Covers pacing, account checks, the fetch and snapshot polling.
+    const leaseMs = (timeoutMs + 450_000) * maxAttempts + 60_000;
+    let claimed = await store.claimLease(key, owner, now(), leaseMs);
+    for (let i = 0; !claimed && i < 90; i++) {
+      await wait(1_000);
+      const hit = await fromCache(key, source, method);
+      if (hit) {
+        await store.append("deduplicated", key, now(), {
+          method,
+          agentId: grant.agentId,
+        });
+        return success(request, hit, "deduplicated", tally);
       }
+      claimed = await store.claimLease(key, owner, now(), leaseMs);
+    }
+    if (!claimed) {
       throw new AcquisitionError(
         "duplicate_in_flight",
         "Another worker is acquiring this source",
       );
     }
     try {
-      const hit = await fromCache(key);
+      const hit = await fromCache(key, source, method);
       if (hit) {
         await store.append("cache_hit", key, now(), {
           method,
@@ -627,45 +895,56 @@ export function createGateway(options: GatewayOptions): Gateway {
         });
         return success(request, hit, "cache", tally);
       }
-      let content: string;
+      const id = `ev_${randomUUID().replaceAll("-", "").slice(0, 24)}`;
+      let fetched: Fetched;
       if (method === "official_api") {
         tally.attempts += 1;
+        const detail = {
+          method,
+          agentId: grant.agentId,
+          sourceId: source.policy.id,
+          requestId: request.id,
+        };
         try {
-          content = (await fetchOfficial(source)).content;
+          fetched = await fetchOfficial(request, source);
           await store.append("attempt", key, now(), {
-            method,
+            ...detail,
             ok: true,
-            agentId: grant.agentId,
-            sourceId: source.policy.id,
+            recordId: id,
           });
         } catch (error) {
           const failure = toAcquisitionError(error);
           await store.append("attempt", key, now(), {
-            method,
+            ...detail,
             ok: false,
             code: failure.code,
-            agentId: grant.agentId,
-            sourceId: source.policy.id,
           });
           throw failure;
         }
       } else {
-        content = await fetchProvider(request, source, grant, key, tally);
+        fetched = await fetchProvider(request, source, grant, key, id, tally);
       }
       await assertRunning();
-      const record = buildRecord(request, source, grant, method, content);
-      await store.saveEvidence(record, content);
+      const { content } = fetched;
+      const record = await storeRecord(
+        buildRecord(id, request, source, grant, method, fetched),
+        content,
+        key,
+      );
       if (record.flags.includes("prompt_injection")) {
         await incident("prompt_injection", grant.agentId);
       }
       if (config.cacheEnabled) {
-        await store.putCache({
+        const storedAt = Date.parse(record.retrievedAt);
+        const entry = {
           key,
           recordId: record.id,
           content,
-          storedAt: Date.parse(record.retrievedAt),
-          expiresAt: Date.parse(record.expiresAt),
-        });
+          storedAt,
+          expiresAt: storedAt + ttlHours(source) * 3_600_000,
+        };
+        if (local) localCache.set(key, entry);
+        else await store.putCache(entry);
       }
       return success(request, { record, content }, "fresh", tally);
     } finally {
@@ -684,52 +963,13 @@ export function createGateway(options: GatewayOptions): Gateway {
       requestId: request.id,
       origin,
       record: value.record,
-      content: value.content,
+      content: value.record.flags.includes("prompt_injection")
+        ? ""
+        : value.content,
       creditsSpent: tally.credits,
       attempts: tally.attempts,
       latencyMs: 0,
     };
-  }
-
-  function chooseMethod(
-    request: ParsedRequest,
-    source: ResolvedSource,
-    grant: Grant,
-  ): AcquisitionMethod {
-    if (request.gap?.reason === "smoke_test" && grant.role !== "operator") {
-      throw new AcquisitionError(
-        "unauthorized_agent",
-        "Only the operator may run smoke tests",
-      );
-    }
-    if (
-      request.channel === "official" ||
-      (request.channel === "auto" && source.policy.directApi)
-    ) {
-      if (!source.policy.directApi) {
-        throw new AcquisitionError(
-          "source_not_allowed",
-          "Source has no direct official interface",
-        );
-      }
-      return "official_api";
-    }
-    if (!request.gap) {
-      throw new AcquisitionError(
-        "gap_not_documented",
-        "Bright Data acquisition needs a documented gap",
-      );
-    }
-    if (
-      source.policy.directApi &&
-      request.gap.reason !== "independent_reconciliation"
-    ) {
-      throw new AcquisitionError(
-        "gap_not_documented",
-        "Use the official interface for this source",
-      );
-    }
-    return "brightdata_fetch_api";
   }
 
   async function acquire(
@@ -760,12 +1000,18 @@ export function createGateway(options: GatewayOptions): Gateway {
       requestId = request.id;
       await assertRunning();
       assertMission(request, options.consumerHealthAuthorized === true);
+      if (PRIORITIES[request.priority] < grant.highest) {
+        throw new AcquisitionError(
+          "unauthorized_agent",
+          "Agent may not claim this priority",
+        );
+      }
       const source = resolveSource(request.url);
-      const method = chooseMethod(request, source, grant);
+      const method = chooseMethod(request, source, grant.role);
       if (method === "brightdata_fetch_api") requireProvider();
-      const key = sha256(`${method}|${source.canonicalUrl}`);
+      const key = cacheKey(method, source.canonicalUrl);
 
-      const hit = await fromCache(key);
+      const hit = await fromCache(key, source, method);
       if (hit) {
         await store.append("cache_hit", key, now(), { method, agentId });
         return {
@@ -775,7 +1021,14 @@ export function createGateway(options: GatewayOptions): Gateway {
       }
       const pending = inFlight.get(key);
       if (pending) {
-        const shared = await pending;
+        let shared: AcquisitionSuccess | null = null;
+        try {
+          shared = await pending;
+        } catch (error) {
+          const code = toAcquisitionError(error).code;
+          if (code !== "daily_limit" && code !== "monthly_limit") throw error;
+        }
+        if (!shared) return await acquire(capability, input);
         await store.append("deduplicated", key, now(), { method, agentId });
         return {
           ...shared,
@@ -798,6 +1051,14 @@ export function createGateway(options: GatewayOptions): Gateway {
       const failure = toAcquisitionError(error);
       if (SECURITY_CODES.has(failure.code)) {
         await incident(failure.code, agentId).catch(() => undefined);
+      } else if (
+        tally.attempts === 0 && failure.code !== "ledger_unavailable"
+      ) {
+        await store.append("refusal", failure.code, now(), {
+          code: failure.code,
+          agentId,
+          requestId,
+        }).catch(() => undefined);
       }
       log({
         event: "acquisition_failed",
@@ -817,7 +1078,22 @@ export function createGateway(options: GatewayOptions): Gateway {
   }
 
   return {
-    issue(agentId, role) {
+    enabled: config.enabled && config.apiKey !== null,
+    async isCached(request) {
+      const method = channelOf(request);
+      if (!method) return false;
+      const source = resolveSource(request.url);
+      try {
+        return await fromCache(
+          cacheKey(method, source.canonicalUrl),
+          source,
+          method,
+        ) !== null;
+      } catch {
+        return false;
+      }
+    },
+    issue(agentId, role, highestPriority) {
       if (!/^[A-Za-z0-9][A-Za-z0-9._:-]{0,79}$/.test(agentId)) {
         throw new AcquisitionError("invalid_request", "Agent id is invalid");
       }
@@ -827,7 +1103,11 @@ export function createGateway(options: GatewayOptions): Gateway {
         throw new AcquisitionError("unauthorized_agent", "Unknown role");
       }
       const capability: Capability = Object.freeze({ agentId, role });
-      grants.set(capability, { agentId, role });
+      const highest = highestPriority ?? ROLE_PRIORITY[role];
+      if (!Number.isInteger(highest) || highest < 1 || highest > 6) {
+        throw new AcquisitionError("invalid_request", "Priority is invalid");
+      }
+      grants.set(capability, { agentId, role, highest });
       return capability;
     },
     revoke(capability) {
@@ -843,8 +1123,14 @@ export function createGateway(options: GatewayOptions): Gateway {
           const results: AcquisitionResult[] = [];
           try {
             grantOf(capability);
-            if (pages.length >= MAX_PAGES) {
-              throw new AcquisitionError("invalid_request", "Too many pages");
+            if (
+              !Array.isArray(pages) || pages.length >= MAX_PAGES ||
+              !acquisitionRequestSchema.safeParse(request).success
+            ) {
+              throw new AcquisitionError(
+                "invalid_request",
+                "Paged acquisition request is invalid",
+              );
             }
             const first = resolveSource(request.url);
             for (const page of pages) assertRedirect(first, page);
@@ -875,7 +1161,7 @@ export function createGateway(options: GatewayOptions): Gateway {
         },
         records: () => {
           grantOf(capability);
-          return store.listEvidence();
+          return liveRecords();
         },
       });
     },

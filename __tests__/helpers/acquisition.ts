@@ -64,6 +64,10 @@ export interface FakeWorld {
   tierEnabled: boolean;
   recharge: boolean;
   pending: number;
+  balance: number;
+  precommit: number;
+  lag: number;
+  snapshot: unknown[];
   accountStatus: number;
   content: (url: string) => string;
   finalUrl: (url: string) => string;
@@ -87,6 +91,10 @@ export function world(): FakeWorld {
     tierEnabled: true,
     recharge: false,
     pending: 0,
+    balance: 0,
+    precommit: 0,
+    lag: 0,
+    snapshot: [],
     accountStatus: 200,
     content: () =>
       "The FDA approved this product for treatment of endometriosis-associated pain.",
@@ -134,6 +142,10 @@ export function harness(
           }]),
         );
       }
+      if (url.pathname.startsWith("/datasets/v3/")) {
+        const next = w.snapshot.shift();
+        return Promise.resolve(next === undefined ? json({}, 500) : json(next));
+      }
       if (w.accountStatus !== 200) {
         return Promise.resolve(json({}, w.accountStatus));
       }
@@ -148,7 +160,7 @@ export function harness(
       if (url.pathname === "/customer/balance") {
         return Promise.resolve(
           json({
-            balance: 0,
+            balance: w.balance,
             credit: 0,
             prepayment: 0,
             pending_costs: w.pending,
@@ -157,15 +169,15 @@ export function harness(
       }
       if (url.pathname === "/pricing_plans") {
         return Promise.resolve(
-          json({ plans: [{ is_current: true, precommit: 0 }] }),
+          json({ plans: [{ is_current: true, precommit: w.precommit }] }),
         );
       }
       if (url.pathname === "/trials/free_tier") {
         return Promise.resolve(json({
           is_enabled: w.tierEnabled,
           included_credits: w.included,
-          used_credits: w.used,
-          left_credits: w.included - w.used,
+          used_credits: w.used - w.lag,
+          left_credits: w.included - w.used + w.lag,
         }));
       }
       return Promise.resolve(json({}, 404));
@@ -175,6 +187,21 @@ export function harness(
   };
   const logs: Record<string, unknown>[] = [];
   const wait = () => Promise.resolve();
+  const live = (next: typeof config, extras: Partial<GatewayOptions> = {}) =>
+    createGateway({
+      config: next,
+      store,
+      transport,
+      provider: next.apiKey
+        ? createBrightDataAdapter(next.apiKey, transport, wait)
+        : null,
+      resolver: () => Promise.resolve(["8.8.8.8"]),
+      now: () => w.now,
+      wait,
+      offline: true,
+      log: (entry) => logs.push(entry),
+      ...extras,
+    });
   const provider = config.apiKey
     ? createBrightDataAdapter(config.apiKey, transport, wait)
     : null;
@@ -190,7 +217,7 @@ export function harness(
     ...rest,
     store,
   });
-  const capability = gateway.issue("agent-1", "scientific_review");
+  const capability = gateway.issue("agent-1", "scientific_review", 1);
   const fetches = () =>
     w.calls.filter((c) => c.url.includes("/datasets/v3/scrape")).length;
   return {
@@ -202,6 +229,8 @@ export function harness(
     agent: gateway.forAgent(capability),
     logs,
     fetches,
+    live,
+    transport,
   };
 }
 

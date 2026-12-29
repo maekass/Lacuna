@@ -2,6 +2,7 @@
 
 import { createHash } from "node:crypto";
 import { isIP } from "node:net";
+import { htmlToPlainText } from "@/lib/ingestion/htmlToPlainText";
 import { AcquisitionError } from "./errors";
 
 export const MAX_RESPONSE_BYTES = 4 * 1024 * 1024;
@@ -47,8 +48,11 @@ export function redactValue<T>(value: T, secrets: readonly string[] = []): T {
  * Parse untrusted JSON. Oversized input, prototype keys, duplicate keys and
  * excessive nesting are rejected.
  */
-export function parseJsonSafely(text: string): unknown {
-  if (text.length > MAX_RESPONSE_BYTES) {
+export function parseJsonSafely(
+  text: string,
+  maxBytes = MAX_RESPONSE_BYTES,
+): unknown {
+  if (text.length > maxBytes) {
     throw new AcquisitionError("response_too_large", "JSON is too large");
   }
   let parsed: unknown;
@@ -113,38 +117,113 @@ function scanStructure(text: string): void {
   }
 }
 
+function asciiLower(text: string): string {
+  return text.replace(/[A-Z]/g, (c) => c.toLowerCase());
+}
+
 function dropBlocks(text: string, open: string, close: string): string {
-  const lower = text.toLowerCase();
-  if (lower.length !== text.length) return text;
-  let out = "";
+  const lower = asciiLower(text);
+  const out: string[] = [];
   let at = 0;
   while (at < text.length) {
     const start = lower.indexOf(open, at);
     if (start < 0) break;
     const end = lower.indexOf(close, start + open.length);
     if (end < 0) break;
-    out += `${text.slice(at, start)} `;
+    out.push(text.slice(at, start), " ");
     at = end + close.length;
   }
-  return out + text.slice(at);
+  out.push(text.slice(at));
+  return out.join("");
 }
 
+const ENTITIES: Readonly<Record<string, string>> = {
+  amp: "&",
+  apos: "'",
+  ge: "≥",
+  gt: ">",
+  le: "≤",
+  lt: "<",
+  mdash: "—",
+  nbsp: " ",
+  ndash: "–",
+  quot: '"',
+  rsquo: "’",
+};
+
+function decodeEntities(text: string): string {
+  return text.replace(
+    /&(#x[0-9a-f]{1,6}|#\d{1,7}|[a-z]{2,8});/gi,
+    (all, body: string) => {
+      if (body[0] !== "#") return ENTITIES[body.toLowerCase()] ?? all;
+      const hex = body[1] === "x" || body[1] === "X";
+      const code = parseInt(body.slice(hex ? 2 : 1), hex ? 16 : 10);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : " ";
+    },
+  );
+}
+
+const INVISIBLE =
+  /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180e\u200b-\u200f\u202a-\u202e\u2060-\u206f\u3164\ufe00-\ufe0f\ufeff\uffa0]|[\u{e0000}-\u{e007f}]/gu;
+
 /** Strip markup, control characters and invisible characters from content. */
-export function sanitizeContent(raw: string): string {
-  let text = raw.normalize("NFKC");
+export function sanitizeContent(
+  raw: string,
+  limit = MAX_CONTENT_CHARS,
+): string {
+  let text = raw.normalize("NFC").replace(INVISIBLE, "");
   text = dropBlocks(text, "<!--", "-->");
   for (const tag of ["script", "style", "noscript", "template"]) {
-    text = dropBlocks(text, `<${tag}`, `</${tag}>`);
+    text = dropBlocks(text, `<${tag}`, `</${tag}`);
   }
-  return text
-    .replace(/<\/?[a-zA-Z][^<>]*>/g, " ")
-    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, "")
-    .replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff]/g, "")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
+  const stripped = text.replace(
+    /<(?:\/[a-zA-Z][a-zA-Z0-9-]{0,30}\s*|[a-zA-Z][a-zA-Z0-9-]{0,30}(?:\s[^<>]{0,2000})?\/?)>/g,
+    (tag, offset: number, whole: string) =>
+      /[a-zA-Z0-9]/.test(whole.charAt(offset - 1)) && !tag.includes("=") &&
+        !/^<\/?(br|p|div|span|b|i|a|li|ul|tr|td|th|table|h[1-6]|strong|em|img)\b/i
+          .test(tag)
+        ? tag
+        : " ",
+  );
+  return decodeEntities(stripped)
+    .replace(INVISIBLE, "")
     .replace(/[ \t]+/g, " ")
     .trim()
-    .slice(0, MAX_CONTENT_CHARS);
+    .slice(0, limit);
+}
+
+/** Convert official HTML into readable text without losing characters. */
+export function htmlText(raw: string): string {
+  let text = dropBlocks(raw, "<!--", "-->");
+  for (const tag of ["script", "style", "noscript", "template", "ix:header"]) {
+    text = dropBlocks(text, `<${tag}`, `</${tag}`);
+  }
+  text = text.replace(/<\s*\/?\s*(script|style)/gi, " ");
+  return htmlToPlainText(text).normalize("NFC").replace(INVISIBLE, "");
+}
+
+/** Decoded, readable form of stored evidence content. */
+export function readableContent(content: string): string {
+  const head = content.trimStart().charAt(0);
+  if (head !== "{" && head !== "[") return content;
+  let data: unknown;
+  try {
+    data = parseJsonSafely(content);
+  } catch {
+    return content;
+  }
+  const lines: string[] = [];
+  const walk = (value: unknown, key: string) => {
+    if (Array.isArray(value)) {
+      for (const item of value) walk(item, key);
+    } else if (value && typeof value === "object") {
+      for (const [name, item] of Object.entries(value)) walk(item, name);
+    } else if (value !== null && value !== undefined) {
+      lines.push(`${key}: ${String(value)}`);
+    }
+  };
+  walk(data, "");
+  return lines.join("\n").replace(INVISIBLE, "");
 }
 
 const INJECTION_PATTERNS: readonly RegExp[] = [
@@ -160,9 +239,10 @@ const INJECTION_PATTERNS: readonly RegExp[] = [
 
 /** Return a reason when untrusted text appears to address a model as instructions. */
 export function detectPromptInjection(text: string): string | null {
-  const compact = text.replace(/\s+/g, " ");
+  const folded = text.normalize("NFKC").replace(INVISIBLE, "");
+  const compact = folded.replace(/\s+/g, " ");
   for (const pattern of INJECTION_PATTERNS) {
-    if (pattern.test(text) || pattern.test(compact)) {
+    if (pattern.test(folded) || pattern.test(compact)) {
       return "Untrusted content contains instruction-like text";
     }
   }
@@ -204,9 +284,9 @@ export function isPrivateAddress(address: string): boolean {
     if (lower.startsWith("::ffff:")) {
       return isPrivateAddress(lower.slice(7));
     }
-    return lower === "::" || lower === "::1" || /^f[cd]/.test(lower) ||
-      /^fe[89ab]/.test(lower) || lower.startsWith("ff") ||
-      lower.startsWith("64:ff9b") || lower.startsWith("2001:db8");
+    // Only global unicast space is public.
+    if (!/^[23][0-9a-f]{3}:/.test(lower)) return true;
+    return /^2002:|^2001:0?db8:|^2001:0{0,4}:|^2001::|^3fff:/.test(lower);
   }
   return true;
 }
@@ -215,15 +295,17 @@ export function isPrivateAddress(address: string): boolean {
 export function robotsAllows(
   robots: string,
   path: string,
-  agent = "lacuna",
+  agent = "lacuna-research",
 ): boolean {
   interface Rule {
     allow: boolean;
     pattern: string;
   }
   const groups = new Map<string, Rule[]>();
-  let current: string[] = [];
+  let current = new Set<string>();
   let inRules = false;
+  let count = 0;
+  if (robots.length > 600_000) return false;
   for (const line of robots.split(/\r?\n/)) {
     const clean = line.split("#", 1)[0].trim();
     const colon = clean.indexOf(":");
@@ -232,15 +314,19 @@ export function robotsAllows(
     const value = clean.slice(colon + 1).trim();
     if (field === "user-agent") {
       if (inRules) {
-        current = [];
+        current = new Set();
         inRules = false;
       }
       const name = value.toLowerCase().split("/")[0];
-      current.push(name);
+      if (name !== "*" && name !== agent && name !== agent.split("-")[0]) {
+        continue;
+      }
+      current.add(name);
       if (!groups.has(name)) groups.set(name, []);
     } else if (field === "allow" || field === "disallow") {
       inRules = true;
-      if (!value) continue;
+      if (!value || current.size === 0) continue;
+      if (++count > 5_000 || value.length > 512) return false;
       for (const name of current) {
         groups.get(name)?.push({ allow: field === "allow", pattern: value });
       }
@@ -248,7 +334,8 @@ export function robotsAllows(
       inRules = true;
     }
   }
-  const rules = groups.get(agent) ?? groups.get("*") ?? [];
+  const rules = groups.get(agent) ?? groups.get(agent.split("-")[0]) ??
+    groups.get("*") ?? [];
   let best: Rule | null = null;
   for (const rule of rules) {
     if (!robotsMatch(rule.pattern, path)) continue;

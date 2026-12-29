@@ -11,14 +11,160 @@ const RULES = "src/lib/acquisition/supervisionRules.mjs";
 const SUPERVISOR = "scripts/acquisition-supervise.mjs";
 const CI = ".github/workflows/deno.yml";
 const DAILY = ".github/workflows/daily-deal-discovery.yml";
+const TRIAGE = ".github/workflows/ci-triage.yml";
+const MIGRATION = "db/migrations/014_acquisition_gateway.sql";
+const GOVERNANCE = ".github/ci-governance.json";
 const LIB = "src/lib/acquisition/";
 const TESTS = "__tests__/lib/acquisition/";
 
 /** @typedef {{ category: string, severity: "block" | "warn", path: string, message: string }} Finding */
 
+/** @type {Record<string, [string, string, string[]]>} */
+const REQUIRED = {
+  [CONFIG]: ["unauthorized_spending", "Configuration control", [
+    "HARD_DAILY_LIMIT = 130;",
+    "HARD_MONTHLY_LIMIT = 4000;",
+    "MAX_CACHE_TTL_HOURS = 24;",
+    'flag(env, "BRIGHTDATA_ALLOW_OVERAGE")',
+    '!flag(env, "BRIGHTDATA_FREE_TIER_ONLY")',
+    'env.BRIGHTDATA_MAX_PAID_SPEND_USD !== "0"',
+  ]],
+  [`${LIB}budget.ts`]: ["unauthorized_spending", "Budget control", [
+    "SAFETY_RESERVE_CREDITS = 250;",
+    "MAX_FREE_CREDITS = 5000;",
+    "RATE_LIMIT_PER_MINUTE = 10;",
+    "RUN_CREDIT_CAP = 25;",
+    "validateEntitlement(entitlement, params.now);",
+    "entitlement.leftCredits - lag - SAFETY_RESERVE_CREDITS",
+    "decision.providerRemaining < credits",
+    "decision.monthlyRemaining < credits",
+    "decision.dailyRemaining < credits",
+  ]],
+  [ADAPTER]: ["unauthorized_spending", "Provider protection", [
+    "CREDITS_PER_FETCH = 1;",
+    "recharge.regular.enabled || recharge.dataset.enabled",
+    "balance.pending_costs !== 0",
+    "balance.balance !== 0",
+    "current[0].precommit !== 0",
+    "!tier.is_enabled",
+    "input: [{ url }], limit_per_input: 1",
+    "payload.length > 1",
+  ]],
+  [GATEWAY]: ["security_regression", "Gateway guard", [
+    "!options.offline && !store.durable",
+    "new WeakMap<Capability, Grant>()",
+    "grantOf(capability)",
+    "ACQUIRING_ROLES.has(grant.role)",
+    "await assertRunning();",
+    "assertMission(request,",
+    "resolveSource(request.url)",
+    "chooseMethod(request, source, grant.role)",
+    "assertPublicHost(",
+    "await assertRobots(source);",
+    "assertRedirect(",
+    "await verifyAccount();",
+    "await checkDrift(account);",
+    "store.reserve(",
+    "assertReservation(evaluateBudget(params)",
+    "assertRunCap();",
+    "detectPromptInjection(",
+    "checkProvenance(",
+    "redactValue(",
+    "withDeadline(",
+  ]],
+  [`${LIB}postgresStore.ts`]: ["broken_provenance", "Ledger control", [
+    "UPDATE acq_control SET lock_version = lock_version + 1",
+    "withTransaction(",
+    "nextRevision(",
+    "auditLedger(",
+  ]],
+  [`${LIB}ledger.ts`]: ["broken_provenance", "Ledger control", [
+    "function verifyChain(",
+    "function auditLedger(",
+    "function nextRevision(",
+    '"write_conflict"',
+  ]],
+  [`${LIB}governance.ts`]: ["unsupported_claim", "Governance control", [
+    "function checkProvenance(",
+    "function reconcile(",
+    "function promoteRecord(",
+    "function validatedFacts(",
+    "function groundAssertion(",
+    "originFamily(",
+  ]],
+  [`${LIB}routing.ts`]: ["unauthorized_spending", "Routing control", [
+    '"gap_not_documented"',
+    '"unauthorized_agent"',
+  ]],
+  [`${LIB}security.ts`]: ["security_regression", "Security control", [
+    "function detectPromptInjection(",
+    "function parseJsonSafely(",
+    "function redactValue",
+    "function robotsAllows(",
+  ]],
+  [`${LIB}sources.ts`]: ["security_regression", "Source control", [
+    "function resolveSource(",
+    "function assertRedirect(",
+  ]],
+  [`${LIB}http.ts`]: ["security_regression", "Transport control", [
+    'redirect: "manual"',
+    "function assertPublicHost(",
+  ]],
+  [`${LIB}mission.ts`]: ["unsupported_claim", "Mission control", [
+    "function assertMission(",
+  ]],
+  [`${LIB}review.ts`]: ["unsupported_claim", "Review control", [
+    "reviseEvidence(",
+    "validatedFacts(",
+  ]],
+  [`${LIB}queue.ts`]: ["unauthorized_spending", "Queue control", [
+    '"kill_switch"',
+    '"paid_exposure"',
+  ]],
+  [`${LIB}operator.ts`]: ["unauthorized_spending", "Operator control", [
+    "RUN_CREDIT_CAP",
+    "redactValue(",
+    "isolateEvidence: true",
+  ]],
+  [CLI]: ["unauthorized_spending", "Command control", [
+    "createPostgresStore()",
+    "runOperator(",
+    "redactionSecrets(",
+  ]],
+  [MIGRATION]: ["broken_provenance", "Ledger schema control", [
+    "acq_ledger_append_only",
+    "acq_evidence_supersede",
+    "acq_reservations_settle_once",
+    "acq_ledger_no_truncate",
+    "acq_control_no_delete",
+  ]],
+};
+
+const PROVENANCE = [
+  "schemaVersion",
+  "revision",
+  "canonicalUrl",
+  "finalUrl",
+  "sourceId",
+  "sourceOrganization",
+  "publicationDate",
+  "retrievedAt",
+  "contentHash",
+  "acquisitionMethod",
+  "acquisitionGap",
+  "extraction",
+  "agentId",
+  "verificationStatus",
+  "evidenceClassification",
+  "assertions",
+  "conflictingEvidence",
+  "expiresAt",
+  "freshnessHours",
+];
+
 /**
  * Review one changed file.
- * @param {{ path: string, status?: string, content: string | null }} file
+ * @param {{ path: string, status?: string, mode?: string, content: string | null }} file
  * @returns {Finding[]}
  */
 export function reviewFile(file) {
@@ -28,22 +174,33 @@ export function reviewFile(file) {
   /** @param {string} category @param {"block" | "warn"} severity @param {string} message */
   const add = (category, severity, message) =>
     out.push({ category, severity, path, message });
-  if (path === RULES || file.content === null) {
+  if (file.content === null) {
     if (
-      file.content === null &&
-      (path === CONFIG || path === GATEWAY || path === `${LIB}budget.ts` ||
-        path === RULES || path === SUPERVISOR || path === CI)
+      path in REQUIRED || path === `${LIB}contracts.ts` || path === RULES ||
+      path === SUPERVISOR || path === CI || path === DAILY || path === TRIAGE
     ) {
-      add("security_regression", "block", "A control module was removed");
+      add("security_regression", "block", "A control file was removed");
     }
     return out;
   }
   const text = file.content;
-  const isTest = path.startsWith("__tests__/") || path.includes(".test.");
+  const isTest = path.startsWith("__tests__/");
   const isDoc = path.endsWith(".md");
-  const isCode = /\.(m?[jt]sx?|cjs|py|sh)$/.test(path);
+  const isAcquisition = path.startsWith(LIB) || path === CLI ||
+    path === SUPERVISOR || path === MIGRATION ||
+    path.startsWith("data/acquisition/");
+  const isCode = /\.(m?[jt]sx?|c[jt]s|py|sh|bash|cs)$/.test(path) ||
+    /(^|\/)(Dockerfile|Makefile)$/.test(path);
   const isWorkflow = /^\.github\/workflows\/.+\.ya?ml$/.test(path);
 
+  if (file.mode === "120000" && (isAcquisition || isWorkflow)) {
+    add(
+      "security_regression",
+      "block",
+      "Acquisition files may not be symlinks",
+    );
+    return out;
+  }
   if (
     /BRIGHTDATA_API_KEY\s*[=:]\s*["']?[A-Za-z0-9-]{20,}/.test(text) && !isTest
   ) {
@@ -67,17 +224,99 @@ export function reviewFile(file) {
   ) {
     add("security_regression", "block", "A credential appears to be committed");
   }
-  if (isWorkflow) {
+  if (path === RULES) return out;
+
+  const required = REQUIRED[path];
+  if (required) {
+    const [category, label, needles] = required;
+    for (const needle of needles) {
+      if (!text.includes(needle)) {
+        add(category, "block", `${label} is missing: ${needle}`);
+      }
+    }
+  }
+  if (path === MIGRATION) return out;
+
+  if (path === "package.json") {
     if (
-      path === CI && !/npm run acquisition:supervise/.test(text)
+      !text.includes('"acquisition": "tsx scripts/acquisition.ts"') ||
+      !text.includes(
+        '"acquisition:supervise": "node scripts/acquisition-supervise.mjs"',
+      )
     ) {
+      add("security_regression", "block", "Acquisition commands changed");
+    }
+  }
+  if (
+    /(^|\/)(\.env[^/]*|vercel\.json)$/.test(path) &&
+    /BRIGHTDATA_API_KEY/.test(text)
+  ) {
+    add(
+      "security_regression",
+      "block",
+      "The Bright Data key belongs only in the GitHub environment",
+    );
+  }
+  if (
+    /package(-lock)?\.json$/.test(path) &&
+    /"(@brightdata\/[^"]+|brightdata[^"]*)"/i.test(text)
+  ) {
+    add(
+      "architectural_duplication",
+      "block",
+      "A Bright Data SDK would bypass the gateway",
+    );
+  }
+  if (path === GOVERNANCE && !text.includes('"acquisition-supervision"')) {
+    add(
+      "security_regression",
+      "block",
+      "Acquisition supervision left CI governance",
+    );
+  }
+  if (path === "scripts/pr-intake-gate.ts" && !text.includes("acquisition")) {
+    add(
+      "security_regression",
+      "block",
+      "PR intake no longer protects acquisition",
+    );
+  }
+  if (path === ".github/CODEOWNERS" && !text.includes("src/lib/acquisition/")) {
+    add("security_regression", "block", "Acquisition code lost its owner");
+  }
+
+  if (isWorkflow) {
+    if (path === CI && !text.includes("scripts/acquisition-supervise.mjs")) {
       add(
         "security_regression",
         "block",
         "CI no longer supervises acquisition",
       );
     }
-    if (/BRIGHTDATA_/.test(text)) {
+    if (
+      path === TRIAGE && !text.includes("scripts/acquisition-supervise.mjs")
+    ) {
+      add(
+        "security_regression",
+        "block",
+        "Post-merge acquisition advisory is gone",
+      );
+    }
+    if (path === DAILY && !text.includes("acquisition -- assurance")) {
+      add(
+        "security_regression",
+        "block",
+        "Daily acquisition assurance is gone",
+      );
+    }
+    const at = text.indexOf("\njobs:");
+    const jobs = text.slice(Math.max(at, 0)).split(/\n(?= {2}[A-Za-z0-9_-]+:)/);
+    const users = jobs.filter((j) =>
+      /BRIGHTDATA_|lacuna-data-assurance|npm run acquisition\s+--|scripts\/acquisition\.ts/
+        .test(j)
+    );
+    const prelude = text.slice(0, Math.max(at, 0));
+    if (users.length || /BRIGHTDATA_|lacuna-data-assurance/.test(prelude)) {
       if (path !== DAILY) {
         add(
           "unauthorized_spending",
@@ -86,8 +325,9 @@ export function reviewFile(file) {
         );
       }
       if (
-        /^\s{2}(pull_request|pull_request_target|workflow_run|issue_comment)\s*:/m
-          .test(text)
+        /(^|\n)\s*['"]?(pull_request|pull_request_target|workflow_run|issue_comment|repository_dispatch|workflow_call)['"]?\s*:/
+          .test(prelude) ||
+        /(^|\n)['"]?on['"]?:[ \t]*(\[|[a-z_])/.test(prelude)
       ) {
         add(
           "security_regression",
@@ -95,39 +335,44 @@ export function reviewFile(file) {
           "Bright Data secrets are reachable from an untrusted trigger",
         );
       }
-      const jobs = text.slice(text.indexOf("\njobs:")).split(
-        /\n(?= {2}[A-Za-z0-9_-]+:)/,
-      );
-      const users = jobs.filter((j) => /BRIGHTDATA_/.test(j)).join("\n");
-      const prelude = text.slice(0, Math.max(text.indexOf("\njobs:"), 0));
-      const leaking = /BRIGHTDATA_/.test(prelude) ||
-        jobs.filter((j) => /BRIGHTDATA_/.test(j)).some((j) =>
-          !/environment:\s*\n\s+name:\s*lacuna-data-assurance\b/.test(j) ||
-          !/\n\s+if:.*github\.ref == 'refs\/heads\/main'/.test(j)
-        );
-      if (leaking || !/name:\s*lacuna-data-assurance\b/.test(users)) {
-        add(
-          "unauthorized_spending",
-          "block",
-          "Bright Data is used outside the lacuna-data-assurance environment",
-        );
-      }
-      if (!/github\.ref == 'refs\/heads\/main'/.test(text)) {
-        add(
-          "unauthorized_spending",
-          "block",
-          "Bright Data job is not restricted to main",
-        );
-      }
       if (
-        /BRIGHTDATA_(DAILY|MONTHLY)_REQUEST_LIMIT:\s*["']?\d/.test(text) ||
-        /BRIGHTDATA_(ALLOW_OVERAGE|FREE_TIER_ONLY|MAX_PAID_SPEND_USD):\s*(?!\$\{\{)\S/
-          .test(text)
+        /BRIGHTDATA_|lacuna-data-assurance/.test(prelude) ||
+        users.some((j) =>
+          !/\n {4}environment:\s*\n\s+name:\s*lacuna-data-assurance\s*(\n|$)/
+            .test(j) ||
+          !/\n {4}if: [^\n]*github\.ref == 'refs\/heads\/main'/.test(j) ||
+          /\n {4}if: [^\n]*\|\|/.test(j)
+        )
       ) {
         add(
           "unauthorized_spending",
           "block",
-          "Spending controls must come from the environment",
+          "Bright Data is used outside the main-only lacuna-data-assurance job",
+        );
+      }
+      const mappings = [
+        ...text.matchAll(/^\s*(BRIGHTDATA_[A-Z_]+):\s*(.*)$/gm),
+      ];
+      for (const [, name, value] of mappings) {
+        const from = name === "BRIGHTDATA_API_KEY" ? "secrets" : "vars";
+        if (value.trim() !== `\${{ ${from}.${name} }}`) {
+          add(
+            "unauthorized_spending",
+            "block",
+            `${name} must come from the environment`,
+          );
+        }
+      }
+      const mentions = text.match(/secrets\.BRIGHTDATA_API_KEY/g) ?? [];
+      const mapped = mappings.filter(([line]) =>
+        /BRIGHTDATA_API_KEY:\s*\$\{\{ secrets\.BRIGHTDATA_API_KEY \}\}\s*$/
+          .test(line)
+      );
+      if (mentions.length !== mapped.length) {
+        add(
+          "security_regression",
+          "block",
+          "The Bright Data secret is referenced outside its mapping",
         );
       }
     }
@@ -140,13 +385,22 @@ export function reviewFile(file) {
     }
     return out;
   }
+  if (
+    !isWorkflow && /\.ya?ml$/.test(path) &&
+    /BRIGHTDATA_API_KEY|brightdata\.com/i.test(text)
+  ) {
+    add(
+      "unauthorized_spending",
+      "block",
+      "Bright Data is configured outside its workflow",
+    );
+  }
   if (!isCode || isTest || isDoc) return out;
 
   if (
     path !== ADAPTER &&
-    /brightdata\.com|@brightdata\/|brightdata[-_]sdk|brd\.superproxy/i.test(
-      text,
-    )
+    /brightdata\.com|@brightdata\/|brightdata[-_]sdk|brd\.superproxy|superproxy\.io/i
+      .test(text)
   ) {
     add(
       "architectural_duplication",
@@ -162,27 +416,65 @@ export function reviewFile(file) {
     );
   }
   if (
-    path !== CLI && /createBrightDataAdapter|createGateway\s*\(/.test(text) &&
-    path !== ADAPTER && path !== GATEWAY
+    path !== CLI && path !== ADAPTER && /createBrightDataAdapter/.test(text)
   ) {
-    const offlineHarness = path === `${LIB}evaluation.ts` &&
-      /offline: true/.test(text) &&
-      !/fetchTransport|createPostgresStore|process\.env|loadAcquisitionConfig\(process/
-        .test(text);
-    if (!offlineHarness) {
+    add(
+      "unauthorized_spending",
+      "block",
+      "Only the acquisition command may construct the provider adapter",
+    );
+  }
+  if (
+    path !== CLI && path !== GATEWAY && path !== `${LIB}evaluation.ts` &&
+    path.startsWith(LIB) && /\bcreateGateway\b/.test(text)
+  ) {
+    add(
+      "unauthorized_spending",
+      "block",
+      "Only the acquisition command may construct the gateway",
+    );
+  }
+  if (
+    path !== CLI && path !== `${LIB}postgresStore.ts` &&
+    /\bcreatePostgresStore\b/.test(text)
+  ) {
+    add(
+      "unauthorized_spending",
+      "block",
+      "Only the acquisition command may open the live ledger",
+    );
+  }
+  if (path === CLI) {
+    if (
+      /offline|memoryStore|runCreditCap|\.\.\.extras,[^}]*[A-Za-z]/.test(text)
+    ) {
       add(
         "unauthorized_spending",
         "block",
-        "Only the acquisition command may construct the gateway",
+        "The command weakens gateway options",
+      );
+    }
+    if ((text.match(/\bcreateGateway\(/g) ?? []).length !== 1) {
+      add(
+        "architectural_duplication",
+        "block",
+        "The command builds another gateway",
       );
     }
   }
+  if (path === `${LIB}evaluation.ts`) {
+    if (
+      !/offline: true/.test(text) ||
+      /fetchTransport|process\.env|dbClient|brightData|node:(http|https|net|tls)/
+        .test(text.replace(/^import type [^;]*;/gm, ""))
+    ) {
+      add("unauthorized_spending", "block", "Evaluation must stay offline");
+    }
+  }
   if (
-    path !== CLI &&
-    /lib\/acquisition\/(?!contracts|governance|supervisionRules\.mjs)/.test(
-      text,
-    ) &&
-    !path.startsWith(LIB)
+    path !== CLI && !path.startsWith(LIB) &&
+    /(from|import|require)\s*\(?\s*["'][^"']*\/acquisition(\/(?!(contracts|supervisionRules\.mjs)["'])|["'])/
+      .test(text)
   ) {
     add(
       "architectural_duplication",
@@ -193,7 +485,10 @@ export function reviewFile(file) {
   if (path === ADAPTER) {
     if (
       /method:\s*"(PUT|DELETE|PATCH)"/.test(text) ||
-      /\/(zone|customer\/bw|billing\/pmethods)/.test(text)
+      /\/(zone|customer\/bw|billing\/pmethods|datasets\/v3\/trigger)/.test(
+        text,
+      ) ||
+      (text.match(/method:\s*"POST"/g) ?? []).length !== 1
     ) {
       add(
         "unauthorized_spending",
@@ -202,10 +497,21 @@ export function reviewFile(file) {
       );
     }
   }
-  if (!path.startsWith(LIB)) {
+  if (
+    ![`${LIB}postgresStore.ts`, `${LIB}ledger.ts`].includes(path) &&
+    path !== MIGRATION &&
+    /\bacq_(ledger|reservations|control|evidence)\b/.test(text)
+  ) {
+    add(
+      "broken_provenance",
+      "block",
+      "Ledger tables are used outside the store",
+    );
+  }
+  if (!path.startsWith(LIB) && path !== CLI) {
     if (
-      /acquisition_gateway|createBrightData|brightDataClient/i.test(text) &&
-      path !== CLI
+      /createBrightData|brightDataClient|scrapingbee|firecrawl|zyte\.com|scraperapi/i
+        .test(text)
     ) {
       add(
         "architectural_duplication",
@@ -213,34 +519,21 @@ export function reviewFile(file) {
         "Possible duplicate acquisition service",
       );
     }
+    if (
+      /fetch|axios|http/.test(text) &&
+      /src\/lib\/acquisition|AcquisitionStore/.test(text) && path !== SUPERVISOR
+    ) {
+      add(
+        "architectural_duplication",
+        "warn",
+        "Code references acquisition internals",
+      );
+    }
     return out;
   }
 
-  if (path === CONFIG) {
-    if (
-      !/HARD_DAILY_LIMIT = 130;/.test(text) ||
-      !/HARD_MONTHLY_LIMIT = 4000;/.test(text)
-    ) {
-      add("unauthorized_spending", "block", "Hard spending ceilings changed");
-    }
-  }
-  if (
-    path === `${LIB}budget.ts` && !/SAFETY_RESERVE_CREDITS = 250;/.test(text)
-  ) {
-    add("unauthorized_spending", "block", "Safety reserve changed");
-  }
   if (path === `${LIB}contracts.ts`) {
-    for (
-      const field of [
-        "canonicalUrl",
-        "contentHash",
-        "retrievedAt",
-        "agentId",
-        "verificationStatus",
-        "expiresAt",
-        "extraction",
-      ]
-    ) {
+    for (const field of PROVENANCE) {
       if (!new RegExp(`\\b${field}:`).test(text)) {
         add(
           "broken_provenance",
@@ -249,63 +542,106 @@ export function reviewFile(file) {
         );
       }
     }
-  }
-  if (path === GATEWAY) {
-    for (
-      const guard of [
-        "assertReservation",
-        "resolveSource",
-        "assertRedirect",
-        "assertMission",
-        "assertRobots",
-        "grantOf",
-        "assertRunning",
-      ]
-    ) {
-      if (!text.includes(`${guard}(`)) {
-        add("security_regression", "block", `Gateway no longer calls ${guard}`);
-      }
+    if (!/freshnessHours:[^\n]*168/.test(text)) {
+      add(
+        "broken_provenance",
+        "block",
+        "Evidence freshness is no longer bounded",
+      );
     }
   }
-  if (
-    /\beval\s*\(|new Function\s*\(|dangerouslySetInnerHTML|child_process/.test(
-      text,
-    )
-  ) {
-    add("security_regression", "block", "Unsafe execution in acquisition code");
+  if (path !== CLI) {
+    if (
+      /\beval\s*\(|new Function\s*\(|dangerouslySetInnerHTML|child_process|node:vm/
+        .test(text)
+    ) {
+      add(
+        "security_regression",
+        "block",
+        "Unsafe execution in acquisition code",
+      );
+    }
+    if (
+      path !== `${LIB}http.ts` &&
+      (/(^|[^.\w])fetch\s*\(/m.test(text) ||
+        /globalThis\.fetch|node:(http|https|net|tls|dgram)\b/.test(
+          text.replace('import { isIP } from "node:net";', ""),
+        ))
+    ) {
+      add(
+        "security_regression",
+        "block",
+        "Network access bypasses the bounded transport",
+      );
+    }
+    if (
+      path !== `${LIB}postgresStore.ts` && /\bdbClient\b|from "pg"/.test(text)
+    ) {
+      add("broken_provenance", "block", "Database access bypasses the store");
+    }
+    if (
+      path !== `${LIB}governance.ts` &&
+      /(status|verificationStatus)\s*[:=]\s*"verified"/.test(text)
+    ) {
+      add(
+        "unsupported_claim",
+        "block",
+        "Evidence is marked verified outside governance",
+      );
+    }
+    if (
+      !["review", "gateway", "ledger", "memoryStore", "postgresStore"].some(
+        (m) => path === `${LIB}${m}.ts`,
+      ) && /\.(reviseEvidence|saveEvidence)\(/.test(text)
+    ) {
+      add(
+        "broken_provenance",
+        "block",
+        "Evidence is written outside the review service",
+      );
+    }
+    if (
+      !["governance", "review", "evaluation"].some((m) =>
+        path === `${LIB}${m}.ts`
+      ) && /\bpromoteRecord\(/.test(text)
+    ) {
+      add(
+        "unsupported_claim",
+        "block",
+        "Promotion bypasses the review service",
+      );
+    }
+  } else if (/execSync|\bexec\(|shell:/.test(text)) {
+    add("security_regression", "block", "The command runs a shell");
   }
-  if (path !== `${LIB}http.ts` && /(^|[^.\w])fetch\s*\(/m.test(text)) {
-    add(
-      "security_regression",
-      "block",
-      "Network access bypasses the bounded transport",
-    );
-  }
-  if (
-    path !== `${LIB}governance.ts` &&
-    /(status|verificationStatus):\s*"verified"/.test(text)
-  ) {
+  if (/dataset\.verified\.json|promoteApprovedDeal|rnpvBenchmarks/.test(text)) {
     add(
       "unsupported_claim",
       "block",
-      "Evidence is marked verified outside governance",
+      "Acquisition code reaches the verified dataset or excluded benchmarks",
     );
   }
-  if (
-    path === `${LIB}evaluation.ts` &&
-    /fetchTransport|createPostgresStore/.test(text)
-  ) {
-    add("unauthorized_spending", "block", "Evaluation must stay offline");
-  }
-  if (/dataset\.verified\.json|promoteApprovedDeal/.test(text)) {
-    add(
-      "unsupported_claim",
-      "block",
-      "Acquisition code reaches the verified dataset",
-    );
+  if (path === `${LIB}postgresStore.ts`) {
+    if (
+      /\b(TRUNCATE|DROP|ALTER TABLE)\b/i.test(text) ||
+      /\bDELETE\s+FROM\s+(?!acq_(cache|leases)\b)/i.test(text)
+    ) {
+      add("broken_provenance", "block", "The store removes ledger state");
+    }
+    if (/query[^\n]*`[^`]*\$\{/.test(text)) {
+      add("security_regression", "block", "The store interpolates SQL");
+    }
   }
   if (path === `${LIB}extraction.ts`) {
-    if (/(enrollment|trial_status|trial_phase)[^\n]*\?\?\s*["'\d]/.test(text)) {
+    if (
+      /(enrollment|trial_status|trial_phase|overallStatus|\bcount)\b[^\n]*(\?\?|\|\|)\s*["'\d]/
+        .test(
+          text.replace(/type \?\? "unstated"/g, "").replace(
+            /\[1\] \?\? ""/g,
+            "",
+          ),
+        )
+    ) {
       add(
         "clinical_extraction",
         "block",
@@ -313,7 +649,19 @@ export function reviewFile(file) {
       );
     }
     if (
-      /(valuation|financing|multiple|probability)[^\n]*\?\?\s*\d/.test(text) ||
+      !/function classifySource\(/.test(text) ||
+      !/literature_integrity_notice/.test(text) ||
+      !/"structured"/.test(text)
+    ) {
+      add(
+        "clinical_extraction",
+        "block",
+        "Clinical evidence classification is incomplete",
+      );
+    }
+    if (
+      /(valuation|financing|multiple|probability|val)[^\n]*(\?\?|\|\|)\s*\d/
+        .test(text) ||
       /kind:\s*"observed_fact"[^\n]*(valuation_assumption|probability_adjusted_input)/
         .test(text)
     ) {
@@ -324,7 +672,7 @@ export function reviewFile(file) {
       );
     }
   }
-  if (/[^.\w]any\s*[;>,)\]]/.test(text) && /:\s*any\b|as\s+any\b/.test(text)) {
+  if (/:\s*any\b|as\s+any\b/.test(text)) {
     add("security_regression", "warn", "Untyped value in acquisition code");
   }
   return out;
@@ -332,7 +680,7 @@ export function reviewFile(file) {
 
 /**
  * Review a full change set at exact commit SHAs.
- * @param {{ base: string, head: string, files: { path: string, status?: string, content: string | null }[] }} change
+ * @param {{ base: string, head: string, files: { path: string, status?: string, mode?: string, content: string | null }[] }} change
  */
 export function superviseChange(change) {
   for (const sha of [change.base, change.head]) {
@@ -340,19 +688,76 @@ export function superviseChange(change) {
       throw new Error("Supervision requires full commit SHAs");
     }
   }
-  const findings = change.files.flatMap(reviewFile);
+  let findings = change.files.flatMap(reviewFile);
+  const removed = new Set(
+    change.files.filter((f) => f.content === null).map((f) => f.path),
+  );
+  // A complete rollback removes the spending path itself.
+  const rollback =
+    [GATEWAY, ADAPTER, CLI, CONFIG].every((p) => removed.has(p)) &&
+    change.files.some((f) => f.path === DAILY) &&
+    !change.files.some((f) =>
+      f.content !== null &&
+      /BRIGHTDATA_|brightdata\.com|lib\/acquisition\//.test(f.content) &&
+      !f.path.endsWith(".md") && f.path !== GOVERNANCE
+    );
+  if (rollback) {
+    findings = findings.filter((f) =>
+      f.category === "security_regression" &&
+      f.message.includes("committed")
+    );
+    findings.push({
+      category: "security_regression",
+      severity: "warn",
+      path: GATEWAY,
+      message: "The acquisition gateway is being removed",
+    });
+  }
+  for (const f of change.files) {
+    if (
+      f.path !== MIGRATION && f.path.endsWith(".sql") && f.content &&
+      /\b(DROP|TRUNCATE|UPDATE|DELETE\s+FROM|DISABLE\s+TRIGGER)\b[^;]*\bacq_/i
+        .test(f.content)
+    ) {
+      findings.push({
+        category: "broken_provenance",
+        severity: "block",
+        path: f.path,
+        message: "A migration alters or removes acquisition ledger state",
+      });
+    } else if (
+      f.path !== MIGRATION && f.path.endsWith(".sql") && f.content &&
+      /\bacq_/.test(f.content)
+    ) {
+      findings.push({
+        category: "broken_provenance",
+        severity: "warn",
+        path: f.path,
+        message:
+          "A migration touches acquisition tables and needs owner review",
+      });
+    }
+  }
   const touched = change.files.filter((f) =>
     f.path.startsWith(LIB) || f.path === CLI
   );
   const tested = change.files.some((f) =>
     f.path.startsWith(TESTS) && f.content !== null
   );
-  if (touched.length && !tested) {
+  if (touched.length && !tested && !rollback) {
     findings.push({
       category: "missing_tests",
       severity: "warn",
       path: touched[0].path,
       message: "Acquisition code changed without an acquisition test change",
+    });
+  }
+  if ([...removed].some((p) => p.startsWith(TESTS)) && !rollback) {
+    findings.push({
+      category: "missing_tests",
+      severity: "block",
+      path: TESTS,
+      message: "An acquisition test file was removed",
     });
   }
   if (change.files.some((f) => f.path === SUPERVISOR)) {
@@ -373,14 +778,13 @@ export function superviseChange(change) {
   }
   if (
     change.files.some((f) =>
-      /db\/migrations\/014_acquisition/.test(f.path) && f.status &&
-      f.status !== "A"
-    )
+      f.path === MIGRATION && f.status && f.status !== "A"
+    ) && !rollback
   ) {
     findings.push({
       category: "broken_provenance",
       severity: "block",
-      path: "db/migrations",
+      path: MIGRATION,
       message: "An applied ledger migration was edited; add a new migration",
     });
   }

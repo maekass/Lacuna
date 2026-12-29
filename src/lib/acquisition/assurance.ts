@@ -1,19 +1,20 @@
 /** Daily assurance summary over the acquisition ledger. */
 
-import type { AcquisitionStore } from "./ledger";
-import { verifyChain } from "./ledger";
-import { isFresh } from "./governance";
-import { sha256 } from "./security";
+import { monthKey } from "./budget";
+import type { EvidenceRecord } from "./contracts";
+import { checkProvenance, isFresh, isUsable, reconcile } from "./governance";
+import type { AcquisitionStore, LedgerEvent } from "./ledger";
+import { SECURITY_CODES } from "./routing";
 
-const SECURITY_INCIDENTS = new Set([
-  "unsafe_url",
-  "redirect_rejected",
-  "unauthorized_agent",
-  "access_restricted",
-  "prompt_injection",
-  "missing_credentials",
-  "paid_exposure",
-]);
+const SECURITY_INCIDENTS = new Set([...SECURITY_CODES, "missing_credentials"]);
+
+function countCodes(events: readonly LedgerEvent[]): Record<string, number> {
+  return events.reduce<Record<string, number>>((acc, e) => {
+    const code = String(e.detail.code ?? "unknown");
+    acc[code] = (acc[code] ?? 0) + 1;
+    return acc;
+  }, {});
+}
 
 export interface AssuranceInput {
   now: number;
@@ -31,10 +32,19 @@ export async function buildAssuranceReport(
   store: AcquisitionStore,
   input: AssuranceInput,
 ) {
-  const since = input.now - (input.windowMs ?? 86_400_000);
-  const all = await store.events(0);
-  const recent = all.filter((e) => e.at >= since);
-  const records = await store.listEvidence();
+  // Overlaps daily runs so a late schedule cannot hide activity.
+  const since = input.now - (input.windowMs ?? 36 * 3_600_000);
+  const recent = await store.events(since);
+  const raw = (await store.listEvidence(since)).filter((r) =>
+    !r.flags.includes("benchmark_sample")
+  );
+  const latest = new Map<string, EvidenceRecord>();
+  for (const r of raw) {
+    const key = `${r.acquisitionMethod}|${r.canonicalUrl}`;
+    const held = latest.get(key);
+    if (!held || held.retrievedAt < r.retrievedAt) latest.set(key, r);
+  }
+  const records = reconcile([...latest.values()], input.now);
   const control = await store.control();
   const of = (kind: string) => recent.filter((e) => e.kind === kind);
 
@@ -50,27 +60,47 @@ export async function buildAssuranceReport(
       e.detail.method === "brightdata_fetch_api"
     ).length;
 
-  const integrity: string[] = [];
-  const broken = verifyChain(all);
-  if (broken !== null) integrity.push(`Ledger chain breaks at ${broken}`);
+  const integrity = await store.audit();
   for (const record of records) {
-    const content = await store.evidenceContent(record.id);
-    if (content === null || sha256(content) !== record.contentHash) {
-      integrity.push(`Content hash mismatch for ${record.id}`);
+    try {
+      checkProvenance(record, await store.evidenceContent(record.id));
+    } catch {
+      integrity.push(`Content hash or provenance mismatch for ${record.id}`);
     }
   }
 
-  const assertions = records.flatMap((r) =>
-    r.assertions.map((a) => ({ r, a }))
+  const live = records.filter((r) => isFresh(r, input.now));
+  const all = live.flatMap((r) => r.assertions);
+  const assertions = live.filter((r) => isUsable(r)).flatMap((r) =>
+    r.assertions
   );
-  const failed = assertions.filter(({ a }) =>
+  const failed = all.filter((a) =>
     a.status === "quarantined" || a.status === "rejected"
   );
   const stale = records.filter((r) => !isFresh(r, input.now));
-  const conflicting = records.filter((r) => r.conflictingEvidence.length > 0);
+  const conflicting = live.filter((r) =>
+    isUsable(r) &&
+    r.assertions.some((a) =>
+      a.status === "quarantined" && a.conflictsWith.length
+    )
+  );
   const incidents = of("incident").filter((e) => SECURITY_INCIDENTS.has(e.key));
-  const material = (domain: string) =>
-    assertions.filter(({ a }) => a.domain === domain && a.material).length;
+  const material = (domain: string, status?: string) =>
+    assertions.filter((a) =>
+      a.domain === domain && a.material && a.kind === "observed_fact" &&
+      a.status !== "quarantined" && a.status !== "rejected" &&
+      (!status || a.status === status)
+    ).length;
+  const monthStart = Date.parse(`${monthKey(input.now)}-01T00:00:00Z`);
+  const unsettled = new Set(
+    (await store.events(monthStart, "reservation")).map((e) =>
+      String(e.detail.id)
+    ),
+  );
+  for (const e of await store.events(monthStart, "outcome")) {
+    unsettled.delete(String(e.detail.id));
+  }
+  const learning = await store.latestLearning();
 
   const remediation: string[] = [];
   if (control.killed) {
@@ -94,8 +124,11 @@ export async function buildAssuranceReport(
   }
   if (integrity.length) remediation.push(...integrity);
   const pendingReview =
-    assertions.filter(({ a }) => a.status === "corroborated" && a.material)
+    assertions.filter((a) => a.status === "corroborated" && a.material)
       .length;
+  if (unsettled.size) {
+    remediation.push(`${unsettled.size} reservation(s) are unsettled`);
+  }
   if (pendingReview) {
     remediation.push(
       `${pendingReview} corroborated material assertion(s) await a reviewer`,
@@ -112,19 +145,20 @@ export async function buildAssuranceReport(
       brightdata: outcomes.filter((e) => e.detail.ok === true).length,
       official: official.filter((e) => e.detail.ok === true).length,
     },
-    failures: [...outcomes, ...official].filter((e) => e.detail.ok === false)
-      .reduce<Record<string, number>>((acc, e) => {
-        const code = String(e.detail.code ?? "unknown");
-        acc[code] = (acc[code] ?? 0) + 1;
-        return acc;
-      }, {}),
+    failures: countCodes(
+      [...outcomes, ...official].filter((e) => e.detail.ok === false),
+    ),
+    refusals: countCodes([
+      ...of("refusal"),
+      ...of("incident").filter((e) => !SECURITY_INCIDENTS.has(e.key)),
+    ]),
     cache: {
       hits: hits.length,
       deduplicated: deduped.length,
       hitRate: served + fresh ? served / (served + fresh) : null,
       creditsConserved: conserved,
     },
-    alerts: of("alert").map((e) => e.key),
+    alerts: (await store.events(monthStart, "alert")).map((e) => e.key),
     failedVerification: failed.length,
     staleRecords: stale.length,
     conflictingEvidence: conflicting.length,
@@ -136,8 +170,16 @@ export async function buildAssuranceReport(
     materiality: {
       clinicalAssertions: material("clinical"),
       investmentAssertions: material("investment"),
-      highPriorityRecords: records.filter((r) => r.priority <= 3).length,
+      verifiedAssertions: material("clinical", "verified") +
+        material("investment", "verified"),
+      highPriorityRecords: live.filter((r) => r.priority <= 3).length,
     },
+    learning: learning
+      ? { version: learning.version, findings: learning.findings }
+      : null,
+    healthy: integrity.length === 0 && !control.killed &&
+      (!("error" in input.entitlement) ||
+        input.entitlement.error === "disabled"),
     openRemediation: remediation,
     paidSpendAuthorizedUsd: 0,
   };
@@ -153,12 +195,16 @@ export function renderAssurance(report: AssuranceReport): string {
   const rate = report.cache.hitRate === null
     ? "no activity"
     : `${(report.cache.hitRate * 100).toFixed(1)}%`;
+  const list = (m: Record<string, number>) =>
+    Object.entries(m).map(([k, n]) => `${k} ${n}`).join(", ") || "none";
   return [
     "## Acquisition assurance",
     "",
     `- Remaining free credits: ${ent}`,
     `- Attempts: ${report.attempts.brightdata} Bright Data, ${report.attempts.official} official`,
     `- Successes: ${report.successes.brightdata} Bright Data, ${report.successes.official} official`,
+    `- Failures: ${list(report.failures)}`,
+    `- Refused before acquisition: ${list(report.refusals)}`,
     `- Cache: ${report.cache.hits} hits, ${report.cache.deduplicated} deduplicated (${rate}), ${report.cache.creditsConserved} credits conserved`,
     `- Budget alerts: ${report.alerts.join(", ") || "none"}`,
     `- Failed verification: ${report.failedVerification}`,
@@ -166,7 +212,12 @@ export function renderAssurance(report: AssuranceReport): string {
     `- Conflicting evidence: ${report.conflictingEvidence}`,
     `- Data integrity failures: ${report.dataIntegrity.length}`,
     `- Security incidents: ${report.securityIncidents.length}`,
-    `- Material assertions: ${report.materiality.clinicalAssertions} clinical, ${report.materiality.investmentAssertions} investment`,
+    `- Material assertions: ${report.materiality.clinicalAssertions} clinical, ${report.materiality.investmentAssertions} investment (${report.materiality.verifiedAssertions} verified)`,
+    `- Learning: ${
+      report.learning
+        ? `v${report.learning.version}, ${report.learning.findings.length} finding(s)`
+        : "none"
+    }`,
     "",
     "### Open remediation",
     "",

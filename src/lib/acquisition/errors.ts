@@ -28,6 +28,9 @@ export const ACQUISITION_ERROR_CODES = [
   "ledger_unavailable",
   "provenance_incomplete",
   "promotion_denied",
+  "write_conflict",
+  "run_cap",
+  "target_rejected",
 ] as const;
 
 export type AcquisitionErrorCode = (typeof ACQUISITION_ERROR_CODES)[number];
