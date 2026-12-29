@@ -20,10 +20,21 @@ jobs:
         run: |
           set -euo pipefail
 
-          run_json="$(gh run list             --repo "$REPO"             --workflow daily-deal-discovery.yml             --status success             --limit 1             --json databaseId,updatedAt,conclusion)"
-
-          run_id="$(jq -r '.[0].databaseId // empty' <<<"$run_json")"
-          updated_at="$(jq -r '.[0].updatedAt // empty' <<<"$run_json")"
+          # Acquisition-only runs share this workflow, and a failed assurance
+          # job fails the whole run, so judge the discovery job itself.
+          runs="$(gh api "/repos/$REPO/actions/workflows/daily-deal-discovery.yml/runs?branch=main&status=completed&per_page=30" \
+            --jq '.workflow_runs[].id')"
+          run_id=""
+          updated_at=""
+          for candidate in $runs; do
+            completed="$(gh api --paginate "/repos/$REPO/actions/runs/$candidate/jobs" \
+              --jq '.jobs[] | select(.name == "daily-deal-discovery" and .conclusion == "success") | .completed_at')"
+            if [[ -n "$completed" ]]; then
+              run_id="$candidate"
+              updated_at="$completed"
+              break
+            fi
+          done
 
           if [[ -z "$run_id" || -z "$updated_at" ]]; then
             echo "::error::No successful daily deal discovery run is available."

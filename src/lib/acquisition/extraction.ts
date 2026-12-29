@@ -68,6 +68,7 @@ export function makeAssertion(
     corroboratedBy: [],
     conflictsWith: [],
     support: null,
+    verifiedBy: null,
     quarantineReason: null,
   };
 }

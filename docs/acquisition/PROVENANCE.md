@@ -51,6 +51,7 @@ An assertion states a `value` for a `subject` and `field`, with an optional
 - `corroboratedBy` and `conflictsWith` reference `record:assertion` pairs.
 - `support` is `independent`, `official_primary` or `issuer_filing` once
   verified.
+- `verifiedBy` names the reviewer who verified this assertion.
 - `quarantineReason` explains quarantine or rejection.
 
 `valuation_assumption` and `probability_adjusted_input` must be estimates or

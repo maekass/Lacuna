@@ -47,6 +47,8 @@ Any other spending value fails with `invalid_config`.
   prepayment, a committed plan, an HTTP 402, more than one returned record, or
   more than 100 provider credits used beyond this ledger's reservations engages
   the kill switch. The daily assurance run also performs the usage drift check.
+  Releasing after that stop accepts the usage seen so far and measures drift
+  from there.
 - One command may spend at most 25 credits.
 
 ## Commands

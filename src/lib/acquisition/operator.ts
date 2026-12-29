@@ -172,7 +172,9 @@ export function recordView(stored: EvidenceRecord, full: boolean, now: number) {
       : stored.verificationStatus,
     flags: [...stored.flags, "expired"],
     assertions: stored.assertions.map((a) =>
-      stale(a.status) ? { ...a, status: "expired", support: null } : a
+      stale(a.status)
+        ? { ...a, status: "expired", support: null, verifiedBy: null }
+        : a
     ),
   };
   if (full) return record;

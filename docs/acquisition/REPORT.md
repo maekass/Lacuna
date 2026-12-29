@@ -51,8 +51,10 @@ Commit history:
 | `bacb1d5e946b7bad8d49572951023c1874bc43dd` | Structured-only verification and supervision fixes |
 
 A later commit makes supervision read its rules from the requested base commit
-instead of the merge base, so an older branch is judged by current rules. That
-commit has not been independently reviewed either.
+instead of the merge base, so an older branch is judged by current rules. A
+further commit fixes three review findings: reviewer attribution per assertion,
+recovery after a usage drift stop, and the discovery freshness monitor. None of
+these later commits has been independently reviewed.
 
 ## Verification at `bacb1d5e`
 

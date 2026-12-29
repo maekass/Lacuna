@@ -150,6 +150,7 @@ const MAX_REDIRECTS = 3;
 const MAX_PAGES = 5;
 /** Provider usage beyond this margin over local reservations stops spending. */
 const UNEXPLAINED_USAGE = 100;
+const DRIFT_REASON = "Provider usage grew beyond reserved credits";
 export const EVIDENCE_HOURS = 72;
 
 /** Create the gateway and keep its operator controls off agent handles. */
@@ -461,16 +462,20 @@ export function createGateway(options: GatewayOptions): Gateway {
   /** Stop when provider usage grows far beyond what this ledger reserved. */
   async function checkDrift(account: AccountCheck): Promise<void> {
     const start = Date.parse(`${monthKey(now())}-01T00:00:00Z`);
-    const [first] = await store.events(start, "entitlement");
+    const acked = (await store.events(start, "drift_acknowledged")).at(-1);
+    const floor = Number(acked?.detail.reading ?? 0);
+    const [first] = (await store.events(start, "entitlement")).filter((e) =>
+      e.seq >= floor
+    );
     if (!first) return;
     const reserved = (await store.events(first.at, "reservation"))
+      .filter((e) => e.seq > first.seq)
       .reduce((n, e) => n + e.credits, 0);
     const grown = account.entitlement.usedCredits -
       Number(first.detail.usedCredits);
     if (grown - reserved > UNEXPLAINED_USAGE) {
-      const message = "Provider usage grew beyond reserved credits";
-      await engageKillSwitch(message);
-      throw new AcquisitionError("paid_exposure", message);
+      await engageKillSwitch(DRIFT_REASON);
+      throw new AcquisitionError("paid_exposure", DRIFT_REASON);
     }
   }
 
@@ -1191,6 +1196,18 @@ export function createGateway(options: GatewayOptions): Gateway {
           "unauthorized_agent",
           "An operator is required",
         );
+      }
+      const control = await store.control();
+      if (control.killed && control.killReason === DRIFT_REASON) {
+        // Releasing a drift stop accepts the usage seen up to that stop.
+        const start = Date.parse(`${monthKey(now())}-01T00:00:00Z`);
+        const reading = (await store.events(start, "entitlement")).at(-1);
+        if (reading) {
+          await store.append("drift_acknowledged", "account", now(), {
+            reading: reading.seq,
+            operator: operator.slice(0, 80),
+          });
+        }
       }
       await store.setKilled(
         false,

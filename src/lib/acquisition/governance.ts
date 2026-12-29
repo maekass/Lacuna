@@ -218,6 +218,7 @@ function quarantine(assertion: Assertion, reason: string): Assertion {
     ...assertion,
     status: "quarantined",
     support: null,
+    verifiedBy: null,
     quarantineReason: reason,
   };
 }
@@ -763,6 +764,7 @@ export function reconcile(
       return {
         ...base,
         support: null,
+        verifiedBy: null,
         status: corroboratedBy.length ? "corroborated" : "unverified",
       };
     });
@@ -881,6 +883,7 @@ export function promoteRecord(
         ? {
           ...a,
           status: "verified",
+          verifiedBy: name,
           support: a.corroboratedBy.length
             ? "independent"
             : allowOfficialPrimary && isOfficialPrimary(record, a)
@@ -933,6 +936,7 @@ export function rejectEvidence(
         ...a,
         status: "rejected",
         support: null,
+        verifiedBy: null,
         corroboratedBy: [],
         quarantineReason: reason.trim().slice(0, 300),
       }
@@ -980,7 +984,8 @@ export function validatedFacts(
     return record.assertions
       .filter((a) =>
         a.status === "verified" && a.kind === "observed_fact" &&
-        a.origin === "structured" && a.support !== null
+        a.origin === "structured" && a.support !== null &&
+        a.verifiedBy !== null
       )
       .map((assertion) => ({
         recordId: record.id,
@@ -989,7 +994,7 @@ export function validatedFacts(
         publicationDate,
         retrievedAt: record.retrievedAt,
         expiresAt: record.expiresAt,
-        reviewedBy,
+        reviewedBy: assertion.verifiedBy ?? reviewedBy,
         assertion,
       }));
   });

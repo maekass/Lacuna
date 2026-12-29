@@ -23,6 +23,7 @@ export type LedgerKind =
   | "alert"
   | "incident"
   | "kill_switch"
+  | "drift_acknowledged"
   | "review"
   | "refusal"
   | "evidence";

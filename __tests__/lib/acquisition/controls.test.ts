@@ -79,6 +79,10 @@ describe("provider controls", () => {
     idle.w.used += 150;
     await expect(idle.gateway.verifyAccount()).rejects.toThrow(/reserved/);
     expect((await idle.store.control()).killed).toBe(true);
+    await idle.gateway.releaseKillSwitch("operator");
+    await idle.gateway.verifyAccount();
+    idle.w.used += 150;
+    await expect(idle.gateway.verifyAccount()).rejects.toThrow(/reserved/);
   });
 
   it("holds back lagging provider usage", async () => {

@@ -233,6 +233,17 @@ describe("provenance and governance", () => {
     expect((await review.facts())[0].assertion.support).toBe(
       "official_primary",
     );
+    const status = left.assertions.find((a) => a.field === "trial_status")!;
+    await review.promote(left.id, {
+      reviewer: "second-reviewer",
+      assertionIds: [status.id],
+      allowOfficialPrimary: true,
+    });
+    expect(
+      Object.fromEntries(
+        (await review.facts()).map((f) => [f.assertion.field, f.reviewedBy]),
+      ),
+    ).toEqual({ enrollment: "reviewer", trial_status: "second-reviewer" });
     const records = await review.refresh();
     expect(reviewClaims([claim], records, h.w.now)[0].verdict).toBe(
       "supported",
