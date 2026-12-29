@@ -67,7 +67,7 @@ export function reviewClaims(
     const agree = matches.filter(({ a }) =>
       a.value.toLowerCase() === claim.value.toLowerCase()
     );
-    const conflicted = records.some((r) =>
+    const conflicted = usable.some((r) =>
       r.assertions.some((a) =>
         a.subject.toLowerCase() === claim.subject.toLowerCase() &&
         a.field === claim.field && a.conflictsWith.length > 0

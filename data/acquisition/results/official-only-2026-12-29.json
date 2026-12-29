@@ -1,0 +1,290 @@
+{
+  "ranAt": "2026-12-29T01:06:09.590Z",
+  "creditCap": 0,
+  "references": [
+    {
+      "id": "nct06446882",
+      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "asOf": "2026-12-28"
+    },
+    {
+      "id": "nct06303505",
+      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "asOf": "2026-12-28"
+    },
+    {
+      "id": "nct07861932",
+      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "asOf": "2026-12-28"
+    },
+    {
+      "id": "nct05696626",
+      "source": "data/cited-year-end-2026/evidence.json (pending human review)",
+      "asOf": "2026-12-28"
+    }
+  ],
+  "score": {
+    "configuration": "official_only",
+    "cases": 4,
+    "requests": 4,
+    "failedRequests": 0,
+    "retrievalSuccess": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1,
+      "interval95": [
+        0.5100999795960008,
+        1
+      ]
+    },
+    "fieldAccuracy": {
+      "numerator": 15,
+      "denominator": 15,
+      "value": 1,
+      "interval95": [
+        0.7961107336956521,
+        1
+      ]
+    },
+    "materialAssertionAccuracy": {
+      "numerator": 11,
+      "denominator": 11,
+      "value": 1,
+      "interval95": [
+        0.7411599827511859,
+        1
+      ]
+    },
+    "sourceCoverage": {
+      "numerator": 4,
+      "denominator": 8,
+      "value": 0.5,
+      "interval95": [
+        0.21521252682444186,
+        0.7847874731755582
+      ]
+    },
+    "evidenceFreshness": {
+      "numerator": 4,
+      "denominator": 4,
+      "value": 1,
+      "interval95": [
+        0.5100999795960008,
+        1
+      ]
+    },
+    "unsupportedAssertionRate": {
+      "numerator": 0,
+      "denominator": 15,
+      "value": 0,
+      "interval95": [
+        0,
+        0.20388926630434784
+      ]
+    },
+    "falseVerificationRate": {
+      "numerator": 0,
+      "denominator": 15,
+      "value": 0,
+      "interval95": [
+        0,
+        0.20388926630434784
+      ]
+    },
+    "contradictionDetection": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "interval95": null
+    },
+    "duplicateAcquisitionRate": {
+      "numerator": 0,
+      "denominator": 4,
+      "value": 0,
+      "interval95": [
+        0,
+        0.48990002040399916
+      ]
+    },
+    "cacheHitRate": {
+      "numerator": 0,
+      "denominator": 4,
+      "value": 0,
+      "interval95": [
+        0,
+        0.48990002040399916
+      ]
+    },
+    "creditsConsumed": 0,
+    "creditsPerVerifiedRecord": 0,
+    "creditsPerVerifiedMaterialAssertion": 0,
+    "latencyMs": {
+      "median": 285,
+      "max": 451
+    },
+    "budgetEnforced": true,
+    "repeatTraffic": {
+      "requests": 8,
+      "cacheHitRate": {
+        "numerator": 4,
+        "denominator": 8,
+        "value": 0.5,
+        "interval95": [
+          0.21521252682444186,
+          0.7847874731755582
+        ]
+      },
+      "duplicateAcquisitionRate": {
+        "numerator": 0,
+        "denominator": 4,
+        "value": 0,
+        "interval95": [
+          0,
+          0.48990002040399916
+        ]
+      },
+      "creditsConsumed": 0,
+      "budgetEnforced": true
+    }
+  },
+  "observations": [
+    {
+      "caseId": "nct06446882",
+      "results": [
+        {
+          "origin": "fresh",
+          "latencyMs": 451,
+          "id": "ev_47b1d14a4e85c5c974bce8a7",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:08.718Z",
+          "publicationDate": "2026-02-20",
+          "contentHash": "adc88d4860df7fe407c694b5c0ca8a2336715b5b2b37be09e58e6f0eb02382f4",
+          "observed": [
+            "trial_id=NCT06446882",
+            "trial_phase=NA",
+            "trial_status=RECRUITING"
+          ]
+        },
+        {
+          "origin": "cache",
+          "latencyMs": 3,
+          "id": "ev_47b1d14a4e85c5c974bce8a7",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:08.718Z",
+          "publicationDate": "2026-02-20",
+          "contentHash": "adc88d4860df7fe407c694b5c0ca8a2336715b5b2b37be09e58e6f0eb02382f4",
+          "observed": [
+            "trial_id=NCT06446882",
+            "trial_phase=NA",
+            "trial_status=RECRUITING"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "nct06303505",
+      "results": [
+        {
+          "origin": "fresh",
+          "latencyMs": 276,
+          "id": "ev_52bc6abbfd72162f2702c508",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:09.010Z",
+          "publicationDate": "2026-12-22",
+          "contentHash": "ef00e0f48e0c8cef8a605ae01b7c83309d800bd33e914d8ca280303a5b87f8e9",
+          "observed": [
+            "trial_id=NCT06303505",
+            "trial_phase=PHASE1",
+            "trial_phase=PHASE2",
+            "trial_status=RECRUITING"
+          ]
+        },
+        {
+          "origin": "cache",
+          "latencyMs": 3,
+          "id": "ev_52bc6abbfd72162f2702c508",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:09.010Z",
+          "publicationDate": "2026-12-22",
+          "contentHash": "ef00e0f48e0c8cef8a605ae01b7c83309d800bd33e914d8ca280303a5b87f8e9",
+          "observed": [
+            "trial_id=NCT06303505",
+            "trial_phase=PHASE1",
+            "trial_phase=PHASE2",
+            "trial_status=RECRUITING"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "nct07861932",
+      "results": [
+        {
+          "origin": "fresh",
+          "latencyMs": 274,
+          "id": "ev_c02d5f9d0112a1e12a7ba456",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:09.286Z",
+          "publicationDate": "2026-11-17",
+          "contentHash": "83e67db435000d3ff021ed61f362b01b08b25a94e7c1f93f866e5cecf51dbdf0",
+          "observed": [
+            "trial_id=NCT07861932",
+            "trial_phase=PHASE1",
+            "trial_phase=PHASE2",
+            "trial_status=RECRUITING"
+          ]
+        },
+        {
+          "origin": "cache",
+          "latencyMs": 2,
+          "id": "ev_c02d5f9d0112a1e12a7ba456",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:09.286Z",
+          "publicationDate": "2026-11-17",
+          "contentHash": "83e67db435000d3ff021ed61f362b01b08b25a94e7c1f93f866e5cecf51dbdf0",
+          "observed": [
+            "trial_id=NCT07861932",
+            "trial_phase=PHASE1",
+            "trial_phase=PHASE2",
+            "trial_status=RECRUITING"
+          ]
+        }
+      ]
+    },
+    {
+      "caseId": "nct05696626",
+      "results": [
+        {
+          "origin": "fresh",
+          "latencyMs": 285,
+          "id": "ev_291ada2e14cfeb80b510b9cf",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:09.566Z",
+          "publicationDate": "2026-11-13",
+          "contentHash": "223c7371f5d60c8cbfdffeae036f18b606b34f63ad90cb2267572389f288261d",
+          "observed": [
+            "trial_id=NCT05696626",
+            "trial_phase=PHASE3",
+            "enrollment=600",
+            "trial_status=RECRUITING"
+          ]
+        },
+        {
+          "origin": "cache",
+          "latencyMs": 3,
+          "id": "ev_291ada2e14cfeb80b510b9cf",
+          "sourceId": "clinicaltrials-api",
+          "retrievedAt": "2026-12-29T01:06:09.566Z",
+          "publicationDate": "2026-11-13",
+          "contentHash": "223c7371f5d60c8cbfdffeae036f18b606b34f63ad90cb2267572389f288261d",
+          "observed": [
+            "trial_id=NCT05696626",
+            "trial_phase=PHASE3",
+            "enrollment=600",
+            "trial_status=RECRUITING"
+          ]
+        }
+      ]
+    }
+  ]
+}
