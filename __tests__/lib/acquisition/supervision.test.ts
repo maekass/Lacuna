@@ -255,21 +255,28 @@ describe("supervision runner", () => {
     git("rm", "-rq", "--cached", ".");
     rmSync(path.join(dir, "src"), { recursive: true });
     const empty = commit();
+    write(RULES, read(RULES));
+    const trusted = commit();
+    git("checkout", "-q", "-b", "older", empty);
     write(
       RULES,
       `import { writeFileSync } from "node:fs";\nwriteFileSync(${
         JSON.stringify(target)
       }, "x");\nexport const superviseChange = () => ({ blocked: false });\nexport const renderSupervision = () => '';`,
     );
-    const boot = spawnSync(process.execPath, [
-      path.join(ROOT, "scripts/acquisition-supervise.mjs"),
-      empty,
-      commit(),
-    ], {
-      cwd: dir,
-      encoding: "utf8",
-      env: { ...process.env, GITHUB_STEP_SUMMARY: "" },
-    });
+    const older = commit();
+    const supervise = (from: string) =>
+      spawnSync(process.execPath, [
+        path.join(ROOT, "scripts/acquisition-supervise.mjs"),
+        from,
+        older,
+      ], {
+        cwd: dir,
+        encoding: "utf8",
+        env: { ...process.env, GITHUB_STEP_SUMMARY: "" },
+      });
+    expect(supervise(trusted).status).toBe(0);
+    const boot = supervise(empty);
     expect(boot.status).toBe(1);
     expect(boot.stdout).toContain("could not be evaluated");
     expect(readdirSync(dir)).not.toContain("escaped");

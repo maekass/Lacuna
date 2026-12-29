@@ -87,7 +87,7 @@ function readChangeSet(base, head) {
     const content = scannable ? (show(head, path) ?? "") : "";
     files.push({ path, status, mode, content });
   }
-  return { mergeBase, files };
+  return { files };
 }
 
 function main() {
@@ -99,10 +99,10 @@ function main() {
     console.error("usage: acquisition-supervise.mjs <base-sha> <head-sha>");
     process.exit(2);
   }
-  const { mergeBase, files } = readChangeSet(base, head);
+  const { files } = readChangeSet(base, head);
   // Only the rules the base commit already accepted run here. Head rules run
   // solely to bootstrap the first version.
-  const trusted = show(mergeBase, RULES);
+  const trusted = show(base, RULES);
   const sources = [trusted ?? show(head, RULES)].filter(Boolean);
   const scratch = realpathSync(
     mkdtempSync(join(tmpdir(), "acquisition-supervise-")),
@@ -112,7 +112,7 @@ function main() {
   try {
     writeFileSync(
       join(scratch, "change.json"),
-      JSON.stringify({ base: mergeBase, head, files }),
+      JSON.stringify({ base, head, files }),
     );
     for (const [i, source] of sources.entries()) {
       try {

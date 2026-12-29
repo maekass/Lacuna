@@ -50,6 +50,10 @@ Commit history:
 | `2b63ee8b35ad7dec8270a79e25ab58412bd002a7` | Documentation and benchmark update                 |
 | `bacb1d5e946b7bad8d49572951023c1874bc43dd` | Structured-only verification and supervision fixes |
 
+A later commit makes supervision read its rules from the requested base commit
+instead of the merge base, so an older branch is judged by current rules. That
+commit has not been independently reviewed either.
+
 ## Verification at `bacb1d5e`
 
 - `npx vitest run __tests__/lib/acquisition` with a local Postgres 16 server:
