@@ -1,0 +1,37 @@
+[
+  {
+    "file": "sec-leonabio.json",
+    "url": "https://data.sec.gov/submissions/CIK0001620463.json",
+    "capturedOn": "2026-12-29",
+    "reduction": "cik, name, sic and selected recent filing columns",
+    "sha256": "b623d9cff8d330e80ac38d78fd09a53979fd1d89333dfe49eb5c461e517d098d"
+  },
+  {
+    "file": "xbrl-leonabio-cash.json",
+    "url": "https://data.sec.gov/api/xbrl/companyconcept/CIK0001620463/us-gaap/CashAndCashEquivalentsAtCarryingValue.json",
+    "capturedOn": "2026-12-29",
+    "reduction": "none",
+    "sha256": "cf0c0237d5b8522bae9eddcdfdd8a1c9af709bda11fd5d45366fb44696f587dc"
+  },
+  {
+    "file": "openfda-nda210450.json",
+    "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:NDA210450&limit=1",
+    "capturedOn": "2026-12-29",
+    "reduction": "none",
+    "sha256": "ffccf44b6d95000f2b39a005765751cad4c3a219c2ceacf05920e03eb716f20e"
+  },
+  {
+    "file": "pubmed-38072514.json",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&retmode=json&id=38072514",
+    "capturedOn": "2026-12-29",
+    "reduction": "single record split from a two-record response",
+    "sha256": "62d43fd6f0f2c7b04fa3b811f89539dde16a504ab66c1f4ad782e0af22388c79"
+  },
+  {
+    "file": "ctg-nct01620528-results.json",
+    "url": "https://clinicaltrials.gov/api/v2/studies/NCT01620528",
+    "capturedOn": "2026-12-29",
+    "reduction": "primary outcomes and adverse-event group totals only",
+    "sha256": "a813301f852dfb633c6faae1a56e1603160e981d9c0d24f73c0617afb04bb4e5"
+  }
+]

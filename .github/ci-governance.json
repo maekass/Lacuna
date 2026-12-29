@@ -67,6 +67,20 @@
       ]
     },
     {
+      "id": "acquisition-supervision",
+      "class": "integrity",
+      "scope": "all-prs",
+      "required": true,
+      "failurePolicy": "fail-closed",
+      "command": "scripts/acquisition-supervise.mjs",
+      "claim": "Changes at the reviewed commit SHAs pass the base branch acquisition rules for spending, provenance and security controls.",
+      "doesNotProve": [
+        "absence of novel bypasses",
+        "semantic correctness of changed control logic",
+        "truth of acquired evidence"
+      ]
+    },
+    {
       "id": "vitest",
       "class": "full",
       "scope": "all-prs",

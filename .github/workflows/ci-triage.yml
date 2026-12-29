@@ -95,3 +95,46 @@ jobs:
                 await github.rest.issues.createComment({ owner, repo, issue_number, body });
               }
             }
+
+  # Post-merge acquisition advisory. Reads the merged commit range and writes
+  # a summary; it never changes code, checks or pull requests.
+  post-merge-advisory:
+    if: >-
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == github.event.repository.default_branch &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Review merged acquisition changes
+        env:
+          MERGED_SHA: ${{ github.event.workflow_run.head_sha }}
+          CI_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          ACQUISITION_ADVISORY: "true"
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          base="$(git rev-parse "$MERGED_SHA^1")"
+          # Cover every commit of the push when an earlier CI run on main exists.
+          prior="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/deno.yml/runs?branch=$GITHUB_REF_NAME&event=push&status=completed&per_page=20" \
+            --jq "[.workflow_runs[] | select(.id < $RUN_ID)][0].head_sha // empty" || true)"
+          if [[ "$prior" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$prior" "$MERGED_SHA" 2>/dev/null && [ "$prior" != "$MERGED_SHA" ]; then
+            base="$prior"
+          fi
+          echo "## Post-merge advisory (CI: $CI_CONCLUSION)" >> "$GITHUB_STEP_SUMMARY"
+          runner=scripts/acquisition-supervise.mjs
+          if git cat-file -e "$base:$runner" 2>/dev/null; then
+            git show "$base:$runner" > "$RUNNER_TEMP/acquisition-supervise.mjs"
+            runner="$RUNNER_TEMP/acquisition-supervise.mjs"
+          fi
+          node "$runner" "$base" "$MERGED_SHA"

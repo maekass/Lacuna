@@ -61,7 +61,7 @@ const SECRET_FILE =
 const PUBLIC_ENV_TEMPLATE = /(^|\/)\.env\.example$/i;
 
 const SENSITIVE_PATH =
-  /(^|\/)(\.github\/|CODEOWNERS$|SECURITY\.md$|scripts\/pr-intake-gate\.ts$|scripts\/configure-branch-protection\.sh$|src\/data\/dataset\.verified\.json$)/;
+  /(^|\/)(\.github\/|CODEOWNERS$|SECURITY\.md$|scripts\/pr-intake-gate\.ts$|scripts\/configure-branch-protection\.sh$|src\/data\/dataset\.verified\.json$|src\/lib\/acquisition\/|scripts\/acquisition\.ts$|scripts\/acquisition-supervise\.mjs$|db\/migrations\/014_acquisition_gateway\.sql$)/;
 
 const TEMPLATE_LINES = new Set([
   "## Summary",

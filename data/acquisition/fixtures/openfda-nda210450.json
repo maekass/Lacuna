@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results are unvalidated. We may limit or otherwise restrict your access to the API in line with our Terms of Service.",
+    "terms": "https://open.fda.gov/terms/",
+    "license": "https://open.fda.gov/license/",
+    "last_updated": "2026-12-22",
+    "results": {
+      "skip": 0,
+      "limit": 1,
+      "total": 1
+    }
+  },
+  "results": [
+    {
+      "submissions": [
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "6",
+          "submission_status": "AP",
+          "submission_status_date": "20210201",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "66079",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/210450Orig1s004, s005, s006ltr.pdf",
+              "date": "20210203",
+              "type": "Letter"
+            },
+            {
+              "id": "66104",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/210450s004s005s006lbl.pdf",
+              "date": "20210205",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "4",
+          "submission_status": "AP",
+          "submission_status_date": "20210201",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "66077",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/210450Orig1s004, s005, s006ltr.pdf",
+              "date": "20210203",
+              "type": "Letter"
+            },
+            {
+              "id": "66100",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2021/210450s004s005s006lbl.pdf",
+              "date": "20210205",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "2",
+          "submission_status": "AP",
+          "submission_status_date": "20190828",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "59877",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2019/210450s002lbl.pdf",
+              "date": "20190829",
+              "type": "Label"
+            },
+            {
+              "id": "59891",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2019/210450Orig1s002ltr.pdf",
+              "date": "20190830",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "ORIG",
+          "submission_number": "1",
+          "submission_status": "AP",
+          "submission_status_date": "20180723",
+          "review_priority": "PRIORITY",
+          "submission_class_code": "TYPE 1",
+          "submission_class_code_description": "Type 1 - New Molecular Entity",
+          "application_docs": [
+            {
+              "id": "54956",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2018/210450Orig1s000Ltr.pdf",
+              "date": "20180724",
+              "type": "Letter"
+            },
+            {
+              "id": "54957",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2018/210450s000lbl.pdf",
+              "date": "20180724",
+              "type": "Label"
+            },
+            {
+              "id": "55267",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/nda/2018/210450Orig1s000TOC.html",
+              "date": "20180822",
+              "type": "Review"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "9",
+          "submission_status": "AP",
+          "submission_status_date": "20230605",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "74437",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/label/2023/210450s009lbl.pdf",
+              "date": "20230605",
+              "type": "Label"
+            },
+            {
+              "id": "74438",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2023/210450s009lbl.pdf#page=27",
+              "date": "20230606",
+              "type": "Medication Guide"
+            },
+            {
+              "id": "74447",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2023/210450Orig1s009ltr.pdf",
+              "date": "20230606",
+              "type": "Letter"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "5",
+          "submission_status": "AP",
+          "submission_status_date": "20210201",
+          "review_priority": "STANDARD",
+          "submission_class_code": "EFFICACY",
+          "submission_class_code_description": "Efficacy",
+          "application_docs": [
+            {
+              "id": "66078",
+              "url": "http://www.accessdata.fda.gov/drugsatfda_docs/appletter/2021/210450Orig1s004, s005, s006ltr.pdf",
+              "date": "20210203",
+              "type": "Letter"
+            },
+            {
+              "id": "66102",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2021/210450s004s005s006lbl.pdf",
+              "date": "20210205",
+              "type": "Label"
+            }
+          ]
+        },
+        {
+          "submission_type": "SUPPL",
+          "submission_number": "11",
+          "submission_status": "AP",
+          "submission_status_date": "20251217",
+          "review_priority": "STANDARD",
+          "submission_class_code": "LABELING",
+          "submission_class_code_description": "Labeling",
+          "application_docs": [
+            {
+              "id": "84467",
+              "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2025/210450Orig1s011ltr.pdf",
+              "date": "20251219",
+              "type": "Letter"
+            }
+          ]
+        }
+      ],
+      "application_number": "NDA210450",
+      "sponsor_name": "ABBVIE",
+      "openfda": {
+        "application_number": [
+          "NDA210450"
+        ],
+        "brand_name": [
+          "ORILISSA"
+        ],
+        "generic_name": [
+          "ELAGOLIX"
+        ],
+        "manufacturer_name": [
+          "AbbVie Inc."
+        ],
+        "product_ndc": [
+          "0074-0038",
+          "0074-0039"
+        ],
+        "product_type": [
+          "HUMAN PRESCRIPTION DRUG"
+        ],
+        "route": [
+          "ORAL"
+        ],
+        "substance_name": [
+          "ELAGOLIX SODIUM"
+        ],
+        "rxcui": [
+          "2049852",
+          "2049858",
+          "2049860",
+          "2049862"
+        ],
+        "spl_id": [
+          "07f98869-6203-4e8c-b576-2ba8f0a159d7"
+        ],
+        "spl_set_id": [
+          "a86757b3-09c5-fd3b-1223-244e94f50a66"
+        ],
+        "package_ndc": [
+          "0074-0038-28",
+          "0074-0038-01",
+          "0074-0038-07",
+          "0074-0039-56",
+          "0074-0039-01",
+          "0074-0039-14"
+        ],
+        "unii": [
+          "5948VUI423"
+        ]
+      },
+      "products": [
+        {
+          "product_number": "001",
+          "reference_drug": "Yes",
+          "brand_name": "ORILISSA",
+          "active_ingredients": [
+            {
+              "name": "ELAGOLIX SODIUM",
+              "strength": "EQ 150MG BASE"
+            }
+          ],
+          "reference_standard": "No",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        },
+        {
+          "product_number": "002",
+          "reference_drug": "Yes",
+          "brand_name": "ORILISSA",
+          "active_ingredients": [
+            {
+              "name": "ELAGOLIX SODIUM",
+              "strength": "EQ 200MG BASE"
+            }
+          ],
+          "reference_standard": "Yes",
+          "dosage_form": "TABLET",
+          "route": "ORAL",
+          "marketing_status": "Prescription"
+        }
+      ]
+    }
+  ]
+}
