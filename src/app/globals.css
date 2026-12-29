@@ -389,6 +389,18 @@ button.text-4xl {
   letter-spacing: -0.03em;
 }
 
+/*
+ * The L monogram in the header, footer, and favicon artwork.
+ * A low optical size keeps the Bodoni serifs legible at icon scale.
+ */
+.lacuna-mark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 8;
+  letter-spacing: 0;
+}
+
 .lacuna-gradient {
   background: linear-gradient(
     135deg,

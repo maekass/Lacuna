@@ -87,11 +87,11 @@ export const metadata: Metadata = {
   metadataBase: siteMetadataBase(),
   icons: {
     icon: {
-      url: "/favicon-v3.ico",
+      url: "/favicon-v4.ico",
       type: "image/x-icon",
       sizes: "16x16 32x32 48x48 64x64 96x96",
     },
-    shortcut: "/favicon-v3.ico",
+    shortcut: "/favicon-v4.ico",
     apple: {
       url: "/icons/apple-touch-icon.png",
       type: "image/png",
