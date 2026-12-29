@@ -63,12 +63,15 @@ CREATE TABLE IF NOT EXISTS acq_evidence (
   written_ms BIGINT NOT NULL,
   expires_ms BIGINT NOT NULL,
   latest BOOLEAN NOT NULL DEFAULT TRUE,
+  head_id TEXT UNIQUE,
+  source_key TEXT NOT NULL,
   record TEXT NOT NULL,
   content TEXT,
   PRIMARY KEY (id, version)
 );
 
 CREATE INDEX IF NOT EXISTS acq_evidence_latest_idx ON acq_evidence (latest, expires_ms);
+CREATE INDEX IF NOT EXISTS acq_evidence_source_idx ON acq_evidence (source_key, latest);
 
 CREATE TABLE IF NOT EXISTS acq_learning (
   version INTEGER PRIMARY KEY CHECK (version > 0),
@@ -92,7 +95,8 @@ CREATE OR REPLACE FUNCTION acq_supersede_evidence() RETURNS trigger AS $$
 BEGIN
   IF NOT OLD.latest OR NEW.latest OR NEW.id <> OLD.id OR NEW.version <> OLD.version
      OR NEW.record <> OLD.record OR NEW.content IS DISTINCT FROM OLD.content
-     OR NEW.written_ms <> OLD.written_ms OR NEW.expires_ms <> OLD.expires_ms THEN
+     OR NEW.written_ms <> OLD.written_ms OR NEW.expires_ms <> OLD.expires_ms
+     OR NEW.source_key <> OLD.source_key OR NEW.head_id IS NOT NULL THEN
     RAISE EXCEPTION 'acquisition evidence rows are append-only';
   END IF;
   RETURN NEW;
@@ -101,6 +105,19 @@ $$ LANGUAGE plpgsql;
 
 CREATE TRIGGER acq_evidence_supersede BEFORE UPDATE ON acq_evidence
   FOR EACH ROW EXECUTE FUNCTION acq_supersede_evidence();
+CREATE OR REPLACE FUNCTION acq_append_evidence() RETURNS trigger AS $$
+BEGIN
+  IF NOT NEW.latest OR NEW.head_id IS DISTINCT FROM NEW.id
+     OR EXISTS (SELECT 1 FROM acq_evidence e WHERE e.id = NEW.id AND e.version >= NEW.version) THEN
+    RAISE EXCEPTION 'acquisition evidence rows must extend history';
+  END IF;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER acq_evidence_append BEFORE INSERT ON acq_evidence
+  FOR EACH ROW EXECUTE FUNCTION acq_append_evidence();
+
 CREATE TRIGGER acq_learning_append_only BEFORE UPDATE OR DELETE ON acq_learning
   FOR EACH ROW EXECUTE FUNCTION acq_reject_mutation();
 CREATE TRIGGER acq_reservations_no_delete BEFORE DELETE ON acq_reservations

@@ -20,8 +20,12 @@ import {
   type LedgerEvent,
   type LedgerKind,
   nextRevision,
+  pickPrevious,
+  sourceKey,
   usageTotals,
   usageWindowStart,
+  verifiedLearning,
+  verifyLearning,
 } from "./ledger";
 
 type Row = Record<string, unknown>;
@@ -155,7 +159,7 @@ async function insertEvidence(
   at: number,
 ): Promise<void> {
   await tx(
-    "INSERT INTO acq_evidence (id, version, written_ms, expires_ms, latest, record, content) VALUES ($1, $2, $3, $4, TRUE, $5, $6)",
+    "INSERT INTO acq_evidence (id, version, written_ms, expires_ms, latest, record, content, head_id, source_key) VALUES ($1, $2, $3, $4, TRUE, $5, $6, $7, $8)",
     [
       record.id,
       record.revision,
@@ -163,12 +167,20 @@ async function insertEvidence(
       Date.parse(record.expiresAt),
       JSON.stringify(record),
       content,
+      record.id,
+      sourceKey(record),
     ],
   );
 }
 
 function parseRecord(raw: unknown) {
-  const parsed = evidenceRecordSchema.safeParse(JSON.parse(String(raw)));
+  let data: unknown = null;
+  try {
+    data = JSON.parse(String(raw));
+  } catch {
+    data = null;
+  }
+  const parsed = evidenceRecordSchema.safeParse(data);
   if (!parsed.success) {
     throw new AcquisitionError(
       "provenance_incomplete",
@@ -176,6 +188,32 @@ function parseRecord(raw: unknown) {
     );
   }
   return parsed.data;
+}
+
+async function learningRows(r: Run): Promise<LearningRecord[] | null> {
+  const rows = await r(
+    "SELECT version, record FROM acq_learning ORDER BY version",
+  );
+  try {
+    return rows.map((row) => {
+      const record = JSON.parse(String(row.record)) as LearningRecord;
+      if (record.version !== Number(row.version)) throw new Error("version");
+      return record;
+    });
+  } catch {
+    return null;
+  }
+}
+
+async function requireLearning(r: Run): Promise<LearningRecord[]> {
+  const rows = await learningRows(r);
+  if (!rows) {
+    throw new AcquisitionError(
+      "provenance_incomplete",
+      "Learning history is invalid",
+    );
+  }
+  return rows;
 }
 
 /** Create the durable store backed by `DATABASE_URL`. */
@@ -302,11 +340,45 @@ export function createPostgresStore(): AcquisitionStore {
         const [r] = await tx(
           "SELECT COALESCE(SUM(credits), 0) AS total FROM acq_reservations",
         );
-        return auditLedger(
-          rows.map(toEvent),
+        const events = rows.map(toEvent);
+        const out = auditLedger(
+          events,
           { seq: Number(c.ledger_seq), hash: String(c.ledger_hash) },
           Number(r.total),
         );
+        const revisions = new Map<string, number>();
+        for (const e of events) {
+          if (e.kind === "evidence") revisions.set(e.key, 1);
+          if (e.kind === "review") {
+            revisions.set(e.key, Number(e.detail.revision));
+          }
+        }
+        const heads = await tx(
+          "SELECT id, version, latest, head_id, source_key, record FROM acq_evidence WHERE latest = TRUE OR head_id IS NOT NULL",
+        );
+        const seen = new Set<string>();
+        for (const h of heads) {
+          const id = String(h.id);
+          seen.add(id);
+          try {
+            const record = parseRecord(h.record);
+            if (
+              !h.latest || h.head_id !== id || record.id !== id ||
+              record.revision !== Number(h.version) ||
+              revisions.get(id) !== record.revision ||
+              h.source_key !== sourceKey(record)
+            ) throw new Error("mismatch");
+          } catch {
+            out.push(`Evidence record ${id} is inconsistent`);
+          }
+        }
+        for (const id of revisions.keys()) {
+          if (!seen.has(id)) out.push(`Evidence record ${id} is missing`);
+        }
+        const learning = await learningRows(tx);
+        const broken = learning ? verifyLearning(learning) : 1;
+        if (broken !== null) out.push(`Learning chain breaks at ${broken}`);
+        return out.slice(0, 100);
       }),
     getCache: (key) =>
       guarded(
@@ -396,7 +468,7 @@ export function createPostgresStore(): AcquisitionStore {
             record,
           );
           await tx(
-            "UPDATE acq_evidence SET latest = FALSE WHERE id = $1 AND latest = TRUE",
+            "UPDATE acq_evidence SET latest = FALSE, head_id = NULL WHERE id = $1 AND latest = TRUE",
             [next.id],
           );
           await insertEvidence(tx, next, null, at);
@@ -430,29 +502,28 @@ export function createPostgresStore(): AcquisitionStore {
           [expiringAfter],
         ).then((rows) => rows.map((r) => parseRecord(r.record))),
       ),
+    previousEvidence: (key) =>
+      guarded(
+        run(
+          "SELECT record FROM acq_evidence WHERE source_key = $1 AND latest = TRUE",
+          [key],
+        ).then((rows) => pickPrevious(rows.map((r) => parseRecord(r.record)))),
+      ),
+    unsettledReservations: () =>
+      guarded(
+        run(
+          "SELECT COUNT(*) AS n FROM acq_reservations WHERE settled_ms IS NULL",
+        )
+          .then((rows) => Number(rows[0].n)),
+      ),
     appendLearning: (record: LearningRecord) =>
       locked(async (tx) => {
-        const rows = await tx(
-          "SELECT record FROM acq_learning ORDER BY version DESC LIMIT 1",
-        );
-        checkLearning(
-          rows[0]
-            ? (JSON.parse(String(rows[0].record)) as LearningRecord)
-            : null,
-          record,
-        );
+        checkLearning(verifiedLearning(await requireLearning(tx)), record);
         await tx("INSERT INTO acq_learning (version, record) VALUES ($1, $2)", [
           record.version,
           JSON.stringify(record),
         ]);
       }),
-    latestLearning: () =>
-      guarded(
-        run("SELECT record FROM acq_learning ORDER BY version DESC LIMIT 1")
-          .then((rows) => (rows[0]
-            ? (JSON.parse(String(rows[0].record)) as LearningRecord)
-            : null)
-          ),
-      ),
+    latestLearning: () => guarded(requireLearning(run).then(verifiedLearning)),
   };
 }

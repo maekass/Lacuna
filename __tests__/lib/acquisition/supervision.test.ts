@@ -80,6 +80,32 @@ describe("supervision rules", () => {
         "scripts/acquisition-supervise.mjs",
         "x.mjs",
       ],
+      [
+        ".github/workflows/deno.yml",
+        "if: github.event_name == 'pull_request' || github.event_name == 'push'",
+        "if: false",
+      ],
+      [
+        ".github/workflows/deno.yml",
+        "      - name: Acquisition supervision\n",
+        "      - name: Acquisition supervision\n        continue-on-error: true\n",
+      ],
+      [DAILY, "  acquisition-kill:", "  unused-job:"],
+      [
+        DAILY,
+        "if: github.event_name == 'workflow_dispatch' && inputs.acquisition_action != 'assurance'",
+        "if: always()",
+      ],
+      [
+        "src/lib/acquisition/gateway.ts",
+        "await assertRobots(source);",
+        "// await assertRobots(source);",
+      ],
+      [
+        "src/lib/acquisition/gateway.ts",
+        "          assertRunCap();\n",
+        "",
+      ],
     ];
     for (const [file, from, to] of cases) {
       const text = read(file);
@@ -102,6 +128,12 @@ describe("supervision rules", () => {
     expect(
       blocks("src/lib/acquisition/swarms.ts", "store.reviseEvidence([], 0, {})")
         .length,
+    ).toBe(1);
+    expect(
+      blocks(
+        "src/lib/acquisition/swarms.ts",
+        'query("INSERT INTO companies (id) VALUES (1)")',
+      ).length,
     ).toBe(1);
     expect(blocks(".env.example", "BRIGHTDATA_API_KEY=").length).toBe(1);
     expect(

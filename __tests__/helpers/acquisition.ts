@@ -64,6 +64,7 @@ export interface FakeWorld {
   tierEnabled: boolean;
   recharge: boolean;
   pending: number;
+  credit: number;
   balance: number;
   precommit: number;
   lag: number;
@@ -91,6 +92,7 @@ export function world(): FakeWorld {
     tierEnabled: true,
     recharge: false,
     pending: 0,
+    credit: 0,
     balance: 0,
     precommit: 0,
     lag: 0,
@@ -161,7 +163,7 @@ export function harness(
         return Promise.resolve(
           json({
             balance: w.balance,
-            credit: 0,
+            credit: w.credit,
             prepayment: 0,
             pending_costs: w.pending,
           }),

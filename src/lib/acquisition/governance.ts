@@ -54,6 +54,11 @@ const OFFICIAL_PRIMARY = new Set<EvidenceRecord["evidenceClassification"]>([
   "regulator_confirmed",
   "registry_entry",
 ]);
+/** Classifications too weak to corroborate another source. */
+const UNCORROBORATING = new Set<EvidenceRecord["evidenceClassification"]>([
+  "spontaneous_report",
+  "literature_unclassified",
+]);
 
 const squash = (text: string) =>
   text.normalize("NFC").replace(/[“”]/g, '"').replace(/[‘’]/g, "'")
@@ -88,13 +93,52 @@ export function isSingleValued(
     (a.metric !== null && METRIC_FIELDS.has(a.field));
 }
 
+const SCALE_FACTOR: Record<string, number> = {
+  thousand: 1e3,
+  k: 1e3,
+  million: 1e6,
+  mm: 1e6,
+  m: 1e6,
+  billion: 1e9,
+  bn: 1e9,
+  b: 1e9,
+};
+const MONEY_UNIT =
+  /^(usd|eur|gbp|chf|jpy)(?: (thousand|k|million|mm|m|billion|bn|b))?$/;
+const unitKey = (unit: string | null) =>
+  (unit ?? "").toLowerCase().replace(/_/g, " ").trim();
+
+/** Unit family in which two values can be compared. */
+function unitFamily(unit: string | null): string {
+  const u = unitKey(unit);
+  const money = MONEY_UNIT.exec(u);
+  if (money) return money[1];
+  if (u === "%" || u === "percentage") return "percent";
+  return u;
+}
+
+/** Whether two values are measured in a comparable unit. */
+export function comparableUnits(a: string | null, b: string | null): boolean {
+  return unitFamily(a) === unitFamily(b);
+}
+
+function comparable(a: Pick<Assertion, "value" | "unit">): string {
+  const v = normalizedValue(a.value);
+  const money = MONEY_UNIT.exec(unitKey(a.unit));
+  if (money && NUMBER.test(v)) {
+    return String(
+      Number((Number(v) * (SCALE_FACTOR[money[2] ?? ""] ?? 1)).toPrecision(12)),
+    );
+  }
+  return v;
+}
+
 /** True when two assertions state the same value in the same unit. */
 export function sameClaim(
   a: Pick<Assertion, "value" | "unit">,
   b: Pick<Assertion, "value" | "unit">,
 ): boolean {
-  return normalizedValue(a.value) === normalizedValue(b.value) &&
-    (a.unit ?? "").toLowerCase() === (b.unit ?? "").toLowerCase();
+  return comparableUnits(a.unit, b.unit) && comparable(a) === comparable(b);
 }
 
 /** True while a record is inside its freshness window. */
@@ -163,76 +207,170 @@ function quarantine(assertion: Assertion, reason: string): Assertion {
   };
 }
 
-const SCALE: Record<string, string> = {
-  thousand: "(thousand|k)\\b",
-  k: "(thousand|k)\\b",
-  million: "(million|mn|mm|m)\\b",
-  mm: "(million|mn|mm|m)\\b",
-  m: "(million|mn|mm|m)\\b",
-  billion: "(billion|bn|b)\\b",
-  bn: "(billion|bn|b)\\b",
-  b: "(billion|bn|b)\\b",
+const SCALE_WORD = "thousand|k|million|mn|mm|m|billion|bn|b";
+const SCALE: Record<number, string> = {
+  1e3: "thousand|k",
+  1e6: "million|mn|mm|m",
+  1e9: "billion|bn|b",
 };
 const CURRENCY: Record<string, string> = {
-  usd: "(\\$|usd|u\\.s\\. dollars?|dollars?)",
-  eur: "(€|eur|euros?)",
-  gbp: "(£|gbp|pounds?)",
-  chf: "(chf|swiss francs?)",
-  jpy: "(¥|jpy|yen)",
+  usd: "us\\$|\\$|usd|u\\.s\\. dollars?|dollars?",
+  eur: "€|eur|euros?",
+  gbp: "£|gbp|pounds?",
+  chf: "chf|swiss francs?",
+  jpy: "¥|jpy|yen",
 };
+const ANY_PREFIX = "(?:us\\$|[$€£¥]|usd|eur|gbp|chf|jpy)";
 
-/** Check that the neighborhood of a value carries the asserted unit. */
+const wordIn = (word: string, text: string) =>
+  new RegExp(`(^|[^a-z0-9])${escape(word)}(s|es)?($|[^a-z0-9])`).test(text);
+
+/** Check that the text touching a value carries the asserted unit. */
 function unitStated(unit: string, before: string, after: string): boolean {
-  const u = unit.toLowerCase().replace(/_/g, " ");
-  const near = `${before.slice(-8)}|${after.slice(0, 24)}`;
-  const money =
-    /^(usd|eur|gbp|chf|jpy)(?: (thousand|k|million|mm|m|billion|bn|b))?$/
-      .exec(u);
-  if (u === "usd per share") {
-    return new RegExp(CURRENCY.usd).test(near) && /per share/.test(after);
+  const u = unitKey(unit);
+  if (u === "usd per share" || u === "usd/shares" || u === "usd/share") {
+    return new RegExp(`(${CURRENCY.usd})\\s*\\)?\\s*$`).test(before) &&
+      /^\)?\s*(in cash )?per (share|ordinary share)/.test(after);
   }
+  const money = MONEY_UNIT.exec(u);
   if (money) {
-    if (!new RegExp(CURRENCY[money[1]]).test(near)) return false;
-    const scaleWord = /^\s*(thousand|k|million|mn|mm|m|billion|bn|b)\b/.exec(
-      after,
+    const cur = CURRENCY[money[1]];
+    const factor = SCALE_FACTOR[money[2] ?? ""] ?? 1;
+    const prefix = new RegExp(`(^|[^a-z])(${cur})\\s*\\(?\\s*[-−]?$`).test(
+      before,
     );
-    if (!money[2]) return scaleWord === null;
-    return new RegExp(`^\\s*${SCALE[money[2]]}`).test(after);
+    const scale = new RegExp(`^\\)?\\s*(${SCALE_WORD})\\b`).exec(after);
+    if (factor === 1 ? scale : !scale) return false;
+    if (scale && !new RegExp(`^(${SCALE[factor]})$`).test(scale[1])) {
+      return false;
+    }
+    if (prefix) {
+      // A Canadian or Australian dollar sign names another currency.
+      return money[1] !== "usd" || !/(\b(c|a|au|cad|aud|hk|nz|s|sg)\$)/.test(
+        before.slice(-6),
+      );
+    }
+    const rest = after.slice(scale?.[0].length ?? 0);
+    return new RegExp(`^\\)?\\s*(${cur})\\b`).test(rest);
   }
-  if (u === "percent" || u === "%") {
+  if (new RegExp(`(^|[^a-z])${ANY_PREFIX}\\s*\\(?\\s*[-−]?$`).test(before)) {
+    return false;
+  }
+  if (u === "percent" || u === "%" || u === "percentage") {
     return /^\s*(%|percent|per cent)/.test(after);
   }
+  if (/^\s*(%|percent)/.test(after)) return false;
   if (u === "fraction" || u === "probability") {
-    return !/^\s*(%|percent)/.test(after);
+    return /(probab|likelihood|chance|odds|fraction|sensitivity|specificity|auc|coefficient|share of)/
+      .test(before.slice(-60) + after.slice(0, 30));
   }
   if (u === "ratio" || u === "x" || u === "multiple") {
-    return /^\s*(x\b|×|times)/.test(after) ||
-      /ratio|multiple/.test(near + before);
+    return /^\s*(x\b|×|times|to\b)/.test(after) ||
+      /(ratio|multiple)\b/.test(before.slice(-40) + after.slice(0, 20));
+  }
+  if (u === "p value") return /\bp(\s*value)?\s*[=:of ]*\s*$/.test(before);
+  if (/^(hazard ratio|odds ratio|relative risk)/.test(u)) {
+    const name = u.replace(/ \(.*$/, "");
+    const abbr = name.split(" ").map((w) => w[0]).join("");
+    return before.slice(-50).includes(name) ||
+      wordIn(abbr, before.slice(-20));
   }
   const word = u.split(/[ /]/)[0].replace(/s$/, "");
-  if (word === "participant") {
-    return /particip|patient|subject|person/.test(after.slice(0, 40)) ||
-      /enrol|particip|patient/.test(before);
+  if (["participant", "patient", "subject", "people"].includes(word)) {
+    return /particip|patient|subject|person|people|women/.test(
+      after.slice(0, 40),
+    ) || /enrol|particip|patient|subject|randomi/.test(before.slice(-80));
   }
-  return after.slice(0, 40).includes(word) || before.slice(-40).includes(word);
+  return wordIn(word, after.slice(0, 40)) ||
+    (word.length > 2 && wordIn(word, before.slice(-40)));
 }
 
-const NEGATED = /\b(not|no|never|neither|without|failed to)\b[^.;,]{0,20}$/;
+const NEGATION =
+  /\b(not|no|never|neither|nor|without|none|cannot|failed to|didn['’]?t|wasn['’]?t|isn['’]?t|denied|refused|lack(s|ed)?|ineligible)\b/;
+const NEGATION_AFTER =
+  /^[^.;,]{0,40}\b(was|were|is|are|has|have|had|did|does|will|could)\s+(not|never)\b|^[^.;,]{0,30}\b(wasn't|weren't|isn't|hasn't|didn't|failed|denied|rejected)\b/;
 const FORWARD =
-  /\b(expect(s|ed)?|anticipat\w*|estimat\w*|approximately|project(ed|ion)|plan(s|ned)? to|intend\w*|propos(e|ed)|forecast\w*|will (be|receive|pay)|up to|potential(ly)?|could|may be)\b/i;
+  /\b(expect(s|ed|ing)?|anticipat\w*|estimat\w*|approximat\w*|project(ed|ion)|plan(s|ned|ning)? to|intend\w*|propos(e|ed)|forecast\w*|will (be|receive|pay|acquire|launch|report)|up to|potential(ly)?|could|may (be|receive|file)|pending|subject to|in talks|rumou?r|reportedly|rumored|if approved|on track to|aims? to|seeks? to|hopes? to|in the (second|third|fourth) half of 20)\b/i;
 
-function mentionsSubject(subject: string, body: string, url?: string): boolean {
+/** The clause on each side of a value. */
+function clauseBefore(text: string): string {
+  return text.split(/[.;,]\s|\s(?:and|but|while|whereas)\s/).at(-1) ?? "";
+}
+function clauseAfter(text: string): string {
+  return text.split(/[.;,](?:\s|$)|\s(?:and|but|while|whereas)\s/)[0] ?? "";
+}
+
+function hasTerm(term: string, text: string): boolean {
+  return new RegExp(`(^|[^a-z0-9])${escape(term)}($|[^a-z0-9])`).test(text);
+}
+
+/** Whether the record itself is about this subject. */
+function recordSubject(subject: string, url?: string): boolean {
+  if (!url) return false;
   const s = squash(subject);
+  let source: ResolvedSource;
+  try {
+    source = resolveSource(url);
+  } catch {
+    return false;
+  }
+  const path = decodeURIComponent(new URL(url).pathname).toLowerCase();
   const cik = /^cik:0*(\d+)$/.exec(s)?.[1];
   if (cik) {
-    return new RegExp(`(^|\\D)0*${cik}(\\D|$)`).test(url ?? "") ||
-      new RegExp(`(^|\\D)0*${cik}(\\D|$)`).test(body);
+    return source.policy.authority === "filing" &&
+      new RegExp(`/(cik)?0*${cik}(\\.json|/|$)`).test(path);
+  }
+  if (/^nct\d{8}$/.test(s)) {
+    return source.policy.id.startsWith("clinicaltrials-") &&
+      path.endsWith(`/${s}`);
   }
   const pmid = /^pmid:(\d+)$/.exec(s)?.[1];
-  const needle = pmid ?? s;
-  return new RegExp(`(^|[^a-z0-9])${escape(needle)}($|[^a-z0-9])`).test(body) ||
-    (url !== undefined && squash(decodeURIComponent(url)).replace(/[-_]/g, " ")
-      .includes(s.replace(/[-_]/g, " ")));
+  if (pmid) {
+    return source.policy.authority === "literature" &&
+      (new URL(url).searchParams.get("id") === pmid || path === `/${pmid}/`);
+  }
+  const org = squash(organizationOf(source)).replace(/ \(.*\)$/, "");
+  return source.policy.authority === "company" && org === s;
+}
+
+function mentionsSubject(subject: string, body: string): boolean {
+  const s = squash(subject);
+  const id = /^(cik|pmid):0*(\d+)$/.exec(s)?.[2];
+  return id ? new RegExp(`(^|\\D)0*${id}(\\D|$)`).test(body) : hasTerm(s, body);
+}
+
+/** The sentence of the body surrounding the value. */
+function surrounding(body: string, at: number, end: number) {
+  const head = body.slice(Math.max(0, at - 400), at);
+  const tail = body.slice(end, end + 400);
+  return {
+    before: head.split(/[.!?]\s(?=[a-z])/).at(-1) ?? "",
+    after: tail.split(/[.!?](?:\s|$)/)[0] ?? "",
+  };
+}
+
+/** Bind the value to the subject within its own sentence. */
+function boundToSubject(
+  subject: string,
+  sentence: { before: string; after: string },
+  own: boolean,
+): boolean {
+  const s = squash(subject);
+  const whole = `${sentence.before} ${sentence.after}`;
+  if (/^nct\d{8}$/.test(s)) {
+    const ids: string[] = whole.match(/\bnct\d{8}\b/g) ?? [];
+    if (ids.length && !ids.includes(s)) return false;
+  }
+  if (own) return true;
+  const prior = sentence.before.lastIndexOf(s);
+  if (prior >= 0 && hasTerm(s, sentence.before)) {
+    // Another trial named closer to the value takes precedence.
+    return !/\bnct\d{8}\b/.test(sentence.before.slice(prior + s.length));
+  }
+  const next = sentence.after.indexOf(s);
+  if (next < 0 || !hasTerm(s, sentence.after)) return false;
+  const between = sentence.after.slice(0, next);
+  return between.length <= 80 && !/[,;(]|\bnct\d{8}\b/.test(between);
 }
 
 /**
@@ -259,15 +397,15 @@ export function groundAssertion(
   if (quote.length < 12 || !quote.includes(" ")) {
     return no("Quote is too short to support an assertion");
   }
-  if (!body.includes(quote)) {
-    return no("Quote does not appear in the source content");
-  }
+  const offset = body.indexOf(quote);
+  if (offset < 0) return no("Quote does not appear in the source content");
   if (
     detectPromptInjection(
       [a.subject, a.value, a.quote, a.context, a.metric].join("\n"),
     )
   ) return no("Assertion contains instruction-like text");
-  if (!mentionsSubject(a.subject, body, canonicalUrl)) {
+  const own = recordSubject(a.subject, canonicalUrl);
+  if (!own && !mentionsSubject(a.subject, body)) {
     return no("Subject does not appear in the source");
   }
   if (!FIELD_CUES[a.field].test(a.quote)) {
@@ -285,11 +423,12 @@ export function groundAssertion(
     }
   }
   if (numeric && !a.unit) return no("Numeric assertion has no unit");
-  if (numeric && METRIC_FIELDS.has(a.field) && !a.metric) {
-    return no("Numeric assertion does not name its metric and basis");
+  if (METRIC_FIELDS.has(a.field) && !a.metric) {
+    return no("Assertion does not name its metric and basis");
   }
-  const unit = (a.unit ?? "").toLowerCase();
-  const n = Number(value.replaceAll(",", "").replace("−", "-"));
+  const unit = unitKey(a.unit);
+  const plain = value.replaceAll(",", "").replace("−", "-");
+  const n = Number(plain);
   if (a.field === "probability_adjusted_input") {
     const ok = (unit === "probability" && n >= 0 && n <= 1) ||
       (unit === "percent" && n >= 0 && n <= 100);
@@ -297,41 +436,115 @@ export function groundAssertion(
       return no("Probability inputs must be a 0-1 probability or a percent");
     }
   }
-  if (
-    a.kind === "observed_fact" && numeric && FORWARD.test(a.quote)
-  ) return no("Forward-looking or approximate values are estimates");
+  if (numeric && (unit === "probability" || unit === "fraction")) {
+    if (n < 0 || n > 1) return no("Fractions and probabilities lie in 0-1");
+  }
   if (a.kind === "observed_fact" && a.field === "clinical_catalyst") {
     return no("Future catalysts are estimates or scenarios");
   }
-  if (estimate && ESTIMATE_FIELDS.has(a.field)) return a;
-
-  const target = numeric
-    ? escape(value.replaceAll(",", "").replace("−", "-")).replace(
-      /^-/,
-      "[-−(]",
-    )
-    : escape(value);
-  const hay = numeric ? quote.replace(/(\d),(?=\d{3})/g, "$1") : quote;
-  const pattern = numeric
-    ? new RegExp(`(?<![\\d.a-z\\-−(])${target}(?![\\d]|\\.\\d)`, "g")
-    : new RegExp(`(?<![a-z0-9])${target}(?![a-z0-9])`, "g");
-  const hits = [...hay.matchAll(pattern)];
-  if (!hits.length) return no("Quote does not state the asserted value");
-  const fitting = hits.filter((h) => {
-    const before = hay.slice(0, h.index);
-    const after = hay.slice(h.index + h[0].length);
-    if (numeric) return unitStated(a.unit ?? "", before, after);
-    return NEGATED.test(value) || !NEGATED.test(before.slice(-40)) ||
-      /^(no|not|failed)/.test(value);
-  });
-  if (!fitting.length) {
-    return no(
-      numeric
-        ? "Quote does not state the asserted unit"
-        : "Quote negates the asserted value",
-    );
+  if (estimate && ESTIMATE_FIELDS.has(a.field)) {
+    if (a.kind === "scenario" && !a.context) {
+      return no("Scenarios need their modeling context");
+    }
+    if (a.kind === "estimate") {
+      return scan(a, quote, body, offset, value, own) ?? a;
+    }
+    return own || mentionsSubject(a.subject, quote)
+      ? a
+      : no("Quote is not about the subject");
   }
-  return a;
+  return scan(a, quote, body, offset, value, own) ?? a;
+}
+
+function scan(
+  a: Assertion,
+  quote: string,
+  body: string,
+  offset: number,
+  value: string,
+  own: boolean,
+): Assertion | null {
+  const numeric = NUMBER.test(value);
+  const no = (reason: string) => quarantine(a, reason);
+  const unit = unitKey(a.unit);
+  const plain = value.replaceAll(",", "").replace("−", "-");
+  const n = Number(plain);
+
+  const strip = (t: string) => numeric ? t.replace(/(\d),(?=\d{3})/g, "$1") : t;
+  const hay = strip(quote);
+  const magnitude = escape(plain.replace(/^-/, ""));
+  const pattern = numeric
+    ? new RegExp(`(?<![\\d.a-z])${magnitude}(?![\\d]|\\.\\d)`, "g")
+    : new RegExp(`(?<![a-z0-9])${escape(value)}(?![a-z0-9])`, "g");
+  let reason = "Quote does not state the asserted value";
+  for (const h of hay.matchAll(pattern)) {
+    let before = hay.slice(0, h.index);
+    let after = hay.slice(h.index + h[0].length);
+    if (numeric) {
+      // Read the sign around a currency symbol or accounting parentheses.
+      const lead = new RegExp(
+        `([-−(]?)\\s*(${ANY_PREFIX})?\\s*([(]?)\\s*([-−]?)$`,
+      )
+        .exec(before);
+      const mark = (lead?.[1] ?? "") + (lead?.[3] ?? "") + (lead?.[4] ?? "");
+      const preceding = before.slice(0, lead?.index ?? 0);
+      const range = /[\d%]\s*$/.test(preceding) && /[-−]/.test(lead?.[1] ?? "");
+      let negative = !range && /[-−]/.test(mark);
+      const closes = new RegExp(`^\\s*(?:(?:${SCALE_WORD})\\b\\s*)?\\)`)
+        .test(after);
+      if (
+        !negative && mark.includes("(") && closes &&
+        (lead?.[2] || /^(usd|eur|gbp|chf|jpy)/.test(unit)) &&
+        // A figure right after another amount is usually its equivalent.
+        !new RegExp(`\\d\\s*(?:${SCALE_WORD}|%)?\\s*$`).test(preceding)
+      ) negative = true;
+      if (range) before = " ";
+      if (negative !== (n < 0)) {
+        reason = "Quote states a value with the opposite sign";
+        continue;
+      }
+      if (!unitStated(a.unit ?? "", before, after)) {
+        reason = "Quote does not state the asserted unit";
+        continue;
+      }
+    }
+    // Map the hit back to the body so a clipped quote cannot hide context.
+    const at = offset +
+      (numeric ? mapIndex(quote, hay, h.index) : h.index);
+    const sentence = surrounding(body, at, at + h[0].length);
+    const left = clauseBefore(strip(sentence.before));
+    const right = clauseAfter(strip(sentence.after));
+    const negatedValue = !numeric && NEGATION.test(value);
+    if (
+      !negatedValue &&
+      (NEGATION.test(left) || NEGATION_AFTER.test(sentence.after))
+    ) {
+      reason = "Quote negates the asserted value";
+      continue;
+    }
+    if (
+      a.kind === "observed_fact" && a.field !== "commercialization_risk" &&
+      (FORWARD.test(left) || FORWARD.test(right))
+    ) {
+      reason = "Forward-looking or approximate values are estimates";
+      continue;
+    }
+    if (!boundToSubject(a.subject, sentence, own)) {
+      reason = "The quoted value is not tied to the subject";
+      continue;
+    }
+    return null;
+  }
+  return no(reason);
+}
+
+/** Translate an index in comma-stripped text back into the original. */
+function mapIndex(original: string, stripped: string, index: number): number {
+  let o = 0;
+  for (let s = 0; s < index && o < original.length; o++) {
+    if (original[o] === stripped[s]) s++;
+  }
+  return o;
 }
 
 /** Replace assertions and recompute the record status. */
@@ -485,8 +698,12 @@ export function reconcile(
         m.record.contentHash !== record.contentHash &&
         sameClaim(a, m.assertion)
       );
-      const corroboratedBy = agreeing.map((m) => ref(m.record, m.assertion))
-        .slice(0, 50);
+      const corroboratedBy = UNCORROBORATING.has(record.evidenceClassification)
+        ? []
+        : agreeing.filter((m) =>
+          !UNCORROBORATING.has(m.record.evidenceClassification)
+        ).map((m) => ref(m.record, m.assertion))
+          .slice(0, 50);
       const base = {
         ...a,
         corroboratedBy,
@@ -495,7 +712,8 @@ export function reconcile(
       };
       if (
         a.status === "verified" &&
-        (corroboratedBy.length > 0 || a.support === "official_primary")
+        (corroboratedBy.length > 0 || a.support === "official_primary" ||
+          a.support === "issuer_filing")
       ) return base;
       return {
         ...base,
@@ -521,6 +739,28 @@ export function isOfficialPrimary(r: EvidenceRecord, a: Assertion): boolean {
     r.flags.every((f) => f !== "content_truncated");
 }
 
+/**
+ * Whether an assertion comes from an SEC filing about its own filer, which a
+ * reviewer may verify as company-reported without a second publisher.
+ */
+export function isIssuerFiling(r: EvidenceRecord, a: Assertion): boolean {
+  if (r.sourceId !== "sec-api" && r.sourceId !== "sec-archives") return false;
+  if (a.domain !== "investment" || r.flags.includes("content_truncated")) {
+    return false;
+  }
+  if (r.acquisitionMethod !== "official_api") return false;
+  if (a.origin !== "structured" && a.origin !== "supplied") return false;
+  return recordSubject(a.subject, r.canonicalUrl) ||
+    (r.sourceId === "sec-archives" && TRANSACTION_FIELDS.has(a.field));
+}
+
+const TRANSACTION_FIELDS = new Set<Assertion["field"]>([
+  "healthcare_ma",
+  "deal_terms",
+  "financing_round",
+  "transaction_comparable",
+]);
+
 function assertReviewer(record: EvidenceRecord, reviewer: string): string {
   const name = reviewer.trim();
   if (!name || name === record.agentId) {
@@ -544,6 +784,7 @@ export function promoteRecord(
   now: number,
   reviewerPublicationDate?: string,
   allowOfficialPrimary = false,
+  allowIssuerFiling = false,
 ): EvidenceRecord {
   checkProvenance(record, content);
   const name = assertReviewer(record, reviewer);
@@ -580,7 +821,7 @@ export function promoteRecord(
     const a = record.assertions.find((x) => x.id === id);
     if (
       !a || a.kind !== "observed_fact" ||
-      !mayPromote(record, a, allowOfficialPrimary)
+      !mayPromote(record, a, allowOfficialPrimary, allowIssuerFiling)
     ) {
       throw new AcquisitionError(
         "promotion_denied",
@@ -602,7 +843,11 @@ export function promoteRecord(
         ? {
           ...a,
           status: "verified",
-          support: a.corroboratedBy.length ? "independent" : "official_primary",
+          support: a.corroboratedBy.length
+            ? "independent"
+            : allowOfficialPrimary && isOfficialPrimary(record, a)
+            ? "official_primary"
+            : "issuer_filing",
         }
         : a
     ),
@@ -613,10 +858,12 @@ function mayPromote(
   r: EvidenceRecord,
   a: Assertion,
   allowOfficialPrimary: boolean,
+  allowIssuerFiling: boolean,
 ): boolean {
   if (a.status === "corroborated" && a.corroboratedBy.length > 0) return true;
-  return allowOfficialPrimary && a.status === "unverified" &&
-    isOfficialPrimary(r, a);
+  if (a.status !== "unverified") return false;
+  return (allowOfficialPrimary && isOfficialPrimary(r, a)) ||
+    (allowIssuerFiling && isIssuerFiling(r, a));
 }
 
 /** Reject assertions, or a whole record when no ids are given. */

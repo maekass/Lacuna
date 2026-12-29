@@ -246,12 +246,13 @@ export function createGateway(options: GatewayOptions): Gateway {
   async function verifyAccount(): Promise<AccountCheck> {
     await assertRunning();
     const adapter = requireProvider();
+    let checked: AccountCheck;
     try {
       const account = await adapter.verifyAccount(now);
       await store.append("entitlement", "account", now(), {
         ...account.entitlement,
       });
-      return account;
+      checked = account;
     } catch (error) {
       const failure = toAcquisitionError(error);
       if (failure.code === "paid_exposure") {
@@ -260,6 +261,8 @@ export function createGateway(options: GatewayOptions): Gateway {
       await incident(failure.code, "gateway");
       throw failure;
     }
+    await checkDrift(checked);
+    return checked;
   }
 
   async function engageKillSwitch(reason: string): Promise<void> {
@@ -546,7 +549,6 @@ export function createGateway(options: GatewayOptions): Gateway {
         }
       }
       const account = await verifyAccount();
-      await checkDrift(account);
       const id = randomUUID();
       const decision = await store.reserve(
         {
@@ -786,46 +788,54 @@ export function createGateway(options: GatewayOptions): Gateway {
     content: string,
     key: string,
   ): Promise<EvidenceRecord> {
-    const others: EvidenceRecord[] = [];
-    let previous: EvidenceRecord | undefined;
-    for (const r of await liveRecords()) {
-      if (keyOfRecord(r) !== key) others.push(r);
-      else if (
-        !r.flags.some((f) => f.startsWith("superseded_by:")) &&
-        (!previous || r.retrievedAt > previous.retrievedAt)
-      ) previous = r;
-    }
-    const next = carryForward(record, previous);
     const unhide = (r: EvidenceRecord) =>
       local
         ? { ...r, flags: r.flags.filter((f) => f !== "benchmark_sample") }
         : r;
-    const checked = reconcile([next, ...others].map(unhide), now()).map((
-      r,
-      i,
-    ) => local ? { ...r, flags: [next, ...others][i].flags } : r);
-    const saved = await store.saveEvidence(checked[0], content, now());
+    const settle = (target: EvidenceRecord, others: EvidenceRecord[]) => {
+      const all = [target, ...others];
+      return reconcile(all.map(unhide), now()).map((r, i) =>
+        local ? { ...r, flags: all[i].flags } : r
+      );
+    };
+    const peers = async () =>
+      (await liveRecords()).filter((r) => keyOfRecord(r) !== key);
+    const previous = local ? null : await store.previousEvidence(key);
+    const next = carryForward(record, previous ?? undefined);
+    const saved = await store.saveEvidence(
+      settle(next, await peers())[0],
+      content,
+      now(),
+    );
     local?.add(saved.id);
-    const revised = changedRecords(others, checked.slice(1));
-    if (previous && !local && isUsable(previous)) {
-      revised.push({
-        ...previous,
-        verificationStatus: "rejected",
-        flags: [...previous.flags.slice(0, 19), `superseded_by:${saved.id}`],
-      });
-    }
-    if (revised.length) {
+    for (let i = 0; i < 3; i++) {
+      const current = await store.latestEvidence(saved.id) ?? saved;
+      const others = await peers();
+      const checked = settle(current, others);
+      const revised = changedRecords([current, ...others], checked);
+      const held = previous && !local
+        ? await store.latestEvidence(previous.id)
+        : null;
+      if (held && isUsable(held)) {
+        revised.push({
+          ...held,
+          verificationStatus: "rejected",
+          flags: [...held.flags.slice(0, 19), `superseded_by:${saved.id}`],
+        });
+      }
+      if (!revised.length) return current;
       try {
-        await store.reviseEvidence(revised, now(), {
+        const written = await store.reviseEvidence(revised, now(), {
           action: "reconcile",
           by: saved.id,
         });
+        return written.find((r) => r.id === saved.id) ?? current;
       } catch (error) {
         const failure = toAcquisitionError(error);
         if (failure.code !== "write_conflict") throw failure;
-        await incident("write_conflict", "gateway");
       }
     }
+    await incident("write_conflict", "gateway");
     return saved;
   }
 

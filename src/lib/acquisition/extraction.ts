@@ -13,7 +13,7 @@ import type { Assertion, EvidenceClassification } from "./contracts";
 import { parseJsonSafely, sha256 } from "./security";
 import type { SourcePolicy } from "./sources";
 
-export const EXTRACTION_VERSION = "2.0.0";
+export const EXTRACTION_VERSION = "2.1.0";
 
 export interface Extraction {
   method: string;
@@ -136,8 +136,10 @@ export function isCalendarDate(value: string): boolean {
   return d.getUTCMonth() === month - 1 && d.getUTCDate() === day;
 }
 
-const dateOrNull = (value: string | null | undefined) =>
-  value && isCalendarDate(value) ? value : null;
+const dateOrNull = (value: string | null | undefined) => {
+  const iso = value?.replace(/^(\d{4})(\d{2})(\d{2})$/, "$1-$2-$3");
+  return iso && isCalendarDate(iso) ? iso : null;
+};
 
 const join = (...parts: (string | null | undefined)[]) =>
   parts.filter(Boolean).join("; ");
@@ -232,6 +234,27 @@ class Collector {
   }
 }
 
+/** Readable, repeatable metric name for one result in a trial. */
+function resultMetric(
+  used: Set<string>,
+  head: string,
+  title: string,
+  detail: string,
+): string {
+  const label = title.length > 70
+    ? `${title.slice(0, 34).trim()} … ${title.slice(-33).trim()}`
+    : title;
+  const base = [head.slice(0, 30), label, detail.slice(0, 10)].filter(Boolean)
+    .join(": ").slice(0, 116);
+  let metric = base;
+  for (let i = 2; used.has(metric); i++) metric = `${base} ${i}`;
+  used.add(metric);
+  return metric;
+}
+
+const registryUnit = (unit: string | undefined) =>
+  unit && /^percent(age)? of\b/i.test(unit) ? "percent" : unit ?? null;
+
 function extractTrials(data: unknown): Extraction | null {
   const studies = Array.isArray((data as { studies?: unknown })?.studies)
     ? ((data as { studies: unknown[] }).studies)
@@ -317,6 +340,7 @@ function extractTrials(data: unknown): Extraction | null {
     }
     const outcomes = raw.resultsSection?.outcomeMeasuresModule?.outcomeMeasures
       ?.filter((o) => o.type === "PRIMARY");
+    const used = new Set<string>();
     for (const o of c.take(outcomes, 4)) {
       const title = o.title ?? "Primary outcome";
       const arm = (g: string) => o.groups?.find((x) => x.id === g)?.title ?? g;
@@ -327,22 +351,18 @@ function extractTrials(data: unknown): Extraction | null {
         o.unitOfMeasure,
         o.populationDescription,
       );
-      for (const [ci, cl] of c.take(o.classes, 2).entries()) {
-        for (const [ki, cat] of c.take(cl.categories, 2).entries()) {
+      for (const cl of c.take(o.classes, 2)) {
+        for (const cat of c.take(cl.categories, 2)) {
           for (const m of c.take(cat.measurements, 4)) {
             if (!m.value) continue;
-            const metric = sha256(
-              join(
-                title,
-                o.timeFrame,
-                cl.title,
-                cat.title,
-                String(ci + ki * 10),
-              ),
-            );
             c.add(clinical(id, "efficacy_result", m.value, {
-              metric: `${arm(m.groupId).slice(0, 90)}#${metric.slice(0, 8)}`,
-              unit: o.unitOfMeasure ?? null,
+              metric: resultMetric(
+                used,
+                arm(m.groupId),
+                title,
+                join(cl.title, cat.title),
+              ),
+              unit: registryUnit(o.unitOfMeasure),
               material: true,
               context: join(
                 `Sponsor-reported result for ${arm(m.groupId)}`,
@@ -357,13 +377,11 @@ function extractTrials(data: unknown): Extraction | null {
           }
         }
       }
-      for (const [ai, an] of c.take(o.analyses, 2).entries()) {
+      for (const an of c.take(o.analyses, 2)) {
         const value = an.paramValue ?? an.pValue;
         if (!value) continue;
         c.add(clinical(id, "efficacy_result", value, {
-          metric: `analysis#${
-            sha256(`${title}|${o.timeFrame}|${ai}`).slice(0, 8)
-          }`,
+          metric: resultMetric(used, "analysis", title, ""),
           unit: (an.paramValue ? an.paramType : "p_value") ?? null,
           context: join(
             "Sponsor-reported analysis",
@@ -388,16 +406,20 @@ function extractTrials(data: unknown): Extraction | null {
       ] as const;
       for (const [metric, hit, risk] of pairs) {
         if (hit === undefined || risk === undefined) continue;
-        c.add(clinical(id, "safety_finding", `${hit}/${risk}`, {
-          metric: `${metric}:${g.title}`,
-          unit: "participants",
-          quote: String(hit),
-          context: join(
-            path(`adverseEventsModule arm ${g.title}`),
-            `${hit} affected of ${risk} at risk`,
-            ae?.timeFrame,
-          ),
-        }));
+        for (
+          const [part, n] of [["affected", hit], ["at_risk", risk]] as const
+        ) {
+          c.add(clinical(id, "safety_finding", String(n), {
+            metric: `${metric} ${part}: ${g.title}`,
+            unit: "participants",
+            material: part === "affected",
+            context: join(
+              path(`adverseEventsModule arm ${g.title}`),
+              `${hit} affected of ${risk} at risk`,
+              ae?.timeFrame,
+            ),
+          }));
+        }
       }
     }
     const done = raw.protocolSection?.statusModule?.primaryCompletionDateStruct;
@@ -515,9 +537,14 @@ function extractFda(data: unknown, url: string): Extraction | null {
       }
     }
   }
+  const decisions = c.assertions
+    .filter((a) => a.field === "regulatory_milestone").map((a) => a.value);
+  const decided = parsed.data.results.length === 1
+    ? decisions.sort()[0] ?? null
+    : null;
   return c.done(
     "openfda",
-    null,
+    decided,
     c.assertions.some((a) => a.field === "regulatory_milestone")
       ? "regulator_confirmed"
       : classifySource(
@@ -541,7 +568,7 @@ function pubmedDate(raw: string | undefined): string | null {
 }
 
 const PEER_TYPES =
-  /^(Randomized Controlled Trial|Clinical Trial(, Phase I+|I*|V)?.*|Multicenter Study|Meta-Analysis|Systematic Review|Observational Study|Comparative Study|Controlled Clinical Trial|Evaluation Study)$/;
+  /^(Randomized Controlled Trial|Clinical Trial(, Phase I+|I*|V)?.*|Multicenter Study|Meta-Analysis|Systematic Review|Observational Study|Comparative Study|Controlled Clinical Trial|Evaluation Study|Validation Study)$/;
 const DOUBTFUL_TYPES =
   /Preprint|Retract|Erratum|Comment|Editorial|Letter|News|Concern|Duplicate|Expression|Published Erratum|Video|Webcast|Biography|Congress/i;
 const DOUBTFUL_REFS =
@@ -718,6 +745,7 @@ function extractSecSubmissions(data: unknown): Extraction | null {
   const health = sic !== undefined && HEALTH_SIC.test(sic);
   const events: Assertion[] = [];
   const filings: Assertion[] = [];
+  let latest: string | null = null;
   recent.accessionNumber.forEach((accession, i) => {
     const form = recent.form[i];
     const filed = recent.filingDate[i];
@@ -739,14 +767,15 @@ function extractSecSubmissions(data: unknown): Extraction | null {
         material: false,
       }));
     }
-    if (events.length >= 15) return;
-    if (health && form === "8-K" && items.includes("2.01")) {
+    latest ??= filed;
+    if (!health || events.length >= 15) return;
+    if (form.startsWith("8-K") && items.includes("2.01")) {
       events.push(investment(subject, "healthcare_ma", value, {
         ...base,
         metric: `8-K Item 2.01 acquisition or disposition ${accession}`,
       }));
     }
-    if (form === "D" || (form === "8-K" && items.includes("3.02"))) {
+    if (form === "D" || (form.startsWith("8-K") && items.includes("3.02"))) {
       events.push(investment(subject, "financing_round", value, {
         ...base,
         metric: form === "D"
@@ -758,7 +787,7 @@ function extractSecSubmissions(data: unknown): Extraction | null {
   for (const a of [...events, ...filings]) c.add(a);
   return c.done(
     "sec-submissions",
-    recent.filingDate[0] ?? null,
+    latest,
     "company_reported",
   );
 }
@@ -838,7 +867,7 @@ export const FIELD_CUES: Readonly<Record<Assertion["field"], RegExp>> = {
     /(patient|women|participant|population|adult|female|condition|disease)/i,
   sponsor: /(sponsor|conducted by|developed by)/i,
   safety_finding:
-    /(adverse|safety|toxic|tolerab|warning|discontinu|death|recall|grade|hold)/i,
+    /(adverse|safety|toxic|tolerab|warning|discontinu|death|recall|grade|hold|mortality)/i,
   regulatory_milestone:
     /(approv|clear|authori[sz]|designat|accept|NDA|BLA|IND|CRL|decision|submission|grant|CE mark)/i,
   diagnostic_performance:

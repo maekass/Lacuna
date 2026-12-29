@@ -18,8 +18,12 @@ import {
   type LedgerEvent,
   type LedgerKind,
   nextRevision,
+  pickPrevious,
   type ReservationInput,
+  sourceKey,
   usageTotals,
+  verifiedLearning,
+  verifyLearning,
 } from "./ledger";
 
 /** Create a process-local store. */
@@ -129,11 +133,14 @@ export function createMemoryStore(): AcquisitionStore {
     },
     audit: () => {
       const last = events.at(-1);
-      return Promise.resolve(auditLedger(
+      const out = auditLedger(
         events,
         { seq: last?.seq ?? 0, hash: last?.hash ?? GENESIS_HASH },
         reservations.reduce((n, r) => n + r.credits, 0),
-      ));
+      );
+      const broken = verifyLearning(learning);
+      if (broken !== null) out.push(`Learning chain breaks at ${broken}`);
+      return Promise.resolve(out);
     },
     getCache: (key) => Promise.resolve(clone(cache.get(key) ?? null)),
     putCache: (entry) => {
@@ -182,11 +189,18 @@ export function createMemoryStore(): AcquisitionStore {
         [...evidence.values()].map((e) => e.versions[e.versions.length - 1])
           .filter((r) => Date.parse(r.expiresAt) > expiringAfter).map(clone),
       ),
+    previousEvidence: (key) =>
+      Promise.resolve(clone(pickPrevious(
+        [...evidence.values()].map((e) => e.versions[e.versions.length - 1])
+          .filter((r) => sourceKey(r) === key),
+      ))),
+    unsettledReservations: () =>
+      Promise.resolve(reservations.filter((r) => r.settledAt === null).length),
     appendLearning: (record) =>
       guard(() => {
         checkLearning(learning.at(-1) ?? null, record);
         learning.push(clone(record));
       }),
-    latestLearning: () => Promise.resolve(clone(learning.at(-1) ?? null)),
+    latestLearning: () => guard(() => clone(verifiedLearning(learning))),
   };
 }

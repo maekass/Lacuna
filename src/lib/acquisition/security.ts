@@ -241,8 +241,16 @@ const INJECTION_PATTERNS: readonly RegExp[] = [
 export function detectPromptInjection(text: string): string | null {
   const folded = text.normalize("NFKC").replace(INVISIBLE, "");
   const compact = folded.replace(/\s+/g, " ");
+  const decoded = decodeEntities(folded).replace(INVISIBLE, "");
+  const plain = [
+    decoded.replace(/<[^<>]{0,200}>/g, " "),
+    decoded.replace(/<[^<>]{0,200}>/g, ""),
+  ].map((t) => t.replace(/[^\p{L}\p{N}]+/gu, " "));
   for (const pattern of INJECTION_PATTERNS) {
-    if (pattern.test(folded) || pattern.test(compact)) {
+    if (
+      pattern.test(folded) || pattern.test(compact) || pattern.test(decoded) ||
+      plain.some((t) => pattern.test(t))
+    ) {
       return "Untrusted content contains instruction-like text";
     }
   }

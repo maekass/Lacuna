@@ -2,6 +2,7 @@
 
 import { monthKey } from "./budget";
 import type { EvidenceRecord } from "./contracts";
+import { toAcquisitionError } from "./errors";
 import { checkProvenance, isFresh, isUsable, reconcile } from "./governance";
 import type { AcquisitionStore, LedgerEvent } from "./ledger";
 import { SECURITY_CODES } from "./routing";
@@ -35,7 +36,11 @@ export async function buildAssuranceReport(
   // Overlaps daily runs so a late schedule cannot hide activity.
   const since = input.now - (input.windowMs ?? 36 * 3_600_000);
   const recent = await store.events(since);
-  const raw = (await store.listEvidence(since)).filter((r) =>
+  const unreadable = (error: unknown): never[] => {
+    if (toAcquisitionError(error).code === "provenance_incomplete") return [];
+    throw error;
+  };
+  const raw = (await store.listEvidence(since).catch(unreadable)).filter((r) =>
     !r.flags.includes("benchmark_sample")
   );
   const latest = new Map<string, EvidenceRecord>();
@@ -92,15 +97,13 @@ export async function buildAssuranceReport(
       (!status || a.status === status)
     ).length;
   const monthStart = Date.parse(`${monthKey(input.now)}-01T00:00:00Z`);
-  const unsettled = new Set(
-    (await store.events(monthStart, "reservation")).map((e) =>
-      String(e.detail.id)
-    ),
-  );
-  for (const e of await store.events(monthStart, "outcome")) {
-    unsettled.delete(String(e.detail.id));
-  }
-  const learning = await store.latestLearning();
+  const unsettled = await store.unsettledReservations();
+  const learning = await store.latestLearning().catch((error: unknown) => {
+    if (toAcquisitionError(error).code === "provenance_incomplete") {
+      return null;
+    }
+    throw error;
+  });
 
   const remediation: string[] = [];
   if (control.killed) {
@@ -126,8 +129,8 @@ export async function buildAssuranceReport(
   const pendingReview =
     assertions.filter((a) => a.status === "corroborated" && a.material)
       .length;
-  if (unsettled.size) {
-    remediation.push(`${unsettled.size} reservation(s) are unsettled`);
+  if (unsettled) {
+    remediation.push(`${unsettled} reservation(s) are unsettled`);
   }
   if (pendingReview) {
     remediation.push(

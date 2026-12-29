@@ -4,6 +4,7 @@ import {
   type AcquisitionStore,
   GENESIS_HASH,
   learningHash,
+  sourceKey,
   verifyChain,
 } from "@/lib/acquisition/ledger";
 import { harness, request, START, world } from "./acquisition";
@@ -69,6 +70,7 @@ export function storeContract(
         (await store.usage(later, { ...snapshot, observedAt: later }))
           .unreflected,
       ).toBe(4);
+      expect(await store.unsettledReservations()).toBe(4);
       expect(verifyChain(await store.events(0))).toBeNull();
       expect(await store.audit()).toEqual([]);
     });
@@ -119,6 +121,7 @@ export function storeContract(
       ).rejects.toMatchObject({ code: "provenance_incomplete" });
       expect(await store.evidenceContent(next.id)).toBe(first.content);
       expect(await store.listEvidence()).toEqual([next]);
+      expect(await store.previousEvidence(sourceKey(next))).toEqual(next);
       expect(await store.listEvidence(Date.parse(next.expiresAt))).toEqual([]);
       expect(await store.events(0, "review")).toHaveLength(1);
       expect(await store.events(0, "evidence")).toHaveLength(1);

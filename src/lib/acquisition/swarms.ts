@@ -22,6 +22,7 @@ import type { AgentGateway, Gateway } from "./gateway";
 import {
   assertionKey,
   checkProvenance,
+  comparableUnits,
   ESTIMATE_FIELDS,
   fieldCoverage,
   isFresh,
@@ -87,7 +88,7 @@ export function reviewClaims(
       unit: claim.unit ?? null,
     };
     const key = assertionKey(want);
-    const matches = usable.flatMap((r) =>
+    const candidates = usable.flatMap((r) =>
       r.assertions
         .filter((a) =>
           a.kind === "observed_fact" && a.status !== "rejected" &&
@@ -99,6 +100,18 @@ export function reviewClaims(
         )
         .map((a) => ({ r, a }))
     );
+    let matches = candidates;
+    if (!claim.metric && candidates.some(({ a }) => a.metric !== null)) {
+      const named = new Set(
+        candidates.filter(({ a }) => sameClaim(a, want)).map(({ a }) =>
+          assertionKey(a)
+        ),
+      );
+      // An omitted metric only matches when one metric carries the value.
+      matches = named.size === 1
+        ? candidates.filter(({ a }) => named.has(assertionKey(a)))
+        : [];
+    }
     type Hit = (typeof matches)[number];
     const verdict = (v: ClaimReview["verdict"], hits: Hit[]): ClaimReview => ({
       claim,
@@ -117,7 +130,7 @@ export function reviewClaims(
     if (corroborated.length) return verdict("corroborated", corroborated);
     const contrary = matches.filter(({ a }) =>
       isSingleValued(want) && a.status === "verified" &&
-      (a.unit ?? "").toLowerCase() === (want.unit ?? "").toLowerCase()
+      comparableUnits(a.unit, want.unit)
     );
     if (contrary.length) return verdict("contradicted", contrary);
     return verdict("unsupported", agree);
@@ -460,7 +473,6 @@ export function toMissionInputs(
     if (out.length >= 10 || !isUsable(record, now)) continue;
     checkProvenance(record, content);
     const excerpt = sanitizeContent(readableContent(content), EXPORT_CHARS);
-    if (detectPromptInjection(excerpt)) continue;
     const facts = record.assertions.filter((a) =>
       a.status !== "rejected" && a.kind !== "locator"
     ).slice(0, 60).map((a) =>
@@ -470,6 +482,9 @@ export function toMissionInputs(
         a.conflictsWith.length ? ` CONFLICTS: ${a.conflictsWith.join(",")}` : ""
       }`
     );
+    if (
+      detectPromptInjection(excerpt) || detectPromptInjection(facts.join("\n"))
+    ) continue;
     out.push({
       id: record.id,
       modality: "text" as const,

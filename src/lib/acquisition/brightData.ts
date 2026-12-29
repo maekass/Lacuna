@@ -215,7 +215,7 @@ export function createBrightDataAdapter(
       const balance = await account("/customer/balance", balanceSchema);
       if (
         balance.pending_costs !== 0 || balance.prepayment !== 0 ||
-        balance.balance !== 0
+        balance.balance !== 0 || balance.credit !== 0
       ) {
         throw new AcquisitionError(
           "paid_exposure",

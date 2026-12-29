@@ -28,6 +28,7 @@ export interface ReviewService {
     assertionIds: readonly string[];
     publicationDate?: string;
     allowOfficialPrimary?: boolean;
+    allowIssuerFiling?: boolean;
   }): Promise<EvidenceRecord>;
   reject(id: string, input: {
     reviewer: string;
@@ -154,6 +155,7 @@ export function createReviewService(
             now(),
             input.publicationDate,
             input.allowOfficialPrimary,
+            input.allowIssuerFiling,
           ),
       ),
     reject: (id, input) =>

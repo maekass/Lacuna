@@ -40,7 +40,7 @@ on:
         type: string
         default: ""
       acquisition_options:
-        description: Review options as key=value pairs separated by ; (assertions, reason, publication-date, official-primary, changes, priority, show-assertions)
+        description: Review options as key=value pairs separated by ; (assertions, reason, publication-date, official-primary, issuer-filing, changes, priority, show-assertions)
         type: string
         default: ""
 
@@ -264,7 +264,7 @@ jobs:
             case "$key" in
               "") ;;
               assertions|reason|publication-date|changes|priority) args+=("--$key=$value") ;;
-              official-primary|show-assertions) if [ "$value" = "true" ]; then args+=("--$key"); fi ;;
+              official-primary|issuer-filing|show-assertions) if [ "$value" = "true" ]; then args+=("--$key"); fi ;;
               *) echo "::error::Unknown acquisition option"; exit 1 ;;
             esac
           done

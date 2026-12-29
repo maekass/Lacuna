@@ -7,7 +7,7 @@ import type {
   Swarm,
 } from "./contracts";
 import { AcquisitionError } from "./errors";
-import { sha256 } from "./security";
+import { sourceKey } from "./ledger";
 import { type ResolvedSource, resolveSource } from "./sources";
 
 export type AgentRole = Swarm | "operator";
@@ -74,7 +74,7 @@ export function chooseMethod(
 
 /** Cache and deduplication key for one channel and canonical URL. */
 export function cacheKey(method: AcquisitionMethod, url: string): string {
-  return sha256(`${method}|${url}`);
+  return sourceKey({ acquisitionMethod: method, canonicalUrl: url });
 }
 
 /** Channel a request would use, or null when its target is unusable. */

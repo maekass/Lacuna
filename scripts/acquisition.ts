@@ -128,6 +128,7 @@ async function main(): Promise<number> {
         "show-assertions": { type: "boolean" },
         "show-content": { type: "boolean" },
         "official-primary": { type: "boolean" },
+        "issuer-filing": { type: "boolean" },
         holdout: { type: "boolean" },
       },
     });

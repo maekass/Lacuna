@@ -3,6 +3,8 @@
  * advisory can run it from a bare checkout.
  */
 
+import { createHash } from "node:crypto";
+
 const ADAPTER = "src/lib/acquisition/brightData.ts";
 const CONFIG = "src/lib/acquisition/config.ts";
 const GATEWAY = "src/lib/acquisition/gateway.ts";
@@ -36,15 +38,17 @@ const REQUIRED = {
     "RUN_CREDIT_CAP = 25;",
     "validateEntitlement(entitlement, params.now);",
     "entitlement.leftCredits - lag - SAFETY_RESERVE_CREDITS",
-    "decision.providerRemaining < credits",
-    "decision.monthlyRemaining < credits",
-    "decision.dailyRemaining < credits",
+    "function assertReservation(",
+    'if (decision.providerRemaining < credits) { throw new AcquisitionError( "entitlement_exhausted",',
+    'if (decision.monthlyRemaining < credits) { throw new AcquisitionError( "monthly_limit",',
+    'if (decision.dailyRemaining < credits) { throw new AcquisitionError("daily_limit",',
   ]],
   [ADAPTER]: ["unauthorized_spending", "Provider protection", [
     "CREDITS_PER_FETCH = 1;",
     "recharge.regular.enabled || recharge.dataset.enabled",
     "balance.pending_costs !== 0",
-    "balance.balance !== 0",
+    "balance.balance !== 0 || balance.credit !== 0",
+    "balance.prepayment !== 0",
     "current[0].precommit !== 0",
     "!tier.is_enabled",
     "input: [{ url }], limit_per_input: 1",
@@ -63,10 +67,10 @@ const REQUIRED = {
     "await assertRobots(source);",
     "assertRedirect(",
     "await verifyAccount();",
-    "await checkDrift(account);",
+    "await checkDrift(checked);",
     "store.reserve(",
     "assertReservation(evaluateBudget(params)",
-    "assertRunCap();",
+    "assertRunCap(); runCredits += CREDITS_PER_FETCH;",
     "detectPromptInjection(",
     "checkProvenance(",
     "redactValue(",
@@ -134,11 +138,26 @@ const REQUIRED = {
   [MIGRATION]: ["broken_provenance", "Ledger schema control", [
     "acq_ledger_append_only",
     "acq_evidence_supersede",
+    "acq_evidence_append",
+    "head_id TEXT UNIQUE",
     "acq_reservations_settle_once",
     "acq_ledger_no_truncate",
     "acq_control_no_delete",
   ]],
 };
+
+const sha256 = (/** @type {string} */ text) =>
+  createHash("sha256").update(text).digest("hex");
+
+/** The approved CI supervision step. */
+const SUPERVISION_STEP =
+  'Acquisition supervision\n        if: github.event_name == \'pull_request\' || github.event_name == \'push\'\n        env:\n          ACQUISITION_BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}\n          ACQUISITION_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}\n        run: |\n          if [ "$ACQUISITION_BASE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$ACQUISITION_BASE_SHA^{commit}" 2>/dev/null; then\n            echo "::error::Acquisition supervision cannot find the base commit."\n            exit 1\n          fi\n          supervisor=scripts/acquisition-supervise.mjs\n          if git cat-file -e "$ACQUISITION_BASE_SHA:$supervisor" 2>/dev/null; then\n            git show "$ACQUISITION_BASE_SHA:$supervisor" > "$RUNNER_TEMP/acquisition-supervise.mjs"\n            node "$RUNNER_TEMP/acquisition-supervise.mjs" "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"\n          else\n            node "$supervisor" "$ACQUISITION_BASE_SHA" "$ACQUISITION_HEAD_SHA"\n          fi';
+/** The approved kill job. */
+const KILL_JOB =
+  "  acquisition-kill:\n    if: github.event_name == 'workflow_dispatch' && inputs.acquisition_action == 'kill' && github.ref == 'refs/heads/main'\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    environment:\n      name: lacuna-data-assurance\n    permissions:\n      contents: read\n    steps:\n      - name: Checkout\n        uses: actions/checkout@v4\n        with:\n          persist-credentials: false\n      - name: Setup Node\n        uses: actions/setup-node@v4\n        with:\n          node-version: 24\n      - name: Install deps\n        run: npm ci --ignore-scripts\n      - name: Engage the acquisition kill switch\n        env:\n          DATABASE_URL: ${{ secrets.DATABASE_URL }}\n        run: npm run acquisition -- kill --operator \"$GITHUB_TRIGGERING_ACTOR\"\n";
+/** Digest of the approved acquisition workflow steps. */
+const ASSURANCE_DIGEST =
+  "1ee83d43f304cfb89d3fd1cc715cf714f684e68de41f21ae2ec1b24b009c4bf4";
 
 const PROVENANCE = [
   "schemaVersion",
@@ -229,8 +248,13 @@ export function reviewFile(file) {
   const required = REQUIRED[path];
   if (required) {
     const [category, label, needles] = required;
+    // Comments do not satisfy a control, and whitespace is ignored.
+    const code = text.replace(/^\s*\/\*[\s\S]*?\*\//gm, "").replace(
+      /^\s*\/\/.*$/gm,
+      "",
+    ).replace(/\s+\/\/[^"'`]*$/gm, "").replace(/\s+/g, " ");
     for (const needle of needles) {
-      if (!text.includes(needle)) {
+      if (!code.includes(needle)) {
         add(category, "block", `${label} is missing: ${needle}`);
       }
     }
@@ -286,12 +310,57 @@ export function reviewFile(file) {
   }
 
   if (isWorkflow) {
-    if (path === CI && !text.includes("scripts/acquisition-supervise.mjs")) {
-      add(
-        "security_regression",
-        "block",
-        "CI no longer supervises acquisition",
+    if (path === CI) {
+      const ci = text.split(/\n(?= {2}[A-Za-z0-9_-]+:)/).find((j) =>
+        j.startsWith("  ci:")
+      ) ?? "";
+      const steps = ci.split("      - name: ").slice(1);
+      const step = steps.findIndex((s) =>
+        s.startsWith("Acquisition supervision\n")
       );
+      const install = steps.findIndex((s) =>
+        /npm ci/.test(s)
+      );
+      if (
+        step < 0 || (install >= 0 && install < step) ||
+        steps[step].trimEnd() !== SUPERVISION_STEP ||
+        /\n {4}(if|continue-on-error):/.test(ci) ||
+        steps.slice(0, step).some((s) =>
+          !s.startsWith("Setup repo\n") && !s.startsWith("Setup Node\n")
+        )
+      ) {
+        add(
+          "security_regression",
+          "block",
+          "CI acquisition supervision was changed or disabled",
+        );
+      }
+      if (!text.includes("__tests__/lib/acquisition/postgres.test.ts")) {
+        add("security_regression", "block", "CI no longer tests the ledger");
+      }
+    }
+    if (path === DAILY) {
+      const jobs = text.split(/\n(?= {2}[A-Za-z0-9_-]+:)/);
+      const kill = jobs.find((j) => j.startsWith("  acquisition-kill:"));
+      if (!kill || kill !== KILL_JOB) {
+        add(
+          "security_regression",
+          "block",
+          "The acquisition kill job changed or is gone",
+        );
+      }
+      const watch = jobs.find((j) => j.startsWith("  acquisition-assurance:"));
+      const runner = (watch ?? "").split("      - name: ").slice(1).join("");
+      if (
+        !watch || sha256(runner) !== ASSURANCE_DIGEST ||
+        /\n {4}continue-on-error:/.test(watch)
+      ) {
+        add(
+          "unauthorized_spending",
+          "block",
+          "Acquisition workflow steps differ from the approved steps",
+        );
+      }
     }
     if (
       path === TRIAGE && !text.includes("scripts/acquisition-supervise.mjs")
@@ -614,7 +683,19 @@ export function reviewFile(file) {
   } else if (/execSync|\bexec\(|shell:/.test(text)) {
     add("security_regression", "block", "The command runs a shell");
   }
-  if (/dataset\.verified\.json|promoteApprovedDeal|rnpvBenchmarks/.test(text)) {
+  if (
+    /\b(INSERT\s+INTO|UPDATE|DELETE\s+FROM|TRUNCATE(\s+TABLE)?|DROP\s+TABLE|ALTER\s+TABLE|CREATE\s+(OR\s+REPLACE\s+)?(TABLE|TRIGGER|FUNCTION))\s+(?!(IF\s+NOT\s+EXISTS\s+)?acq_)["A-Za-z_$]/
+      .test(text) || /\blacuna_(deals|funding_events)\b/.test(text)
+  ) {
+    add(
+      "unsupported_claim",
+      "block",
+      "Acquisition code writes outside its own tables",
+    );
+  }
+  if (
+    /dataset\.verified\.json|promoteApprovedDeal|rnpv[B]enchmarks/.test(text)
+  ) {
     add(
       "unsupported_claim",
       "block",

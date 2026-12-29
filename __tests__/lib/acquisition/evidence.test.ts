@@ -120,7 +120,7 @@ describe("provenance and governance", () => {
       publicationDate: expect.stringMatching(/^\d{4}/),
       acquisitionMethod: "official_api",
       acquisitionGap: null,
-      extraction: { method: "clinicaltrials-v2", version: "2.0.0" },
+      extraction: { method: "clinicaltrials-v2", version: "2.1.0" },
       agentId: "agent-1",
       verificationStatus: "unverified",
       evidenceClassification: "registry_entry",
@@ -393,6 +393,7 @@ describe("provenance and governance", () => {
       value: "2.5",
       unit: "x",
       kind: "scenario",
+      context: "Illustrative downside exit multiple chosen by the analyst",
       attribution: {
         author: "analyst",
         basis: "Downside case drawn from the upfront consideration",

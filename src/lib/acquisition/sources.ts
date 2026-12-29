@@ -71,7 +71,11 @@ export const SOURCE_POLICIES: readonly SourcePolicy[] = [
     id: "sec-api",
     organization: "U.S. Securities and Exchange Commission",
     hosts: ["data.sec.gov", "efts.sec.gov"],
-    pathPrefixes: ["/submissions/", "/api/xbrl/", "/LATEST/search-index"],
+    pathPrefixes: [
+      "/submissions/",
+      "/api/xbrl/companyconcept/",
+      "/LATEST/search-index",
+    ],
     authority: "filing",
     rank: 3,
     directApi: true,

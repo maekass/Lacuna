@@ -9,6 +9,7 @@ import path from "node:path";
 import process from "node:process";
 import { Pool } from "pg";
 import { afterEach, describe, expect, it } from "vitest";
+import { buildAssuranceReport } from "@/lib/acquisition/assurance";
 import { createPostgresStore } from "@/lib/acquisition/postgresStore";
 import { closePool, setPoolForTests } from "@/lib/data/dbClient";
 import { harness, request, START, world } from "../../helpers/acquisition";
@@ -140,6 +141,38 @@ describe.skipIf(!URL_)("PostgreSQL acquisition ledger", () => {
     ) {
       await expect(db.pool.query(sql), sql).rejects.toThrow(/acquisition/);
     }
+    for (const head of ["NULL", "id"]) {
+      await expect(db.pool.query(
+        `INSERT INTO acq_evidence (id, version, written_ms, expires_ms, latest, head_id, source_key, record)
+         SELECT id, version + 1, written_ms, expires_ms, TRUE, ${head}, source_key, record
+         FROM acq_evidence WHERE latest`,
+      )).rejects.toThrow();
+    }
     expect(await db.store.audit()).toEqual([]);
+  });
+
+  it("reports tampered evidence and learning rows", async () => {
+    const db = await open();
+    cleanup = db.teardown;
+    const id = `ev_${"a".repeat(24)}`;
+    await db.pool.query(
+      "INSERT INTO acq_evidence (id, version, written_ms, expires_ms, head_id, source_key, record) VALUES ($1, 1, 0, $2, $1, 'k', '{}')",
+      [id, START * 2],
+    );
+    await db.pool.query(
+      "INSERT INTO acq_learning (version, record) VALUES (1, $1)",
+      [JSON.stringify({ version: 1, findings: [], prevHash: "0", hash: "x" })],
+    );
+    await expect(db.store.latestLearning()).rejects.toMatchObject({
+      code: "provenance_incomplete",
+    });
+    const report = await buildAssuranceReport(db.store, {
+      now: START,
+      entitlement: { error: "disabled" },
+    });
+    expect(report.dataIntegrity).toEqual([
+      `Evidence record ${id} is inconsistent`,
+      "Learning chain breaks at 1",
+    ]);
   });
 });

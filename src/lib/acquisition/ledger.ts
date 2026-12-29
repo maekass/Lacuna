@@ -147,6 +147,10 @@ export interface AcquisitionStore {
   evidenceContent(id: string): Promise<string | null>;
   /** Latest revision of each record expiring after `expiringAfter`. */
   listEvidence(expiringAfter?: number): Promise<EvidenceRecord[]>;
+  /** Most recently retrieved record for one channel and canonical URL. */
+  previousEvidence(sourceKey: string): Promise<EvidenceRecord | null>;
+  /** Number of reservations that were never settled, in any month. */
+  unsettledReservations(): Promise<number>;
   appendLearning(record: LearningRecord): Promise<void>;
   latestLearning(): Promise<LearningRecord | null>;
 }
@@ -348,4 +352,49 @@ export function auditLedger(
     out.push("Reservation totals differ from the ledger");
   }
   return out;
+}
+
+/** Channel and URL identity of an evidence record. */
+export function sourceKey(
+  record: Pick<EvidenceRecord, "acquisitionMethod" | "canonicalUrl">,
+): string {
+  return sha256(`${record.acquisitionMethod}|${record.canonicalUrl}`);
+}
+
+/** First broken learning version, or null when the chain is intact. */
+export function verifyLearning(records: readonly LearningRecord[]):
+  | number
+  | null {
+  let previous: LearningRecord | null = null;
+  for (const record of records) {
+    try {
+      if (!Array.isArray(record.findings)) throw new Error("shape");
+      checkLearning(previous, record);
+    } catch {
+      return previous ? previous.version + 1 : 1;
+    }
+    previous = record;
+  }
+  return null;
+}
+
+/** Return the latest learning record after checking the whole chain. */
+export function verifiedLearning(
+  records: readonly LearningRecord[],
+): LearningRecord | null {
+  if (verifyLearning(records) !== null) {
+    throw new AcquisitionError(
+      "provenance_incomplete",
+      "Learning history is invalid",
+    );
+  }
+  return records.at(-1) ?? null;
+}
+
+/** Most recent production record among versions of one source. */
+export function pickPrevious(
+  records: readonly EvidenceRecord[],
+): EvidenceRecord | null {
+  return records.filter((r) => !r.flags.includes("benchmark_sample"))
+    .sort((a, b) => b.retrievedAt.localeCompare(a.retrievedAt))[0] ?? null;
 }

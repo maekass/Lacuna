@@ -76,6 +76,7 @@ export interface OperatorArgs {
   "show-assertions"?: boolean;
   "show-content"?: boolean;
   "official-primary"?: boolean;
+  "issuer-filing"?: boolean;
   holdout?: boolean;
 }
 
@@ -324,6 +325,7 @@ export async function runOperator(
         assertionIds: ids(),
         publicationDate: args["publication-date"],
         allowOfficialPrimary: args["official-primary"] === true,
+        allowIssuerFiling: args["issuer-filing"] === true,
       });
       emit(recordView(record, full));
       return 0;
@@ -377,7 +379,12 @@ export async function runOperator(
     });
 
   if (command === "assurance") {
-    await review.refresh();
+    await review.refresh().catch((error: unknown) => {
+      // The audit in the report names the unreadable record.
+      if (toAcquisitionError(error).code !== "provenance_incomplete") {
+        throw error;
+      }
+    });
     let entitlement: AssuranceInput["entitlement"];
     try {
       const account = await gatewayWith({ runCreditCap: 0 }).verifyAccount();

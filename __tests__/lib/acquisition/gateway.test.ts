@@ -87,6 +87,10 @@ describe("entitlement and budget", () => {
     const other = harness();
     other.w.pending = 0.01;
     expect(code(await other.agent.acquire(request()))).toBe("paid_exposure");
+    const funded = harness();
+    funded.w.credit = 500;
+    expect(code(await funded.agent.acquire(request()))).toBe("paid_exposure");
+    expect(funded.fetches()).toBe(0);
   });
 
   it("refuses exhausted credits and honours the lower entitlement", async () => {

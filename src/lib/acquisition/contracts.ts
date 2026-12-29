@@ -157,7 +157,8 @@ export const assertionSchema = z.strictObject({
   ]),
   corroboratedBy: z.array(z.string()).max(50),
   conflictsWith: z.array(z.string()).max(50),
-  support: z.enum(["independent", "official_primary"]).nullable(),
+  support: z.enum(["independent", "official_primary", "issuer_filing"])
+    .nullable(),
   quarantineReason: z.string().max(300).nullable(),
 }).refine(
   (a) =>
