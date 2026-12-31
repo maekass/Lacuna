@@ -5,6 +5,7 @@ import hashlib
 import json
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
+from http.client import HTTPException, IncompleteRead
 from urllib.request import urlopen
 
 SOURCES = {
@@ -35,8 +36,11 @@ def comparisons():
 
 def fetch_pdf(url):
     with urlopen(url, timeout=30) as response:
+        length = response.headers.get("Content-Length")
         data = response.read(16_000_001)
-    if len(data) > 16_000_000 or not data.startswith(b"%PDF-"):
+        if length is not None and len(data) < int(length):
+            raise IncompleteRead(data)
+    if len(data) > 16_000_000 or not data.startswith(b"%PDF-") or b"%%EOF" not in data[-1024:]:
         raise ValueError("Unexpected response")
     return data
 
@@ -47,12 +51,21 @@ def report(fetch=None):
         url = f"https://medicare.fcso.com/data/fees/{year}/mpfsdb-fl99-jan-{year}.pdf"
         row = dict(url=url, page=page, expected_sha256=expected, status="not_checked")
         if fetch is not None:
-            try:
-                digest = hashlib.sha256(fetch(url)).hexdigest()
+            # Retry transport failures once. Never retry a valid but changed file.
+            row["errors"] = []
+            for attempt in (1, 2):
+                row["attempts"] = attempt
+                try:
+                    digest = hashlib.sha256(fetch(url)).hexdigest()
+                except (HTTPException, OSError, ValueError) as exc:
+                    row["status"] = "unavailable"
+                    row["errors"].append(type(exc).__name__)
+                    if isinstance(exc, ValueError):
+                        break
+                    continue
                 row.update(observed_sha256=digest,
                            status="match" if digest == expected else "changed")
-            except (OSError, ValueError):
-                row["status"] = "unavailable"
+                break
         sources.append(row)
     return dict(checked_utc=datetime.now(timezone.utc).isoformat(),
                 disposition="withheld_conflicting_versions",
