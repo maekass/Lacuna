@@ -8,6 +8,12 @@ on:
       - "scripts/test_cited_year_end.py"
       - ".github/workflows/cited-year-end-evidence.yml"
       - "src/data/dataset.verified.json"
+      - "scripts/inhibin_audit.py"
+      - "scripts/fl99_fee_watch.py"
+      - "scripts/tests/test_inhibin_audit.py"
+      - "scripts/tests/test_fl99_fee_watch.py"
+      - "docs/INHIBIN_AUDIT.md"
+      - "docs/REIMBURSEMENT_FOLLOWUP.md"
   schedule:
     - cron: "37 13 * * *"
   workflow_dispatch:
@@ -71,3 +77,31 @@ jobs:
       - name: Verify research did not mutate canonical data
         if: always()
         run: git diff --exit-code -- src/data/dataset.verified.json src/data/evidence.verified.json
+
+  reimbursement:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test paired measurement and fee guards
+        run: |
+          python -m unittest scripts.tests.test_inhibin_audit scripts.tests.test_fl99_fee_watch
+      - name: Report historical comparisons offline
+        if: github.event_name == 'pull_request'
+        run: python scripts/fl99_fee_watch.py > fl99.json
+      - name: Check First Coast PDF fingerprints
+        if: github.event_name != 'pull_request'
+        run: python scripts/fl99_fee_watch.py --probe > fl99.json
+      - name: Preserve source status even on drift
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fl99-source-integrity
+          path: fl99.json
+          if-no-files-found: error
+          retention-days: 30
