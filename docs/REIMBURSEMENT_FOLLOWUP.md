@@ -72,6 +72,67 @@ here.
   B and report right censoring. Keep individual financing events out of the
   denominator unless cohort eligible.
 
+### 2027-01-01 | External discussion follow-up (research leads only)
+
+Source: [public discussion of Maryann Selfe's 2026 review](https://blog.billiondollarblindspot.com/p/womens-health-investing-2026-year-in-review/comments),
+accessed 2027-01-01 UTC. Reader/author opinions motivate the following
+diligence questions; they are not primary clinical, regulatory, financial
+or payer evidence. The consumer-service examples are context only and do
+not enter the precision-medicine universe. No comment text or commenter
+identifiers are imported.
+
+| Lead | Evidence to request | Decision boundary |
+| --- | --- | --- |
+| Network rollout | Executed agreement, eligible-site roster at baseline, named accountable implementation role, rollout timetable and completion logs | Contracted access is not activated distribution; withhold adoption estimates without reconciled site observations. |
+| Diagnostic-to-care handoff | Test accession and finalized report, de-identified receipt acknowledgement by the responsible clinician, documented follow-up disposition, and linked adjudicated remittance where available | A completed test does not establish clinician receipt, treatment initiation or payment. Never infer one from another. |
+| Research governance | Board and sponsor governance documents, funding commitments, protocol and publication-rights changes before/after confirmed closing | Ownership and financing alone do not establish monopoly, loss of scientific independence or improved care. |
+| Capital progression | Dated first seed and first Series A/B events from issuer filings or announcements, eligibility and competing-event records | Stage composition is not a cohort transition rate. Treat capital-light partnership as a hypothesis until matched evidence is available. |
+
+#### WH-03a | HER2DX handoff and paid adoption
+
+Proposed observational protocol, not an observed result. Restrict to the
+precision diagnostic and its documented intended-use population. Do not
+assume agreement closure, test availability at a site, FDA authorization,
+coverage, or treatment benefit.
+
+1. Freeze the eligible contracted-site cohort and an agreed index date;
+   if closure or site activation is unverified, withhold post-event
+   comparisons. Record baseline and separate 90-/180-day follow-up windows.
+2. At site level, report sites with a first completed test divided by
+   eligible contracted sites; show sites lacking a usable feed separately.
+   A signed agreement and an implementation owner are milestones, not
+   denominator exclusions or evidence of a completed test.
+3. At test level, use a unique finalized accession with an eligible
+   receiving clinician and a prespecified observation window. Record order,
+   report finalization, transmission, independently documented clinician
+   receipt, and recorded follow-up disposition as distinct dated events.
+   Do not treat transmission as receipt, receipt as action, or absence of
+   a disposition as evidence of clinical failure. Report referrals,
+   repeat tests, transfers and observation gaps separately.
+4. Among eligible finalized tests, report documented receipt within the
+   prespecified window with the denominator, missing-receipt count and
+   number lacking adequate follow-up. Report a separate descriptive
+   result-to-receipt interval for observed receipts; do not silently exclude
+   incomplete cases from the primary cohort. Document receipt method and
+   responsible clinical role, not personally identifying information.
+5. For payment, reconcile unique submitted claim episodes against final
+   positive remittance, final denial, pending adjudication and reversals.
+   Report counts and denominators separately from the clinical handoff.
+   Do not treat a fee schedule, contract, billing submission or coverage
+   policy as realized payment. Keep payment maturity and missing linkage
+   explicit.
+
+Data-room request: aggregate or appropriately de-identified site
+activation, accession/report, receipt, follow-up and remittance evidence
+with source dates, population, setting, payer, linkage completeness,
+denominator reconciliation and independent review. Keep patient-level
+records, credentials and restricted commercial documents out of GitHub,
+CI and public-facing model prompts. If adequate evidence is unavailable,
+mark the metric **Not available** rather than supplying a proxy or
+illustrative estimate. No causal conclusion, company revenue projection,
+clinical recommendation, canonical deal update or public dashboard claim
+is supported by these research leads.
+
 Keep tariff assumptions in the existing scenario workflow. Editorial
 predictions, consumer products, model readiness grades and historical monitoring
 reports cannot substitute for evidence. Keep private evaluation keys and patient
