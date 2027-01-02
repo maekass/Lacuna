@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
   "provenance": "cited_precision_2026",
-  "as_of": "2026-12-28",
+  "as_of": "2027-01-01",
   "scope": "Biomarker-directed diagnostics with identifiable clinical validation, or precision therapeutics with registered Phase 1–3 or later evidence. Context never enters transaction statistics. No automatic promotion.",
   "records": [
     {
       "id": "hologic-takeprivate-2025-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "Hologic",
         "Blackstone",
@@ -66,6 +67,7 @@
     },
     {
       "id": "hologic-reveal-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "Hologic",
         "Reveal Genomics"
@@ -170,6 +172,7 @@
     },
     {
       "id": "gilead-tubulis-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "Gilead Sciences",
         "Tubulis"
@@ -242,6 +245,7 @@
     },
     {
       "id": "kymathera-series-b-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "KymaThera"
       ],
@@ -293,6 +297,7 @@
     },
     {
       "id": "leonabio-private-placement-2026",
+      "verified_as_of": "2027-01-01",
       "entities": [
         "LeonaBio",
         "Athira Pharma"
@@ -344,9 +349,15 @@
           "kind": "regulatory_filing",
           "public_date": null,
           "locator": "Form 10-Q quarter ended September 30, 2026; Note 1 liquidity, MD&A and name history"
+        },
+        {
+          "url": "https://www.sec.gov/Archives/edgar/data/1620463/000168871226000009/form4-12292026_101225.xml",
+          "kind": "regulatory_filing",
+          "public_date": "2026-12-29",
+          "locator": "Form 4 Table I common stock; Table II Series C warrants; footnotes 1–2; raw nonDerivativeTransaction transactionPricePerShare 2.555; excludes inducement option; accessed 2027-01-01"
         }
       ],
-      "limitations": "Expected gross proceeds are not received cash, net proceeds, equity valuation or M&A consideration. No independently verified closing or Phase 3 results as of the review cutoff. ELAINE-1 did not meet statistical significance for PFS; ELAINE-2 is small and single-arm. Management's blinded pooled PFS observation and contemplated event-count change do not establish treatment effect or an agreed FDA change. Clinical and financing risks remain. September 30 liquidity predates the announced raise; the Q3 filing disclosed going-concern doubt. No current cash balance or runway can be computed by simply adding the proposed gross proceeds.",
+      "limitations": "Expected gross proceeds are not received cash, net proceeds, equity valuation or M&A consideration. No independently verified closing or Phase 3 results as of the review cutoff. ELAINE-1 did not meet statistical significance for PFS; ELAINE-2 is small and single-arm. Management's blinded pooled PFS observation and contemplated event-count change do not establish treatment effect or an agreed FDA change. Clinical and financing risks remain. September 30 liquidity predates the announced raise; the Q3 filing disclosed going-concern doubt. No current cash balance or runway can be computed by simply adding the proposed gross proceeds. January 1 follow-up: CEO Form 4 corroborates one participant's acquisition of shares and matching warrants; the full placement close and aggregate realized proceeds remain unverified. No open-market purchase, corporate acquisition or additional warrant cash inferred.",
       "metrics": [
         {
           "name": "expected_gross_proceeds",
@@ -395,6 +406,24 @@
           "value": 56.8,
           "unit": "USD_M",
           "basis": "reported_nine_months_ended_2026_09_30"
+        },
+        {
+          "name": "ceo_common_shares_acquired",
+          "value": 391389,
+          "unit": "shares",
+          "basis": "CEO_Dawn_Carter_Bir_Form_4_2026_12_28_transaction_reported_2026_12_29"
+        },
+        {
+          "name": "ceo_series_c_warrant_underlying_shares_acquired",
+          "value": 391389,
+          "unit": "shares",
+          "basis": "accompanying_cashless_warrants_not_additional_cash_or_outstanding_shares"
+        },
+        {
+          "name": "ceo_combined_package_consideration_approx",
+          "value": 1,
+          "unit": "USD_M",
+          "basis": "391389_packages_times_USD_2_555_rounded_to_approximately_1M; corroborates_one_participant_only_not_full_PIPE_close"
         }
       ],
       "financing": {
@@ -444,9 +473,20 @@
         "company_enrollment_report": {
           "as_of": "2026-12-23",
           "lower_bound_percent": 94,
-          "qualification": "more than 94%; management report, not registry enrollment completion"
+          "qualification": "more than 94%; management report, not registry enrollment completion",
+          "expected_completion": "2027 Q1; issuer expectation only"
         },
-        "company_readout_target": "2027 H2; forward-looking; proposed study-design change not established as adopted"
+        "company_readout_target": "2027 H2; forward-looking; proposed study-design change not established as adopted",
+        "phase3_registry_observation": {
+          "accessed_date": "2027-01-01",
+          "enrollment_type": "ESTIMATED",
+          "primary_completion_date": "2027-04",
+          "primary_completion_type": "ESTIMATED",
+          "study_completion_date": "2028-04",
+          "study_completion_type": "ESTIMATED",
+          "primary_endpoint": "PFS by blinded independent central review or death",
+          "qualification": "Registry last posted 2026-11-13; actual enrollment count not available. Source: statusModule, designModule, outcomesModule, hasResults."
+        }
       },
       "catalog_refs": [],
       "review_status": "pending_human_review",
@@ -454,6 +494,7 @@
     },
     {
       "id": "fda-rwe-device-guidance-2025",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "FDA"
       ],
@@ -479,6 +520,7 @@
     },
     {
       "id": "us-pharma-section232-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "US Commerce",
         "CBP"
@@ -536,6 +578,7 @@
     },
     {
       "id": "us-mfn-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "HHS",
         "US Administration"
@@ -562,6 +605,7 @@
     },
     {
       "id": "wef-stage-context-2020-2025",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "WEF"
       ],
