@@ -64,34 +64,35 @@ policy, clinical findings and interpretations occupy separate fields.
 #### 2027-01-01 | ELAINE-3 recruitment and LeonaBio ownership update
 
 Dated follow-up to the December 28 register, not a claim that every original
-source was reverified. The evidence register retains pending human review;
-the historical attestation is unchanged. Sources below were opened on
-January 1, 2027 UTC.
+source was reverified. The evidence register retains pending human review; the
+historical attestation is unchanged. Sources below were opened on January 1,
+2027 UTC.
 
-| Observation | Value / date | Primary source and qualification |
-| --- | --- | --- |
-| ELAINE-3 registry status | Recruiting; Phase 3; last posted 2026-11-13 | [ClinicalTrials.gov API](https://clinicaltrials.gov/api/v2/studies/NCT05696626), statusModule and designModule. Actual start 2023-10-31. |
-| Target enrollment | 600 participants (estimated) | Same registry, designModule.enrollmentInfo. Adults in the registered ESR1-mutated ER+/HER2-negative locally advanced/metastatic breast-cancer population, women and men; actual enrolled count not available. |
-| Enrollment progress | >94%; expected completion Q1 2027 | [December 23 issuer exhibit](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-ex99_1.htm), ELAINE-3 Trial Updates. Sponsor-reported progress, not registry completion or an independently observed count. |
-| Completion and readout | Estimated primary completion April 2027; study completion April 2028; sponsor targets H2 2027 topline | Registry statusModule dates and issuer exhibit. These are different milestones, all prospective. No posted Phase 3 results. |
-| CEO equity acquisition | 391,389 common shares and accompanying Series C warrants covering 391,389 shares on 2026-12-28 | [December 29 Form 4, accession 0001688712-26-000009](https://www.sec.gov/Archives/edgar/data/1620463/000168871226000009/form4-12292026_101225.xml), Tables I/II, footnotes 1–2. The raw XML carries USD 2.555 per combined package; the rendered form rounds to USD 2.56. |
-| CEO package consideration | Approximately USD 1 million | 391,389 × USD 2.555 = USD 999,998.895 before rounding; [8-K Item 1.01](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-20261222.htm) confirms the CEO's agreed USD 1 million participation. The warrants are cashless and not separate cash proceeds; inducement stock options are separate from the purchase. |
-| Separate Sermonix ownership event | 2,543,762 LeonaBio common shares, event date 2026-12-28 | [December 30 Schedule 13D/A](https://www.sec.gov/Archives/edgar/data/1620463/000165556626000005/primary_doc.xml), Items 4–5, describes a distribution in kind; [December 30 Form 4](https://www.sec.gov/Archives/edgar/data/1620463/000212618626000003/primary_doc.xml), Table I and footnote, reports shares held by Sermonix and David Portman's voting control, with reported transaction price zero. Do not classify as personal cash investment, PIPE proceeds, incremental share issuance or an M&A deal. |
+| Observation                       | Value / date                                                                                          | Primary source and qualification                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ELAINE-3 registry status          | Recruiting; Phase 3; last posted 2026-11-13                                                           | [ClinicalTrials.gov API](https://clinicaltrials.gov/api/v2/studies/NCT05696626), statusModule and designModule. Actual start 2023-10-31.                                                                                                                                                                                                                                                                                                                                                                        |
+| Target enrollment                 | 600 participants (estimated)                                                                          | Same registry, designModule.enrollmentInfo. Adults in the registered ESR1-mutated ER+/HER2-negative locally advanced/metastatic breast-cancer population, women and men; actual enrolled count not available.                                                                                                                                                                                                                                                                                                   |
+| Enrollment progress               | >94%; expected completion Q1 2027                                                                     | [December 23 issuer exhibit](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-ex99_1.htm), ELAINE-3 Trial Updates. Sponsor-reported progress, not registry completion or an independently observed count.                                                                                                                                                                                                                                                                                |
+| Completion and readout            | Estimated primary completion April 2027; study completion April 2028; sponsor targets H2 2027 topline | Registry statusModule dates and issuer exhibit. These are different milestones, all prospective. No posted Phase 3 results.                                                                                                                                                                                                                                                                                                                                                                                     |
+| CEO equity acquisition            | 391,389 common shares and accompanying Series C warrants covering 391,389 shares on 2026-12-28        | [December 29 Form 4, accession 0001688712-26-000009](https://www.sec.gov/Archives/edgar/data/1620463/000168871226000009/form4-12292026_101225.xml), Tables I/II, footnotes 1–2. The raw XML carries USD 2.555 per combined package; the rendered form rounds to USD 2.56.                                                                                                                                                                                                                                       |
+| CEO package consideration         | Approximately USD 1 million                                                                           | 391,389 × USD 2.555 = USD 999,998.895 before rounding; [8-K Item 1.01](https://www.sec.gov/Archives/edgar/data/1620463/000119312526507407/lona-20261222.htm) confirms the CEO's agreed USD 1 million participation. The warrants are cashless and not separate cash proceeds; inducement stock options are separate from the purchase.                                                                                                                                                                          |
+| Separate Sermonix ownership event | 2,543,762 LeonaBio common shares, event date 2026-12-28                                               | [December 30 Schedule 13D/A](https://www.sec.gov/Archives/edgar/data/1620463/000165556626000005/primary_doc.xml), Items 4–5, describes a distribution in kind; [December 30 Form 4](https://www.sec.gov/Archives/edgar/data/1620463/000212618626000003/primary_doc.xml), Table I and footnote, reports shares held by Sermonix and David Portman's voting control, with reported transaction price zero. Do not classify as personal cash investment, PIPE proceeds, incremental share issuance or an M&A deal. |
 
 ELAINE-3 compares lasofoxifene plus abemaciclib against fulvestrant plus
 abemaciclib in an open-label, randomized parallel-group study; the registered
 primary endpoint is progression-free survival assessed by blinded independent
 central review or death. The proposed change to the number of progression events
-is not an adopted registry amendment or evidence of an efficacy advantage.
-Keep actual recruitment, endpoint amendments and unblinded results separate.
+is not an adopted registry amendment or evidence of an efficacy advantage. Keep
+actual recruitment, endpoint amendments and unblinded results separate.
 
-The [SEC issuer filing index](https://data.sec.gov/submissions/CIK0001620463.json)
-was checked January 1; latest listed filings dated December 30. CEO participation
-is corroborated, but the full announced approximate USD 81 million gross PIPE
-closing and actual proceeds remain unverified. Preserve the pending financing
-status, do not add the CEO amount on top of the announced total, and do not
-promote financing/share ownership to acquisition consideration. Monitor the
-resale registration statement deadline (later of January 4, 2027 or ten days
+The
+[SEC issuer filing index](https://data.sec.gov/submissions/CIK0001620463.json)
+was checked January 1; latest listed filings dated December 30. CEO
+participation is corroborated, but the full announced approximate USD 81 million
+gross PIPE closing and actual proceeds remain unverified. Preserve the pending
+financing status, do not add the CEO amount on top of the announced total, and
+do not promote financing/share ownership to acquisition consideration. Monitor
+the resale registration statement deadline (later of January 4, 2027 or ten days
 after actual closing, per Item 1.01), any issuer-confirmed closing, actual
 enrollment completion, design amendment and results.
 
