@@ -29,6 +29,24 @@ class EvidenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate(self.ledger,self.dataset,self.csv)
 
+    def test_missing_verified_as_of_rejected(self):
+        del self.ledger["records"][0]["verified_as_of"]
+        with self.assertRaisesRegex(ValueError, "missing verified_as_of"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_verified_as_of_after_register_cutoff_rejected(self):
+        self.ledger["records"][0]["verified_as_of"] = "2027-01-02"
+        with self.assertRaisesRegex(ValueError, "future-dated evidence"):
+            validate(self.ledger,self.dataset,self.csv)
+
+    def test_registry_observation_rejects_duplicated_fields(self):
+        record = next(
+            r for r in self.ledger["records"] if r["id"] == "leonabio-private-placement-2026"
+        )
+        record["clinical"]["phase3_registry_observation"]["registry_status"] = "RECRUITING"
+        with self.assertRaisesRegex(ValueError, "registry observation duplicates parent fields"):
+            validate(self.ledger,self.dataset,self.csv)
+
     def test_consumer_candidate_not_admissible(self):
         row = self.csv[0].copy()
         row["target_name"] = "Flo"

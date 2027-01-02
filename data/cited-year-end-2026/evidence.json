@@ -6,6 +6,7 @@
   "records": [
     {
       "id": "hologic-takeprivate-2025-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "Hologic",
         "Blackstone",
@@ -66,6 +67,7 @@
     },
     {
       "id": "hologic-reveal-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "Hologic",
         "Reveal Genomics"
@@ -170,6 +172,7 @@
     },
     {
       "id": "gilead-tubulis-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "Gilead Sciences",
         "Tubulis"
@@ -242,6 +245,7 @@
     },
     {
       "id": "kymathera-series-b-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "KymaThera"
       ],
@@ -293,6 +297,7 @@
     },
     {
       "id": "leonabio-private-placement-2026",
+      "verified_as_of": "2027-01-01",
       "entities": [
         "LeonaBio",
         "Athira Pharma"
@@ -474,14 +479,11 @@
         "company_readout_target": "2027 H2; forward-looking; proposed study-design change not established as adopted",
         "phase3_registry_observation": {
           "accessed_date": "2027-01-01",
-          "registry_status": "RECRUITING",
-          "enrollment_count": 600,
           "enrollment_type": "ESTIMATED",
           "primary_completion_date": "2027-04",
           "primary_completion_type": "ESTIMATED",
           "study_completion_date": "2028-04",
           "study_completion_type": "ESTIMATED",
-          "has_results": false,
           "primary_endpoint": "PFS by blinded independent central review or death",
           "qualification": "Registry last posted 2026-11-13; actual enrollment count not available. Source: statusModule, designModule, outcomesModule, hasResults."
         }
@@ -492,6 +494,7 @@
     },
     {
       "id": "fda-rwe-device-guidance-2025",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "FDA"
       ],
@@ -517,6 +520,7 @@
     },
     {
       "id": "us-pharma-section232-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "US Commerce",
         "CBP"
@@ -574,6 +578,7 @@
     },
     {
       "id": "us-mfn-2026",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "HHS",
         "US Administration"
@@ -600,6 +605,7 @@
     },
     {
       "id": "wef-stage-context-2020-2025",
+      "verified_as_of": "2026-12-28",
       "entities": [
         "WEF"
       ],

@@ -94,6 +94,8 @@ def validate(ledger, dataset, candidate_rows):
     for r in ledger["records"]:
         scope = r["scope"]
         require(scope in SCOPES, f"invalid scope: {r['id']}")
+        require(r.get("verified_as_of") is not None, f"missing verified_as_of: {r['id']}")
+        validate_date(r["verified_as_of"], cutoff)
         require(r["review_status"] == PENDING and r["included_in_verified_counts"] is False, "review boundary")
         require(r["sources"] and r["limitations"], "missing provenance or caveat")
         require(r["entities"] and r["statement"], "missing subject or assertion")
@@ -124,6 +126,13 @@ def validate(ledger, dataset, candidate_rows):
         if scope == "precision_core":
             c = r["clinical"]
             require(c and c["asset"] and c["evidence_locator"], "precision record needs asset evidence")
+            if "phase3_registry_observation" in c:
+                observation = c["phase3_registry_observation"]
+                require(isinstance(observation, dict), "invalid phase 3 registry observation")
+                require(observation.get("accessed_date") is not None, "registry observation needs accessed_date")
+                validate_date(observation["accessed_date"], cutoff)
+                require(not {"registry_status", "enrollment_count", "has_results"} & observation.keys(),
+                        "registry observation duplicates parent fields")
             if c["modality"] == "therapeutic":
                 require(c["trial_phase"] and set(c["trial_phase"]) <= {"PHASE1","PHASE2","PHASE3","PHASE4"}, "clinical phase")
                 require(re.fullmatch(r"NCT\d{8}",c["trial_id"]), "trial identifier")
@@ -241,7 +250,9 @@ def main():
         "public_dataset_mutated":False,
         "verified_dataset_sha256":digest(canonical_raw),
         "evidence_sha256":digest(raw),"candidate_csv_sha256":digest(csv_path.read_bytes()),
-        "verification_as_of":ledger["as_of"],
+        "verification_as_of":min(r["verified_as_of"] for r in ledger["records"]),
+        "register_as_of":ledger["as_of"],
+        "record_verification_as_of":{r["id"]:r["verified_as_of"] for r in ledger["records"]},
         "canonical_counts":{k:len(canonical[k]) for k in ("companies","acquirers","acquisitions")},
         "cross_reference":matches,
         "sources":[], "trial_changes":[], "source_fingerprint_changes":[],
